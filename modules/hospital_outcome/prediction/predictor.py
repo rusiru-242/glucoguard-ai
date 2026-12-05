@@ -39,6 +39,7 @@ from modules.hospital_outcome.prediction.schema import (
     core_present,
 )
 from shared.utilities.download import sha256_file
+from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
 
 LABEL = "readmit_30d"
@@ -48,28 +49,6 @@ DISCLAIMER = (
     "from 1999-2008 US hospital data (ICD-9 era); it does not replace clinical judgement or "
     "discharge planning."
 )
-
-
-# Blank-cell markers for spreadsheets. pandas' defaults also turn "None" and "NULL" into missing,
-# but here they are real categories: "None" = lab test not done (max_glu_serum, A1Cresult) and
-# "NULL" = an IDS_mapping admission type description.
-NA_MARKERS = ["", "NA", "N/A", "n/a", "NaN", "nan", "#N/A"]
-
-
-def read_table(path: str | Path) -> pd.DataFrame:
-    """CSV / Excel -> DataFrame, keeping "None" and "NULL" as text."""
-    p = Path(path)
-    suffix = p.suffix.lower()
-    kw: dict[str, Any] = {
-        "dtype": {"patient_id": "string"},
-        "keep_default_na": False,
-        "na_values": NA_MARKERS,
-    }
-    if suffix == ".csv":
-        return pd.read_csv(p, **kw)
-    if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(p, **kw)
-    raise ValueError(f"unsupported file type {suffix!r}; use .csv or .xlsx")
 
 
 class InputError(ValueError):
@@ -404,5 +383,4 @@ __all__ = [
     "LoadedModel",
     "ModuleCPredictor",
     "load_model",
-    "read_table",
 ]

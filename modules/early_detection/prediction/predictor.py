@@ -32,6 +32,7 @@ from shared.data_processing.nhanes import (
     load_harmonisation,
 )
 from shared.utilities.download import sha256_file
+from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
 
 PRIMARY = "elevated_risk"
@@ -332,16 +333,6 @@ def _clean_raw(raw: dict[str, Any]) -> dict[str, Any]:
             v = str(v)
         out[k] = v
     return out
-
-
-def read_table(path: str | Path) -> pd.DataFrame:
-    p = Path(path)
-    suffix = p.suffix.lower()
-    if suffix == ".csv":
-        return pd.read_csv(p, dtype={"patient_id": "string"})
-    if suffix in {".xlsx", ".xls"}:
-        return pd.read_excel(p, dtype={"patient_id": "string"})
-    raise ValueError(f"unsupported file type {suffix!r}; use .csv or .xlsx")
 
 
 __all__ = [

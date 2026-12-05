@@ -291,3 +291,22 @@ def test_predictor_equals_scoring_the_stored_features(
     res = predictor.predict_batch(pd.DataFrame([_friendly(r) for _, r in val.iterrows()]))
     assert (res.results["status"] == "ok").all(), res.errors[:3]
     np.testing.assert_allclose(res.results["probability"].to_numpy(float), direct, atol=5e-5)
+
+
+@pytest.mark.parametrize("suffix", [".csv", ".xlsx"])
+def test_batch_file_keeps_text_categories_and_ids(
+    predictor: ModuleCPredictor, tmp_path: Path, suffix: str
+) -> None:
+    """Shared safe reader: "None" / "NULL" categories and an ID "NA" survive CSV and Excel."""
+    rows = [
+        _rec(patient_id="NA", admission_type="NULL", max_glu_serum="None", A1Cresult="None"),
+        _rec(patient_id="None", payer_code="NA"),  # "NA" is a blank marker -> payer missing
+    ]
+    path = tmp_path / f"in{suffix}"
+    df = pd.DataFrame(rows)
+    df.to_csv(path, index=False) if suffix == ".csv" else df.to_excel(path, index=False)
+    res = predictor.predict_batch(path).results
+    assert list(res["patient_id"]) == ["NA", "None"]
+    assert list(res["status"]) == ["ok", "ok"]
+    assert res.loc[0, "probability"] == predictor.predict_one(rows[0])["probability"]
+    assert res.loc[1, "probability"] == predictor.predict_one(_rec(payer_code=...))["probability"]

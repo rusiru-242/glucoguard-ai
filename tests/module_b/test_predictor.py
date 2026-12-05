@@ -233,3 +233,21 @@ def test_hash_mismatch_is_refused(models_dir: Path, trained: Any, tmp_path: Path
     meta_path.write_text(json.dumps(meta), encoding="utf-8")
     with pytest.raises(ModelIntegrityError):
         ModuleBPredictor(models_dir=copy_dir, root=trained[0])
+
+
+def test_batch_file_keeps_text_ids_and_blank_markers(
+    predictor: ModuleBPredictor, tmp_path: Path
+) -> None:
+    """Shared safe reader: IDs "NA"/"None"/"NULL" survive; "NA" is blank; "None" is not."""
+    rows = [
+        {**FULL, "patient_id": "NA"},
+        {**FULL, "patient_id": "None", "income_poverty_ratio": "NA"},
+        {**FULL, "patient_id": "NULL", "income_poverty_ratio": "None"},
+    ]
+    path = tmp_path / "ids.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    res = predictor.predict_batch(path).results
+    assert list(res["patient_id"]) == ["NA", "None", "NULL"]
+    assert list(res["status"]) == ["ok", "ok", "invalid"]
+    one = predictor.predict_one({k: v for k, v in FULL.items() if k != "income_poverty_ratio"})
+    assert res.loc[1, "kidney_probability"] == one["complications"]["kidney"]["probability"]
