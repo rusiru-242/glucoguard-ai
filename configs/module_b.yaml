@@ -77,6 +77,13 @@ complications:
     split: *cycle_split
 
   cardiovascular_survival:
+    # EXPLORATORY ONLY: too few cardiovascular deaths (especially in the 2017-2018 test cycle,
+    # which has the shortest follow-up) for stable estimates. Not for model selection or claims.
+    status: exploratory
+    status_note: >-
+      Exploratory only. Few cardiovascular deaths, especially in the 2017-2018 test cycle
+      (shortest follow-up), so survival estimates and metrics are unstable. Do not use for
+      model selection or performance claims.
     data: nhanes
     cycles: *nhanes_cycles
     survival:

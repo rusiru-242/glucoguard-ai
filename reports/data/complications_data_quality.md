@@ -156,7 +156,9 @@
 
 - none
 
-## cardiovascular_survival
+## cardiovascular_survival (EXPLORATORY)
+
+> **Exploratory:** Exploratory only. Few cardiovascular deaths, especially in the 2017-2018 test cycle (shortest follow-up), so survival estimates and metrics are unstable. Do not use for model selection or performance claims.
 
 ### Class balance by split
 
@@ -180,7 +182,7 @@
 | val | 61 | 108 | 28 |
 | test | 24 | 37 | 13 |
 
-Overall median follow-up 50 months; public-use follow-up ends 2019-12-31, so 2017-2018 participants have at most ~2 years.
+Overall median follow-up 50 months; public-use follow-up ends 2019-12-31, so the most recent cycle (2017-2018) has at most 37 months.
 
 ### Missingness by cycle
 

@@ -164,6 +164,11 @@ def test_module_b_survival_join(tmp_path: Path, cfg_b: dict) -> None:
     assert (t["cv_death"].astype(int) == expected).all()
     assert (t["followup_months"] == t["PERMTH_EXM"]).all()
     assert "cvd_history" in res.features.all
+    manifest = module_b.build_all([res], cfg_b, tmp_path)
+    assert manifest["complications"]["cardiovascular_survival"]["status"] == "exploratory"
+    report = (tmp_path / cfg_b["output"]["quality_report"]).read_text(encoding="utf-8")
+    assert "## cardiovascular_survival (EXPLORATORY)" in report
+    assert "> **Exploratory:**" in report
 
 
 def test_module_b_neuropathy_stratified_three_way(tmp_path: Path, cfg_b: dict) -> None:

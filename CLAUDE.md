@@ -221,3 +221,9 @@ GlucoGuard-AI/
   depends on fasting-subsample membership. The HbA1c-or-FPG versions are kept as
   `elevated_risk_fpg` / `undiagnosed_diabetes_fpg`, defined only for the fasting subsample
   (missing elsewhere), for sensitivity analysis only. Splits stay stratified by `elevated_risk`.
+- **2026-12-05 – CV-death survival is exploratory.** `cardiovascular_survival` has
+  `status: exploratory` in configs/module_b.yaml: few cardiovascular deaths, and the 2017-2018
+  test cycle has the shortest follow-up. It is not used for model selection or performance claims.
+- **2026-12-05 – Raw Pima CSV untracked.** `datasets/early_detection/external/pima/diabetes.csv`
+  was removed from the index (kept on disk, history not rewritten: small public dataset, no
+  secrets). A test now fails if git tracks any file under raw/, interim/, external/ or processed/.

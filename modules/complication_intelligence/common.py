@@ -180,6 +180,7 @@ def build_all(results: list[ComplicationResult], cfg: dict[str, Any], root: Path
                 k: f"entirely missing in cycle(s) {', '.join(v)}" for k, v in r.dropped.items()
             },
             "split": comp["split"]["type"],
+            "status": comp.get("status", "primary"),
             "splits": r.entries,
         }
         if "survival" in comp:
@@ -208,9 +209,11 @@ def quality_report(results: list[ComplicationResult], cfg: dict[str, Any]) -> st
     for r in results:
         comp = complication_config(cfg, r.name)
         targets = target_columns(comp)
+        status = comp.get("status", "primary")
+        parts += [f"## {r.name}" + (f" ({status.upper()})" if status != "primary" else ""), ""]
+        if comp.get("status_note"):
+            parts += [f"> **{status.capitalize()}:** {comp['status_note']}", ""]
         parts += [
-            f"## {r.name}",
-            "",
             "### Class balance by split",
             "",
             class_balance(r.splits, targets),
@@ -248,7 +251,9 @@ def quality_report(results: list[ComplicationResult], cfg: dict[str, Any]) -> st
                 ),
                 "",
                 f"Overall median follow-up {t.median():.0f} months; public-use follow-up "
-                "ends 2019-12-31, so 2017-2018 participants have at most ~2 years.",
+                "ends 2019-12-31, so the most recent cycle "
+                f"({max(r.table['cycle'])}) has at most "
+                f"{t[r.table['cycle'] == max(r.table['cycle'])].max():.0f} months.",
                 "",
             ]
         parts += [

@@ -179,6 +179,7 @@
           "sha256": "e82c9dc9492439d28f830b98458321d45ea0b22712612dd62c7504ececce3c5a"
         }
       },
+      "status": "exploratory",
       "time_column": "followup_months"
     },
     "eye": {
