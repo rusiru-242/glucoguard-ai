@@ -1,0 +1,915 @@
+{
+ "model_id": "module_b.neuropathy",
+ "module": "B",
+ "role": "primary",
+ "label": "peripheral_neuropathy",
+ "model_version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+ "classifier": "LogisticRegression",
+ "explainer": "LinearExplainer",
+ "explained_output": "log_odds",
+ "background_rows": 500,
+ "validation_rows": 176,
+ "shap_rows": 176,
+ "base_value": -0.11355284284718774,
+ "max_additivity_gap": 4.440892098500626e-16,
+ "validation_file_sha256": "00b44edb1808102ed8fca3ff840b6f8751ffb5b6d970c7b137b658602f6d076d",
+ "permutation": {
+  "scoring": "roc_auc",
+  "n_repeats": 5,
+  "baseline_roc_auc": 0.7594290007513147,
+  "model": "base (uncalibrated)"
+ },
+ "features": [
+  {
+   "feature": "RIDAGEYR",
+   "name": "Age",
+   "mean_abs_shap": 0.38591443269222037,
+   "mean_shap": 0.004214065171058373,
+   "rank": 1,
+   "permutation_mean": 0.14659654395191576,
+   "permutation_std": 0.04049894818150983,
+   "permutation_rank": 1,
+   "std_coef": 0.47880719226406027,
+   "std_coef_rank": 2,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "diabetes_treatment",
+   "name": "Diabetes treatment",
+   "mean_abs_shap": 0.31846411001656194,
+   "mean_shap": -0.012489193374779288,
+   "rank": 2,
+   "permutation_mean": 0.048444778362133636,
+   "permutation_std": 0.017463698022372444,
+   "permutation_rank": 2,
+   "std_coef": 0.6850989774859845,
+   "std_coef_rank": 1,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "BMXWAIST",
+   "name": "Waist circumference",
+   "mean_abs_shap": 0.2865004245733827,
+   "mean_shap": -0.013426235973680723,
+   "rank": 3,
+   "permutation_mean": 0.033869271224643005,
+   "permutation_std": 0.01385176748694696,
+   "permutation_rank": 3,
+   "std_coef": 0.3971834136615128,
+   "std_coef_rank": 3,
+   "missing_share": 0.028409090909090908
+  },
+  {
+   "feature": "RIAGENDR",
+   "name": "Sex",
+   "mean_abs_shap": 0.2655760808937346,
+   "mean_shap": -0.015756967183682493,
+   "rank": 4,
+   "permutation_mean": 0.01253193087903819,
+   "permutation_std": 0.026290779772346277,
+   "permutation_rank": 6,
+   "std_coef": 0.266171407700762,
+   "std_coef_rank": 5,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "RIDRETH1",
+   "name": "Race/ethnicity",
+   "mean_abs_shap": 0.1384618908465417,
+   "mean_shap": 0.02638600369322858,
+   "rank": 5,
+   "permutation_mean": 0.005649887302779821,
+   "permutation_std": 0.004178553290844034,
+   "permutation_rank": 9,
+   "std_coef": 0.38088076267295295,
+   "std_coef_rank": 4,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "diabetes_duration",
+   "name": "Years since diabetes diagnosis",
+   "mean_abs_shap": 0.11495737656777476,
+   "mean_shap": -0.024060225139974457,
+   "rank": 6,
+   "permutation_mean": 0.011329827197595699,
+   "permutation_std": 0.008218985591750114,
+   "permutation_rank": 7,
+   "std_coef": 0.2502588888802052,
+   "std_coef_rank": 6,
+   "missing_share": 0.011363636363636364
+  },
+  {
+   "feature": "INDFMPIR",
+   "name": "Family income-to-poverty ratio",
+   "mean_abs_shap": 0.11183131584471627,
+   "mean_shap": 0.013192355231466456,
+   "rank": 7,
+   "permutation_mean": 0.006521412471825583,
+   "permutation_std": 0.006288284960792349,
+   "permutation_rank": 8,
+   "std_coef": 0.16031013671318253,
+   "std_coef_rank": 10,
+   "missing_share": 0.09659090909090909
+  },
+  {
+   "feature": "sbp_mean",
+   "name": "Systolic blood pressure",
+   "mean_abs_shap": 0.10885261574417245,
+   "mean_shap": 0.007084952660560923,
+   "rank": 8,
+   "permutation_mean": 0.018722764838467198,
+   "permutation_std": 0.006080174884580345,
+   "permutation_rank": 5,
+   "std_coef": 0.18227816116211454,
+   "std_coef_rank": 9,
+   "missing_share": 0.05113636363636364
+  },
+  {
+   "feature": "dbp_mean",
+   "name": "Diastolic blood pressure",
+   "mean_abs_shap": 0.09777511031629431,
+   "mean_shap": -0.005151441303457322,
+   "rank": 9,
+   "permutation_mean": 0.0015326821938391078,
+   "permutation_std": 0.006848431199939816,
+   "permutation_rank": 10,
+   "std_coef": 0.1979933140613687,
+   "std_coef_rank": 8,
+   "missing_share": 0.06818181818181818
+  },
+  {
+   "feature": "BMXBMI",
+   "name": "BMI",
+   "mean_abs_shap": 0.09452150714108844,
+   "mean_shap": 0.00957591032363009,
+   "rank": 10,
+   "permutation_mean": 0.019774605559729385,
+   "permutation_std": 0.0068732781228509135,
+   "permutation_rank": 4,
+   "std_coef": 0.20754788320542955,
+   "std_coef_rank": 7,
+   "missing_share": 0.03409090909090909
+  },
+  {
+   "feature": "LBXGH",
+   "name": "HbA1c",
+   "mean_abs_shap": 0.05304493929204245,
+   "mean_shap": -0.011448970671360005,
+   "rank": 11,
+   "permutation_mean": -0.000841472577009883,
+   "permutation_std": 0.0031043032928304657,
+   "permutation_rank": 11,
+   "std_coef": 0.10384533637850164,
+   "std_coef_rank": 11,
+   "missing_share": 0.07386363636363637
+  }
+ ],
+ "agreement": {
+  "shap_vs_permutation": {
+   "spearman": 0.690909090909091,
+   "top5_overlap": 3,
+   "n_features": 11
+  },
+  "shap_vs_std_coef": {
+   "spearman": 0.8909090909090911,
+   "top5_overlap": 5,
+   "n_features": 11
+  }
+ },
+ "disagreements": {
+  "permutation": [
+   {
+    "feature": "BMXBMI",
+    "shap_rank": 10,
+    "permutation_rank": 4,
+    "related": {
+     "BMXWAIST": "r = 0.87"
+    },
+    "missing_share": 0.0341,
+    "permutation_within_noise": false
+   }
+  ],
+  "std_coef": []
+ },
+ "subgroups": [
+  {
+   "key": "age_60_plus",
+   "label": "Age 60+",
+   "n": 125,
+   "flagged_phase07": false,
+   "top": [
+    {
+     "feature": "diabetes_treatment",
+     "mean_abs_shap": 0.3338619644514063,
+     "rank": 1,
+     "overall_rank": 2
+    },
+    {
+     "feature": "RIDAGEYR",
+     "mean_abs_shap": 0.301389641633372,
+     "rank": 2,
+     "overall_rank": 1
+    },
+    {
+     "feature": "BMXWAIST",
+     "mean_abs_shap": 0.27293854103632276,
+     "rank": 3,
+     "overall_rank": 3
+    },
+    {
+     "feature": "RIAGENDR",
+     "mean_abs_shap": 0.2653293745652728,
+     "rank": 4,
+     "overall_rank": 4
+    },
+    {
+     "feature": "RIDRETH1",
+     "mean_abs_shap": 0.13985025115112612,
+     "rank": 5,
+     "overall_rank": 5
+    }
+   ]
+  },
+  {
+   "key": "nh_black",
+   "label": "Non-Hispanic Black",
+   "n": 41,
+   "flagged_phase07": false,
+   "top": [
+    {
+     "feature": "RIDAGEYR",
+     "mean_abs_shap": 0.37375963052005107,
+     "rank": 1,
+     "overall_rank": 1
+    },
+    {
+     "feature": "diabetes_treatment",
+     "mean_abs_shap": 0.31974765306982067,
+     "rank": 2,
+     "overall_rank": 2
+    },
+    {
+     "feature": "BMXWAIST",
+     "mean_abs_shap": 0.29829543022214416,
+     "rank": 3,
+     "overall_rank": 3
+    },
+    {
+     "feature": "RIAGENDR",
+     "mean_abs_shap": 0.27009253277315043,
+     "rank": 4,
+     "overall_rank": 4
+    },
+    {
+     "feature": "dbp_mean",
+     "mean_abs_shap": 0.12545320731650986,
+     "rank": 5,
+     "overall_rank": 9
+    }
+   ]
+  },
+  {
+   "key": "mexican_american",
+   "label": "Mexican American",
+   "n": 55,
+   "flagged_phase07": false,
+   "top": [
+    {
+     "feature": "RIDAGEYR",
+     "mean_abs_shap": 0.3241776294344088,
+     "rank": 1,
+     "overall_rank": 1
+    },
+    {
+     "feature": "diabetes_treatment",
+     "mean_abs_shap": 0.28024510615796616,
+     "rank": 2,
+     "overall_rank": 2
+    },
+    {
+     "feature": "RIAGENDR",
+     "mean_abs_shap": 0.26288315970277226,
+     "rank": 3,
+     "overall_rank": 4
+    },
+    {
+     "feature": "BMXWAIST",
+     "mean_abs_shap": 0.23772827341701638,
+     "rank": 4,
+     "overall_rank": 3
+    },
+    {
+     "feature": "RIDRETH1",
+     "mean_abs_shap": 0.20445956080516287,
+     "rank": 5,
+     "overall_rank": 5
+    }
+   ]
+  }
+ ],
+ "figures": [
+  "shap_bar.html",
+  "shap_bar.png",
+  "shap_beeswarm.html",
+  "shap_beeswarm.png",
+  "dependence_1_RIDAGEYR.html",
+  "dependence_1_RIDAGEYR.png",
+  "dependence_2_diabetes_treatment.html",
+  "dependence_2_diabetes_treatment.png",
+  "dependence_3_BMXWAIST.html",
+  "dependence_3_BMXWAIST.png",
+  "dependence_4_RIAGENDR.html",
+  "dependence_4_RIAGENDR.png",
+  "dependence_5_RIDRETH1.html",
+  "dependence_5_RIDRETH1.png"
+ ],
+ "examples": {
+  "high": {
+   "quantile": 0.95,
+   "validation_row": 155,
+   "explanation": {
+    "schema_version": "1.1",
+    "model_id": "module_b.neuropathy",
+    "model_version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+    "method": "SHAP LinearExplainer",
+    "explained_output": "log_odds",
+    "background": {
+     "source": "TRAIN",
+     "rows": 500
+    },
+    "base_value": -0.113553,
+    "model_output": 1.375062,
+    "probability": 0.5487,
+    "top_increasing": [
+     {
+      "kind": "feature",
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 85.0,
+      "value_display": "85 years",
+      "unit": "years",
+      "phrase": "age of 85 years",
+      "direction": "higher",
+      "share": 36.8,
+      "contribution": 0.86312,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "insulin_and_pills",
+      "value_display": "treatment with insulin and diabetes pills",
+      "unit": null,
+      "phrase": "treatment with insulin and diabetes pills",
+      "direction": "higher",
+      "share": 21.3,
+      "contribution": 0.499164,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "male",
+      "value_display": "male sex",
+      "unit": null,
+      "phrase": "male sex",
+      "direction": "higher",
+      "share": 10.8,
+      "contribution": 0.252691,
+      "members": []
+     }
+    ],
+    "top_decreasing": [
+     {
+      "kind": "feature",
+      "feature": "RIDRETH1",
+      "name": "Race/ethnicity",
+      "value": "nh_white",
+      "value_display": "non-Hispanic White race/ethnicity",
+      "unit": null,
+      "phrase": "non-Hispanic White race/ethnicity",
+      "direction": "lower",
+      "share": 3.2,
+      "contribution": -0.075413,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 10.0,
+      "value_display": "10 years",
+      "unit": "years",
+      "phrase": "diabetes diagnosed 10 years ago",
+      "direction": "lower",
+      "share": 2.4,
+      "contribution": -0.05551,
+      "members": []
+     },
+     {
+      "kind": "group",
+      "feature": "body_size",
+      "name": "Body size",
+      "value": null,
+      "value_display": "BMI 31.8 kg/m\u00b2",
+      "unit": null,
+      "phrase": "body size (BMI 31.8 kg/m\u00b2)",
+      "direction": "lower",
+      "share": 1.0,
+      "contribution": -0.024381,
+      "members": [
+       {
+        "feature": "BMXBMI",
+        "name": "BMI",
+        "value": 31.78,
+        "value_display": "31.8 kg/m\u00b2"
+       }
+      ]
+     }
+    ],
+    "not_provided": {
+     "features": [
+      "Waist circumference"
+     ],
+     "direction": "lower",
+     "share": 11.6,
+     "contribution": -0.273207
+    },
+    "text": "Compared with the average profile in the model's training data, age of 85 years, treatment with insulin and diabetes pills and male sex were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Non-Hispanic White race/ethnicity, diabetes diagnosed 10 years ago and body size (BMI 31.8 kg/m\u00b2) were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "waterfall": {
+     "base_value": -0.113553,
+     "steps": [
+      {
+       "feature": "RIDAGEYR",
+       "name": "Age",
+       "value_display": "85 years",
+       "direction": "higher",
+       "share": 36.8,
+       "contribution": 0.86312
+      },
+      {
+       "feature": "diabetes_treatment",
+       "name": "Diabetes treatment",
+       "value_display": "treatment with insulin and diabetes pills",
+       "direction": "higher",
+       "share": 21.3,
+       "contribution": 0.499164
+      },
+      {
+       "feature": "RIAGENDR",
+       "name": "Sex",
+       "value_display": "male sex",
+       "direction": "higher",
+       "share": 10.8,
+       "contribution": 0.252691
+      },
+      {
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 90 mmHg, diastolic 54 mmHg",
+       "direction": "higher",
+       "share": 7.4,
+       "contribution": 0.172951
+      },
+      {
+       "feature": "RIDRETH1",
+       "name": "Race/ethnicity",
+       "value_display": "non-Hispanic White race/ethnicity",
+       "direction": "lower",
+       "share": 3.2,
+       "contribution": -0.075413
+      },
+      {
+       "feature": "INDFMPIR",
+       "name": "Family income-to-poverty ratio",
+       "value_display": "1.42",
+       "direction": "higher",
+       "share": 2.8,
+       "contribution": 0.06579
+      },
+      {
+       "feature": "LBXGH",
+       "name": "HbA1c",
+       "value_display": "9.5%",
+       "direction": "higher",
+       "share": 2.7,
+       "contribution": 0.063411
+      },
+      {
+       "feature": "diabetes_duration",
+       "name": "Years since diabetes diagnosis",
+       "value_display": "10 years",
+       "direction": "lower",
+       "share": 2.4,
+       "contribution": -0.05551
+      },
+      {
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "BMI 31.8 kg/m\u00b2",
+       "direction": "lower",
+       "share": 1.0,
+       "contribution": -0.024381
+      },
+      {
+       "feature": null,
+       "name": "Values not provided",
+       "value_display": null,
+       "direction": "lower",
+       "share": 11.6,
+       "contribution": -0.273207
+      }
+     ],
+     "model_output": 1.375062,
+     "output_space": "log_odds"
+    },
+    "details": [
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 85.0,
+      "value_display": "85 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.86312
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "insulin_and_pills",
+      "value_display": "treatment with insulin and diabetes pills",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.499164
+     },
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": null,
+      "value_display": "not provided",
+      "not_provided": true,
+      "group": "body_size",
+      "contribution": -0.273207
+     },
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 90.0,
+      "value_display": "90 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.262099
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "male",
+      "value_display": "male sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.252691
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 54.0,
+      "value_display": "54 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.089148
+     },
+     {
+      "feature": "RIDRETH1",
+      "name": "Race/ethnicity",
+      "value": "nh_white",
+      "value_display": "non-Hispanic White race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.075413
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 1.42,
+      "value_display": "1.42",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.06579
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 9.5,
+      "value_display": "9.5%",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.063411
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 10.0,
+      "value_display": "10 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.05551
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": 31.78,
+      "value_display": "31.8 kg/m\u00b2",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.024381
+     }
+    ],
+    "notes": [
+     "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "Some values were not provided, so this estimate is less certain.",
+     "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
+    ]
+   }
+  },
+  "low": {
+   "quantile": 0.05,
+   "validation_row": 165,
+   "explanation": {
+    "schema_version": "1.1",
+    "model_id": "module_b.neuropathy",
+    "model_version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+    "method": "SHAP LinearExplainer",
+    "explained_output": "log_odds",
+    "background": {
+     "source": "TRAIN",
+     "rows": 500
+    },
+    "base_value": -0.113553,
+    "model_output": -1.376118,
+    "probability": 0.1507,
+    "top_increasing": [
+     {
+      "kind": "feature",
+      "feature": "RIDRETH1",
+      "name": "Race/ethnicity",
+      "value": "mexican_american",
+      "value_display": "Mexican American race/ethnicity",
+      "unit": null,
+      "phrase": "Mexican American race/ethnicity",
+      "direction": "higher",
+      "share": 12.2,
+      "contribution": 0.20446,
+      "members": []
+     }
+    ],
+    "top_decreasing": [
+     {
+      "kind": "group",
+      "feature": "body_size",
+      "name": "Body size",
+      "value": null,
+      "value_display": "BMI 32.4 kg/m\u00b2, waist 92 cm",
+      "unit": null,
+      "phrase": "body size (BMI 32.4 kg/m\u00b2, waist 92 cm)",
+      "direction": "lower",
+      "share": 24.0,
+      "contribution": -0.400963,
+      "members": [
+       {
+        "feature": "BMXBMI",
+        "name": "BMI",
+        "value": 32.4,
+        "value_display": "32.4 kg/m\u00b2"
+       },
+       {
+        "feature": "BMXWAIST",
+        "name": "Waist circumference",
+        "value": 91.9,
+        "value_display": "92 cm"
+       }
+      ]
+     },
+     {
+      "kind": "feature",
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "female",
+      "value_display": "female sex",
+      "unit": null,
+      "phrase": "female sex",
+      "direction": "lower",
+      "share": 16.6,
+      "contribution": -0.278172,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 4.54,
+      "value_display": "4.54",
+      "unit": null,
+      "phrase": "family income-to-poverty ratio of 4.54",
+      "direction": "lower",
+      "share": 12.9,
+      "contribution": -0.216431,
+      "members": []
+     }
+    ],
+    "not_provided": {
+     "features": [],
+     "direction": "none",
+     "share": 0.0,
+     "contribution": 0.0
+    },
+    "text": "Compared with the average profile in the model's training data, Mexican American race/ethnicity was most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Body size (BMI 32.4 kg/m\u00b2, waist 92 cm), female sex and family income-to-poverty ratio of 4.54 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "waterfall": {
+     "base_value": -0.113553,
+     "steps": [
+      {
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "BMI 32.4 kg/m\u00b2, waist 92 cm",
+       "direction": "lower",
+       "share": 24.0,
+       "contribution": -0.400963
+      },
+      {
+       "feature": "RIAGENDR",
+       "name": "Sex",
+       "value_display": "female sex",
+       "direction": "lower",
+       "share": 16.6,
+       "contribution": -0.278172
+      },
+      {
+       "feature": "INDFMPIR",
+       "name": "Family income-to-poverty ratio",
+       "value_display": "4.54",
+       "direction": "lower",
+       "share": 12.9,
+       "contribution": -0.216431
+      },
+      {
+       "feature": "RIDRETH1",
+       "name": "Race/ethnicity",
+       "value_display": "Mexican American race/ethnicity",
+       "direction": "higher",
+       "share": 12.2,
+       "contribution": 0.20446
+      },
+      {
+       "feature": "diabetes_treatment",
+       "name": "Diabetes treatment",
+       "value_display": "treatment with diabetes pills only",
+       "direction": "lower",
+       "share": 10.9,
+       "contribution": -0.182003
+      },
+      {
+       "feature": "RIDAGEYR",
+       "name": "Age",
+       "value_display": "60 years",
+       "direction": "lower",
+       "share": 9.9,
+       "contribution": -0.16607
+      },
+      {
+       "feature": "diabetes_duration",
+       "name": "Years since diabetes diagnosis",
+       "value_display": "1 year",
+       "direction": "lower",
+       "share": 8.5,
+       "contribution": -0.142871
+      },
+      {
+       "feature": "LBXGH",
+       "name": "HbA1c",
+       "value_display": "5.8%",
+       "direction": "lower",
+       "share": 2.9,
+       "contribution": -0.047735
+      },
+      {
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 124 mmHg, diastolic 53 mmHg",
+       "direction": "lower",
+       "share": 2.0,
+       "contribution": -0.032779
+      }
+     ],
+     "model_output": -1.376118,
+     "output_space": "log_odds"
+    },
+    "details": [
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": 91.9,
+      "value_display": "92 cm",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.366765
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "female",
+      "value_display": "female sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.278172
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 4.54,
+      "value_display": "4.54",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.216431
+     },
+     {
+      "feature": "RIDRETH1",
+      "name": "Race/ethnicity",
+      "value": "mexican_american",
+      "value_display": "Mexican American race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.20446
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "pills_only",
+      "value_display": "treatment with diabetes pills only",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.182003
+     },
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 60.0,
+      "value_display": "60 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.16607
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 1.0,
+      "value_display": "1 year",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.142871
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 53.333333333333336,
+      "value_display": "53 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.094076
+     },
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 124.0,
+      "value_display": "124 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.061297
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 5.8,
+      "value_display": "5.8%",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.047735
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": 32.4,
+      "value_display": "32.4 kg/m\u00b2",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.034198
+     }
+    ],
+    "notes": [
+     "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,66 @@
+# Phase 08 - explainable AI. Models are final: nothing here retrains, retunes or reads a test
+# split. SHAP background = TRAIN rows; global summaries = VALIDATION rows.
+seed: 42
+
+background:
+  max_rows: 500          # fixed, seeded sample of labelled TRAIN rows per model
+
+additivity_tolerance: 1.0e-4   # |base value + sum(SHAP) - model output| per row
+
+# Selected models explained in Phase 08 (survival: Cox coefficients only, no SHAP).
+models:
+  - {module: A, dir: models/module_a/elevated_risk, id: module_a.elevated_risk, role: primary}
+  - {module: A, dir: models/module_a/undiagnosed_diabetes, id: module_a.undiagnosed_diabetes,
+     role: lab_test_prompt}
+  - {module: B, dir: models/module_b/kidney_reduced, id: module_b.kidney_reduced,
+     role: primary_kidney}
+  - {module: B, dir: models/module_b/kidney, id: module_b.kidney, role: secondary_kidney}
+  - {module: B, dir: models/module_b/cardiovascular, id: module_b.cardiovascular, role: primary}
+  - {module: B, dir: models/module_b/eye, id: module_b.eye, role: primary}
+  - {module: B, dir: models/module_b/neuropathy, id: module_b.neuropathy, role: primary}
+  - {module: C, dir: models/module_c/readmit_30d, id: module_c.readmit_30d, role: primary}
+survival:
+  dir: models/module_b/cardiovascular_survival
+  id: module_b.cardiovascular_survival
+
+global:
+  # Rows of VALIDATION used for SHAP summaries. Interventional TreeExplainer on the Module C
+  # random forest costs about 0.1 s per row, so Module C uses a fixed seeded subsample;
+  # permutation importance always uses every validation row.
+  max_rows: {A: null, B: null, C: 3000}
+  dependence_top: 5
+  table_top: 10
+  permutation:
+    n_repeats: 5
+    scoring: roc_auc
+  big_disagreement_rank_gap: 5   # a top-10 feature whose rank differs by >= this is discussed
+
+# Subgroups from the Phase 07 flags, shown for every model where the variable exists
+# (computed on VALIDATION). Phase 07 test flags are read from reports/evaluation/dashboard.
+subgroups:
+  - {key: age_60_plus, label: "Age 60+", nhanes: {column: RIDAGEYR, min: 60}}
+  - {key: nh_black, label: "Non-Hispanic Black", nhanes: {race: nh_black}}
+  - {key: mexican_american, label: "Mexican American", nhanes: {race: mexican_american}}
+  - {key: age_90_100, label: "Age [90-100)", uci: {column: age_ordinal, equals: 9}}
+
+patient:
+  top_k: 3
+  example_quantiles: {high: 0.95, low: 0.05}   # validation rows used as report examples
+
+latency:
+  single_rows: 1
+  batch_rows: 1000
+  repeats: 3
+
+# Features built from other features (Phase 03 definitions); used only to explain rank
+# disagreements (a derived feature and its source share credit).
+derived_features:
+  age_group: [RIDAGEYR]
+  bmi_category: [BMXBMI]
+  waist_height_ratio: [BMXWAIST, BMXHT]
+  non_hdl: [LBXTC, LBDHDD]
+  hypertension: [sbp_mean, dbp_mean, told_high_bp, on_bp_meds]
+  diabetes_treatment: []
+  total_prior_visits: [number_outpatient, number_emergency, number_inpatient]
+  n_meds_changed: [n_meds_up, n_meds_down, change]
+  diabetesMed: [n_meds_used]

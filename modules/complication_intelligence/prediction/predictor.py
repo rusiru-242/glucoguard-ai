@@ -41,11 +41,26 @@ from modules.early_detection.prediction.predictor import (
     harmonised_features,
 )
 from shared.data_processing.nhanes import load_harmonisation
+from shared.explainability.support import (
+    ModelExplanations,
+    check_batch_mode,
+    compact_columns,
+)
 from shared.utilities.download import sha256_file
 from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
 
 COMPLICATIONS = ["kidney", "cardiovascular", "eye", "neuropathy"]
+#: Model directory serving each complication. Kidney uses the reduced model (no BUN or uric
+#: acid), the Phase 07 primary kidney result.
+MODEL_DIRS = {
+    "kidney": "kidney_reduced",
+    "cardiovascular": "cardiovascular",
+    "eye": "eye",
+    "neuropathy": "neuropathy",
+}
+#: Research-only models, returned only with ``include_research_models=True``.
+RESEARCH_MODELS = {"kidney_full": "kidney"}
 SURVIVAL = "cardiovascular_survival"
 SURVIVAL_KEY = "cardiovascular_mortality"
 AGE_TOP_CODE = 80.0
@@ -57,7 +72,12 @@ DISCLAIMER = (
     "assessment and tests are needed."
 )
 NOTES = {
+    "kidney": "reduced kidney model without BUN or uric acid (the primary kidney result)",
     "neuropathy": "trained on NHANES 1999-2004 (monofilament exam); fewer inputs, older data",
+    "kidney_full": (
+        "research model: also uses BUN and uric acid, which are themselves kidney-function "
+        "markers; not the primary kidney result"
+    ),
 }
 _CATEGORICAL_INPUTS = ["RIAGENDR", "RIDRETH3", "RIDRETH1", "smoking_status"]
 
@@ -182,7 +202,11 @@ def _to_row(rec: ModuleBInput, age_cap: float = AGE_TOP_CODE) -> dict[str, Any]:
 
 
 class ModuleBPredictor:
-    """Loads the four complication models (and, on request, the exploratory Cox model)."""
+    """Loads the four complication models (kidney = the reduced model).
+
+    On request: the exploratory Cox model (``include_exploratory``) and the research-only full
+    kidney model with BUN and uric acid (``include_research_models``, key ``kidney_full``).
+    """
 
     def __init__(
         self,
@@ -194,18 +218,33 @@ class ModuleBPredictor:
         self.root = root or get_project_root()
         self.base = Path(models_dir) if models_dir else self.root / "models" / "module_b"
         self.verify_hash = verify_hash
-        self.models = {
-            n: load_model(self.base / n, verify_hash) for n in (complications or COMPLICATIONS)
-        }
+        self.explanations: dict[str, ModelExplanations] = {}
+        self.models = {n: self._load(n, MODEL_DIRS[n]) for n in (complications or COMPLICATIONS)}
+        self._research: dict[str, LoadedModel] | None = None
         self._survival: LoadedModel | None = None
         self.harm = load_harmonisation()
-        supplied = set(FIELD_MAP.values()) | _DERIVED
-        for m in self.models.values():
-            if m.metadata.get("exploratory"):
-                raise ModelIntegrityError(f"{m.name}: exploratory model loaded as a classifier")
-            unknown = set(m.features) - supplied
-            if unknown:
-                raise ModelIntegrityError(f"{m.name}: model features not supplied: {unknown}")
+
+    def _load(self, key: str, directory: str) -> LoadedModel:
+        m = load_model(self.base / directory, self.verify_hash)
+        if m.metadata.get("exploratory"):
+            raise ModelIntegrityError(f"{m.name}: exploratory model loaded as a classifier")
+        unknown = set(m.features) - (set(FIELD_MAP.values()) | _DERIVED)
+        if unknown:
+            raise ModelIntegrityError(f"{m.name}: model features not supplied: {unknown}")
+        self.explanations[key] = ModelExplanations(
+            f"module_b.{directory}", self.base / directory, m.model, m.metadata, self.root
+        )
+        return m
+
+    @property
+    def research_models(self) -> dict[str, LoadedModel]:
+        """Research-only models (loaded on first request)."""
+        if self._research is None:
+            self._research = {k: self._load(k, d) for k, d in RESEARCH_MODELS.items()}
+        return self._research
+
+    def _active(self, include_research: bool) -> dict[str, LoadedModel]:
+        return {**self.models, **(self.research_models if include_research else {})}
 
     @property
     def survival(self) -> LoadedModel:
@@ -225,7 +264,9 @@ class ModuleBPredictor:
             df[c] = df[c].astype("string")
         return harmonised_features(df, self.harm)
 
-    def _complication(self, m: LoadedModel, rec: ModuleBInput, p: float | None) -> dict[str, Any]:
+    def _complication(
+        self, key: str, m: LoadedModel, rec: ModuleBInput, p: float | None
+    ) -> dict[str, Any]:
         missing = [f for f in m.core_fields if not core_field_present(rec, f)]
         base: dict[str, Any] = {
             "status": "insufficient_data" if missing else "ok",
@@ -237,8 +278,10 @@ class ModuleBPredictor:
             "validation_ppv": m.metadata["validation_at_threshold"]["ppv"],
             "model_version": m.version,
             "reasons": [f"missing core field: {f}" for f in missing],
-            "notes": ([NOTES[m.name]] if m.name in NOTES else []) + _age_note(rec, m.age_cap),
+            "notes": ([NOTES[key]] if key in NOTES else []) + _age_note(rec, m.age_cap),
         }
+        if key in RESEARCH_MODELS:
+            base["research_model"] = True
         if not missing and p is not None:
             cats = m.categories
             base["probability"] = round(float(p), 4)
@@ -265,8 +308,13 @@ class ModuleBPredictor:
         return out
 
     def _score(
-        self, recs: list[ModuleBInput], include_exploratory: bool
+        self,
+        recs: list[ModuleBInput],
+        include_exploratory: bool,
+        explain: bool = False,
+        include_research: bool = False,
     ) -> list[dict[str, dict[str, Any]]]:
+        active = self._active(include_research)
         frames: dict[float, pd.DataFrame] = {}
 
         def features(cap: float) -> pd.DataFrame:  # one feature table per age top-code
@@ -276,12 +324,25 @@ class ModuleBPredictor:
 
         probs = {
             n: m.model.predict_proba(features(m.age_cap)[m.features])[:, 1]
-            for n, m in self.models.items()
+            for n, m in active.items()
         }
         X_surv = features(self.survival.age_cap) if include_exploratory else None
+        blocks: dict[str, dict[int, dict[str, Any]]] = {}
+        if explain:  # only complications that get a probability are explained
+            for n, m in active.items():
+                ok = [
+                    k
+                    for k, r in enumerate(recs)
+                    if all(core_field_present(r, f) for f in m.core_fields)
+                ]
+                X = features(m.age_cap)[m.features].iloc[ok]
+                blocks[n] = dict(zip(ok, self.explanations[n].blocks(X), strict=True))
         out = []
         for k, rec in enumerate(recs):
-            comps = {n: self._complication(m, rec, probs[n][k]) for n, m in self.models.items()}
+            comps = {n: self._complication(n, m, rec, probs[n][k]) for n, m in active.items()}
+            for n, c in comps.items():
+                if explain and c["status"] == "ok":
+                    c["explanation"] = blocks[n][k]
             extra = {SURVIVAL_KEY: self._exploratory(rec, X_surv, k)} if X_surv is not None else {}
             out.append({"complications": comps, "exploratory": extra})
         return out
@@ -308,27 +369,44 @@ class ModuleBPredictor:
 
     # ---------------------------------------------------------------- public API
     def predict_one(
-        self, record: dict[str, Any] | ModuleBInput, include_exploratory: bool = False
+        self,
+        record: dict[str, Any] | ModuleBInput,
+        include_exploratory: bool = False,
+        explain: bool = False,
+        include_research_models: bool = False,
     ) -> dict[str, Any]:
-        """Predict for one person. Invalid input raises ``pydantic.ValidationError``."""
+        """Predict for one person. Invalid input raises ``pydantic.ValidationError``.
+
+        ``explain=True`` adds an ``explanation`` block to every complication whose status is
+        ``ok`` (never to the exploratory survival model). ``include_research_models=True``
+        adds ``complications.kidney_full`` (the full kidney model with BUN and uric acid).
+        """
         rec = record if isinstance(record, ModuleBInput) else ModuleBInput.model_validate(record)
         status, reasons = eligibility(rec)
         if status:
             return {"patient_id": rec.patient_id, **_top(status, reasons=reasons)}
-        scored = self._score([rec], include_exploratory)[0]
+        scored = self._score([rec], include_exploratory, explain, include_research_models)[0]
         return {
             "patient_id": rec.patient_id,
             **self._finish(rec, scored, _input_notes(rec), include_exploratory),
         }
 
     def predict_batch(
-        self, data: pd.DataFrame | str | Path, include_exploratory: bool = False
+        self,
+        data: pd.DataFrame | str | Path,
+        include_exploratory: bool = False,
+        explain: str = "none",
+        include_research_models: bool = False,
     ) -> BatchResult:
         """Validate and predict every row; a bad row never stops the batch.
 
         Results are flattened: one row per input row with ``<complication>_status``,
         ``_probability``, ``_risk_category``, ``_threshold`` and ``_model_version`` columns.
+        ``explain="top3"`` adds ``<complication>_top_increasing`` / ``_top_decreasing``;
+        ``include_research_models=True`` adds the ``kidney_full_*`` columns.
         """
+        check_batch_mode(explain)
+        active = self._active(include_research_models)
         df = read_table(data) if not isinstance(data, pd.DataFrame) else data
         allowed = set(ModuleBInput.model_fields)
         unknown = [c for c in df.columns if c not in allowed]
@@ -357,14 +435,23 @@ class ModuleBPredictor:
             pending.append((i, rec))
 
         if pending:
-            scored = self._score([rec for _, rec in pending], include_exploratory)
+            scored = self._score(
+                [rec for _, rec in pending],
+                include_exploratory,
+                explain == "top3",
+                include_research_models,
+            )
             for (i, rec), s in zip(pending, scored, strict=True):
                 out[i] = {
                     "patient_id": rec.patient_id,
                     **self._finish(rec, s, _input_notes(rec), include_exploratory),
                 }
 
-        flat = [_flatten(r, list(self.models), include_exploratory) for r in out if r is not None]
+        flat = [
+            _flatten(r, list(active), include_exploratory, explain == "top3")
+            for r in out
+            if r is not None
+        ]
         results = pd.DataFrame(flat)
         results.insert(0, "row", np.arange(1, len(results) + 1))
         summary: dict[str, Any] = {
@@ -380,7 +467,7 @@ class ModuleBPredictor:
                     .to_dict(),
                     "model_version": m.version,
                 }
-                for n, m in self.models.items()
+                for n, m in active.items()
             },
         }
         return BatchResult(results, summary, errors)
@@ -390,7 +477,9 @@ _DERIVED = {"hypertension", "diabetes_duration", "diabetes_treatment", "RIDRETH1
 _FLAT_KEYS = ["status", "probability", "risk_category", "threshold", "model_version"]
 
 
-def _flatten(r: dict[str, Any], names: list[str], include: bool) -> dict[str, Any]:
+def _flatten(
+    r: dict[str, Any], names: list[str], include: bool, explain: bool = False
+) -> dict[str, Any]:
     flat: dict[str, Any] = {"patient_id": r.get("patient_id"), "status": r["status"]}
     for n in names:
         c = r["complications"].get(n, {})
@@ -398,6 +487,8 @@ def _flatten(r: dict[str, Any], names: list[str], include: bool) -> dict[str, An
             flat[f"{n}_{k}"] = c.get(k)
         flat[f"{n}_reasons"] = "; ".join(c.get("reasons", []))
         flat[f"{n}_notes"] = "; ".join(c.get("notes", []))
+        if explain:
+            flat |= compact_columns(c.get("explanation"), f"{n}_")
     if include:
         e = (r.get("exploratory") or {}).get(SURVIVAL_KEY, {})
         flat[f"{SURVIVAL_KEY}_status"] = e.get("status")
@@ -411,6 +502,8 @@ def _flatten(r: dict[str, Any], names: list[str], include: bool) -> dict[str, An
 
 __all__ = [
     "COMPLICATIONS",
+    "MODEL_DIRS",
+    "RESEARCH_MODELS",
     "DISCLAIMER",
     "BatchResult",
     "LoadedModel",

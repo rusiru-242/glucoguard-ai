@@ -77,8 +77,18 @@ class ModuleBInput(BaseModel):
     # Laboratory
     total_cholesterol: float | None = _f("mg/dL", "LBXTC", 50, 700)
     hdl_cholesterol: float | None = _f("mg/dL", "LBDHDD", 5, 250)
-    uric_acid: float | None = _f("mg/dL", "LBXSUA", 0.5, 20)
-    bun: float | None = _f("mg/dL", "LBXSBU", 1, 150, description="Blood urea nitrogen")
+    # Used only by the research full kidney model (include_research_models=True); the default
+    # (reduced) kidney model and the other complications do not need them.
+    uric_acid: float | None = _f(
+        "mg/dL", "LBXSUA", 0.5, 20, description="Uric acid (research full kidney model only)"
+    )
+    bun: float | None = _f(
+        "mg/dL",
+        "LBXSBU",
+        1,
+        150,
+        description="Blood urea nitrogen (research full kidney model only)",
+    )
 
     # Lifestyle and history
     smoking_status: Smoking | None = _f("category", "smoking_status")
