@@ -1,0 +1,105 @@
+# Module A – model training, tuning, calibration and thresholds (Phase 04).
+# Read by modules/early_detection/training/. Data definitions stay in configs/module_a.yaml.
+# Uses TRAIN and VALIDATION only: the held-out test split (2021-2023) is never loaded in this
+# phase (guarded in code); its evaluation is Phase 07.
+
+data_config: module_a.yaml
+seed: 42
+
+# One model per label. Thresholds are chosen on VALIDATION and stored in model metadata.
+labels:
+  elevated_risk:
+    role: primary
+    primary_metric: roc_auc
+    threshold: {rule: min_sensitivity, target: 0.80}   # screening priority
+  undiagnosed_diabetes:
+    role: secondary                                    # sets the possible_undiagnosed_diabetes flag
+    primary_metric: pr_auc                             # rare outcome
+    threshold: {rule: min_sensitivity, target: 0.80}
+
+risk_categories: {negative: "Lower risk", positive: "Elevated risk"}
+
+cv:
+  n_splits: 5                 # stratified, shuffled, seeded; TRAIN only
+search:
+  method: random              # RandomizedSearchCV
+  n_iter: 25                  # candidates per model and label
+  n_jobs: -1
+
+# Model selection per label: highest CV mean of the primary metric on TRAIN. Any model within
+# `tie_tolerance` of the best is considered tied; the first in `simplicity_order` wins a tie.
+selection:
+  tie_tolerance: 0.005
+  simplicity_order: [logistic_regression, random_forest, lightgbm, xgboost]
+
+# Imbalance: class weights / scale_pos_weight only. No resampling of any split.
+# Distributions: [a, b, ...] = choice; {loguniform|uniform: [low, high]}; {randint: [low, high]}
+# (randint upper bound exclusive).
+models:
+  logistic_regression:
+    scale: true
+    params: {l1_ratio: 0, class_weight: balanced, max_iter: 5000, solver: lbfgs}  # L2
+    search:
+      C: {loguniform: [0.001, 100.0]}
+  random_forest:
+    scale: false
+    params: {n_estimators: 300, class_weight: balanced_subsample, n_jobs: 1}
+    search:
+      max_depth: [4, 6, 8, 12, 16, null]
+      min_samples_leaf: {randint: [5, 101]}
+      max_features: [sqrt, 0.3, 0.5]
+  xgboost:
+    scale: false
+    params: {n_estimators: 400, tree_method: hist, eval_metric: logloss, n_jobs: 1}
+    scale_pos_weight: from_training_labels           # negatives / positives in the fit data
+    search:
+      max_depth: {randint: [2, 7]}
+      learning_rate: {loguniform: [0.01, 0.2]}
+      subsample: {uniform: [0.6, 1.0]}
+      colsample_bytree: {uniform: [0.5, 1.0]}
+      min_child_weight: {loguniform: [1.0, 50.0]}
+      reg_lambda: {loguniform: [0.1, 20.0]}
+  lightgbm:
+    scale: false
+    params: {n_estimators: 400, n_jobs: 1, verbose: -1, deterministic: true,
+             force_row_wise: true, subsample_freq: 1}
+    scale_pos_weight: from_training_labels
+    search:
+      num_leaves: {randint: [8, 65]}
+      learning_rate: {loguniform: [0.01, 0.2]}
+      min_child_samples: {randint: [10, 201]}
+      subsample: {uniform: [0.6, 1.0]}
+      colsample_bytree: {uniform: [0.5, 1.0]}
+      reg_lambda: {loguniform: [0.1, 20.0]}
+
+# Survey weights: the selected model is refitted with WTMEC2YR (rescaled to mean 1) using the
+# same hyperparameters. The weighted variant is kept only if it improves the survey-weighted
+# validation primary metric by at least `min_gain`; otherwise the unweighted model is kept.
+survey_weights:
+  column: WTMEC2YR
+  min_gain: 0.005
+
+# Calibration of the kept model: base model fitted on all of TRAIN; calibrator fitted on
+# out-of-fold TRAIN probabilities. Method chosen by the lowest CV Brier score on TRAIN.
+calibration:
+  methods: [sigmoid, isotonic]
+  n_splits: 5
+  curve_bins: 10
+
+subgroups:
+  columns: [RIAGENDR, age_group, RIDRETH3, bp_method]
+  max_auc_drop: 0.05          # flag groups with ROC-AUC more than this below overall
+  min_positives: 20           # groups with fewer positives are reported but marked unstable
+
+# Concern flags in the validation report.
+concerns:
+  cv_val_gap: 0.02            # |CV mean - validation| of the primary metric
+  train_cv_gap: 0.05          # apparent (in-sample) minus CV mean: overfitting
+  max_calibration_error: 0.05 # max |observed - predicted| over populated bins (n >= 50)
+
+output:
+  models_dir: models/module_a
+  report: reports/module_a/validation_report.md
+  metrics_json: reports/module_a/validation_metrics.json
+  figures_dir: reports/module_a/figures
+  cv_results_dir: reports/module_a/cv_results
