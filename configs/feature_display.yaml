@@ -1,0 +1,426 @@
+# Friendly names, units and value labels for every model input (Phase 08).
+# One file, shared by the explanation formatter (shared/explainability/text.py), the API
+# (Phase 09) and the UI (Phase 10). A test fails if any selected model's feature is missing.
+#
+# Per feature:
+#   name      friendly name, used in tables and waterfall labels
+#   kind      numeric | binary | categorical
+#   unit      shown after the value (numeric only; "" for none)
+#   decimals  rounding of the shown value (numeric only)
+#   phrase    readable phrase; {value} is the formatted value with its unit.
+#             binary / categorical: phrases come from `values` instead.
+#   values    binary: {1: phrase, 0: phrase}; categorical: {category: phrase}. A category that
+#             is not listed is shown as "<name>: <category>".
+#   missing   phrase used when the value was not provided (imputed by the model)
+
+missing_default: "{name} not provided"
+
+# What each model estimates, by label; completes "a higher estimated risk ...".
+outcomes:
+  elevated_risk: "of an HbA1c of 5.7% or higher"
+  undiagnosed_diabetes: "of an HbA1c of 6.5% or higher"
+  kidney_disease: "of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60)"
+  cvd_any: "of reported cardiovascular disease"
+  retinopathy: "of reported retinopathy"
+  peripheral_neuropathy: "of reduced foot sensation on the monofilament test"
+  readmit_30d: "of readmission within 30 days"
+
+features:
+  # ---------------------------------------------------------------- demographics (NHANES)
+  RIDAGEYR:
+    name: Age
+    kind: numeric
+    unit: years
+    decimals: 0
+    phrase: "age of {value}"
+  RIAGENDR:
+    name: Sex
+    kind: categorical
+    values: {female: "female sex", male: "male sex"}
+  RIDRETH3:
+    name: Race/ethnicity
+    kind: categorical
+    values:
+      mexican_american: "Mexican American race/ethnicity"
+      other_hispanic: "other Hispanic race/ethnicity"
+      nh_white: "non-Hispanic White race/ethnicity"
+      nh_black: "non-Hispanic Black race/ethnicity"
+      nh_asian: "non-Hispanic Asian race/ethnicity"
+      other_multi: "other or multiracial race/ethnicity"
+  RIDRETH1:
+    name: Race/ethnicity
+    kind: categorical
+    values:
+      mexican_american: "Mexican American race/ethnicity"
+      other_hispanic: "other Hispanic race/ethnicity"
+      nh_white: "non-Hispanic White race/ethnicity"
+      nh_black: "non-Hispanic Black race/ethnicity"
+      other_multi: "other or multiracial race/ethnicity"
+  DMDEDUC2:
+    name: Education
+    kind: categorical
+    values:
+      lt_9th_grade: "education below 9th grade"
+      grade_9_11: "education of 9th-11th grade"
+      high_school: "high-school education"
+      some_college: "some college education"
+      college_grad: "college graduate education"
+      Missing: "education not provided"
+  INDFMPIR:
+    name: Family income-to-poverty ratio
+    kind: numeric
+    unit: ""
+    decimals: 2
+    phrase: "family income-to-poverty ratio of {value}"
+  age_group:
+    name: Age group
+    kind: categorical
+    values: {"20-39": "age group 20-39", "40-59": "age group 40-59", "60+": "age group 60+"}
+
+  # ---------------------------------------------------------------- body measurements
+  BMXBMI:
+    name: BMI
+    kind: numeric
+    unit: kg/m²
+    decimals: 1
+    phrase: "BMI of {value}"
+  bmi_category:
+    name: BMI category
+    kind: categorical
+    values:
+      underweight: "BMI category underweight"
+      normal: "BMI category normal"
+      overweight: "BMI category overweight"
+      obese: "BMI category obese"
+      Missing: "BMI category not provided"
+  BMXWAIST:
+    name: Waist circumference
+    kind: numeric
+    unit: cm
+    decimals: 0
+    phrase: "waist circumference of {value}"
+  BMXHT:
+    name: Height
+    kind: numeric
+    unit: cm
+    decimals: 0
+    phrase: "height of {value}"
+  BMXWT:
+    name: Weight
+    kind: numeric
+    unit: kg
+    decimals: 0
+    phrase: "weight of {value}"
+  waist_height_ratio:
+    name: Waist-to-height ratio
+    kind: numeric
+    unit: ""
+    decimals: 2
+    phrase: "waist-to-height ratio of {value}"
+
+  # ---------------------------------------------------------------- blood pressure
+  sbp_mean:
+    name: Systolic blood pressure
+    kind: numeric
+    unit: mmHg
+    decimals: 0
+    phrase: "systolic blood pressure of {value}"
+  dbp_mean:
+    name: Diastolic blood pressure
+    kind: numeric
+    unit: mmHg
+    decimals: 0
+    phrase: "diastolic blood pressure of {value}"
+  hypertension:
+    name: High blood pressure (measured or treated)
+    kind: binary
+    values: {1: "high blood pressure (measured or treated)", 0: "no high blood pressure recorded"}
+  told_high_bp:
+    name: Told of high blood pressure
+    kind: binary
+    values: {1: "having been told of high blood pressure", 0: "never told of high blood pressure"}
+  on_bp_meds:
+    name: Blood pressure medication
+    kind: binary
+    values: {1: "taking blood pressure medication", 0: "not taking blood pressure medication"}
+
+  # ---------------------------------------------------------------- laboratory
+  LBXTC:
+    name: Total cholesterol
+    kind: numeric
+    unit: mg/dL
+    decimals: 0
+    phrase: "total cholesterol of {value}"
+  LBDHDD:
+    name: HDL cholesterol
+    kind: numeric
+    unit: mg/dL
+    decimals: 0
+    phrase: "HDL cholesterol of {value}"
+  non_hdl:
+    name: Non-HDL cholesterol
+    kind: numeric
+    unit: mg/dL
+    decimals: 0
+    phrase: "non-HDL cholesterol of {value}"
+  told_high_chol:
+    name: Told of high cholesterol
+    kind: binary
+    values: {1: "having been told of high cholesterol", 0: "never told of high cholesterol"}
+  LBXSUA:
+    name: Uric acid
+    kind: numeric
+    unit: mg/dL
+    decimals: 1
+    phrase: "uric acid of {value}"
+  LBXSCR:
+    name: Serum creatinine
+    kind: numeric
+    unit: mg/dL
+    decimals: 2
+    phrase: "serum creatinine of {value}"
+  LBXSBU:
+    name: Blood urea nitrogen (BUN)
+    kind: numeric
+    unit: mg/dL
+    decimals: 0
+    phrase: "blood urea nitrogen of {value}"
+  LBXGH:
+    name: HbA1c
+    kind: numeric
+    unit: "%"
+    decimals: 1
+    phrase: "HbA1c of {value}"
+
+  # ---------------------------------------------------------------- lifestyle
+  smoking_status:
+    name: Smoking
+    kind: categorical
+    values:
+      current: "current smoking"
+      former: "former smoking"
+      never: "never smoking"
+      Missing: "smoking status not provided"
+  PAD680:
+    name: Sedentary time
+    kind: numeric
+    unit: min/day
+    decimals: 0
+    phrase: "sedentary time of {value}"
+  alcohol_past_year:
+    name: Alcohol in the past year
+    kind: binary
+    values: {1: "drinking alcohol in the past year", 0: "no alcohol in the past year"}
+  drinks_per_day:
+    name: Drinks per drinking day
+    kind: numeric
+    unit: drinks/day
+    decimals: 0
+    phrase: "{value} on drinking days"
+
+  # ---------------------------------------------------------------- diabetes (Module B)
+  diabetes_duration:
+    name: Years since diabetes diagnosis
+    kind: numeric
+    unit: years
+    decimals: 0
+    phrase: "diabetes diagnosed {value} ago"
+  diabetes_treatment:
+    name: Diabetes treatment
+    kind: categorical
+    values:
+      none: "no insulin or diabetes pills"
+      pills_only: "treatment with diabetes pills only"
+      insulin_only: "treatment with insulin only"
+      insulin_and_pills: "treatment with insulin and diabetes pills"
+      Missing: "diabetes treatment not provided"
+
+  # ---------------------------------------------------------------- hospital encounter (Module C)
+  age_ordinal:
+    name: Age band
+    kind: categorical
+    values:
+      0: "age 0-9"
+      1: "age 10-19"
+      2: "age 20-29"
+      3: "age 30-39"
+      4: "age 40-49"
+      5: "age 50-59"
+      6: "age 60-69"
+      7: "age 70-79"
+      8: "age 80-89"
+      9: "age 90-99"
+  race:
+    name: Race
+    kind: categorical
+    values:
+      AfricanAmerican: "recorded race African American"
+      Asian: "recorded race Asian"
+      Caucasian: "recorded race Caucasian"
+      Hispanic: "recorded race Hispanic"
+      Other: "recorded race other"
+      Missing: "race not recorded"
+  gender:
+    name: Gender
+    kind: categorical
+    values: {Female: "female gender", Male: "male gender", Unknown/Invalid: "gender not recorded"}
+  admission_type:
+    name: Admission type
+    kind: categorical
+  discharge_disposition:
+    name: Discharge destination
+    kind: categorical
+  admission_source:
+    name: Admission source
+    kind: categorical
+  payer_code:
+    name: Payer
+    kind: categorical
+    values: {Missing: "payer not recorded"}
+  medical_specialty:
+    name: Admitting specialty
+    kind: categorical
+    values: {Missing: "admitting specialty not recorded"}
+  time_in_hospital:
+    name: Length of stay
+    kind: numeric
+    unit: days
+    decimals: 0
+    phrase: "length of stay of {value}"
+  num_lab_procedures:
+    name: Lab tests during stay
+    kind: numeric
+    unit: tests
+    decimals: 0
+    phrase: "{value} during the stay"
+  num_procedures:
+    name: Procedures during stay
+    kind: numeric
+    unit: procedures
+    decimals: 0
+    phrase: "{value} during the stay"
+  num_medications:
+    name: Medications during stay
+    kind: numeric
+    unit: medications
+    decimals: 0
+    phrase: "{value} during the stay"
+  number_outpatient:
+    name: Outpatient visits in prior year
+    kind: numeric
+    unit: visits
+    decimals: 0
+    phrase: "{value} to outpatient care in the prior year"
+  number_emergency:
+    name: Emergency visits in prior year
+    kind: numeric
+    unit: visits
+    decimals: 0
+    phrase: "{value} to the emergency department in the prior year"
+  number_inpatient:
+    name: Inpatient admissions in prior year
+    kind: numeric
+    unit: admissions
+    decimals: 0
+    phrase: "{value} as an inpatient in the prior year"
+  total_prior_visits:
+    name: All visits in prior year
+    kind: numeric
+    unit: visits
+    decimals: 0
+    phrase: "{value} in total in the prior year"
+  number_diagnoses:
+    name: Number of diagnoses
+    kind: numeric
+    unit: diagnoses
+    decimals: 0
+    phrase: "{value} recorded"
+  diag_1_group:
+    name: Primary diagnosis group
+    kind: categorical
+    values: &diag
+      circulatory: "a circulatory diagnosis"
+      diabetes: "a diabetes diagnosis"
+      digestive: "a digestive diagnosis"
+      genitourinary: "a genitourinary diagnosis"
+      injury: "an injury diagnosis"
+      musculoskeletal: "a musculoskeletal diagnosis"
+      neoplasms: "a neoplasm diagnosis"
+      respiratory: "a respiratory diagnosis"
+      other: "an other diagnosis group"
+      Missing: "no diagnosis recorded"
+    prefix: "primary diagnosis: "
+  diag_2_group:
+    name: Secondary diagnosis group
+    kind: categorical
+    values: *diag
+    prefix: "secondary diagnosis: "
+  diag_3_group:
+    name: Additional diagnosis group
+    kind: categorical
+    values: *diag
+    prefix: "additional diagnosis: "
+  max_glu_serum:
+    name: Serum glucose test
+    kind: categorical
+    values:
+      None: "no serum glucose test"
+      Norm: "a normal serum glucose result"
+      ">200": "serum glucose above 200 mg/dL"
+      ">300": "serum glucose above 300 mg/dL"
+  A1Cresult:
+    name: HbA1c test during stay
+    kind: categorical
+    values:
+      None: "no HbA1c test during the stay"
+      Norm: "a normal HbA1c result"
+      ">7": "HbA1c above 7%"
+      ">8": "HbA1c above 8%"
+  insulin:
+    name: Insulin at discharge
+    kind: categorical
+    values:
+      "No": "no insulin"
+      Steady: "insulin dose unchanged"
+      Up: "insulin dose increased"
+      Down: "insulin dose decreased"
+  metformin:
+    name: Metformin at discharge
+    kind: categorical
+    values:
+      "No": "no metformin"
+      Steady: "metformin dose unchanged"
+      Up: "metformin dose increased"
+      Down: "metformin dose decreased"
+  change:
+    name: Diabetes medication changed
+    kind: categorical
+    values: {Ch: "a change in diabetes medication", "No": "no change in diabetes medication"}
+  diabetesMed:
+    name: Diabetes medication prescribed
+    kind: categorical
+    values: {"Yes": "diabetes medication prescribed", "No": "no diabetes medication prescribed"}
+  n_meds_used:
+    name: Diabetes medications used
+    kind: numeric
+    unit: medications
+    decimals: 0
+    phrase: "{value} for diabetes"
+  n_meds_changed:
+    name: Diabetes medications changed
+    kind: numeric
+    unit: medications
+    decimals: 0
+    phrase: "{value} changed"
+  n_meds_up:
+    name: Diabetes medications increased
+    kind: numeric
+    unit: medications
+    decimals: 0
+    phrase: "{value} increased"
+  n_meds_down:
+    name: Diabetes medications decreased
+    kind: numeric
+    unit: medications
+    decimals: 0
+    phrase: "{value} decreased"
