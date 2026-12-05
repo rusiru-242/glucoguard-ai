@@ -167,6 +167,17 @@ def _model_section(r: dict[str, Any], display: FeatureDisplay, top: int) -> list
     return lines
 
 
+def _not_provided_line(e: dict[str, Any]) -> list[str]:
+    np_ = e["not_provided"]
+    if not np_["features"]:
+        return []
+    return [
+        f"Not provided (left out of the list and text): {', '.join(np_['features'])}; "
+        f"{np_['share']:.1f}% of all contributions, net {_sgn(np_['contribution'])}.",
+        "",
+    ]
+
+
 def _example_lines(r: dict[str, Any]) -> list[str]:
     out = []
     for name, ex in r["examples"].items():
@@ -178,16 +189,19 @@ def _example_lines(r: dict[str, Any]) -> list[str]:
             f"{f(e['model_output'], 4)}):",
             "",
             *table(
-                ["Direction", "Feature", "Value", "Contribution"],
+                ["Direction", "Feature or group", "Value", "Share", "Contribution"],
                 [
-                    ["higher", i["name"], i["value_display"], _sgn(i["contribution"])]
-                    for i in e["top_increasing"]
-                ]
-                + [
-                    ["lower", i["name"], i["value_display"], _sgn(i["contribution"])]
-                    for i in e["top_decreasing"]
+                    [
+                        i["direction"],
+                        i["name"],
+                        i["value_display"],
+                        f"{i['share']:.1f}%",
+                        _sgn(i["contribution"]),
+                    ]
+                    for i in e["top_increasing"] + e["top_decreasing"]
                 ],
             ),
+            *_not_provided_line(e),
             f"> {e['text']}",
             "",
         ]
@@ -254,6 +268,12 @@ def build_report(results: list[dict[str, Any]], out_dir: Path, display: FeatureD
         "5th percentiles of the calibrated probability. Contributions are on the explained "
         "scale of each model (see Method). The same block is returned by the predictors with "
         "`explain=True` (schema: documentation/api/explanation_schema.md).",
+        "",
+        "Patient-facing items group correlated features (blood pressure, body size, alcohol "
+        "use, prior hospital use) and leave out values that were not provided. **Share** is "
+        "the item's |contribution| as a percentage of all display-level |contributions| and, "
+        "with the direction, is what a UI shows. The contribution column is for research "
+        "readers only.",
         "",
     ]
     for r in results:

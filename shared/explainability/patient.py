@@ -31,6 +31,7 @@ def _item(feature: str, value: Any, shap_value: float, display: FeatureDisplay) 
         "unit": display.unit(feature) or None,
         "phrase": display.phrase(feature, value),
         "direction": "higher" if shap_value > 0 else "lower",
+        "share": 0.0,
         "contribution": round(float(shap_value), 6),
         "members": [],
     }
@@ -52,6 +53,7 @@ def _group_item(
         "unit": None,
         "phrase": f"{lower_first(name)} ({shown})",
         "direction": "higher" if total > 0 else "lower",
+        "share": 0.0,
         "contribution": round(total, 6),
         "members": [
             {
@@ -104,30 +106,41 @@ def _detail(feature: str, value: Any, shap_value: float, display: FeatureDisplay
     }
 
 
-def _not_provided(missing: list[dict[str, Any]], total_abs: float) -> dict[str, Any]:
+def _share(value: float, denominator: float) -> float:
+    """``|value|`` as a percentage of ``denominator`` (one decimal)."""
+    return round(100 * abs(value) / denominator, 1) if denominator > 0 else 0.0
+
+
+def _not_provided(missing: list[dict[str, Any]], denominator: float) -> dict[str, Any]:
     net = float(sum(d["contribution"] for d in missing))
     abs_sum = float(sum(abs(d["contribution"]) for d in missing))
     return {
         "features": [d["name"] for d in missing],
+        "direction": _direction(net),
+        "share": _share(abs_sum, denominator),
         "contribution": round(net, 6),
-        "direction": "higher" if net > 0 else "lower" if net < 0 else "none",
-        "abs_fraction": round(abs_sum / total_abs, 6) if total_abs > 0 else 0.0,
     }
+
+
+def _direction(value: float) -> str:
+    return "higher" if value > 0 else "lower" if value < 0 else "none"
 
 
 def _waterfall_steps(items: list[dict[str, Any]], missing: dict[str, Any]) -> list[dict[str, Any]]:
     order = sorted(items, key=lambda it: -abs(it["contribution"]))
     shown, rest = order[:WATERFALL_TOP], order[WATERFALL_TOP:]
-    steps = [
-        {k: it[k] for k in ("feature", "name", "value_display", "contribution")} for it in shown
-    ]
+    keys = ("feature", "name", "value_display", "direction", "share", "contribution")
+    steps = [{k: it[k] for k in keys} for it in shown]
     if rest:
+        net = float(sum(it["contribution"] for it in rest))
         steps.append(
             {
                 "feature": None,
                 "name": f"{len(rest)} other features",
                 "value_display": None,
-                "contribution": round(float(sum(it["contribution"] for it in rest)), 6),
+                "direction": _direction(net),
+                "share": round(float(sum(it["share"] for it in rest)), 1),
+                "contribution": round(net, 6),
             }
         )
     if missing["features"]:
@@ -136,6 +149,8 @@ def _waterfall_steps(items: list[dict[str, Any]], missing: dict[str, Any]) -> li
                 "feature": None,
                 "name": NOT_PROVIDED_NAME,
                 "value_display": None,
+                "direction": missing["direction"],
+                "share": missing["share"],
                 "contribution": missing["contribution"],
             }
         )
@@ -167,13 +182,20 @@ def patient_explanation(
     details.sort(key=lambda d: -abs(d["contribution"]))
     missing_rows = [d for d in details if d["not_provided"]]
     items = display_items(details, x, display)
-    total_abs = float(sum(abs(d["contribution"]) for d in details))
-    missing = _not_provided(missing_rows, total_abs)
+    # share = |contribution| as % of all display-level |contributions| (display items plus each
+    # not-provided feature), so the shares of the items and of `not_provided` add up to 100
+    denominator = float(
+        sum(abs(it["contribution"]) for it in items)
+        + sum(abs(d["contribution"]) for d in missing_rows)
+    )
+    for it in items:
+        it["share"] = _share(it["contribution"], denominator)
+    missing = _not_provided(missing_rows, denominator)
 
     up = sorted((it for it in items if it["contribution"] > 0), key=lambda d: -d["contribution"])
     down = sorted((it for it in items if it["contribution"] < 0), key=lambda d: d["contribution"])
     top_up, top_down = up[:top_k], down[:top_k]
-    note = bool(missing_rows) and missing["abs_fraction"] >= display.missing_note_min_share
+    note = bool(missing_rows) and missing["share"] >= 100 * display.missing_note_min_share
 
     output = float(expl.output[i])
     notes = [CALIBRATION_NOTE.format(space=expl.output_space.replace("_", "-"))]
@@ -206,9 +228,13 @@ def patient_explanation(
 
 
 def compact_top(block: dict[str, Any], key: str) -> str:
-    """``"BMI (34.2 kg/m²) +0.41; Age (64 years) +0.22"`` for batch columns."""
+    """``"BMI (34.2 kg/m²) [higher, 31%]; Age (64 years) [higher, 18%]"`` for batch columns.
+
+    Direction and share only: raw SHAP values are never shown to users.
+    """
     return "; ".join(
-        f"{it['name']} ({it['value_display']}) {it['contribution']:+.3f}" for it in block[key]
+        f"{it['name']} ({it['value_display']}) [{it['direction']}, {it['share']:.0f}%]"
+        for it in block[key]
     )
 
 

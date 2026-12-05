@@ -59,6 +59,15 @@ def check_block(block: dict[str, Any], probability: float | None = None) -> None
             assert d["name"] in block["not_provided"]["features"]
     np_sum = sum(d["contribution"] for d in details if d["not_provided"])
     assert abs(block["not_provided"]["contribution"] - np_sum) < 1e-5
+    # UI-safe fields: direction + share; shares over all display items add up to 100
+    for i in up + down:
+        assert 0 < i["share"] <= 100
+    for st in wf["steps"]:
+        assert st["direction"] in {"higher", "lower", "none"} and 0 <= st["share"] <= 100
+    if any(abs(st["contribution"]) > 1e-9 for st in wf["steps"]):
+        assert abs(sum(st["share"] for st in wf["steps"]) - 100) < 0.6  # rounding to 0.1
+    np_block = block["not_provided"]
+    assert set(np_block) == {"features", "direction", "share", "contribution"}
     # grouped display items add up to the ungrouped provided contributions
     provided = [d for d in details if not d["not_provided"]]
     wf_sum = sum(st["contribution"] for st in wf["steps"])

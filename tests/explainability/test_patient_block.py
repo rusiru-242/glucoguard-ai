@@ -10,7 +10,7 @@ import pytest
 
 from shared.explainability.display import FeatureDisplay
 from shared.explainability.explainer import ModelExplainer
-from shared.explainability.patient import display_items, patient_explanation
+from shared.explainability.patient import compact_top, display_items, patient_explanation
 from shared.explainability.text import MISSING_NOTE
 from tests.explainability.checks import check_block
 from tests.explainability.test_explainer import FEATURES, _data, _fit
@@ -153,3 +153,22 @@ def test_project_groups_match_model_features() -> None:
     assert d.member_text("number_inpatient", 1.0) == "inpatient 1 admission"
     assert d.member_text("BMXBMI", 30.04) == "BMI 30.0 kg/m²"
     assert d.member_text("told_high_bp", 1.0) == "told of high blood pressure: yes"
+
+
+def test_share_and_direction_are_ui_safe(setup: Any) -> None:
+    ex, Xva = setup
+    row = Xva.dropna().iloc[[0]].copy()
+    row["smoking"] = None
+    block = _block(ex, row, GROUPED)
+    check_block(block)
+    items = block["top_increasing"] + block["top_decreasing"]
+    denom = sum(abs(s["contribution"]) for s in block["waterfall"]["steps"] if s["feature"])
+    denom += sum(abs(d["contribution"]) for d in block["details"] if d["not_provided"])
+    for i in items:
+        assert i["share"] == pytest.approx(100 * abs(i["contribution"]) / denom, abs=0.051)
+        assert i["direction"] == ("higher" if i["contribution"] > 0 else "lower")
+    assert block["not_provided"]["direction"] in {"higher", "lower"}
+    line = compact_top(block, "top_increasing")
+    first = block["top_increasing"][0]
+    assert line.startswith(f"{first['name']} ({first['value_display']}) [higher, ")
+    assert str(first["contribution"]) not in line
