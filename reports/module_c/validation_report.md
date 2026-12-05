@@ -129,6 +129,22 @@ Model-native importance of the selected random_forest (native importance; expand
 | num_procedures | 0.0218 | 2.2% |
 | admission_type | 0.0218 | 2.2% |
 
+<!-- artifact-performance:start -->
+## Artifact size and latency
+
+Measured by `scripts/benchmark_module_c.py` on 12 CPUs (Windows, Python 3.11.9, scikit-learn 1.9.1); timings depend on the machine. Medians of repeated runs; predictor timings include schema validation and preprocessing. Batch rows: the first 10,000 VALIDATION encounters as friendly inputs.
+
+| Measure | Value |
+|---|---:|
+| `model.joblib` size | 19.6 MB |
+| Load time | 0.063 s |
+| Predict 1 row (predictor) | 29.2 ms |
+| Predict 10,000 rows (predictor batch) | 1.16 s |
+| Predict 10,000 rows (model only) | 0.39 s |
+
+Artifact not compressed (under the 200 MB limit). For comparison, joblib compression level 3 would give 9.4 MB with a load time of 0.124 s.
+<!-- artifact-performance:end -->
+
 ## Concerns
 
 - overfitting: in-sample TRAIN roc_auc 0.7543 vs CV mean 0.6704 (gap > 0.05)
