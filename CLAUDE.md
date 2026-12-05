@@ -175,7 +175,7 @@ GlucoGuard-AI/
 - [x] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
 - [x] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
 - [x] Phase 04 – Module A: Early Detection & Risk Screening
-- [ ] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
+- [x] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
 - [ ] Phase 06 – Module C: 30-Day Readmission
 - [ ] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
 - [ ] Phase 08 – Explainable AI (SHAP global + patient-level)
@@ -269,3 +269,44 @@ GlucoGuard-AI/
   carries a generated "Limitations and fairness" section (Mexican American gap, worst calibration
   bin 0.065, age-80 top-code, BP-method shift, optimistic validation thresholds, 5.9 %
   insufficient_data). These must be re-checked on the test cycle in Phase 07.
+- **2026-12-05 – Module B rules pre-registered before training (configs/module_b.yaml `modelling`).**
+  Primary metric ROC-AUC (PR-AUC reported); candidates LR (L2, balanced), LightGBM, XGBoost (no RF),
+  early stopping on an inner split of each training fold; repeated stratified 5-fold x 3 on TRAIN,
+  15 random candidates. Tie rule: within 1 CV SD of the best, simplest wins (LR < LightGBM <
+  XGBoost). Note: 1 SD of fold scores is wider than the usual 1 SE rule, so it favours LR; kept
+  as pre-registered. Calibration: lowest CV Brier on TRAIN, sigmoid if the difference < 0.001.
+  Threshold: highest calibrated probability with validation sensitivity >= 0.80. Feature budget:
+  train positives / 10, counted before one-hot. Automatic concern flags (0.05 gaps) are reporting
+  only.
+- **2026-12-05 – Module B features.** `bp_method` excluded: constant in train/val (2011-2016 are all
+  auscultatory; the 2017-2018 test cycle is all oscillometric), so the BP-method shift must be
+  checked on test in Phase 07. BUN (LBXSBU) added to the kidney table. Neuropathy (1999-2004) has
+  no lipids, smoking or BPQ, so it has its own 11-feature list, RIDRETH1 race (the predictor maps
+  `nh_asian` -> `other_multi`) and an age top-code of 85 (80 elsewhere); the predictor caps age at
+  each model's training top-code (`age_top_code` in metadata).
+- **2026-12-05 – Module B model selection (validation, n = 1,000 bootstrap CIs).** Logistic regression
+  for all four (tied with the boosted models under the 1-SD rule, or best outright for eye and
+  neuropathy); sigmoid calibration for all four. Kidney ROC-AUC 0.801 (0.758-0.841), threshold
+  0.3147; cardiovascular 0.739 (0.692-0.788), 0.2194; eye 0.637 (0.571-0.697), 0.1445;
+  neuropathy 0.759 (0.683-0.829), 0.2905. Eye (98) and neuropathy (55) have < 100 validation
+  positives: wide CIs. Neuropathy validation ROC-AUC is well above its CV mean (0.668): small
+  validation set, not a sign of a better model. See reports/module_b/validation_report.md.
+- **2026-12-05 – Kidney BUN / uric-acid sensitivity.** Dropping LBXSBU and LBXSUA lowers validation
+  ROC-AUC by 0.048 (paired bootstrap 95% CI 0.016-0.076) and CV ROC-AUC by 0.060. Both stay in the
+  model as pre-registered, but BUN is itself a kidney-function marker, so part of this gain is
+  measurement of kidney function rather than prediction from risk factors. Phase 07 reports the
+  reduced model on test alongside the full one.
+- **2026-12-05 – CV-mortality Cox model (exploratory).** 10 predictors, ridge penalizer 0.01 (5-fold CV
+  C-index on TRAIN); 110 train / 28 validation cardiovascular deaths; validation C-index 0.791
+  (0.714-0.867); no Schoenfeld violations at alpha 0.05; the lowest predicted-risk tertile had no
+  deaths by 5 years. Metadata `exploratory: true`; the predictor returns it only with
+  `include_exploratory=True`. Its joblib bytes differ between runs (lifelines stores a fit
+  timestamp); coefficients and metrics are identical.
+- **2026-12-05 – Module B predictor.** Overall status `not_applicable` (not diagnosed, or age < 20),
+  `ok` (at least one complication scored), `insufficient_data` (none scorable) or `invalid` (batch
+  row fails the schema); each complication has its own status from the `core_fields` in its
+  metadata, so a missing HbA1c blocks kidney, eye and neuropathy but not cardiovascular. Duration
+  comes from `age_at_diagnosis` or `diabetes_duration_years`. Checked once on the real validation
+  splits: friendly-schema predictions equal scoring the stored features for all four models (a
+  unit test covers the same on synthetic data). Two neuropathy validation rows have recorded DBP
+  < 30 mmHg and are rejected by the schema, as in Module A.

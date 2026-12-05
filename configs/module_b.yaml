@@ -51,7 +51,14 @@ complications:
         - {name: egfr, column: egfr_ckd_epi_2021, op: "<", value: 60}
       requires: [URDACT, egfr_ckd_epi_2021]     # negative only if both are measured
     audit_columns: [URDACT, egfr_ckd_epi_2021]
-    features: {numeric: *common_numeric, categorical: *common_categorical}
+    features:
+      # common list + blood urea nitrogen (LBXSBU, BIOPRO): allowed for kidney, with a
+      # sensitivity analysis without BUN and uric acid (see modelling.classifiers.kidney).
+      numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, waist_height_ratio, sbp_mean, dbp_mean,
+                hypertension, told_high_bp, on_bp_meds, LBXTC, LBDHDD, non_hdl, told_high_chol,
+                on_chol_meds, LBXSUA, LBXSBU, LBXGH, diabetes_duration, ltpa_weekly, PAD680,
+                alcohol_past_year, drinks_per_day]
+      categorical: *common_categorical
     forbidden:
       columns: *base_forbidden
       patterns: ["^URX|^URD", "^LBXSCR|^LBDSCR", "(?i)egfr", "^KIQ", "^kidney_", "_criterion$"]
@@ -162,3 +169,162 @@ preprocessing:
 quality:
   high_missingness: 0.5
   min_positives: 100
+
+# =============================================================================================
+# PRE-REGISTRATION — Phase 05 modelling rules (2026-12-05).
+# Written and committed BEFORE any Module B model was trained. The training code reads these
+# values; they must not be changed after results are seen. Any change needs a dated entry in
+# the CLAUDE.md Decisions log explaining why.
+# Train positives below come from the Phase 03 data report (reports/data/), not from models.
+# =============================================================================================
+modelling:
+  seed: 42
+  test_split: never loaded in Phase 05 (2017-2018 cycle; neuropathy stratified test split)
+
+  primary_metric: roc_auc            # all four classifiers; PR-AUC and Brier also reported
+  candidates: [logistic_regression, lightgbm, xgboost]   # no random forest (Module A overfit)
+
+  # Model selection: candidates whose CV mean primary metric is within `within_sd` standard
+  # deviations (SD of the best candidate's CV fold scores) of the best are tied; the first in
+  # `simplicity_order` wins.
+  tie_rule:
+    within_sd: 1.0
+    simplicity_order: [logistic_regression, lightgbm, xgboost]
+
+  # Threshold: highest calibrated probability with validation sensitivity >= target.
+  threshold: {rule: min_sensitivity, target: 0.80, chosen_on: validation}
+  risk_categories: {negative: "Lower risk", positive: "Elevated risk"}
+
+  # Calibration of the selected model: calibrator fitted on out-of-fold TRAIN probabilities;
+  # method with the lowest CV Brier on TRAIN, except that sigmoid is chosen whenever the two
+  # differ by less than `prefer_sigmoid_below` (smoother, needs fewer samples).
+  calibration:
+    methods: [sigmoid, isotonic]
+    prefer_sigmoid_below: 0.001
+    n_splits: 5
+    curve_bins: 10
+
+  # Feature budget (events per variable): at most floor(train positives / 10) features per
+  # label, counted before one-hot expansion. Checked in code against the actual train split.
+  feature_budget: {events_per_variable: 10}
+
+  # Tuning on TRAIN only: repeated stratified k-fold, RandomizedSearchCV, small budget.
+  cv: {n_splits: 5, n_repeats: 3}
+  search: {n_iter: 15, n_jobs: -1}
+
+  # Validation uncertainty and subgroup checks.
+  bootstrap: {n: 1000, ci: 0.95, method: percentile}
+  subgroups:
+    columns: [RIAGENDR, age_group, race]   # race = RIDRETH3 (RIDRETH1 for neuropathy)
+    flag_auc_gap: 0.05
+    min_positives_to_flag: 30               # smaller groups are shown but never flagged
+  wide_ci_warning_below_positives: 100      # validation positives
+
+  # Candidate models: conservative settings. LightGBM / XGBoost use early stopping on an
+  # inner split of each training fold (never the CV hold-out fold).
+  # Distributions: [a, b] list = choice; {loguniform|uniform: [lo, hi]}; {randint: [lo, hi)}.
+  models:
+    logistic_regression:
+      scale: true
+      params: {l1_ratio: 0, class_weight: balanced, max_iter: 5000, solver: lbfgs}   # L2
+      search:
+        C: {loguniform: [0.001, 10.0]}
+    lightgbm:
+      scale: false
+      params: {library: lightgbm, n_estimators: 1000, early_stopping_rounds: 50,
+               validation_fraction: 0.15, balance_classes: true}
+      search:
+        learning_rate: {loguniform: [0.01, 0.1]}
+        num_leaves: {randint: [4, 17]}
+        max_depth: [2, 3, 4]
+        min_child_samples: {randint: [30, 151]}
+        subsample: {uniform: [0.6, 0.9]}
+        colsample_bytree: {uniform: [0.5, 0.9]}
+        reg_lambda: {loguniform: [1.0, 50.0]}
+    xgboost:
+      scale: false
+      params: {library: xgboost, n_estimators: 1000, early_stopping_rounds: 50,
+               validation_fraction: 0.15, balance_classes: true}
+      search:
+        learning_rate: {loguniform: [0.01, 0.1]}
+        max_depth: [2, 3, 4]
+        min_child_weight: {loguniform: [5.0, 50.0]}
+        subsample: {uniform: [0.6, 0.9]}
+        colsample_bytree: {uniform: [0.5, 0.9]}
+        reg_lambda: {loguniform: [1.0, 50.0]}
+
+  # Model features per label (allowed for diagnosed patients). Excluded on purpose:
+  # bp_method (constant in train/val: 2011-2016 are all auscultatory, the 2017-2018 test cycle
+  # all oscillometric), told_high_bp / on_bp_meds (summarised by `hypertension`), education,
+  # activity and alcohol (not in the allowed list).
+  classifiers:
+    kidney:
+      label: kidney_disease
+      train_positives: 701                  # -> budget 70
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, sbp_mean, dbp_mean, hypertension,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD, LBXSUA, LBXSBU]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      sensitivity_analyses:
+        without_bun_uric_acid: {drop: [LBXSBU, LBXSUA]}
+      core_fields: [age_years, sex, hba1c, systolic_bp]
+    cardiovascular:
+      label: cvd_any
+      train_positives: 502                  # -> budget 50
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, sbp_mean, dbp_mean, hypertension,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      core_fields: [age_years, sex, systolic_bp]
+    eye:
+      label: retinopathy
+      train_positives: 391                  # -> budget 39
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, sbp_mean, dbp_mean, hypertension,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      core_fields: [age_years, hba1c, diabetes_duration]
+    neuropathy:
+      label: peripheral_neuropathy
+      train_positives: 219                  # -> budget 21
+      # 1999-2004 has no lipids, smoking, BPQ (so no `hypertension`) in the downloaded files.
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, sbp_mean, dbp_mean, LBXGH,
+                  diabetes_duration]
+        categorical: [RIAGENDR, RIDRETH1, diabetes_treatment]
+      core_fields: [age_years, sex, hba1c, diabetes_duration]
+
+  # Exploratory CV-mortality survival model (cardiovascular_survival dataset). Penalised Cox PH
+  # with <= 10 pre-specified predictors (110 train events). Never shown to patients: the
+  # predictor returns it only with include_exploratory=True.
+  survival:
+    dataset: cardiovascular_survival
+    exploratory: true
+    event: cv_death
+    time: followup_months
+    max_predictors: 10
+    predictors:                               # binary ones derived in code from stored columns
+      - RIDAGEYR
+      - male                                  # RIAGENDR == male
+      - cvd_history
+      - LBXGH
+      - diabetes_duration
+      - sbp_mean
+      - LBXTC
+      - LBDHDD
+      - current_smoker                        # smoking_status == current
+      - insulin_treated                       # diabetes_treatment includes insulin
+    penalizer_grid: [0.01, 0.05, 0.1, 0.5]    # ridge; chosen by 5-fold CV C-index on TRAIN
+    l1_ratio: 0.0
+    cv_folds: 5
+    horizon_months: 60                        # 5-year risk calibration on validation
+    calibration_groups: 3                     # risk tertiles (few events)
+    ph_test: {method: schoenfeld, time_transform: rank, alpha: 0.05}
+    core_fields: [age_years, sex]
+
+  output:
+    models_dir: models/module_b
+    report: reports/module_b/validation_report.md
+    metrics_json: reports/module_b/validation_metrics.json
+    figures_dir: reports/module_b/figures
+    cv_results_dir: reports/module_b/cv_results

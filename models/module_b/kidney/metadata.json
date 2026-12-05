@@ -1,0 +1,368 @@
+{
+  "age_top_code": 80.0,
+  "bootstrap_ci": {
+    "candidate_lightgbm_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.7782641233551899,
+        "high": 0.8279904064460956,
+        "low": 0.7193851059470159,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.7991944764096663,
+        "high": 0.8400768072470396,
+        "low": 0.7580776170100636,
+        "n": 1000
+      }
+    },
+    "candidate_logistic_regression_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.7875806783446714,
+        "high": 0.83669331972924,
+        "low": 0.7336245276959521,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.8005130418105102,
+        "high": 0.8406187002711919,
+        "low": 0.7575902726335908,
+        "n": 1000
+      }
+    },
+    "candidate_xgboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.7748652942275853,
+        "high": 0.8244861214276964,
+        "low": 0.7169401101455877,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.7936085538933639,
+        "high": 0.8348798904755588,
+        "low": 0.7527881131914411,
+        "n": 1000
+      }
+    },
+    "selected_calibrated": {
+      "pr_auc": {
+        "estimate": 0.7875806783446714,
+        "high": 0.83669331972924,
+        "low": 0.7336245276959521,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.8005130418105102,
+        "high": 0.8406187002711919,
+        "low": 0.7575902726335908,
+        "n": 1000
+      }
+    }
+  },
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.16856607428864928,
+        "std": 0.00924158088203089
+      },
+      "none": {
+        "mean": 0.17189339317707356,
+        "std": 0.009206203740995985
+      },
+      "sigmoid": {
+        "mean": 0.1681561853695962,
+        "std": 0.00982983476510026
+      }
+    },
+    "method": "sigmoid",
+    "rule": "CV Brier on TRAIN: sigmoid 0.16816, isotonic 0.16857 (difference 0.00041); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid"
+  },
+  "complication": "kidney",
+  "concerns": [
+    "calibration: max |observed - predicted| on validation 0.074 in a bin with n >= 50 (> 0.05)",
+    "subgroup age_group=40-59: ROC-AUC 0.734 is more than 0.05 below overall (n=129, positives=43)"
+  ],
+  "config": "configs/module_b.yaml",
+  "core_fields": [
+    "age_years",
+    "sex",
+    "hba1c",
+    "systolic_bp"
+  ],
+  "created_at": "2026-12-05T12:41:21+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.1718952341983074,
+      "std": 0.006682377545005453
+    },
+    "pr_auc": {
+      "mean": 0.8037839355612265,
+      "std": 0.022551443461634516
+    },
+    "roc_auc": {
+      "mean": 0.8175695427355961,
+      "std": 0.01695975328834681
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
+  "estimator": "LogisticRegression",
+  "exploratory": false,
+  "feature_budget": {
+    "budget": 70,
+    "counted": "before one-hot expansion",
+    "events_per_variable": 10,
+    "n_features": 17,
+    "train_positives": 701,
+    "train_positives_config": 701
+  },
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "smoking_status",
+      "diabetes_treatment"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "LBXGH",
+      "diabetes_duration",
+      "LBXTC",
+      "LBDHDD",
+      "LBXSUA",
+      "LBXSBU"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced",
+    "l1_ratio": 0,
+    "max_iter": 5000,
+    "solver": "lbfgs"
+  },
+  "forbidden": {
+    "columns": [
+      "SEQN",
+      "cycle",
+      "WTINT2YR",
+      "WTMEC2YR",
+      "SDMVPSU",
+      "SDMVSTRA",
+      "DIQ010"
+    ],
+    "patterns": [
+      "^URX|^URD",
+      "^LBXSCR|^LBDSCR",
+      "(?i)egfr",
+      "^KIQ",
+      "^kidney_",
+      "_criterion$"
+    ]
+  },
+  "hyperparameters": {
+    "C": 0.03148911647956861
+  },
+  "label": "kidney_disease",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_b/kidney/model.joblib",
+  "model_sha256": "8c8fb96b8036ee82aa82d4247c8fe63fcca4b54529575356a3f2732853d54ef5",
+  "model_type": "logistic_regression",
+  "module": "complication_intelligence",
+  "preregistered_rules": {
+    "bootstrap": {
+      "ci": 0.95,
+      "method": "percentile",
+      "n": 1000
+    },
+    "calibration": {
+      "curve_bins": 10,
+      "methods": [
+        "sigmoid",
+        "isotonic"
+      ],
+      "n_splits": 5,
+      "prefer_sigmoid_below": 0.001
+    },
+    "candidates": [
+      "logistic_regression",
+      "lightgbm",
+      "xgboost"
+    ],
+    "cv": {
+      "n_repeats": 3,
+      "n_splits": 5
+    },
+    "feature_budget": {
+      "events_per_variable": 10
+    },
+    "primary_metric": "roc_auc",
+    "search": {
+      "n_iter": 15,
+      "n_jobs": -1
+    },
+    "subgroups": {
+      "columns": [
+        "RIAGENDR",
+        "age_group",
+        "race"
+      ],
+      "flag_auc_gap": 0.05,
+      "min_positives_to_flag": 30
+    },
+    "threshold": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "tie_rule": {
+      "simplicity_order": [
+        "logistic_regression",
+        "lightgbm",
+        "xgboost"
+      ],
+      "within_sd": 1.0
+    },
+    "wide_ci_warning_below_positives": 100
+  },
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "pre-registered rule: best CV mean roc_auc lightgbm 0.8210; tied (within 1.0 SD = 0.0216): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [lightgbm 0.8210, xgboost 0.8195, logistic_regression 0.8176]"
+  },
+  "sensitivity_analyses": {
+    "without_bun_uric_acid": {
+      "cv_diff_mean": 0.060243392732647894,
+      "dropped": [
+        "LBXSBU",
+        "LBXSUA"
+      ],
+      "val_diff": {
+        "pr_auc": {
+          "estimate": 0.0711915599193057,
+          "high": 0.11062676102486003,
+          "low": 0.029621066843019808,
+          "n": 1000
+        },
+        "roc_auc": {
+          "estimate": 0.04766014576141153,
+          "high": 0.07597951793877615,
+          "low": 0.016446726752975455,
+          "n": 1000
+        }
+      },
+      "val_reduced": {
+        "brier": 0.1992709340989161,
+        "pr_auc": 0.7163891184253657,
+        "prevalence": 0.4261501210653753,
+        "roc_auc": 0.7528528960490987
+      }
+    }
+  },
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "race"
+    ],
+    "flag_auc_gap": 0.05,
+    "flagged": [
+      "age_group=40-59"
+    ],
+    "max_auc_drop": 0.05,
+    "min_positives_to_flag": 30,
+    "race_column": "RIDRETH3"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.31472770043445475
+  },
+  "training_data": {
+    "splits_manifest": "datasets/complications/SPLITS.json",
+    "test": "not used in Phase 05 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/complications/processed/kidney/train.parquet",
+      "positives": 701,
+      "rows": 1648,
+      "sha256": "b8713c3f6dad00bb57668e5a0d907040c01a35854b3f15700322e11a1f6641ad"
+    },
+    "val": {
+      "file": "datasets/complications/processed/kidney/val.parquet",
+      "positives": 176,
+      "rows": 413,
+      "sha256": "66b1a9c62850d0b0b887d4699fd43da003726786a0173ed92f4a82d6c2e92016"
+    }
+  },
+  "validation_at_threshold": {
+    "npv": 0.8186528497409327,
+    "positive_rate": 0.5326876513317191,
+    "ppv": 0.6409090909090909,
+    "sensitivity": 0.8011363636363636,
+    "specificity": 0.6666666666666666
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.7239709443099274,
+      "confusion_matrix": {
+        "fn": 35,
+        "fp": 79,
+        "tn": 158,
+        "tp": 141
+      },
+      "f1": 0.7121212121212122,
+      "npv": 0.8186528497409327,
+      "positive_rate": 0.5326876513317191,
+      "precision": 0.6409090909090909,
+      "recall": 0.8011363636363636,
+      "specificity": 0.6666666666666666,
+      "threshold": 0.31472770043445475
+    },
+    "threshold": 0.31472770043445475,
+    "threshold_rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.17404419683253475,
+      "pr_auc": 0.7875806783446714,
+      "prevalence": 0.4261501210653753,
+      "roc_auc": 0.8005130418105102
+    },
+    "val_ci": {
+      "pr_auc": {
+        "estimate": 0.7875806783446714,
+        "high": 0.83669331972924,
+        "low": 0.7336245276959521,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.8005130418105102,
+        "high": 0.8406187002711919,
+        "low": 0.7575902726335908,
+        "n": 1000
+      }
+    }
+  },
+  "version": "module_b-kidney-logistic_regression-4ff71ebd89"
+}

@@ -115,7 +115,67 @@ def max_calibration_error(table: list[dict[str, float]], min_n: int = 50) -> flo
     return float(max(errs)) if errs else float("nan")
 
 
+_RANKERS = {"roc_auc": roc_auc_score, "pr_auc": average_precision_score}
+
+
+def _boot_indices(y: np.ndarray, n: int, seed: int) -> list[np.ndarray]:
+    """Bootstrap resamples (with replacement) that contain both classes."""
+    rng = np.random.default_rng(seed)
+    out: list[np.ndarray] = []
+    while len(out) < n:
+        idx = rng.integers(0, len(y), len(y))
+        if 0 < y[idx].sum() < len(idx):
+            out.append(idx)
+    return out
+
+
+def bootstrap_ci(
+    y: np.ndarray,
+    p: np.ndarray,
+    metric: str,
+    n: int = 1000,
+    ci: float = 0.95,
+    seed: int = 0,
+) -> dict[str, float]:
+    """Percentile bootstrap CI of ROC-AUC or PR-AUC: ``{"estimate", "low", "high", "n"}``."""
+    y = np.asarray(y).astype(int)
+    p = np.asarray(p, dtype=float)
+    fn = _RANKERS[metric]
+    stats = np.array([fn(y[i], p[i]) for i in _boot_indices(y, n, seed)])
+    a = (1 - ci) / 2
+    return {
+        "estimate": float(fn(y, p)),
+        "low": float(np.quantile(stats, a)),
+        "high": float(np.quantile(stats, 1 - a)),
+        "n": int(n),
+    }
+
+
+def paired_bootstrap_diff(
+    y: np.ndarray,
+    p_a: np.ndarray,
+    p_b: np.ndarray,
+    metric: str,
+    n: int = 1000,
+    ci: float = 0.95,
+    seed: int = 0,
+) -> dict[str, float]:
+    """CI of metric(a) - metric(b) on the same resamples (paired comparison)."""
+    y = np.asarray(y).astype(int)
+    fn = _RANKERS[metric]
+    diffs = np.array([fn(y[i], p_a[i]) - fn(y[i], p_b[i]) for i in _boot_indices(y, n, seed)])
+    a = (1 - ci) / 2
+    return {
+        "estimate": float(fn(y, p_a) - fn(y, p_b)),
+        "low": float(np.quantile(diffs, a)),
+        "high": float(np.quantile(diffs, 1 - a)),
+        "n": int(n),
+    }
+
+
 __all__ = [
+    "bootstrap_ci",
+    "paired_bootstrap_diff",
     "calibration_table",
     "max_calibration_error",
     "ranking_metrics",

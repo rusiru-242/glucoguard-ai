@@ -1,0 +1,336 @@
+{
+  "age_top_code": 80.0,
+  "bootstrap_ci": {
+    "candidate_lightgbm_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.47027549659333734,
+        "high": 0.5750418110786173,
+        "low": 0.3973464786827168,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.7126739926739927,
+        "high": 0.7680317430274655,
+        "low": 0.6608613367807583,
+        "n": 1000
+      }
+    },
+    "candidate_logistic_regression_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.48646833152314506,
+        "high": 0.590774788175085,
+        "low": 0.42040101780314054,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.738998778998779,
+        "high": 0.7883399528038524,
+        "low": 0.692242828165749,
+        "n": 1000
+      }
+    },
+    "candidate_xgboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.49701738946570384,
+        "high": 0.6000302001152281,
+        "low": 0.4247061708126299,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.7376068376068377,
+        "high": 0.7900395498846462,
+        "low": 0.6894454987739475,
+        "n": 1000
+      }
+    },
+    "selected_calibrated": {
+      "pr_auc": {
+        "estimate": 0.48646833152314506,
+        "high": 0.590774788175085,
+        "low": 0.42040101780314054,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.738998778998779,
+        "high": 0.7883399528038524,
+        "low": 0.692242828165749,
+        "n": 1000
+      }
+    }
+  },
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.17516055766552388,
+        "std": 0.002890955931075018
+      },
+      "none": {
+        "mean": 0.20814321611966963,
+        "std": 0.005300195235844989
+      },
+      "sigmoid": {
+        "mean": 0.17286073651930925,
+        "std": 0.0023090249732306153
+      }
+    },
+    "method": "sigmoid",
+    "rule": "CV Brier on TRAIN: sigmoid 0.17286, isotonic 0.17516 (difference 0.00230); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid"
+  },
+  "complication": "cardiovascular",
+  "concerns": [
+    "calibration: max |observed - predicted| on validation 0.101 in a bin with n >= 50 (> 0.05)",
+    "subgroup age_group=60+: ROC-AUC 0.682 is more than 0.05 below overall (n=281, positives=103)",
+    "subgroup race=nh_black: ROC-AUC 0.662 is more than 0.05 below overall (n=117, positives=37)"
+  ],
+  "config": "configs/module_b.yaml",
+  "core_fields": [
+    "age_years",
+    "sex",
+    "systolic_bp"
+  ],
+  "created_at": "2026-12-05T12:41:42+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.2082009976235507,
+      "std": 0.005348973823706167
+    },
+    "pr_auc": {
+      "mean": 0.5228999909038157,
+      "std": 0.03604840168028215
+    },
+    "roc_auc": {
+      "mean": 0.7336414051740785,
+      "std": 0.02108073125298885
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
+  "estimator": "LogisticRegression",
+  "exploratory": false,
+  "feature_budget": {
+    "budget": 50,
+    "counted": "before one-hot expansion",
+    "events_per_variable": 10,
+    "n_features": 15,
+    "train_positives": 502,
+    "train_positives_config": 502
+  },
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "smoking_status",
+      "diabetes_treatment"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "LBXGH",
+      "diabetes_duration",
+      "LBXTC",
+      "LBDHDD"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced",
+    "l1_ratio": 0,
+    "max_iter": 5000,
+    "solver": "lbfgs"
+  },
+  "forbidden": {
+    "columns": [
+      "SEQN",
+      "cycle",
+      "WTINT2YR",
+      "WTMEC2YR",
+      "SDMVPSU",
+      "SDMVSTRA",
+      "DIQ010"
+    ],
+    "patterns": [
+      "^MCQ160[BCDEF]$",
+      "^cvd_",
+      "_criterion$"
+    ]
+  },
+  "hyperparameters": {
+    "C": 0.03148911647956861
+  },
+  "label": "cvd_any",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_b/cardiovascular/model.joblib",
+  "model_sha256": "a29dd3d1d2f4b99bab50f4077829a4c9000343eade16b846103bc8a37f133e90",
+  "model_type": "logistic_regression",
+  "module": "complication_intelligence",
+  "preregistered_rules": {
+    "bootstrap": {
+      "ci": 0.95,
+      "method": "percentile",
+      "n": 1000
+    },
+    "calibration": {
+      "curve_bins": 10,
+      "methods": [
+        "sigmoid",
+        "isotonic"
+      ],
+      "n_splits": 5,
+      "prefer_sigmoid_below": 0.001
+    },
+    "candidates": [
+      "logistic_regression",
+      "lightgbm",
+      "xgboost"
+    ],
+    "cv": {
+      "n_repeats": 3,
+      "n_splits": 5
+    },
+    "feature_budget": {
+      "events_per_variable": 10
+    },
+    "primary_metric": "roc_auc",
+    "search": {
+      "n_iter": 15,
+      "n_jobs": -1
+    },
+    "subgroups": {
+      "columns": [
+        "RIAGENDR",
+        "age_group",
+        "race"
+      ],
+      "flag_auc_gap": 0.05,
+      "min_positives_to_flag": 30
+    },
+    "threshold": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "tie_rule": {
+      "simplicity_order": [
+        "logistic_regression",
+        "lightgbm",
+        "xgboost"
+      ],
+      "within_sd": 1.0
+    },
+    "wide_ci_warning_below_positives": 100
+  },
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "pre-registered rule: best CV mean roc_auc xgboost 0.7365; tied (within 1.0 SD = 0.0257): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [xgboost 0.7365, logistic_regression 0.7336, lightgbm 0.7282]"
+  },
+  "sensitivity_analyses": {},
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "race"
+    ],
+    "flag_auc_gap": 0.05,
+    "flagged": [
+      "age_group=60+",
+      "race=nh_black"
+    ],
+    "max_auc_drop": 0.05,
+    "min_positives_to_flag": 30,
+    "race_column": "RIDRETH3"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.21935262097409872
+  },
+  "training_data": {
+    "splits_manifest": "datasets/complications/SPLITS.json",
+    "test": "not used in Phase 05 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/complications/processed/cardiovascular/train.parquet",
+      "positives": 502,
+      "rows": 1801,
+      "sha256": "a082a8633eddf9d92b1f3a824cd4f5174510a7157ace476bda1dc6dc30dd3582"
+    },
+    "val": {
+      "file": "datasets/complications/processed/cardiovascular/val.parquet",
+      "positives": 126,
+      "rows": 451,
+      "sha256": "fb3d164064a86a8356b9f1d7a9a71644939e7ef07442085db9b819b92f959e6f"
+    }
+  },
+  "validation_at_threshold": {
+    "npv": 0.8826291079812206,
+    "positive_rate": 0.5277161862527716,
+    "ppv": 0.42436974789915966,
+    "sensitivity": 0.8015873015873016,
+    "specificity": 0.5784615384615385
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.6407982261640798,
+      "confusion_matrix": {
+        "fn": 25,
+        "fp": 137,
+        "tn": 188,
+        "tp": 101
+      },
+      "f1": 0.554945054945055,
+      "npv": 0.8826291079812206,
+      "positive_rate": 0.5277161862527716,
+      "precision": 0.42436974789915966,
+      "recall": 0.8015873015873016,
+      "specificity": 0.5784615384615385,
+      "threshold": 0.21935262097409872
+    },
+    "threshold": 0.21935262097409872,
+    "threshold_rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.17413254883133306,
+      "pr_auc": 0.48646833152314506,
+      "prevalence": 0.2793791574279379,
+      "roc_auc": 0.738998778998779
+    },
+    "val_ci": {
+      "pr_auc": {
+        "estimate": 0.48646833152314506,
+        "high": 0.590774788175085,
+        "low": 0.42040101780314054,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.738998778998779,
+        "high": 0.7883399528038524,
+        "low": 0.692242828165749,
+        "n": 1000
+      }
+    }
+  },
+  "version": "module_b-cardiovascular-logistic_regression-9f80af099e"
+}

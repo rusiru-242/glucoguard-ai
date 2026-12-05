@@ -1,0 +1,332 @@
+{
+  "age_top_code": 80.0,
+  "bootstrap_ci": {
+    "candidate_lightgbm_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.3273393239075689,
+        "high": 0.410685158189601,
+        "low": 0.25842294492186935,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.6344503710575139,
+        "high": 0.7018186206883121,
+        "low": 0.5648265148216026,
+        "n": 1000
+      }
+    },
+    "candidate_logistic_regression_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.3101884927236352,
+        "high": 0.39823590477562143,
+        "low": 0.2462793287384842,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.6371463358070502,
+        "high": 0.6970994542222698,
+        "low": 0.5714314379174766,
+        "n": 1000
+      }
+    },
+    "candidate_xgboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.3287546858738104,
+        "high": 0.4228182183974531,
+        "low": 0.26005003735191823,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.652568413729128,
+        "high": 0.7137072515405509,
+        "low": 0.5884554164498454,
+        "n": 1000
+      }
+    },
+    "selected_calibrated": {
+      "pr_auc": {
+        "estimate": 0.3101884927236352,
+        "high": 0.39823590477562143,
+        "low": 0.2462793287384842,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.6371463358070502,
+        "high": 0.6970994542222698,
+        "low": 0.5714314379174766,
+        "n": 1000
+      }
+    }
+  },
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.15957398369467637,
+        "std": 0.0036189656065056964
+      },
+      "none": {
+        "mean": 0.22193608759111857,
+        "std": 0.0067714774334154074
+      },
+      "sigmoid": {
+        "mean": 0.15781420872803995,
+        "std": 0.0037453105884328176
+      }
+    },
+    "method": "sigmoid",
+    "rule": "CV Brier on TRAIN: sigmoid 0.15781, isotonic 0.15957 (difference 0.00176); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid"
+  },
+  "complication": "eye",
+  "concerns": [
+    "wide CI: only 98 validation positives (< 100); validation roc_auc 95% CI 0.571-0.697 (width 0.126)"
+  ],
+  "config": "configs/module_b.yaml",
+  "core_fields": [
+    "age_years",
+    "hba1c",
+    "diabetes_duration"
+  ],
+  "created_at": "2026-12-05T12:42:02+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.22055929639040978,
+      "std": 0.006162360470512726
+    },
+    "pr_auc": {
+      "mean": 0.39367759141061537,
+      "std": 0.02558436830452825
+    },
+    "roc_auc": {
+      "mean": 0.679955789342689,
+      "std": 0.029465513369879386
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
+  "estimator": "LogisticRegression",
+  "exploratory": false,
+  "feature_budget": {
+    "budget": 39,
+    "counted": "before one-hot expansion",
+    "events_per_variable": 10,
+    "n_features": 15,
+    "train_positives": 391,
+    "train_positives_config": 391
+  },
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "smoking_status",
+      "diabetes_treatment"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "LBXGH",
+      "diabetes_duration",
+      "LBXTC",
+      "LBDHDD"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced",
+    "l1_ratio": 0,
+    "max_iter": 5000,
+    "solver": "lbfgs"
+  },
+  "forbidden": {
+    "columns": [
+      "SEQN",
+      "cycle",
+      "WTINT2YR",
+      "WTMEC2YR",
+      "SDMVPSU",
+      "SDMVSTRA",
+      "DIQ010"
+    ],
+    "patterns": [
+      "^DIQ080$",
+      "^VIQ|^OPD|^OPX",
+      "^retinopathy",
+      "_criterion$"
+    ]
+  },
+  "hyperparameters": {
+    "C": 0.2537815508265665
+  },
+  "label": "retinopathy",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_b/eye/model.joblib",
+  "model_sha256": "cd42ea1ffa73a514770898381b5e340c1a1056bdb2950b9f34daa4fd7d1721ae",
+  "model_type": "logistic_regression",
+  "module": "complication_intelligence",
+  "preregistered_rules": {
+    "bootstrap": {
+      "ci": 0.95,
+      "method": "percentile",
+      "n": 1000
+    },
+    "calibration": {
+      "curve_bins": 10,
+      "methods": [
+        "sigmoid",
+        "isotonic"
+      ],
+      "n_splits": 5,
+      "prefer_sigmoid_below": 0.001
+    },
+    "candidates": [
+      "logistic_regression",
+      "lightgbm",
+      "xgboost"
+    ],
+    "cv": {
+      "n_repeats": 3,
+      "n_splits": 5
+    },
+    "feature_budget": {
+      "events_per_variable": 10
+    },
+    "primary_metric": "roc_auc",
+    "search": {
+      "n_iter": 15,
+      "n_jobs": -1
+    },
+    "subgroups": {
+      "columns": [
+        "RIAGENDR",
+        "age_group",
+        "race"
+      ],
+      "flag_auc_gap": 0.05,
+      "min_positives_to_flag": 30
+    },
+    "threshold": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "tie_rule": {
+      "simplicity_order": [
+        "logistic_regression",
+        "lightgbm",
+        "xgboost"
+      ],
+      "within_sd": 1.0
+    },
+    "wide_ci_warning_below_positives": 100
+  },
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "pre-registered rule: best CV mean roc_auc logistic_regression 0.6800; tied (within 1.0 SD = 0.0295): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [logistic_regression 0.6800, xgboost 0.6772, lightgbm 0.6621]"
+  },
+  "sensitivity_analyses": {},
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "race"
+    ],
+    "flag_auc_gap": 0.05,
+    "flagged": [],
+    "max_auc_drop": 0.05,
+    "min_positives_to_flag": 30,
+    "race_column": "RIDRETH3"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.14450450127921746
+  },
+  "training_data": {
+    "splits_manifest": "datasets/complications/SPLITS.json",
+    "test": "not used in Phase 05 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/complications/processed/eye/train.parquet",
+      "positives": 391,
+      "rows": 1797,
+      "sha256": "a4e29f4a3b77fab6820b6b82ac4db3f6647c1b22d6d2b5f250d129c39f4c4ea2"
+    },
+    "val": {
+      "file": "datasets/complications/processed/eye/val.parquet",
+      "positives": 98,
+      "rows": 450,
+      "sha256": "26b7a500ccfddbed3ad7108080b3b8da76b6c5f104debd200fccd128f90a61d9"
+    }
+  },
+  "validation_at_threshold": {
+    "npv": 0.8592592592592593,
+    "positive_rate": 0.7,
+    "ppv": 0.2507936507936508,
+    "sensitivity": 0.8061224489795918,
+    "specificity": 0.32954545454545453
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.43333333333333335,
+      "confusion_matrix": {
+        "fn": 19,
+        "fp": 236,
+        "tn": 116,
+        "tp": 79
+      },
+      "f1": 0.38256658595641646,
+      "npv": 0.8592592592592593,
+      "positive_rate": 0.7,
+      "precision": 0.2507936507936508,
+      "recall": 0.8061224489795918,
+      "specificity": 0.32954545454545453,
+      "threshold": 0.14450450127921746
+    },
+    "threshold": 0.14450450127921746,
+    "threshold_rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.16584390888758635,
+      "pr_auc": 0.3101884927236352,
+      "prevalence": 0.21777777777777776,
+      "roc_auc": 0.6371463358070502
+    },
+    "val_ci": {
+      "pr_auc": {
+        "estimate": 0.3101884927236352,
+        "high": 0.39823590477562143,
+        "low": 0.2462793287384842,
+        "n": 1000
+      },
+      "roc_auc": {
+        "estimate": 0.6371463358070502,
+        "high": 0.6970994542222698,
+        "low": 0.5714314379174766,
+        "n": 1000
+      }
+    }
+  },
+  "version": "module_b-eye-logistic_regression-98967a47e8"
+}
