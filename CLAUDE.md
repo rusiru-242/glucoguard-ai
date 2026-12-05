@@ -174,7 +174,7 @@ GlucoGuard-AI/
 - [x] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
 - [x] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
 - [x] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
-- [ ] Phase 04 – Module A: Early Detection & Risk Screening
+- [x] Phase 04 – Module A: Early Detection & Risk Screening
 - [ ] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
 - [ ] Phase 06 – Module C: 30-Day Readmission
 - [ ] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
@@ -227,3 +227,30 @@ GlucoGuard-AI/
 - **2026-12-05 – Raw Pima CSV untracked.** `datasets/early_detection/external/pima/diabetes.csv`
   was removed from the index (kept on disk, history not rewritten: small public dataset, no
   secrets). A test now fails if git tracks any file under raw/, interim/, external/ or processed/.
+- **2026-12-05 – Module A test set untouched in Phase 04.** Training, tuning, calibration,
+  weighting and thresholds use TRAIN + VALIDATION only. `load_split("test")` raises, any table
+  containing the 2021-2023 cycle is rejected, and split files must match their SPLITS.json hash
+  (tested). The test cycle is evaluated once, in Phase 07.
+- **2026-12-05 – Module A model selection (configs/module_a_training.yaml).** Candidates: logistic
+  regression (scaled, L2, balanced), random forest, XGBoost, LightGBM, each tuned with
+  RandomizedSearchCV (25 candidates, stratified 5-fold CV on TRAIN, seed 42; class weights /
+  scale_pos_weight, no resampling). Selection = highest CV mean of the primary metric (ROC-AUC
+  for `elevated_risk`, PR-AUC for `undiagnosed_diabetes`); models within 0.005 count as tied and
+  the simplest wins. Result: **logistic regression for both labels** (XGBoost CV ROC-AUC 0.7855
+  vs 0.7838; LightGBM CV PR-AUC 0.1165 vs 0.1129, both inside one CV SD). Tree models gained
+  nothing on validation but overfit more (in-sample gaps in reports/module_a/validation_report.md).
+- **2026-12-05 – Module A survey weights.** WTMEC2YR-weighted refits of the selected models did
+  not improve the survey-weighted validation primary metric by >= 0.005 (ROC-AUC -0.0002,
+  PR-AUC -0.0039), so the **unweighted** models are kept. Both weighted and unweighted
+  validation metrics are reported.
+- **2026-12-05 – Module A calibration and thresholds.** Calibrator fitted on out-of-fold TRAIN
+  probabilities; method by lowest CV Brier on TRAIN: isotonic for both labels (sigmoid within
+  0.0001, so effectively tied; isotonic ties cost 0.0005 / 0.0021 validation ROC-AUC).
+  Thresholds chosen on VALIDATION as the highest calibrated probability with sensitivity >= 0.80:
+  `elevated_risk` 0.3045, `undiagnosed_diabetes` 0.0325 (the latter sets the
+  `possible_undiagnosed_diabetes` flag). Thresholds live in models/module_a/<label>/metadata.json.
+- **2026-12-05 – Module A predictor.** Statuses: `ok`, `not_applicable` (age < 20, pregnant,
+  diagnosed or on diabetes medication), `insufficient_data` (missing age, sex, BMI-or-waist or
+  systolic BP), `invalid` (batch row failing the schema). Ages above 80 are scored as 80 (NHANES
+  top-code). Derived features reuse the Phase 03 code; a test checks predictor output equals
+  scoring the stored training features.
