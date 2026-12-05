@@ -97,3 +97,21 @@ def test_all_data_targets_are_git_ignored_but_manifests_are_not(cfg: dict) -> No
         ["git", "check-ignore", "--no-index", *manifests], cwd=root, capture_output=True, text=True
     )
     assert out.stdout.strip() == ""
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="git not available")
+def test_no_data_files_are_tracked() -> None:
+    """check-ignore --no-index only tests the rules; this catches files already committed."""
+    root = get_project_root()
+    if not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    out = subprocess.run(
+        ["git", "ls-files", "datasets"], cwd=root, capture_output=True, text=True, check=True
+    )
+    data_dirs = {"raw", "interim", "external", "processed"}
+    tracked = [
+        p
+        for p in out.stdout.splitlines()
+        if data_dirs & set(p.split("/")[2:-1]) and not p.endswith(".gitkeep")
+    ]
+    assert tracked == [], f"raw/processed data tracked by git: {tracked}"
