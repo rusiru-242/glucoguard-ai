@@ -366,3 +366,8 @@ GlucoGuard-AI/
   6,419 (43.0 %), 0.112; High 2,982 (20.0 %), 0.226 (prevalence 0.117). The Elevated band's rate is
   close to the prevalence, so it separates little on its own. Config: configs/module_c_risk_tiers.yaml
   (kept apart from the pre-registered training config); stored in metadata `risk_tiers`.
+- **2026-12-05 – Module C middle tier renamed "Average risk".** Its validation readmission rate (0.112)
+  is at the overall rate (0.117), so "Elevated risk" overstated it. Tier key `elevated` -> `average`
+  in configs/module_c_risk_tiers.yaml and metadata `risk_tiers`; bounds, counts and the model are
+  unchanged. Presentation only, decided before any test evaluation. The pre-registered binary
+  `risk_categories` in configs/module_c_training.yaml is left as it was (not shown by the predictor).

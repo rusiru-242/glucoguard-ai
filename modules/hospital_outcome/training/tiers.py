@@ -1,7 +1,7 @@
 """Three presentation tiers for Module C (configs/module_c_risk_tiers.yaml).
 
 The tiers reuse the two pre-registered thresholds and do not change the model:
-``p < primary`` -> lower, ``primary <= p < capacity`` -> elevated, ``p >= capacity`` -> high.
+``p < primary`` -> lower, ``primary <= p < capacity`` -> average, ``p >= capacity`` -> high.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import numpy as np
 from shared.utilities.config import load_config
 
 TIER_CONFIG = "configs/module_c_risk_tiers.yaml"
-TIER_KEYS = ("lower", "elevated", "high")
+TIER_KEYS = ("lower", "average", "high")
 MARK_START = "<!-- risk-tiers:start -->"
 MARK_END = "<!-- risk-tiers:end -->"
 
@@ -33,13 +33,13 @@ def _check(primary: float, capacity: float) -> None:
 
 def tier_key(p: float, primary: float, capacity: float) -> str:
     _check(primary, capacity)
-    return "high" if p >= capacity else "elevated" if p >= primary else "lower"
+    return "high" if p >= capacity else "average" if p >= primary else "lower"
 
 
 def assign_tiers(p: np.ndarray, primary: float, capacity: float) -> np.ndarray:
     _check(primary, capacity)
     p = np.asarray(p, dtype=float)
-    return np.where(p >= capacity, "high", np.where(p >= primary, "elevated", "lower"))
+    return np.where(p >= capacity, "high", np.where(p >= primary, "average", "lower"))
 
 
 def tier_summary(
@@ -50,8 +50,8 @@ def tier_summary(
     y = np.asarray(y, dtype=int)
     p = np.asarray(p, dtype=float)
     keys = assign_tiers(p, primary, capacity)
-    lower_bound = {"lower": None, "elevated": primary, "high": capacity}
-    upper_bound = {"lower": primary, "elevated": capacity, "high": None}
+    lower_bound = {"lower": None, "average": primary, "high": capacity}
+    upper_bound = {"lower": primary, "average": capacity, "high": None}
     out = []
     for k in TIER_KEYS:
         m = keys == k
@@ -84,7 +84,7 @@ def tier_metadata(
         "presentation_only": True,
         "names": dict(tier_cfg["names"]),
         "bounds": {"primary": primary, "capacity": capacity},
-        "rule": "p < primary -> lower; primary <= p < capacity -> elevated; p >= capacity -> high",
+        "rule": "p < primary -> lower; primary <= p < capacity -> average; p >= capacity -> high",
         "validation": tier_summary(y, p, primary, capacity, tier_cfg["names"]),
         "prevalence_val": float(np.mean(y)),
     }
@@ -109,7 +109,7 @@ def tier_report_section(meta: dict[str, Any]) -> str:
             f"Decided {meta['decided']}. The model, calibration and both thresholds are "
             f"unchanged: below the primary threshold ({b['primary']:.4f}) → "
             f"\"{meta['names']['lower']}\"; from the primary up to the capacity threshold "
-            f"({b['capacity']:.4f}) → \"{meta['names']['elevated']}\"; at or above the capacity "
+            f"({b['capacity']:.4f}) → \"{meta['names']['average']}\"; at or above the capacity "
             f"threshold (top 20% on validation) → \"{meta['names']['high']}\". "
             "`in_top_20_percent` is kept and equals the top tier.",
             "",

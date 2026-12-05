@@ -909,13 +909,13 @@
     "config": "configs/module_c_risk_tiers.yaml",
     "decided": "2026-12-05, after validation results, before any test evaluation; presentation only",
     "names": {
-      "elevated": "Elevated risk",
+      "average": "Average risk",
       "high": "High risk",
       "lower": "Lower risk"
     },
     "presentation_only": true,
     "prevalence_val": 0.11669237475689088,
-    "rule": "p < primary -> lower; primary <= p < capacity -> elevated; p >= capacity -> high",
+    "rule": "p < primary -> lower; primary <= p < capacity -> average; p >= capacity -> high",
     "validation": [
       {
         "below": 0.08059284627964068,
@@ -932,12 +932,12 @@
         "below": 0.16037940760234287,
         "from": 0.08059284627964068,
         "n": 6419,
-        "name": "Elevated risk",
+        "name": "Average risk",
         "observed_rate": 0.11169964168873657,
         "positives": 717,
         "ppv_at_or_above": 0.14806935432400808,
         "share": 0.4304875595198176,
-        "tier": "elevated"
+        "tier": "average"
       },
       {
         "below": null,

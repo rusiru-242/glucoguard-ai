@@ -95,11 +95,11 @@ def test_three_tiers_follow_the_loaded_thresholds(predictor: ModuleCPredictor) -
     p = predictor.predict_one(BASE)["probability"]
     md = predictor.m.metadata
     names = md["risk_tiers"]["names"]
-    assert names == {"lower": "Lower risk", "elevated": "Elevated risk", "high": "High risk"}
+    assert names == {"lower": "Lower risk", "average": "Average risk", "high": "High risk"}
     old = json.loads(json.dumps(md["operating_points"]))
     cases = [  # (primary, capacity) -> expected tier for probability p
         ((p + 0.01, p + 0.02), "lower", False),
-        ((p - 0.01, p + 0.01), "elevated", False),
+        ((p - 0.01, p + 0.01), "average", False),
         ((p - 0.02, p - 0.01), "high", True),
         ((p - 0.01, p), "high", True),  # at the capacity threshold -> high
     ]

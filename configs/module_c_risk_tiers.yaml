@@ -3,10 +3,10 @@
 # its calibration and both pre-registered operating-point thresholds
 # (configs/module_c_training.yaml) are unchanged; the tiers only name the bands between them:
 #   probability <  primary threshold                      -> lower
-#   primary threshold <= probability < capacity threshold -> elevated
+#   primary threshold <= probability < capacity threshold -> average
 #   probability >= capacity threshold (top 20 % on VALIDATION) -> high
 decided: "2026-12-05, after validation results, before any test evaluation; presentation only"
 names:
   lower: "Lower risk"
-  elevated: "Elevated risk"
+  average: "Average risk"
   high: "High risk"
