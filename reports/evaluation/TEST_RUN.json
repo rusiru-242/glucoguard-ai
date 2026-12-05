@@ -1,0 +1,103 @@
+{
+  "note": "Written before any test split is read. A second run is refused unless a rerun reason is given; reasons are logged here and in CLAUDE.md.",
+  "plan": "configs/evaluation_plan.yaml",
+  "runs": [
+    {
+      "completed_at": "2026-12-05T19:08:45+00:00",
+      "external_files": {
+        "datasets/early_detection/processed/pima_check.parquet": "14aaac335444fcd938e1e22399e5e4d2cb370bff2afae5e4e18aaae203fc728f"
+      },
+      "git_commit": "02f758aec9f84c7d63d187e7cde7da0e99357ce7",
+      "git_dirty": false,
+      "models": {
+        "models/module_a/elevated_risk/model.joblib": "4131485d183bdf9331b41baf4669fb5db1eea450cc697e2f2eb51fb6a340ee08",
+        "models/module_a/undiagnosed_diabetes/model.joblib": "48b5ed22b433a08d4c7edf5801c37e9bd100d24301359c54470c857dd6346762",
+        "models/module_b/cardiovascular/model.joblib": "a29dd3d1d2f4b99bab50f4077829a4c9000343eade16b846103bc8a37f133e90",
+        "models/module_b/cardiovascular_no_bp/model.joblib": "33e19bafd6c475a3302aac4f7ab76a4a39f0f0ecb3b37847fd05540cc2fc1bdb",
+        "models/module_b/cardiovascular_survival/model.joblib": "2c67ad3c4521960438751bf09b7c257d0ba28582f4d18f1ef790cb726da6b6e1",
+        "models/module_b/eye/model.joblib": "cd42ea1ffa73a514770898381b5e340c1a1056bdb2950b9f34daa4fd7d1721ae",
+        "models/module_b/kidney/model.joblib": "8c8fb96b8036ee82aa82d4247c8fe63fcca4b54529575356a3f2732853d54ef5",
+        "models/module_b/kidney_reduced/model.joblib": "d77d7fd0f68431a9dd596f89a0534375324c67f82d78345b76a143ebf2422814",
+        "models/module_b/kidney_reduced_no_bp/model.joblib": "aaec3452d11319995101c52998b403b83eb4fe99c5f98184b1987998c7b4b37b",
+        "models/module_b/neuropathy/model.joblib": "82267dd3426f583dd4de990c8fd6a29a52e080b3a95ec2ecd53a928728cbe805",
+        "models/module_c/readmit_30d/model.joblib": "067bc18ab489fe5088b36fa622024edd1e5efc6054971db25bcdcfc45132f7a7"
+      },
+      "plan_sha256": "631724c2578b420ed8c0c8bf8446e0887bcbcfb92ead131b52c77b985c38422e",
+      "rerun_reason": null,
+      "run": 1,
+      "started_at": "2026-12-05T18:56:50+00:00",
+      "status": "completed",
+      "summary": {
+        "module_a.elevated_risk": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 2,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.770213331800533
+        },
+        "module_a.undiagnosed_diabetes": {
+          "calibration_flags": 0,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.8260238731907195
+        },
+        "module_b.cardiovascular": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.7123745819397993
+        },
+        "module_b.cardiovascular_no_bp": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.7227523116269919
+        },
+        "module_b.eye": {
+          "calibration_flags": 0,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.6657225433526011
+        },
+        "module_b.kidney": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.8006397537647538
+        },
+        "module_b.kidney_reduced": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 2,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.7459745115995116
+        },
+        "module_b.kidney_reduced_no_bp": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 2,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.7369060337810338
+        },
+        "module_b.neuropathy": {
+          "calibration_flags": 0,
+          "flagged_subgroups": 0,
+          "roc_auc_drop_flagged": true,
+          "test_roc_auc": 0.663768115942029
+        },
+        "module_c.readmit_30d": {
+          "calibration_flags": 1,
+          "flagged_subgroups": 1,
+          "roc_auc_drop_flagged": false,
+          "test_roc_auc": 0.6690293714414162
+        }
+      },
+      "test_splits": {
+        "datasets/complications/processed/cardiovascular/test.parquet": "fc5896b42d5dad2c57c7c61898823588194b703428641f5e70046bc94f896963",
+        "datasets/complications/processed/cardiovascular_survival/test.parquet": "db7dd87fd04786cef61dceef7272b88eafca5168fb57295978369f70316830b4",
+        "datasets/complications/processed/eye/test.parquet": "3df330c997e26bd568f77de2999a3968ba12626251ca44ff25cdd9a367e7e4e3",
+        "datasets/complications/processed/kidney/test.parquet": "e357ef8f45f7478afdfa96a3bdb311830d1082d24521b80417e0518e39463925",
+        "datasets/complications/processed/neuropathy/test.parquet": "66f9ffab0eebe2d58c9d1d1d48007b9952ecfa016cedb4b114839a1ff9b6f350",
+        "datasets/early_detection/processed/test.parquet": "c02a16e51b3a702d4fa13201ff20394e64dee7710e4dc2b1d76b7ae2959e1a64",
+        "datasets/readmission/processed/test.parquet": "592ae884fe6de5963539084aeb5c3951e150f3cd4064d99403aa87764b8db52a"
+      }
+    }
+  ]
+}
