@@ -10,6 +10,7 @@ shap>=0.45
 plotly>=5.20
 pyyaml>=6.0
 openpyxl>=3.1
+requests>=2.31
 
 # Backend
 fastapi>=0.110
@@ -23,4 +24,5 @@ ruff>=0.4
 black>=24.3
 mypy>=1.9
 types-PyYAML>=6.0
+types-requests>=2.31
 pre-commit>=3.7
