@@ -41,8 +41,8 @@ which the API and UI also read.
 | `base_value` | number | the model's average output over the background, on the explained scale |
 | `model_output` | number | the model's output for this person, on the explained scale |
 | `probability` | number | the calibrated probability (the prediction shown to users) |
-| `top_increasing` | item[] | up to 3 provided features with the largest positive contributions, largest first |
-| `top_decreasing` | item[] | up to 3 provided features with the largest negative contributions, most negative first |
+| `top_increasing` | item[] | up to 3 display items (provided features or groups) with the largest positive contributions, largest first |
+| `top_decreasing` | item[] | up to 3 display items with the largest negative contributions, most negative first |
 | `not_provided` | object | the features whose value was not provided, and their summed contribution (below) |
 | `text` | string | plain-language summary (rules below) |
 | `waterfall` | object | data for the waterfall chart (below) |
@@ -53,14 +53,41 @@ which the API and UI also read.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `feature` | string | model feature name, e.g. `BMXBMI` |
-| `name` | string | friendly name, e.g. `BMI` |
+| `kind` | string | `feature` (one model feature) or `group` (a display group, below) |
+| `feature` | string | model feature name, e.g. `BMXBMI`; for a group, the group key, e.g. `blood_pressure` |
+| `name` | string | friendly name, e.g. `BMI` or `Blood pressure` |
 | `value` | number, string or null | the value the model used, after the input conventions (e.g. age above 80 scored as 80). `null` means not provided; the model then used the training median or the "Missing" category |
 | `value_display` | string | e.g. `34.2 kg/m²`, `yes`, `not provided` |
 | `unit` | string or null | e.g. `kg/m²` |
 | `phrase` | string | readable phrase, e.g. `BMI of 34.2 kg/m²` |
 | `direction` | string | `higher` or `lower`: whether the feature moved the estimate up or down |
-| `contribution` | number | SHAP value on the explained scale |
+| `contribution` | number | SHAP value on the explained scale; for a group, the sum over its provided members |
+| `members` | array | for a group: `{feature, name, value, value_display}` for each provided member, in config order; `[]` for a feature |
+
+For a group, `value` and `unit` are null, and `value_display` lists the members (e.g.
+`systolic 142 mmHg, diastolic 80 mmHg, told of high blood pressure: yes`).
+
+### Display groups
+
+Correlated features split credit between them in SHAP, so one of them can look protective
+next to another that looks harmful (e.g. "told of high blood pressure" against blood pressure
+medication in some logistic regression models). In patient-facing output their contributions
+are summed into one item. The groups are defined in `configs/feature_display.yaml`
+(`groups`):
+
+| Group | Members (where the model has them) |
+|---|---|
+| Blood pressure | systolic, diastolic, told of high blood pressure, blood pressure medication, high blood pressure (measured or treated) |
+| Body size | BMI, waist circumference, waist-to-height ratio, height, weight |
+| Alcohol use | drinks per drinking day, alcohol in the past year |
+| Prior hospital use (Module C) | inpatient admissions, emergency visits, outpatient visits, all visits in the prior year |
+
+- Only provided members are summed. A not-provided member goes to `not_provided`.
+- Grouping is presentation only: the SHAP values are unchanged. Each feature keeps its own
+  contribution in `details` (with its `group`).
+- The sum over display items, plus `not_provided.contribution`, equals the sum of
+  `details[].contribution` (tested).
+- Features not listed in a group (e.g. BMI category, age group) are shown on their own.
 
 ### Values not provided
 
@@ -86,6 +113,7 @@ versus the background's rate of missingness) stays with the feature.
 |---|---|---|
 | `feature`, `name`, `value`, `value_display` | | as in an item |
 | `not_provided` | boolean | the value was not provided (see above) |
+| `group` | string or null | the display group the feature belongs to |
 | `contribution` | number | SHAP value on the explained scale |
 
 `base_value` plus the sum of `details[].contribution` equals `model_output`, within 1e-4.
@@ -95,7 +123,7 @@ versus the background's rate of missingness) stays with the feature.
 | Field | Type | Meaning |
 |---|---|---|
 | `base_value` | number | where the chart starts |
-| `steps[]` | array | the 10 largest contributions of provided features by absolute value, then one `"N other features"` step holding the sum of the rest, then one `"Values not provided"` step when any value was not provided. Each step has `feature` (null for the summary steps), `name`, `value_display` and `contribution` |
+| `steps[]` | array | the 10 largest display items (provided features and groups) by absolute contribution, then one `"N other features"` step holding the sum of the rest, then one `"Values not provided"` step when any value was not provided. Each step has `feature` (null for the summary steps), `name`, `value_display` and `contribution` |
 | `model_output` | number | where the chart ends. `base_value` plus the sum of the steps equals `model_output`, within rounding |
 | `output_space` | string | same as `explained_output` |
 

@@ -61,6 +61,22 @@ class FeatureDisplay:
         for name, e in self.features.items():
             if e.get("kind") not in KINDS or not e.get("name"):
                 raise ValueError(f"feature_display: {name} needs a name and a kind in {KINDS}")
+        self.groups: dict[str, dict[str, Any]] = dict(cfg.get("groups") or {})
+        self.group_of: dict[str, str] = {}
+        for key, g in self.groups.items():
+            if not g.get("name") or not g.get("members"):
+                raise ValueError(f"feature_display: group {key} needs a name and members")
+            for f in g["members"]:
+                if f not in self.features:
+                    raise ValueError(f"feature_display: group {key} member {f} is not a feature")
+                if f in self.group_of:
+                    raise ValueError(
+                        f"feature_display: {f} is in groups {self.group_of[f]} and {key}"
+                    )
+                self.group_of[f] = key
+            unknown = set(g.get("labels") or {}) - set(g["members"])
+            if unknown:
+                raise ValueError(f"feature_display: group {key} labels non-members {unknown}")
 
     @classmethod
     def load(cls, path: Path | None = None) -> FeatureDisplay:
@@ -74,6 +90,14 @@ class FeatureDisplay:
         if is_missing(value):
             return True
         return self.entry(feature)["kind"] == "categorical" and value == MISSING_CATEGORY
+
+    def member_text(self, feature: str, value: Any) -> str:
+        """A group member as shown in the group's phrase, e.g. "systolic 142 mmHg"."""
+        group = self.groups[self.group_of[feature]]
+        label = (group.get("labels") or {}).get(feature)
+        name = str(label) if label else lower_first(self.name(feature))
+        sep = " " if self.entry(feature)["kind"] == "numeric" else ": "
+        return f"{name}{sep}{self.value_text(feature, value)}"
 
     def entry(self, feature: str) -> dict[str, Any]:
         if feature not in self.features:

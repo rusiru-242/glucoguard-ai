@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from shared.explainability.display import FeatureDisplay, json_value
+from shared.explainability.display import FeatureDisplay, json_value, lower_first
 from shared.explainability.explainer import Explanation
 from shared.explainability.text import ENDING, MISSING_NOTE, format_explanation
 
@@ -23,6 +23,7 @@ CALIBRATION_NOTE = (
 
 def _item(feature: str, value: Any, shap_value: float, display: FeatureDisplay) -> dict[str, Any]:
     return {
+        "kind": "feature",
         "feature": feature,
         "name": display.name(feature),
         "value": json_value(value),
@@ -31,7 +32,63 @@ def _item(feature: str, value: Any, shap_value: float, display: FeatureDisplay) 
         "phrase": display.phrase(feature, value),
         "direction": "higher" if shap_value > 0 else "lower",
         "contribution": round(float(shap_value), 6),
+        "members": [],
     }
+
+
+def _group_item(
+    key: str, members: list[tuple[str, Any, float]], display: FeatureDisplay
+) -> dict[str, Any]:
+    """One display item for a group: summed contribution, phrase listing the member values."""
+    total = float(sum(c for _, _, c in members))
+    name = str(display.groups[key]["name"])
+    shown = ", ".join(display.member_text(f, v) for f, v, _ in members)
+    return {
+        "kind": "group",
+        "feature": key,
+        "name": name,
+        "value": None,
+        "value_display": shown,
+        "unit": None,
+        "phrase": f"{lower_first(name)} ({shown})",
+        "direction": "higher" if total > 0 else "lower",
+        "contribution": round(total, 6),
+        "members": [
+            {
+                "feature": f,
+                "name": display.name(f),
+                "value": json_value(v),
+                "value_display": display.value_text(f, v),
+            }
+            for f, v, _ in members
+        ],
+    }
+
+
+def display_items(
+    details: list[dict[str, Any]], x: Any, display: FeatureDisplay
+) -> list[dict[str, Any]]:
+    """Patient-facing items: provided features, with each group's members summed into one item.
+
+    The contributions of the items add up to the sum of the provided features' contributions.
+    """
+    items: list[dict[str, Any]] = []
+    grouped: dict[str, list[tuple[str, Any, float]]] = {}
+    for d in details:
+        if d["not_provided"]:
+            continue
+        f = d["feature"]
+        key = display.group_of.get(f)
+        if key is None:
+            items.append(_item(f, x[f], d["contribution"], display))
+        else:
+            grouped.setdefault(key, []).append((f, x[f], d["contribution"]))
+    for key, members in grouped.items():
+        order = display.groups[key]["members"]
+        members.sort(key=lambda m: order.index(m[0]))
+        items.append(_group_item(key, members, display))
+    items.sort(key=lambda it: -abs(it["contribution"]))
+    return items
 
 
 def _detail(feature: str, value: Any, shap_value: float, display: FeatureDisplay) -> dict[str, Any]:
@@ -42,6 +99,7 @@ def _detail(feature: str, value: Any, shap_value: float, display: FeatureDisplay
         "value": json_value(value),
         "value_display": display.value_text(feature, value),
         "not_provided": display.not_provided(feature, value),
+        "group": display.group_of.get(feature),
         "contribution": round(float(shap_value), 6),
     }
 
@@ -97,7 +155,9 @@ def patient_explanation(
     """Explanation block for row ``i`` of ``expl``.
 
     Features whose value was not provided are kept out of the top lists and the text; their
-    contributions are summed in ``not_provided``. Every raw contribution is in ``details``.
+    contributions are summed in ``not_provided``. Correlated features in a display group
+    (configs/feature_display.yaml ``groups``) are shown as one item. Every raw per-feature
+    contribution is in ``details``.
     """
     shap_row = expl.shap_values[i]
     x = expl.X.iloc[i]
@@ -106,11 +166,7 @@ def patient_explanation(
     ]
     details.sort(key=lambda d: -abs(d["contribution"]))
     missing_rows = [d for d in details if d["not_provided"]]
-    items = [
-        _item(d["feature"], x[d["feature"]], d["contribution"], display)
-        for d in details
-        if not d["not_provided"]
-    ]
+    items = display_items(details, x, display)
     total_abs = float(sum(abs(d["contribution"]) for d in details))
     missing = _not_provided(missing_rows, total_abs)
 
@@ -156,4 +212,4 @@ def compact_top(block: dict[str, Any], key: str) -> str:
     )
 
 
-__all__ = ["SCHEMA_VERSION", "compact_top", "patient_explanation"]
+__all__ = ["SCHEMA_VERSION", "compact_top", "display_items", "patient_explanation"]

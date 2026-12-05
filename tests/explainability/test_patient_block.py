@@ -10,7 +10,7 @@ import pytest
 
 from shared.explainability.display import FeatureDisplay
 from shared.explainability.explainer import ModelExplainer
-from shared.explainability.patient import patient_explanation
+from shared.explainability.patient import display_items, patient_explanation
 from shared.explainability.text import MISSING_NOTE
 from tests.explainability.checks import check_block
 from tests.explainability.test_explainer import FEATURES, _data, _fit
@@ -83,3 +83,73 @@ def test_missing_category_counts_as_not_provided() -> None:
     d = FeatureDisplay(CFG)
     assert d.not_provided("smoking", "Missing") and d.not_provided("bmi", None)
     assert not d.not_provided("smoking", "never") and not d.not_provided("bmi", 0.0)
+
+
+GROUPED = {**CFG, "groups": {"size_bp": {"name": "Size and pressure", "members": ["bmi", "sbp"]}}}
+
+
+def test_grouped_items_add_up_to_ungrouped(setup: Any) -> None:
+    ex, Xva = setup
+    rows = Xva.dropna().iloc[:20]
+    e = ex.explain(rows)
+    for i in range(len(rows)):
+        plain = patient_explanation(e, i, FeatureDisplay(CFG), "m", "v1", "label", 3, 100)
+        grouped = patient_explanation(e, i, FeatureDisplay(GROUPED), "m", "v1", "label", 3, 100)
+        check_block(grouped)
+        assert [d["contribution"] for d in grouped["details"]] == [
+            d["contribution"] for d in plain["details"]
+        ]
+        raw = {d["feature"]: d["contribution"] for d in plain["details"]}
+        steps = {s["feature"]: s["contribution"] for s in grouped["waterfall"]["steps"]}
+        assert steps["size_bp"] == pytest.approx(raw["bmi"] + raw["sbp"], abs=1e-6)
+        assert "bmi" not in steps and "sbp" not in steps
+        total = sum(s["contribution"] for s in grouped["waterfall"]["steps"])
+        assert total == pytest.approx(sum(raw.values()), abs=1e-5)
+        assert grouped["model_output"] == plain["model_output"]
+
+
+def test_group_phrase_lists_members_and_skips_missing(setup: Any) -> None:
+    ex, Xva = setup
+    row = Xva.dropna().iloc[[0]].copy()
+    row["bmi"] = np.nan
+    block = _block(ex, row, GROUPED)
+    check_block(block)
+    raw = {d["feature"]: d for d in block["details"]}
+    assert raw["bmi"]["group"] == "size_bp" and raw["bmi"]["not_provided"]
+    step = next(s for s in block["waterfall"]["steps"] if s["feature"] == "size_bp")
+    assert step["contribution"] == pytest.approx(raw["sbp"]["contribution"], abs=1e-6)
+    full_row = Xva.dropna().iloc[0]
+    full = _block(ex, Xva.dropna().iloc[[0]], GROUPED)
+    items = display_items(full["details"], full_row, FeatureDisplay(GROUPED))
+    item = next(i for i in items if i["feature"] == "size_bp")
+    assert item["kind"] == "group" and [m["feature"] for m in item["members"]] == ["bmi", "sbp"]
+    assert item["phrase"].startswith("size and pressure (BMI ")
+    assert "systolic blood pressure " in item["phrase"]
+
+
+@pytest.mark.parametrize(
+    "groups, match",
+    [
+        ({"g": {"name": "G", "members": ["ghost"]}}, "not a feature"),
+        (
+            {"g": {"name": "G", "members": ["bmi"]}, "h": {"name": "H", "members": ["bmi"]}},
+            "is in groups",
+        ),
+        ({"g": {"name": "G", "members": []}}, "needs a name and members"),
+        ({"g": {"name": "G", "members": ["bmi"], "labels": {"sbp": "x"}}}, "non-members"),
+    ],
+)
+def test_bad_group_config_is_rejected(groups: dict, match: str) -> None:
+    with pytest.raises(ValueError, match=match):
+        FeatureDisplay({**CFG, "groups": groups})
+
+
+def test_project_groups_match_model_features() -> None:
+    d = FeatureDisplay.load()
+    assert set(d.groups) == {"blood_pressure", "body_size", "alcohol_use", "prior_hospital_use"}
+    assert d.group_of["sbp_mean"] == "blood_pressure"
+    assert d.group_of["number_inpatient"] == "prior_hospital_use"
+    assert d.member_text("sbp_mean", 142.0) == "systolic 142 mmHg"
+    assert d.member_text("number_inpatient", 1.0) == "inpatient 1 admission"
+    assert d.member_text("BMXBMI", 30.04) == "BMI 30.0 kg/m²"
+    assert d.member_text("told_high_bp", 1.0) == "told of high blood pressure: yes"

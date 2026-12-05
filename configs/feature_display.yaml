@@ -22,6 +22,38 @@ missing_default: "{name} not provided"
 # estimate is less certain."
 missing_note_min_share: 0.05
 
+# Display groups for correlated features. In patient-facing output (top lists, text, waterfall)
+# the contributions of a group's provided members are summed into one item, whose phrase lists
+# the member values (`labels` gives short member names; default: the feature's name).
+# Per-feature contributions stay in `details`. Members missing from a model
+# are skipped; a feature belongs to at most one group.
+groups:
+  blood_pressure:
+    name: Blood pressure
+    members: [sbp_mean, dbp_mean, told_high_bp, on_bp_meds, hypertension]
+    labels:   # short member labels used inside the group's phrase
+      sbp_mean: systolic
+      dbp_mean: diastolic
+      told_high_bp: told of high blood pressure
+      on_bp_meds: blood pressure medication
+      hypertension: high blood pressure, measured or treated
+  body_size:
+    name: Body size
+    members: [BMXBMI, BMXWAIST, waist_height_ratio, BMXHT, BMXWT]
+    labels: {BMXWAIST: waist, waist_height_ratio: waist-to-height ratio}
+  alcohol_use:
+    name: Alcohol use
+    members: [drinks_per_day, alcohol_past_year]
+    labels: {drinks_per_day: amount, alcohol_past_year: any in the past year}
+  prior_hospital_use:
+    name: Prior hospital use
+    members: [number_inpatient, number_emergency, number_outpatient, total_prior_visits]
+    labels:
+      number_inpatient: inpatient
+      number_emergency: emergency
+      number_outpatient: outpatient
+      total_prior_visits: total
+
 # What each model estimates, by label; completes "a higher estimated risk ...".
 outcomes:
   elevated_risk: "of an HbA1c of 5.7% or higher"
