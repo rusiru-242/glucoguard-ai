@@ -289,6 +289,32 @@ def explain_model(
     return result
 
 
+def refresh_examples(
+    entry: dict[str, Any],
+    cfg: dict[str, Any],
+    root: Path,
+    display: FeatureDisplay,
+    out_root: Path,
+) -> dict[str, Any]:
+    """Rewrite only the patient examples in an existing global_importance.json.
+
+    The global summaries are left as they are; the examples are recomputed from the same
+    VALIDATION rows and the saved TRAIN background.
+    """
+    path = out_root / entry["id"] / "global_importance.json"
+    result = json.loads(path.read_text(encoding="utf-8"))
+    bundle = load_bundle(root / entry["dir"], root, cfg)
+    meta = bundle.metadata
+    features = model_features(meta)
+    explainer = ModelExplainer(
+        bundle.model, features, bundle.background, cfg["additivity_tolerance"]
+    )
+    X = load_split(meta, "val", root)[features]
+    result["examples"] = clean(examples(bundle, explainer, X, display, entry, cfg))
+    path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    return result
+
+
 def examples(
     bundle: ModelBundle,
     explainer: ModelExplainer,
@@ -344,6 +370,7 @@ def survival_coefficients(
 
 
 __all__ = [
+    "refresh_examples",
     "explain_model",
     "load_bundle",
     "phase07_flags",
