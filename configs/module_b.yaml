@@ -1,0 +1,164 @@
+# Module B – Complication Intelligence. One dataset per complication.
+# Read by modules/complication_intelligence/<x>/preprocessing.py.
+
+module: complications
+seed: 42
+
+output:
+  processed_dir: datasets/complications/processed        # /<complication>/{train,val,test}
+  splits_manifest: datasets/complications/SPLITS.json
+  cohort_report: reports/data/complications_cohort.md
+  quality_report: reports/data/complications_data_quality.md
+
+lmf:
+  # NHANES public-use Linked Mortality Files (configs/datasets.yaml: linked_mortality).
+  set: linked_mortality
+
+cohort:
+  - {name: "Age >= 20 years", column: RIDAGEYR, op: ">=", value: 20}
+  - {name: "Diagnosed diabetes (DIQ010 == 1)", column: DIQ010, op: "==", value: 1}
+
+design_columns: [SEQN, cycle, SDMVPSU, SDMVSTRA, WTINT2YR, WTMEC2YR]
+
+# Features valid for diagnosed patients (HbA1c, duration, treatment are allowed here).
+# Each complication removes the variables that define its own label via `forbidden`.
+common_numeric: &common_numeric
+  [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, waist_height_ratio, sbp_mean, dbp_mean,
+   hypertension, told_high_bp, on_bp_meds, LBXTC, LBDHDD, non_hdl, told_high_chol,
+   on_chol_meds, LBXSUA, LBXGH, diabetes_duration, ltpa_weekly, PAD680,
+   alcohol_past_year, drinks_per_day]
+common_categorical: &common_categorical
+  [RIAGENDR, RIDRETH3, DMDEDUC2, bmi_category, smoking_status, diabetes_treatment]
+
+nhanes_cycles: &nhanes_cycles ["2011-2012", "2013-2014", "2015-2016", "2017-2018"]
+cycle_split: &cycle_split
+  type: cycle
+  train_val_cycles: ["2011-2012", "2013-2014", "2015-2016"]
+  test_cycles: ["2017-2018"]
+  val_fraction: 0.2
+
+base_forbidden: &base_forbidden [SEQN, cycle, WTINT2YR, WTMEC2YR, SDMVPSU, SDMVSTRA,
+                                 DIQ010]
+
+complications:
+  kidney:
+    data: nhanes
+    cycles: *nhanes_cycles
+    label:
+      name: kidney_disease
+      criteria:
+        - {name: uacr, column: URDACT, op: ">=", value: 30}
+        - {name: egfr, column: egfr_ckd_epi_2021, op: "<", value: 60}
+      requires: [URDACT, egfr_ckd_epi_2021]     # negative only if both are measured
+    audit_columns: [URDACT, egfr_ckd_epi_2021]
+    features: {numeric: *common_numeric, categorical: *common_categorical}
+    forbidden:
+      columns: *base_forbidden
+      patterns: ["^URX|^URD", "^LBXSCR|^LBDSCR", "(?i)egfr", "^KIQ", "^kidney_", "_criterion$"]
+    split: *cycle_split
+
+  cardiovascular:
+    data: nhanes
+    cycles: *nhanes_cycles
+    label:
+      name: cvd_any
+      criteria:
+        - {name: heart_failure, column: MCQ160B, op: "==", value: 1}
+        - {name: chd, column: MCQ160C, op: "==", value: 1}
+        - {name: angina, column: MCQ160D, op: "==", value: 1}
+        - {name: heart_attack, column: MCQ160E, op: "==", value: 1}
+        - {name: stroke, column: MCQ160F, op: "==", value: 1}
+      requires: [MCQ160B, MCQ160C, MCQ160D, MCQ160E, MCQ160F]
+    audit_columns: []
+    features: {numeric: *common_numeric, categorical: *common_categorical}
+    forbidden:
+      columns: *base_forbidden
+      patterns: ["^MCQ160[BCDEF]$", "^cvd_", "_criterion$"]
+    split: *cycle_split
+
+  cardiovascular_survival:
+    # EXPLORATORY ONLY: too few cardiovascular deaths (especially in the 2017-2018 test cycle,
+    # which has the shortest follow-up) for stable estimates. Not for model selection or claims.
+    status: exploratory
+    status_note: >-
+      Exploratory only. Few cardiovascular deaths, especially in the 2017-2018 test cycle
+      (shortest follow-up), so survival estimates and metrics are unstable. Do not use for
+      model selection or performance claims.
+    data: nhanes
+    cycles: *nhanes_cycles
+    survival:
+      eligible: {column: ELIGSTAT, op: "==", value: 1}
+      event:                                   # CV death; all other outcomes censored
+        name: cv_death
+        all:
+          - {column: MORTSTAT, op: "==", value: 1}
+          - {column: UCOD_LEADING, op: in, value: [1, 5]}   # heart disease, cerebrovascular
+      time: {name: followup_months, column: PERMTH_EXM}
+    audit_columns: [MORTSTAT, UCOD_LEADING]
+    features:
+      numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, waist_height_ratio, sbp_mean, dbp_mean,
+                hypertension, told_high_bp, on_bp_meds, LBXTC, LBDHDD, non_hdl,
+                told_high_chol, on_chol_meds, LBXSUA, LBXGH, diabetes_duration, ltpa_weekly,
+                PAD680, alcohol_past_year, drinks_per_day, cvd_history]
+      categorical: *common_categorical
+    forbidden:
+      columns: *base_forbidden
+      patterns: ["^MORTSTAT$|^UCOD|^PERMTH|^ELIGSTAT$", "^cv_death$|^followup_months$",
+                 "^DIABETES$|^HYPERTEN$", "_criterion$"]
+    split: *cycle_split
+
+  eye:
+    data: nhanes
+    cycles: *nhanes_cycles
+    label:
+      name: retinopathy
+      criteria:
+        - {name: diq080, column: DIQ080, op: "==", value: 1}
+      requires: [DIQ080]
+    audit_columns: []
+    features: {numeric: *common_numeric, categorical: *common_categorical}
+    forbidden:
+      columns: *base_forbidden
+      patterns: ["^DIQ080$", "^VIQ|^OPD|^OPX", "^retinopathy", "_criterion$"]
+    split: *cycle_split
+
+  neuropathy:
+    data: nhanes_neuropathy
+    cycles: ["1999-2000", "2001-2002", "2003-2004"]
+    label:
+      # Codebook: a foot site is insensate after 2 incorrect / undeterminable monofilament
+      # responses; LEALPN / LEARPN = number of insensate sites per foot (0-3, -1 = not enough
+      # information -> missing). Neuropathy = >= 1 insensate site on either foot.
+      name: peripheral_neuropathy
+      criteria:
+        - {name: left_foot, column: LEALPN, op: ">=", value: 1}
+        - {name: right_foot, column: LEARPN, op: ">=", value: 1}
+      requires: [LEALPN, LEARPN]
+    audit_columns: [LEALPN, LEARPN]
+    features:
+      numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, BMXHT, waist_height_ratio, sbp_mean,
+                dbp_mean, LBXGH, diabetes_duration]
+      categorical: [RIAGENDR, RIDRETH1, DMDEDUC2, bmi_category, diabetes_treatment]
+    forbidden:
+      columns: *base_forbidden
+      patterns: ["^LEA|^LEX|^LED", "^peripheral_neuropathy", "_criterion$"]
+    split:
+      type: stratified
+      test_fraction: 0.2
+      val_fraction: 0.2         # of the remaining 80% -> 64/16/20
+
+documented_exclusions:
+  MCQ300C: "Family history: available 2011-2018 but omitted to keep feature sets comparable with Module A."
+  LBXTLG/LBDLDL: "Fasting subsample only (about half of participants); omitted to avoid subsample-driven missingness."
+  LBXSCR: "Serum creatinine: allowed except for kidney (label component); omitted from the common list for simplicity."
+  eye: "2021-2023 lacks DIQ080, so eye models use 2011-2018 only (as do kidney and cardiovascular)."
+  neuropathy: "1999-2004 files contain DEMO, DIQ, BMX, BPX, LEXPN and glycohemoglobin only; lipids, smoking, activity and alcohol are unavailable."
+
+preprocessing:
+  numeric_impute: median
+  categorical_impute: constant
+  scale_numeric: false
+
+quality:
+  high_missingness: 0.5
+  min_positives: 100

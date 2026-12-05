@@ -1,0 +1,18 @@
+admission_type_id,description
+1,Emergency
+2,Urgent
+6,NULL
+,
+discharge_disposition_id,description
+1,Discharged to home
+3,Discharged/transferred to SNF
+11,Expired
+13,Hospice / home
+14,Hospice / medical facility
+19,"Expired at home. Medicaid only, hospice."
+20,"Expired in a medical facility. Medicaid only, hospice."
+21,"Expired, place unknown. Medicaid only, hospice."
+,
+admission_source_id,description
+1, Physician Referral
+7, Emergency Room

@@ -26,6 +26,8 @@ env/
 datasets/**/raw/*
 datasets/**/interim/*
 datasets/**/external/*
+datasets/**/processed/*
+!datasets/**/processed/.gitkeep
 !datasets/**/raw/.gitkeep
 !datasets/**/interim/.gitkeep
 # Partial downloads

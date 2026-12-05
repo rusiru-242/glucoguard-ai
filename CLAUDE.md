@@ -173,7 +173,7 @@ GlucoGuard-AI/
 ## Phase Tracker
 - [x] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
 - [x] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
-- [ ] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
+- [x] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
 - [ ] Phase 04 – Module A: Early Detection & Risk Screening
 - [ ] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
 - [ ] Phase 06 – Module C: 30-Day Readmission
@@ -192,3 +192,38 @@ GlucoGuard-AI/
   for CV survival. MIMIC-IV, ACCORD (BioLINCC) and UK Biobank are future work (credentialed
   access). Cross-sectional outputs are associations, not predictions of future complications.
   See documentation/datasets/module_b_dataset_decision.md.
+- **2026-12-05 – Module A cohort and labels (configs/module_a.yaml).** *(Label definition superseded
+  by the HbA1c-only entry below; cohort unchanged.)* NHANES 2011-2018 + 2021-2023,
+  age >= 20, not pregnant, DIQ010 answered and not "yes", no insulin (DIQ050) or pills (DIQ070),
+  HbA1c measured. `elevated_risk` = HbA1c >= 5.7 % or FPG >= 100 mg/dL; `undiagnosed_diabetes` =
+  HbA1c >= 6.5 % or FPG >= 126 mg/dL. FPG exists only in the fasting subsample, so label
+  sensitivity is higher there (reported, not corrected). Test = 2021-2023 cycle only; train/val =
+  stratified 80/20 of 2011-2018, seed 42.
+- **2026-12-05 – Module A excluded inputs.** Triglycerides and LDL are excluded: they exist only
+  in the fasting subsample, so their missingness reveals FPG-criterion eligibility (leakage).
+  `ltpa_weekly` and `on_chol_meds` are excluded because the 2021-2023 questionnaire redesign
+  shifts them sharply (0.50 -> 0.77 and 0.14 -> 0.22); both stay in Module B (2011-2018 only).
+  eGFR, glucose, insulin, HbA1c and every DIQ/DID variable are forbidden, enforced in code and tests.
+- **2026-12-05 – Module B cohorts (configs/module_b.yaml).** Adults with diagnosed diabetes
+  (DIQ010 == 1). Kidney = ACR >= 30 mg/g or eGFR (CKD-EPI 2021, race-free) < 60, negative only when
+  both are measured; CVD = any MCQ160B-F "yes", negative only when all five are answered;
+  retinopathy = DIQ080; neuropathy (1999-2004 LEXPN) = >= 1 insensate monofilament site on either
+  foot, negative only when both feet are tested, stratified 64/16/20 split. CV survival: LMF
+  eligible, event = cardiovascular death (UCOD_LEADING 1 or 5), other deaths censored, prior CVD
+  allowed as the feature `cvd_history`. Cross-sectional labels are associations, not forecasts.
+- **2026-12-05 – Module C cohort (configs/module_c.yaml).** Encounters discharged to death or
+  hospice (discharge_disposition_id 11, 13, 14, 19, 20, 21; checked against IDS_mapping.csv at
+  build time) are excluded. All encounters are kept (`first_encounter_only: false`), and the
+  70/15/15 split groups by `patient_nbr` with an overlap assertion. `weight` is dropped (mostly
+  missing); missing payer, specialty and race become the category "Missing".
+- **2026-12-05 – Module A primary labels are HbA1c-only.** `elevated_risk` = HbA1c >= 5.7 % and
+  `undiagnosed_diabetes` = HbA1c >= 6.5 % for every participant, so the definition no longer
+  depends on fasting-subsample membership. The HbA1c-or-FPG versions are kept as
+  `elevated_risk_fpg` / `undiagnosed_diabetes_fpg`, defined only for the fasting subsample
+  (missing elsewhere), for sensitivity analysis only. Splits stay stratified by `elevated_risk`.
+- **2026-12-05 – CV-death survival is exploratory.** `cardiovascular_survival` has
+  `status: exploratory` in configs/module_b.yaml: few cardiovascular deaths, and the 2017-2018
+  test cycle has the shortest follow-up. It is not used for model selection or performance claims.
+- **2026-12-05 – Raw Pima CSV untracked.** `datasets/early_detection/external/pima/diabetes.csv`
+  was removed from the index (kept on disk, history not rewritten: small public dataset, no
+  secrets). A test now fails if git tracks any file under raw/, interim/, external/ or processed/.

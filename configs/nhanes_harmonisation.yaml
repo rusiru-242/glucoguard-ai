@@ -1,0 +1,138 @@
+# NHANES harmonisation rules shared by Module A and Module B.
+# Read by shared/data_processing/nhanes.py. Variable names, special codes and the
+# cross-cycle mapping were checked against the downloaded XPT files and the CDC codebooks
+# (2026-12-05); see documentation/datasets/data_dictionary.md.
+
+id_column: SEQN
+base_component: DEMO          # every component is left-joined onto DEMO on SEQN
+
+# pandas' XPT reader returns ~5.4e-79 for exact zeros; values below this are set to 0.
+tiny_float_threshold: 1.0e-30
+
+# ---------------------------------------------------------------------------------------------
+# Special codes -> NaN (refused / don't know). Applied per variable, never blanket
+# (a 77 kg body weight or a reading of 99 mmHg is a real value).
+# ---------------------------------------------------------------------------------------------
+special_codes:
+  - codes: [7, 9]
+    variables: [DMDEDUC2, DIQ010, DIQ050, DIQ070, DIQ080, DIQ160, SMQ020, SMQ040,
+                BPQ020, BPQ040A, BPQ050A, BPQ150, BPQ080, BPQ090D, BPQ100D, BPQ101D,
+                PAQ650, PAQ665, ALQ101, ALQ110, ALQ111, ALQ120U,
+                MCQ160B, MCQ160C, MCQ160D, MCQ160E, MCQ160F, KIQ022]
+  - codes: [77, 99]
+    variables: [ALQ121]
+  - codes: [777, 999]
+    variables: [DID040, ALQ120Q, ALQ130]
+  - codes: [7777, 9999]
+    variables: [PAD680, PAD790Q, PAD810Q]
+  - codes: [-1]               # LEXPN: "not enough information collected"
+    variables: [LEALPN, LEARPN]
+
+# Codes with a real meaning other than missing.
+value_maps:
+  DID040: {666: 0}            # "less than 1 year" old when first told -> age 0
+
+# 1999-2004: age at diagnosis is a unit flag + quantity (codebooks DIQ / DIQ_B / DIQ_C):
+# unit 1 = "enter number" (years in the quantity variable), 2 = "less than 1 year" (-> 0),
+# 7/9 = refused/don't know; quantity 77777/99999 = refused/don't know. Builds DID040.
+legacy_age_at_diagnosis:
+  target: DID040
+  sources:
+    - {cycles: ["1999-2000"], unit: DIQ040G, quantity: DIQ040Q}
+    - {cycles: ["2001-2002", "2003-2004"], unit: DID040G, quantity: DID040Q}
+  unit_years: 1
+  unit_less_than_one_year: 2
+  quantity_missing: [77777, 99999]
+
+# Renamed variables: older name -> canonical (latest) name, in the cycles where it applies.
+renames:
+  - {from: LBXTR, to: LBXTLG, cycles: ["2011-2012", "2013-2014", "2015-2016", "2017-2018"]}
+
+# Duplicate columns present in several components (kept from the first component).
+shared_columns: [WTSAF2YR, WTPH2YR]   # weights repeated in several lab files
+
+# ---------------------------------------------------------------------------------------------
+# Blood pressure: mean of available readings; method recorded in `bp_method`.
+# BPX (auscultatory, 2011-2016 and 1999-2004) vs BPXO (oscillometric, 2017-2018 and 2021-2023):
+# not interchangeable — documented as a limitation.
+# ---------------------------------------------------------------------------------------------
+blood_pressure:
+  auscultatory:
+    systolic: [BPXSY1, BPXSY2, BPXSY3, BPXSY4]
+    diastolic: [BPXDI1, BPXDI2, BPXDI3, BPXDI4]
+    zero_is_missing: true     # diastolic 0 = not audible
+  oscillometric:
+    systolic: [BPXOSY1, BPXOSY2, BPXOSY3]
+    diastolic: [BPXODI1, BPXODI2, BPXODI3]
+    zero_is_missing: true
+
+# ---------------------------------------------------------------------------------------------
+# Redesigned questions -> coarsest category consistent across all cycles.
+# Each rule names its source variables; logic is in shared/data_processing/nhanes.py.
+# ---------------------------------------------------------------------------------------------
+questionnaire:
+  told_high_bp: {source: BPQ020}                       # 1 yes / 2 no in every cycle
+  told_high_chol: {source: BPQ080}
+  on_bp_meds:
+    # 2011-2018: BPQ050A asked only if told high BP (BPQ020) and prescribed (BPQ040A).
+    # 2021-2023: BPQ150 asked if told high BP. Not told / not prescribed -> 0.
+    told: BPQ020
+    old: {prescribed: BPQ040A, taking: BPQ050A}
+    new: {taking: BPQ150}
+  on_chol_meds:
+    # 2011-2018: BPQ100D asked only if told high cholesterol (BPQ080) and told to take (BPQ090D).
+    # 2021-2023: BPQ101D asked of everyone.
+    told: BPQ080
+    old: {prescribed: BPQ090D, taking: BPQ100D}
+    new: {taking: BPQ101D}
+  ltpa_weekly:
+    # Any moderate or vigorous leisure-time activity in a typical week (yes/no).
+    # 2011-2018: PAQ650 (vigorous) / PAQ665 (moderate) "in a typical week".
+    # 2021-2023: PAD790Q/U (moderate), PAD810Q/U (vigorous) frequency + unit;
+    #            active if weekly-equivalent frequency >= 1.
+    old: {vigorous: PAQ650, moderate: PAQ665}
+    new: {moderate: [PAD790Q, PAD790U], vigorous: [PAD810Q, PAD810U]}
+    per_week: {D: 7.0, W: 1.0, M: 0.2308, Y: 0.01923}   # 12/52, 1/52
+  alcohol_past_year:
+    # Drank any alcohol in the past 12 months (yes/no).
+    # 2011-2016: ALQ120Q (0 = never); ALQ101 == 2 and ALQ110 == 2 (< 12 drinks lifetime) -> 0.
+    # 2017-2023: ALQ121 (0 = never in the last year); ALQ111 == 2 (never drank) -> 0.
+    old: {frequency: ALQ120Q, twelve_per_year: ALQ101, twelve_lifetime: ALQ110}
+    new: {frequency: ALQ121, ever: ALQ111}
+  drinks_per_day: {source: ALQ130}                     # 0 for non-drinkers in the past year
+  smoking_status: {ever100: SMQ020, now: SMQ040}       # never / former / current
+
+# ---------------------------------------------------------------------------------------------
+# Derived features
+# ---------------------------------------------------------------------------------------------
+derived:
+  bmi_category:
+    source: BMXBMI
+    bins: [0, 18.5, 25, 30, .inf]                      # left-closed: [18.5, 25) = normal
+    labels: [underweight, normal, overweight, obese]
+  age_group:
+    source: RIDAGEYR
+    bins: [20, 40, 60, .inf]
+    labels: ["20-39", "40-59", "60+"]
+  hypertension:
+    # Measured mean SBP >= 130 or DBP >= 80, or self-reported diagnosis, or on BP medication.
+    sbp_min: 130
+    dbp_min: 80
+  egfr_ckd_epi_2021:
+    # Race-free CKD-EPI 2021 creatinine equation. Module B kidney LABEL only — never a feature.
+    creatinine: LBXSCR
+    female_code: 2
+    kappa: {female: 0.7, male: 0.9}
+    alpha: {female: -0.241, male: -0.302}
+    exponent_above: -1.200
+    age_base: 0.9938
+    female_factor: 1.012
+    constant: 142
+
+# Categorical codes -> readable labels (stored as strings in processed tables).
+categorical_labels:
+  RIAGENDR: {1: male, 2: female}
+  RIDRETH1: {1: mexican_american, 2: other_hispanic, 3: nh_white, 4: nh_black, 5: other_multi}
+  RIDRETH3: {1: mexican_american, 2: other_hispanic, 3: nh_white, 4: nh_black, 6: nh_asian,
+             7: other_multi}
+  DMDEDUC2: {1: lt_9th_grade, 2: grade_9_11, 3: high_school, 4: some_college, 5: college_grad}

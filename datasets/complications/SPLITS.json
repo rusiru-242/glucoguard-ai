@@ -1,0 +1,448 @@
+{
+  "complications": {
+    "cardiovascular": {
+      "dropped_features": {},
+      "features": {
+        "categorical": [
+          "RIAGENDR",
+          "RIDRETH3",
+          "DMDEDUC2",
+          "bmi_category",
+          "smoking_status",
+          "diabetes_treatment"
+        ],
+        "numeric": [
+          "RIDAGEYR",
+          "INDFMPIR",
+          "BMXBMI",
+          "BMXWAIST",
+          "waist_height_ratio",
+          "sbp_mean",
+          "dbp_mean",
+          "hypertension",
+          "told_high_bp",
+          "on_bp_meds",
+          "LBXTC",
+          "LBDHDD",
+          "non_hdl",
+          "told_high_chol",
+          "on_chol_meds",
+          "LBXSUA",
+          "LBXGH",
+          "diabetes_duration",
+          "ltpa_weekly",
+          "PAD680",
+          "alcohol_past_year",
+          "drinks_per_day"
+        ]
+      },
+      "labels": [
+        "cvd_any"
+      ],
+      "split": "cycle",
+      "splits": {
+        "test": {
+          "cycles": [
+            "2017-2018"
+          ],
+          "file": "datasets/complications/processed/cardiovascular/test.parquet",
+          "labelled": {
+            "cvd_any": 870
+          },
+          "positives": {
+            "cvd_any": 272
+          },
+          "rows": 870,
+          "sha256": "fc5896b42d5dad2c57c7c61898823588194b703428641f5e70046bc94f896963"
+        },
+        "train": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/cardiovascular/train.parquet",
+          "labelled": {
+            "cvd_any": 1801
+          },
+          "positives": {
+            "cvd_any": 502
+          },
+          "rows": 1801,
+          "sha256": "a082a8633eddf9d92b1f3a824cd4f5174510a7157ace476bda1dc6dc30dd3582"
+        },
+        "val": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/cardiovascular/val.parquet",
+          "labelled": {
+            "cvd_any": 451
+          },
+          "positives": {
+            "cvd_any": 126
+          },
+          "rows": 451,
+          "sha256": "fb3d164064a86a8356b9f1d7a9a71644939e7ef07442085db9b819b92f959e6f"
+        }
+      },
+      "status": "primary"
+    },
+    "cardiovascular_survival": {
+      "dropped_features": {},
+      "features": {
+        "categorical": [
+          "RIAGENDR",
+          "RIDRETH3",
+          "DMDEDUC2",
+          "bmi_category",
+          "smoking_status",
+          "diabetes_treatment"
+        ],
+        "numeric": [
+          "RIDAGEYR",
+          "INDFMPIR",
+          "BMXBMI",
+          "BMXWAIST",
+          "waist_height_ratio",
+          "sbp_mean",
+          "dbp_mean",
+          "hypertension",
+          "told_high_bp",
+          "on_bp_meds",
+          "LBXTC",
+          "LBDHDD",
+          "non_hdl",
+          "told_high_chol",
+          "on_chol_meds",
+          "LBXSUA",
+          "LBXGH",
+          "diabetes_duration",
+          "ltpa_weekly",
+          "PAD680",
+          "alcohol_past_year",
+          "drinks_per_day",
+          "cvd_history"
+        ]
+      },
+      "labels": [
+        "cv_death"
+      ],
+      "split": "cycle",
+      "splits": {
+        "test": {
+          "cycles": [
+            "2017-2018"
+          ],
+          "file": "datasets/complications/processed/cardiovascular_survival/test.parquet",
+          "labelled": {
+            "cv_death": 832
+          },
+          "positives": {
+            "cv_death": 13
+          },
+          "rows": 832,
+          "sha256": "db7dd87fd04786cef61dceef7272b88eafca5168fb57295978369f70316830b4"
+        },
+        "train": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/cardiovascular_survival/train.parquet",
+          "labelled": {
+            "cv_death": 1751
+          },
+          "positives": {
+            "cv_death": 110
+          },
+          "rows": 1751,
+          "sha256": "498685634479b2102614ecd744d832b336ec2c3690636edeee93d9e2552602b4"
+        },
+        "val": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/cardiovascular_survival/val.parquet",
+          "labelled": {
+            "cv_death": 438
+          },
+          "positives": {
+            "cv_death": 28
+          },
+          "rows": 438,
+          "sha256": "e82c9dc9492439d28f830b98458321d45ea0b22712612dd62c7504ececce3c5a"
+        }
+      },
+      "status": "exploratory",
+      "time_column": "followup_months"
+    },
+    "eye": {
+      "dropped_features": {},
+      "features": {
+        "categorical": [
+          "RIAGENDR",
+          "RIDRETH3",
+          "DMDEDUC2",
+          "bmi_category",
+          "smoking_status",
+          "diabetes_treatment"
+        ],
+        "numeric": [
+          "RIDAGEYR",
+          "INDFMPIR",
+          "BMXBMI",
+          "BMXWAIST",
+          "waist_height_ratio",
+          "sbp_mean",
+          "dbp_mean",
+          "hypertension",
+          "told_high_bp",
+          "on_bp_meds",
+          "LBXTC",
+          "LBDHDD",
+          "non_hdl",
+          "told_high_chol",
+          "on_chol_meds",
+          "LBXSUA",
+          "LBXGH",
+          "diabetes_duration",
+          "ltpa_weekly",
+          "PAD680",
+          "alcohol_past_year",
+          "drinks_per_day"
+        ]
+      },
+      "labels": [
+        "retinopathy"
+      ],
+      "split": "cycle",
+      "splits": {
+        "test": {
+          "cycles": [
+            "2017-2018"
+          ],
+          "file": "datasets/complications/processed/eye/test.parquet",
+          "labelled": {
+            "retinopathy": 867
+          },
+          "positives": {
+            "retinopathy": 175
+          },
+          "rows": 867,
+          "sha256": "3df330c997e26bd568f77de2999a3968ba12626251ca44ff25cdd9a367e7e4e3"
+        },
+        "train": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/eye/train.parquet",
+          "labelled": {
+            "retinopathy": 1797
+          },
+          "positives": {
+            "retinopathy": 391
+          },
+          "rows": 1797,
+          "sha256": "a4e29f4a3b77fab6820b6b82ac4db3f6647c1b22d6d2b5f250d129c39f4c4ea2"
+        },
+        "val": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/eye/val.parquet",
+          "labelled": {
+            "retinopathy": 450
+          },
+          "positives": {
+            "retinopathy": 98
+          },
+          "rows": 450,
+          "sha256": "26b7a500ccfddbed3ad7108080b3b8da76b6c5f104debd200fccd128f90a61d9"
+        }
+      },
+      "status": "primary"
+    },
+    "kidney": {
+      "dropped_features": {},
+      "features": {
+        "categorical": [
+          "RIAGENDR",
+          "RIDRETH3",
+          "DMDEDUC2",
+          "bmi_category",
+          "smoking_status",
+          "diabetes_treatment"
+        ],
+        "numeric": [
+          "RIDAGEYR",
+          "INDFMPIR",
+          "BMXBMI",
+          "BMXWAIST",
+          "waist_height_ratio",
+          "sbp_mean",
+          "dbp_mean",
+          "hypertension",
+          "told_high_bp",
+          "on_bp_meds",
+          "LBXTC",
+          "LBDHDD",
+          "non_hdl",
+          "told_high_chol",
+          "on_chol_meds",
+          "LBXSUA",
+          "LBXGH",
+          "diabetes_duration",
+          "ltpa_weekly",
+          "PAD680",
+          "alcohol_past_year",
+          "drinks_per_day"
+        ]
+      },
+      "labels": [
+        "kidney_disease"
+      ],
+      "split": "cycle",
+      "splits": {
+        "test": {
+          "cycles": [
+            "2017-2018"
+          ],
+          "file": "datasets/complications/processed/kidney/test.parquet",
+          "labelled": {
+            "kidney_disease": 796
+          },
+          "positives": {
+            "kidney_disease": 364
+          },
+          "rows": 796,
+          "sha256": "bae24f9cd7389633c7d2ad931376990d95dc7fad2ee4b7f70101a6a9487c1f36"
+        },
+        "train": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/kidney/train.parquet",
+          "labelled": {
+            "kidney_disease": 1648
+          },
+          "positives": {
+            "kidney_disease": 701
+          },
+          "rows": 1648,
+          "sha256": "5984c0a31d516dca198527e5b526513ca9d2626f8bf3beeceebf21a9ed9a14e0"
+        },
+        "val": {
+          "cycles": [
+            "2011-2012",
+            "2013-2014",
+            "2015-2016"
+          ],
+          "file": "datasets/complications/processed/kidney/val.parquet",
+          "labelled": {
+            "kidney_disease": 413
+          },
+          "positives": {
+            "kidney_disease": 176
+          },
+          "rows": 413,
+          "sha256": "5819df68fb9317907c103cd64fa59297ebd27bb6121b2bfac2d95ecf06022c35"
+        }
+      },
+      "status": "primary"
+    },
+    "neuropathy": {
+      "dropped_features": {},
+      "features": {
+        "categorical": [
+          "RIAGENDR",
+          "RIDRETH1",
+          "DMDEDUC2",
+          "bmi_category",
+          "diabetes_treatment"
+        ],
+        "numeric": [
+          "RIDAGEYR",
+          "INDFMPIR",
+          "BMXBMI",
+          "BMXWAIST",
+          "BMXHT",
+          "waist_height_ratio",
+          "sbp_mean",
+          "dbp_mean",
+          "LBXGH",
+          "diabetes_duration"
+        ]
+      },
+      "labels": [
+        "peripheral_neuropathy"
+      ],
+      "split": "stratified",
+      "splits": {
+        "test": {
+          "cycles": [
+            "1999-2000",
+            "2001-2002",
+            "2003-2004"
+          ],
+          "file": "datasets/complications/processed/neuropathy/test.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 219
+          },
+          "positives": {
+            "peripheral_neuropathy": 69
+          },
+          "rows": 219,
+          "sha256": "66f9ffab0eebe2d58c9d1d1d48007b9952ecfa016cedb4b114839a1ff9b6f350"
+        },
+        "train": {
+          "cycles": [
+            "1999-2000",
+            "2001-2002",
+            "2003-2004"
+          ],
+          "file": "datasets/complications/processed/neuropathy/train.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 700
+          },
+          "positives": {
+            "peripheral_neuropathy": 219
+          },
+          "rows": 700,
+          "sha256": "62cd030fcc615e793d1568c2baa6791cfce68404e78a196e2a590a8d33fe13e5"
+        },
+        "val": {
+          "cycles": [
+            "1999-2000",
+            "2001-2002",
+            "2003-2004"
+          ],
+          "file": "datasets/complications/processed/neuropathy/val.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 176
+          },
+          "positives": {
+            "peripheral_neuropathy": 55
+          },
+          "rows": 176,
+          "sha256": "00b44edb1808102ed8fca3ff840b6f8751ffb5b6d970c7b137b658602f6d076d"
+        }
+      },
+      "status": "primary"
+    }
+  },
+  "config": "configs/module_b.yaml",
+  "module": "complications",
+  "seed": 42
+}

@@ -1,0 +1,128 @@
+# Module A – Early Detection & Risk Screening.
+# Read by modules/early_detection/preprocessing/build.py. Every label, cohort rule, feature
+# and forbidden input lives here.
+
+module: early_detection
+seed: 42
+data:
+  nhanes_set: nhanes                       # from configs/datasets.yaml
+  cycles: ["2011-2012", "2013-2014", "2015-2016", "2017-2018", "2021-2023"]
+  pima: datasets/early_detection/external/pima/diabetes.csv
+
+output:
+  processed_dir: datasets/early_detection/processed
+  splits_manifest: datasets/early_detection/SPLITS.json
+  cohort_report: reports/data/early_detection_cohort.md
+  quality_report: reports/data/early_detection_data_quality.md
+
+# Applied in order; each step is logged as a CONSORT-style exclusion.
+# op "!=" keeps missing values; "notna" requires a value.
+cohort:
+  - {name: "Age >= 20 years", column: RIDAGEYR, op: ">=", value: 20}
+  - {name: "Not pregnant at exam (RIDEXPRG != 1)", column: RIDEXPRG, op: "!=", value: 1}
+  - {name: "Diabetes diagnosis question answered", column: DIQ010, op: notna}
+  - {name: "No diagnosed diabetes (DIQ010 != 1)", column: DIQ010, op: "!=", value: 1}
+  - {name: "Not taking insulin (DIQ050 != 1)", column: DIQ050, op: "!=", value: 1}
+  - {name: "Not taking diabetes pills (DIQ070 != 1)", column: DIQ070, op: "!=", value: 1}
+  - {name: "HbA1c available", column: LBXGH, op: notna}
+
+# A label is 1 if ANY criterion is met, 0 if none is met and every `requires` column is
+# present, otherwise missing. `population` (optional) restricts a label to a subpopulation.
+# Primary labels use HbA1c only, so the definition is identical for every participant
+# (decision 2026-12-05). FPG exists only for the morning fasting subsample, so the
+# HbA1c-or-FPG versions are defined only there and are for sensitivity analysis only.
+labels:
+  elevated_risk:
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 5.7}
+    requires: [LBXGH]
+  undiagnosed_diabetes:
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 6.5}
+    requires: [LBXGH]
+  elevated_risk_fpg:          # sensitivity analysis only; fasting subsample
+    population:
+      - {column: LBXGLU, op: notna}
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 5.7}
+      - {name: fpg, column: LBXGLU, op: ">=", value: 100}
+    requires: [LBXGH, LBXGLU]
+  undiagnosed_diabetes_fpg:   # sensitivity analysis only; fasting subsample
+    population:
+      - {column: LBXGLU, op: notna}
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 6.5}
+      - {name: fpg, column: LBXGLU, op: ">=", value: 126}
+    requires: [LBXGH, LBXGLU]
+primary_label: elevated_risk
+
+# Columns kept next to features for weighted evaluation (never model inputs).
+design_columns: [SEQN, cycle, SDMVPSU, SDMVSTRA, WTINT2YR, WTMEC2YR, WTSAF2YR]
+
+# Label-defining measurements, kept in processed tables for audit, never model inputs.
+audit_columns: [LBXGH, LBXGLU]
+
+# Only variables available in ALL cycles 2011-2023 (checked by code: a feature that is
+# entirely missing in any cycle is dropped and reported).
+features:
+  numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, BMXHT, BMXWT, waist_height_ratio,
+            sbp_mean, dbp_mean, hypertension, told_high_bp, on_bp_meds,
+            LBXTC, LBDHDD, non_hdl, told_high_chol,
+            LBXSUA, LBXSCR, PAD680, alcohol_past_year, drinks_per_day]
+  categorical: [RIAGENDR, RIDRETH3, DMDEDUC2, bmi_category, age_group, smoking_status]
+
+# Never allowed in a feature matrix (exact names or regular expressions).
+forbidden:
+  columns: [LBXGH, LBXGLU, LBDGLUSI, LBXSGL, LBDSGLSI, LBXIN, LBDINSI, WTPH2YR,
+            elevated_risk, undiagnosed_diabetes, elevated_risk_fpg,
+            undiagnosed_diabetes_fpg, SEQN, cycle]
+  patterns:
+    - "^DIQ"                  # any diabetes questionnaire variable
+    - "^DID"
+    - "^diabetes_"            # diabetes duration / treatment (derived from DIQ)
+    - "(?i)hba1c|glyco|glucose|fpg|insulin"
+    - "_criterion$"           # label provenance columns
+    - "^WT|^SDMV"             # survey design
+    - "^LBXTLG$|^LBDLDL"      # fasting-subsample-only (missingness reveals FPG eligibility)
+    - "^egfr"                 # Module B kidney label component
+
+split:
+  train_val_cycles: ["2011-2012", "2013-2014", "2015-2016", "2017-2018"]
+  test_cycles: ["2021-2023"]  # independent test: never used for fitting or tuning
+  val_fraction: 0.2
+  stratify_by: elevated_risk
+
+preprocessing:
+  numeric_impute: median
+  categorical_impute: constant       # "Missing" category
+  scale_numeric: false               # set true for linear models
+
+pima:
+  # Overlapping features only; NHANES name -> Pima column. Zeros mean missing in Pima.
+  features: {RIDAGEYR: Age, BMXBMI: BMI, dbp_mean: BloodPressure}
+  zero_is_missing: [BMI, BloodPressure]
+  label: Outcome
+  output: pima_check.parquet
+
+# Variables deliberately left out (reported in the data-quality report).
+documented_exclusions:
+  MCQ300C: "Family history of diabetes: not collected in 2021-2023 (the test cycle)."
+  LBXTLG: "Triglycerides: fasting subsample only; its missingness reveals eligibility for the FPG label criterion."
+  LBDLDL: "LDL cholesterol: fasting subsample only (same reason as triglycerides)."
+  LBXSGL: "Serum glucose: a glucose measurement (label leakage)."
+  PAQ605/PAQ620/PAQ635: "Work and transport activity: not collected in 2021-2023; no consistent mapping."
+  ALQ130 (raw): "Replaced by drinks_per_day (0 for past-year non-drinkers) so skip-pattern missingness is not confused with unknown."
+  egfr_ckd_epi_2021: "Kidney label component for Module B; not used as a Module A input."
+  ltpa_weekly: "No consistent mapping: the 2021-2023 frequency questions give a much higher 'weekly leisure-time activity' share than the 2011-2018 yes/no questions (see drift table). Kept in Module B (2011-2018 only)."
+  on_chol_meds: "No consistent mapping: 2021-2023 asks everyone (BPQ101D), 2011-2018 only those told they had high cholesterol, so the share jumps (see drift table). Kept in Module B (2011-2018 only)."
+  KIQ022: "Self-reported kidney disease: not needed for screening; kept out to avoid outcome-like inputs."
+
+# Harmonised / derived variables tabulated by cycle in the quality report (drift check),
+# whether or not they are features.
+drift_check: [ltpa_weekly, on_chol_meds, on_bp_meds, alcohol_past_year, drinks_per_day,
+              hypertension, told_high_bp, sbp_mean, dbp_mean, INDFMPIR, BMXBMI,
+              waist_height_ratio, LBXTC, LBDHDD, PAD680]
+
+quality:
+  high_missingness: 0.5               # flag features missing above this share in any cycle
+  min_positives: 100
