@@ -227,3 +227,27 @@ def test_report_builds(trained: Any, tmp_path: Path) -> None:
     assert "1999-2008" in text
     write_report(r, cfg, tmp_path, png=False)
     assert (tmp_path / cfg["output"]["report"]).exists()
+
+
+def test_ranking_note_compares_validation_with_selection() -> None:
+    from modules.hospital_outcome.training.report import ranking_note
+
+    def meta(sel: str) -> dict[str, Any]:
+        est = {"random_forest": 0.6705, "catboost": 0.6790}
+        return {
+            "model_type": sel,
+            "bootstrap_ci": {
+                "resample": "patient",
+                **{
+                    f"candidate_{n}_uncalibrated": {
+                        "roc_auc": {"estimate": e, "low": e - 0.01, "high": e + 0.01}
+                    }
+                    for n, e in est.items()
+                },
+            },
+        }
+
+    text = ranking_note(meta("random_forest"))
+    assert "catboost had the highest validation ROC-AUC, 0.6790" in text
+    assert "0.6705" in text and "selection stands" in text and "Phase 07" in text
+    assert "also had the highest" in ranking_note(meta("catboost"))

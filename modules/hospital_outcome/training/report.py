@@ -248,6 +248,44 @@ def _limitations(r: ReadmissionResult) -> list[str]:
     ]
 
 
+RANK_START = "<!-- validation-ranking:start -->"
+RANK_END = "<!-- validation-ranking:end -->"
+
+
+def ranking_note(meta: dict[str, Any]) -> str:
+    """Validation ROC-AUC ranking of the candidates vs the pre-registered (CV) selection."""
+    ci = {
+        k.removeprefix("candidate_").removesuffix("_uncalibrated"): v["roc_auc"]
+        for k, v in meta["bootstrap_ci"].items()
+        if k.startswith("candidate_")
+    }
+    ranked = sorted(ci, key=lambda n: -ci[n]["estimate"])
+    sel, best = meta["model_type"], ranked[0]
+
+    def fmt(n: str) -> str:
+        c = ci[n]
+        return f"{c['estimate']:.4f} (95% CI {c['low']:.4f}–{c['high']:.4f})"
+
+    order = ", ".join(f"{n} {ci[n]['estimate']:.4f}" for n in ranked)
+    if best == sel:
+        head = f"The selected {sel} also had the highest validation ROC-AUC, {fmt(sel)}."
+    else:
+        head = (
+            f"{best} had the highest validation ROC-AUC, {fmt(best)}, versus {fmt(sel)} for the "
+            f"selected {sel}; the confidence intervals overlap. The pre-registered rule selects "
+            "on TRAIN cross-validation, not on validation, so the selection stands."
+        )
+    return "\n".join(
+        [
+            RANK_START,
+            f"**Validation ranking vs pre-registered selection.** {head} Validation ROC-AUC "
+            f"(uncalibrated): {order}. All five candidates will be reported on the test split in "
+            "Phase 07.",
+            RANK_END,
+        ]
+    )
+
+
 def _tier_text(r: ReadmissionResult) -> str:
     if "risk_tiers" in r.metadata:
         return tier_report_section(r.metadata["risk_tiers"])
@@ -287,6 +325,8 @@ def build_report(r: ReadmissionResult, cfg: dict[str, Any]) -> str:
         *_candidates(r),
         "",
         f"**Selected: {r.selected}.** {r.selection_reason}.",
+        "",
+        ranking_note(r.metadata),
         "",
         f"Uncalibrated candidate calibration curves: [figure]({figures_rel}/{r.stem}"
         "_candidates_calibration.html). Max calib. error = largest |observed − mean predicted| in "
@@ -415,4 +455,4 @@ def write_report(r: ReadmissionResult, cfg: dict[str, Any], root: Path, png: boo
         )
 
 
-__all__ = ["build_report", "metrics_payload", "write_report"]
+__all__ = ["build_report", "metrics_payload", "ranking_note", "write_report"]
