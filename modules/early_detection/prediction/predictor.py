@@ -3,7 +3,8 @@
 For each person the predictor returns one of:
 
 - ``ok``                -- probability, risk category, threshold, model version and the
-                           ``possible_undiagnosed_diabetes`` flag from the secondary model;
+                           ``recommend_lab_test`` flag (with its display text) from the
+                           secondary (undiagnosed-diabetes) model;
 - ``not_applicable``    -- under 20, pregnant, or already diagnosed / treated for diabetes;
 - ``insufficient_data`` -- a core field is missing (age, sex, BMI or waist, systolic BP);
 - ``invalid``           -- (batch only) the row failed schema validation; errors are listed.
@@ -66,6 +67,11 @@ class LoadedModel:
         return str(self.metadata["version"])
 
     @property
+    def flag(self) -> dict[str, Any]:
+        """User-facing flag from metadata (secondary model); empty if the model sets none."""
+        return dict(self.metadata.get("flag") or {})
+
+    @property
     def features(self) -> list[str]:
         f = self.metadata["features"]
         return list(f["numeric"]) + list(f["categorical"])
@@ -95,7 +101,8 @@ def _status(status: str, **kw: Any) -> dict[str, Any]:
         "risk_category": None,
         "threshold": None,
         "model_version": None,
-        "possible_undiagnosed_diabetes": None,
+        "recommend_lab_test": None,
+        "recommend_lab_test_text": None,
         "undiagnosed_diabetes_probability": None,
         "undiagnosed_diabetes_threshold": None,
         "secondary_model_version": None,
@@ -174,6 +181,10 @@ class ModuleAPredictor:
         self.primary = load_model(base / PRIMARY, self.root, verify_hash)
         self.secondary = load_model(base / SECONDARY, self.root, verify_hash)
         self.harm = load_harmonisation()
+        if self.secondary.flag.get("name") != "recommend_lab_test":
+            raise ModelIntegrityError(
+                f"{SECONDARY} metadata must define the recommend_lab_test flag; retrain"
+            )
         for m in (self.primary, self.secondary):
             unknown = set(m.features) - set(FIELD_MAP.values()) - _DERIVED
             if unknown:
@@ -195,13 +206,15 @@ class ModuleAPredictor:
 
     def _result(self, p1: float, p2: float, notes: list[str], missing: list[str]) -> dict[str, Any]:
         cats = self.primary.categories
+        flagged = bool(p2 >= self.secondary.threshold)
         return _status(
             "ok",
             probability=round(float(p1), 4),
             risk_category=cats["positive"] if p1 >= self.primary.threshold else cats["negative"],
             threshold=round(self.primary.threshold, 4),
             model_version=self.primary.version,
-            possible_undiagnosed_diabetes=bool(p2 >= self.secondary.threshold),
+            recommend_lab_test=flagged,
+            recommend_lab_test_text=self.secondary.flag["display"] if flagged else None,
             undiagnosed_diabetes_probability=round(float(p2), 4),
             undiagnosed_diabetes_threshold=round(self.secondary.threshold, 4),
             secondary_model_version=self.secondary.version,
@@ -276,9 +289,7 @@ class ModuleAPredictor:
             "rows": len(results),
             "status": results["status"].value_counts().to_dict(),
             "risk_category": results["risk_category"].dropna().value_counts().to_dict(),
-            "possible_undiagnosed_diabetes": int(
-                results["possible_undiagnosed_diabetes"].eq(True).sum()
-            ),
+            "recommend_lab_test": int(results["recommend_lab_test"].eq(True).sum()),
             "ignored_columns": unknown,
             "model_version": self.primary.version,
             "secondary_model_version": self.secondary.version,

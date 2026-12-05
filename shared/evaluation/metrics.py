@@ -58,6 +58,7 @@ def threshold_metrics(
         "specificity": _div(tn, tn + fp),
         "npv": _div(tn, tn + fn),
         "f1": _div(2 * precision * recall, precision + recall),
+        "positive_rate": _div(tp + fp, tp + tn + fp + fn),  # share flagged
         "confusion_matrix": {
             "tp": int(((pred) & (y == 1)).sum()),
             "fp": int(((pred) & (y == 0)).sum()),

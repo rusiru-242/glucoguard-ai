@@ -13,8 +13,13 @@ labels:
     primary_metric: roc_auc
     threshold: {rule: min_sensitivity, target: 0.80}   # screening priority
   undiagnosed_diabetes:
-    role: secondary                                    # sets the possible_undiagnosed_diabetes flag
+    role: secondary
     primary_metric: pr_auc                             # rare outcome
+    # Shown to users as a lab-test suggestion, not as a diabetes prediction (decision
+    # 2026-12-05): validation PPV is low, so the flag means "worth testing", nothing more.
+    flag:
+      name: recommend_lab_test
+      display: "Consider an HbA1c or fasting glucose test"
     threshold: {rule: min_sensitivity, target: 0.80}
 
 risk_categories: {negative: "Lower risk", positive: "Elevated risk"}

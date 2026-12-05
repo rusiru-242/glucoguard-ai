@@ -33,7 +33,8 @@ LAYOUT = dict(
 def _save(fig: go.Figure, out_dir: Path, stem: str, png: bool) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = [out_dir / f"{stem}.html"]
-    fig.write_html(paths[0], include_plotlyjs="cdn", full_html=True)
+    # Fixed div id: identical figures give identical HTML across reruns.
+    fig.write_html(paths[0], include_plotlyjs="cdn", full_html=True, div_id=stem)
     if png:
         try:
             fig.write_image(out_dir / f"{stem}.png", scale=2)

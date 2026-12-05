@@ -118,6 +118,23 @@ FIELD_MAP: dict[str, str] = {
     "smoking_status": "smoking_status",
 }
 
+
+def missing_core_mask(df: Any) -> Any:
+    """Rows (NHANES column names) the predictor would return as ``insufficient_data``.
+
+    Core fields: age, sex, BMI (or height + weight) or waist, systolic BP. Mirrors
+    ``predictor.eligibility`` for tables such as the validation split.
+    """
+    bmi_ok = df["BMXBMI"].notna() | (df["BMXHT"].notna() & df["BMXWT"].notna())
+    ok = (
+        df["RIDAGEYR"].notna()
+        & df["RIAGENDR"].notna()
+        & (bmi_ok | df["BMXWAIST"].notna())
+        & df["sbp_mean"].notna()
+    )
+    return ~ok
+
+
 ELIGIBILITY_FIELDS = ["age_years", "pregnant", "diagnosed_diabetes", "taking_diabetes_medication"]
 
-__all__ = ["ELIGIBILITY_FIELDS", "FIELD_MAP", "ModuleAInput"]
+__all__ = ["ELIGIBILITY_FIELDS", "FIELD_MAP", "ModuleAInput", "missing_core_mask"]

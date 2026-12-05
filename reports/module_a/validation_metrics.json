@@ -173,6 +173,7 @@
           },
           "f1": 0.6267217630853995,
           "npv": 0.8656804733727811,
+          "positive_rate": 0.5111368238356957,
           "precision": 0.5149971703452179,
           "recall": 0.8003518029903254,
           "specificity": 0.6306034482758621,
@@ -229,8 +230,8 @@
           "prevalence": 0.32906631951978016,
           "roc_auc": 0.8233983608285647
         },
-        "refit_seconds": 0.6741392612457275,
-        "search_seconds": 23.51823280006647,
+        "refit_seconds": 0.6626133918762207,
+        "search_seconds": 26.91401210008189,
         "threshold": 0.4783758715211812,
         "val": {
           "brier": 0.19351286360837108,
@@ -256,6 +257,7 @@
           },
           "f1": 0.6209484817468441,
           "npv": 0.8634996993385448,
+          "positive_rate": 0.5189470639282615,
           "precision": 0.5072463768115942,
           "recall": 0.8003518029903254,
           "specificity": 0.6189655172413793,
@@ -307,8 +309,8 @@
           "prevalence": 0.32906631951978016,
           "roc_auc": 0.788396897917217
         },
-        "refit_seconds": 0.11855840682983398,
-        "search_seconds": 10.524194299941882,
+        "refit_seconds": 0.134749174118042,
+        "search_seconds": 11.479551599943079,
         "threshold": 0.45143696881743517,
         "val": {
           "brier": 0.1962671776024332,
@@ -334,6 +336,7 @@
           },
           "f1": 0.622861054072553,
           "npv": 0.8642344497607656,
+          "positive_rate": 0.5163436505640729,
           "precision": 0.5098039215686274,
           "recall": 0.8003518029903254,
           "specificity": 0.6228448275862069,
@@ -387,8 +390,8 @@
           "prevalence": 0.32906631951978016,
           "roc_auc": 0.8687925828617863
         },
-        "refit_seconds": 10.530130386352539,
-        "search_seconds": 120.97758540010545,
+        "refit_seconds": 10.564900159835815,
+        "search_seconds": 137.82036120002158,
         "threshold": 0.45608602878616966,
         "val": {
           "brier": 0.19060299316861884,
@@ -414,6 +417,7 @@
           },
           "f1": 0.6232876712328766,
           "npv": 0.8643966547192353,
+          "positive_rate": 0.5157651142609199,
           "precision": 0.5103757711721817,
           "recall": 0.8003518029903254,
           "specificity": 0.6237068965517242,
@@ -470,8 +474,8 @@
           "prevalence": 0.32906631951978016,
           "roc_auc": 0.8296139809312172
         },
-        "refit_seconds": 1.355778455734253,
-        "search_seconds": 25.882452000048943,
+        "refit_seconds": 1.262660026550293,
+        "search_seconds": 27.17211479996331,
         "threshold": 0.46565189957618713,
         "val": {
           "brier": 0.192913797879748,
@@ -493,6 +497,37 @@
       "subgroup age_group=60+: ROC-AUC 0.649 is more than 0.05 below overall",
       "subgroup RIDRETH3=mexican_american: ROC-AUC 0.724 is more than 0.05 below overall"
     ],
+    "data_notes": {
+      "age_top_coded": {
+        "n": 200,
+        "share": 0.05785363031530229
+      },
+      "bp_method": {
+        "Missing": {
+          "dbp_mean": null,
+          "n": 180,
+          "sbp_mean": null,
+          "share": 0.052068267283772056
+        },
+        "auscultatory": {
+          "dbp_mean": 70.93160036759879,
+          "n": 2543,
+          "sbp_mean": 123.34041158736399,
+          "share": 0.7356089094590685
+        },
+        "oscillometric": {
+          "dbp_mean": 74.7949591280654,
+          "n": 734,
+          "sbp_mean": 123.5915077202543,
+          "share": 0.2123228232571594
+        }
+      },
+      "insufficient_data": {
+        "n": 203,
+        "share": 0.05872143477003182
+      },
+      "n": 3457
+    },
     "final": {
       "at_threshold": {
         "accuracy": 0.6768874746890368,
@@ -504,6 +539,7 @@
         },
         "f1": 0.6199387546784619,
         "npv": 0.8634441087613293,
+        "positive_rate": 0.5212612091408736,
         "precision": 0.5055493895671476,
         "recall": 0.8012313104661389,
         "specificity": 0.615948275862069,
@@ -519,6 +555,7 @@
         },
         "f1": 0.5683622968772974,
         "npv": 0.8762992181142568,
+        "positive_rate": 0.3977031192138993,
         "precision": 0.47137464016579106,
         "recall": 0.7156006619205886,
         "specificity": 0.7151383334022211,
@@ -542,6 +579,7 @@
         "roc_auc": 0.7873561154477516
       }
     },
+    "flag": null,
     "n": {
       "train": 13827,
       "val": 3457
@@ -724,7 +762,7 @@
         "variable": "bp_method"
       }
     ],
-    "version": "module_a-elevated_risk-logistic_regression-7b4f382716",
+    "version": "module_a-elevated_risk-logistic_regression-a0a207135d",
     "weighting": {
       "column": "WTMEC2YR",
       "kept": "unweighted",
@@ -893,6 +931,7 @@
           },
           "f1": 0.16152716593245225,
           "npv": 0.9879032258064516,
+          "positive_rate": 0.3543534856812265,
           "precision": 0.08979591836734693,
           "recall": 0.8029197080291971,
           "specificity": 0.6641566265060241,
@@ -949,8 +988,8 @@
           "prevalence": 0.03109857525131988,
           "roc_auc": 0.9999631989806812
         },
-        "refit_seconds": 1.0753157138824463,
-        "search_seconds": 24.266088500036858,
+        "refit_seconds": 1.1532704830169678,
+        "search_seconds": 27.212796800071374,
         "threshold": 0.10024032522321942,
         "val": {
           "brier": 0.06474387025047587,
@@ -976,6 +1015,7 @@
           },
           "f1": 0.15680684248039914,
           "npv": 0.9876768598813327,
+          "positive_rate": 0.36621347989586345,
           "precision": 0.08688783570300158,
           "recall": 0.8029197080291971,
           "specificity": 0.6518072289156627,
@@ -1027,8 +1067,8 @@
           "prevalence": 0.03109857525131988,
           "roc_auc": 0.8319851198897359
         },
-        "refit_seconds": 0.16049671173095703,
-        "search_seconds": 10.046137499972247,
+        "refit_seconds": 0.18645572662353516,
+        "search_seconds": 10.470590600045398,
         "threshold": 0.44600227452086755,
         "val": {
           "brier": 0.18904521686967177,
@@ -1054,6 +1094,7 @@
           },
           "f1": 0.15953589557650472,
           "npv": 0.9878103837471783,
+          "positive_rate": 0.3592710442580272,
           "precision": 0.08856682769726248,
           "recall": 0.8029197080291971,
           "specificity": 0.6590361445783133,
@@ -1107,8 +1148,8 @@
           "prevalence": 0.03109857525131988,
           "roc_auc": 0.9951721228806865
         },
-        "refit_seconds": 3.375339984893799,
-        "search_seconds": 105.97156320000067,
+        "refit_seconds": 4.135879039764404,
+        "search_seconds": 125.25002059992403,
         "threshold": 0.22470908516147528,
         "val": {
           "brier": 0.07217672252448308,
@@ -1134,6 +1175,7 @@
           },
           "f1": 0.14559894109861019,
           "npv": 0.9870379260681709,
+          "positive_rate": 0.3974544402661267,
           "precision": 0.08005822416302766,
           "recall": 0.8029197080291971,
           "specificity": 0.619277108433735,
@@ -1190,8 +1232,8 @@
           "prevalence": 0.03109857525131988,
           "roc_auc": 0.8880603258973286
         },
-        "refit_seconds": 0.8556106090545654,
-        "search_seconds": 23.976252300082706,
+        "refit_seconds": 0.9292583465576172,
+        "search_seconds": 31.033220599987544,
         "threshold": 0.3824943006038666,
         "val": {
           "brier": 0.16639236878468489,
@@ -1211,6 +1253,37 @@
       "subgroup age_group=60+: ROC-AUC 0.712 is more than 0.05 below overall",
       "subgroup RIDRETH3=other_multi: ROC-AUC 0.735 is more than 0.05 below overall (few cases; unstable)"
     ],
+    "data_notes": {
+      "age_top_coded": {
+        "n": 200,
+        "share": 0.05785363031530229
+      },
+      "bp_method": {
+        "Missing": {
+          "dbp_mean": null,
+          "n": 180,
+          "sbp_mean": null,
+          "share": 0.052068267283772056
+        },
+        "auscultatory": {
+          "dbp_mean": 70.93160036759879,
+          "n": 2543,
+          "sbp_mean": 123.34041158736399,
+          "share": 0.7356089094590685
+        },
+        "oscillometric": {
+          "dbp_mean": 74.7949591280654,
+          "n": 734,
+          "sbp_mean": 123.5915077202543,
+          "share": 0.2123228232571594
+        }
+      },
+      "insufficient_data": {
+        "n": 203,
+        "share": 0.05872143477003182
+      },
+      "n": 3457
+    },
     "final": {
       "at_threshold": {
         "accuracy": 0.6389933468325137,
@@ -1222,6 +1295,7 @@
         },
         "f1": 0.14986376021798364,
         "npv": 0.9873000940733773,
+        "positive_rate": 0.3850159097483367,
         "precision": 0.08264462809917356,
         "recall": 0.8029197080291971,
         "specificity": 0.6322289156626506,
@@ -1237,6 +1311,7 @@
         },
         "f1": 0.1358819543770489,
         "npv": 0.9915708626803936,
+        "positive_rate": 0.27159415400343223,
         "precision": 0.07454130383333477,
         "recall": 0.7672967257348524,
         "specificity": 0.7418393061362529,
@@ -1258,6 +1333,25 @@
         "pr_auc": 0.08804454720286098,
         "prevalence": 0.0263848152532365,
         "roc_auc": 0.8295988966080805
+      }
+    },
+    "flag": {
+      "display": "Consider an HbA1c or fasting glucose test",
+      "name": "recommend_lab_test",
+      "threshold": 0.03254437869822485,
+      "validation": {
+        "flag_rate": 0.3850159097483367,
+        "npv": 0.9873000940733773,
+        "ppv": 0.08264462809917356,
+        "sensitivity": 0.8029197080291971,
+        "specificity": 0.6322289156626506
+      },
+      "validation_weighted": {
+        "flag_rate": 0.27159415400343223,
+        "npv": 0.9915708626803936,
+        "ppv": 0.07454130383333477,
+        "sensitivity": 0.7672967257348524,
+        "specificity": 0.7418393061362529
       }
     },
     "n": {
@@ -1442,7 +1536,7 @@
         "variable": "bp_method"
       }
     ],
-    "version": "module_a-undiagnosed_diabetes-logistic_regression-7b4f382716",
+    "version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
     "weighting": {
       "column": "WTMEC2YR",
       "kept": "unweighted",

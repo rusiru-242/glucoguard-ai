@@ -254,3 +254,18 @@ GlucoGuard-AI/
   systolic BP), `invalid` (batch row failing the schema). Ages above 80 are scored as 80 (NHANES
   top-code). Derived features reuse the Phase 03 code; a test checks predictor output equals
   scoring the stored training features.
+- **2026-12-05 – Module A: keep logistic regression for both labels.** XGBoost / LightGBM had
+  slightly higher validation PR-AUC for `undiagnosed_diabetes` (0.1321 / 0.1301 vs 0.1215), but the
+  selection rule (CV mean on TRAIN, 0.005 tie tolerance, simplest model wins) was fixed in
+  config before any results were seen. Changing it after seeing validation numbers would be
+  selection on validation noise, so the rule and the choice stand. Phase 07 reports **all four
+  candidates** on the 2021-2023 test cycle, not just the selected models.
+- **2026-12-05 – Module A secondary output is a lab-test suggestion.** `possible_undiagnosed_diabetes`
+  is renamed `recommend_lab_test`, shown as "Consider an HbA1c or fasting glucose test"
+  (configured in configs/module_a_training.yaml, read from metadata). It is a prompt to test, not
+  a diabetes prediction: on validation the flag has PPV 0.083, NPV 0.987 and flags 38.5 % of the
+  sample (27.2 % survey-weighted). These figures are stored in the model metadata.
+- **2026-12-05 – Module A limitations are part of the report.** reports/module_a/validation_report.md
+  carries a generated "Limitations and fairness" section (Mexican American gap, worst calibration
+  bin 0.065, age-80 top-code, BP-method shift, optimistic validation thresholds, 5.9 %
+  insufficient_data). These must be re-checked on the test cycle in Phase 07.

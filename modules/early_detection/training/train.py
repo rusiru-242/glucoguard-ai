@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 from sklearn.base import clone
 
+from modules.early_detection.prediction.schema import missing_core_mask
 from modules.early_detection.training.calibration import CalibratedModel, calibrate
 from modules.early_detection.training.data import (
     LabelData,
@@ -79,6 +80,7 @@ class LabelResult:
     final: dict[str, Any]
     subgroups: list[dict[str, Any]]
     concerns: list[str]
+    data_notes: dict[str, Any]
     metadata: dict[str, Any]
     model: CalibratedModel = field(repr=False)
     val_proba: np.ndarray = field(repr=False)
@@ -192,6 +194,35 @@ def _subgroups(
     return rows
 
 
+AGE_TOP_CODE = 80.0
+
+
+def _data_notes(va: LabelData) -> dict[str, Any]:
+    """Validation-sample facts used in the limitations section of the report."""
+    f = va.frame
+    n = len(f)
+    missing = missing_core_mask(f)
+    method = f["bp_method"].astype("string").fillna("Missing")
+    by_method = {}
+    for m in sorted(method.unique()):
+        sel = method == m
+        by_method[str(m)] = {
+            "n": int(sel.sum()),
+            "share": float(sel.mean()),
+            "sbp_mean": float(f.loc[sel, "sbp_mean"].mean()),
+            "dbp_mean": float(f.loc[sel, "dbp_mean"].mean()),
+        }
+    return {
+        "n": n,
+        "insufficient_data": {"n": int(missing.sum()), "share": float(missing.mean())},
+        "age_top_coded": {
+            "n": int((f["RIDAGEYR"] >= AGE_TOP_CODE).sum()),
+            "share": float((f["RIDAGEYR"] >= AGE_TOP_CODE).mean()),
+        },
+        "bp_method": by_method,
+    }
+
+
 def _concerns(
     sel: CandidateResult,
     calib: dict[str, Any],
@@ -225,6 +256,28 @@ def _concerns(
                 f"{cfg['subgroups']['max_auc_drop']} below overall{note}"
             )
     return out
+
+
+def _flag_metadata(lab_cfg: dict[str, Any], final: dict[str, Any]) -> dict[str, Any] | None:
+    """User-facing flag set by this model (e.g. recommend_lab_test) and its validation yield."""
+    flag = lab_cfg.get("flag")
+    if not flag:
+        return None
+    t, tw = final["at_threshold"], final["at_threshold_weighted"]
+    keys = {
+        "ppv": "precision",
+        "npv": "npv",
+        "flag_rate": "positive_rate",
+        "sensitivity": "recall",
+        "specificity": "specificity",
+    }
+    return {
+        "name": flag["name"],
+        "display": flag["display"],
+        "threshold": final["threshold"],
+        "validation": {k: t[v] for k, v in keys.items()},
+        "validation_weighted": {k: tw[v] for k, v in keys.items()},
+    }
 
 
 def _version(label: str, model: str, train_cfg: dict[str, Any], manifest: dict[str, Any]) -> str:
@@ -350,6 +403,7 @@ def train_label(
             },
             "test": "not used in Phase 04 (evaluated in Phase 07)",
         },
+        "flag": _flag_metadata(lab_cfg, final),
         "cv_metrics_train": sel.tuning.cv,
         "validation_metrics": final,
         "subgroup_check": {
@@ -375,6 +429,7 @@ def train_label(
         final=final,
         subgroups=subgroups,
         concerns=concerns,
+        data_notes=_data_notes(va),
         metadata=metadata,
         model=model,
         val_proba=p_after,
