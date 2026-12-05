@@ -1,0 +1,56 @@
+{
+ "machine": "Windows 10, Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, 12 logical CPUs, Python 3.11.9",
+ "repeats": 3,
+ "n_jobs": 8,
+ "note": "median wall time; model loading and the first explainer build excluded",
+ "measurements": [
+  {
+   "predictor": "Module A",
+   "model": "elevated_risk + undiagnosed_diabetes",
+   "rows": 1,
+   "first_call_seconds": 0.1550897000124678,
+   "seconds_without": 0.023773499997332692,
+   "seconds_with": 0.05237209994811565
+  },
+  {
+   "predictor": "Module A",
+   "model": "elevated_risk + undiagnosed_diabetes",
+   "rows": 1000,
+   "first_call_seconds": null,
+   "seconds_without": 0.06312900001648813,
+   "seconds_with": 0.6483024000190198
+  },
+  {
+   "predictor": "Module B",
+   "model": "kidney + cardiovascular + eye + neuropathy",
+   "rows": 1,
+   "first_call_seconds": 0.13781830004882067,
+   "seconds_without": 0.04543289996217936,
+   "seconds_with": 0.0969198999227956
+  },
+  {
+   "predictor": "Module B",
+   "model": "kidney + cardiovascular + eye + neuropathy",
+   "rows": 1000,
+   "first_call_seconds": null,
+   "seconds_without": 0.11153190000914037,
+   "seconds_with": 1.0216380999190733
+  },
+  {
+   "predictor": "Module C",
+   "model": "readmit_30d",
+   "rows": 1,
+   "first_call_seconds": 0.2612362999934703,
+   "seconds_without": 0.029332100064493716,
+   "seconds_with": 0.21776040003169328
+  },
+  {
+   "predictor": "Module C",
+   "model": "readmit_30d",
+   "rows": 1000,
+   "first_call_seconds": null,
+   "seconds_without": 0.1232920999173075,
+   "seconds_with": 29.403718100045808
+  }
+ ]
+}

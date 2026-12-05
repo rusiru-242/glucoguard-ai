@@ -1,0 +1,79 @@
+{
+ "model_id": "module_b.cardiovascular_survival",
+ "model_version": "module_b-cardiovascular_survival-coxph-cd30c1718b",
+ "status": "exploratory",
+ "events_train": 110,
+ "coefficients": [
+  {
+   "coef": 0.6883801747068022,
+   "hazard_ratio_per_sd": 1.9904886765724816,
+   "p": 1.5449565332686993e-08,
+   "predictor": "RIDAGEYR",
+   "name": "Age"
+  },
+  {
+   "coef": 0.1411925219594694,
+   "hazard_ratio_per_sd": 1.1516463438541324,
+   "p": 0.12829524732152514,
+   "predictor": "male",
+   "name": "Male sex"
+  },
+  {
+   "coef": 0.46691988842217896,
+   "hazard_ratio_per_sd": 1.5950736144343873,
+   "p": 5.066439891868931e-08,
+   "predictor": "cvd_history",
+   "name": "History of cardiovascular disease"
+  },
+  {
+   "coef": -0.07646936375335192,
+   "hazard_ratio_per_sd": 0.9263812946999198,
+   "p": 0.48063844043631687,
+   "predictor": "LBXGH",
+   "name": "HbA1c"
+  },
+  {
+   "coef": 0.03326153960223608,
+   "hazard_ratio_per_sd": 1.0338208889902714,
+   "p": 0.6929746476290717,
+   "predictor": "diabetes_duration",
+   "name": "Years since diabetes diagnosis"
+  },
+  {
+   "coef": 0.02239445642905922,
+   "hazard_ratio_per_sd": 1.0226470946422042,
+   "p": 0.8015014129685128,
+   "predictor": "sbp_mean",
+   "name": "Systolic blood pressure"
+  },
+  {
+   "coef": 0.21087490168807072,
+   "hazard_ratio_per_sd": 1.2347578792729272,
+   "p": 0.015384431885362147,
+   "predictor": "LBXTC",
+   "name": "Total cholesterol"
+  },
+  {
+   "coef": -0.07233685200260832,
+   "hazard_ratio_per_sd": 0.930217497402867,
+   "p": 0.45308650500200065,
+   "predictor": "LBDHDD",
+   "name": "HDL cholesterol"
+  },
+  {
+   "coef": 0.12232157977963869,
+   "hazard_ratio_per_sd": 1.1301174662776212,
+   "p": 0.17830095031353466,
+   "predictor": "current_smoker",
+   "name": "Current smoking"
+  },
+  {
+   "coef": 0.04746779410095127,
+   "hazard_ratio_per_sd": 1.0486124290714265,
+   "p": 0.6093603475478024,
+   "predictor": "insulin_treated",
+   "name": "Treated with insulin"
+  }
+ ],
+ "note": "hazard ratio per SD of the predictor (standardised inputs), from training"
+}

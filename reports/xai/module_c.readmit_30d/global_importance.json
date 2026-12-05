@@ -1,0 +1,831 @@
+{
+ "model_id": "module_c.readmit_30d",
+ "module": "C",
+ "role": "primary",
+ "label": "readmit_30d",
+ "model_version": "module_c-readmit_30d-c48b492a58",
+ "classifier": "RandomForestClassifier",
+ "explainer": "TreeExplainer",
+ "explained_output": "probability",
+ "background_rows": 500,
+ "validation_rows": 14911,
+ "shap_rows": 3000,
+ "base_value": 0.42848938578688184,
+ "max_additivity_gap": 7.030648951911189e-09,
+ "validation_file_sha256": "88ae59cbcc0a1d4fb89f12bc4216ab0acceea1163b3e1775e1cc3162e81a8410",
+ "permutation": {
+  "scoring": "roc_auc",
+  "n_repeats": 5,
+  "baseline_roc_auc": 0.670525457793463,
+  "model": "base (uncalibrated)"
+ },
+ "features": [
+  {
+   "feature": "discharge_disposition",
+   "name": "Discharge destination",
+   "mean_abs_shap": 0.04296112733356792,
+   "mean_shap": -0.0015626450238129138,
+   "rank": 1,
+   "permutation_mean": 0.04393868626388338,
+   "permutation_std": 0.001925130492809152,
+   "permutation_rank": 1,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "number_inpatient",
+   "name": "Inpatient admissions in prior year",
+   "mean_abs_shap": 0.04024238918044174,
+   "mean_shap": 0.004308633211411313,
+   "rank": 2,
+   "permutation_mean": 0.03156618031429197,
+   "permutation_std": 0.0014896086459079395,
+   "permutation_rank": 2,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "total_prior_visits",
+   "name": "All visits in prior year",
+   "mean_abs_shap": 0.027572342705142958,
+   "mean_shap": 0.004662059467111768,
+   "rank": 3,
+   "permutation_mean": 0.008419036249091238,
+   "permutation_std": 0.00249642759245345,
+   "permutation_rank": 3,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "number_diagnoses",
+   "name": "Number of diagnoses",
+   "mean_abs_shap": 0.01143876114751608,
+   "mean_shap": -0.0009469112450695847,
+   "rank": 4,
+   "permutation_mean": 0.0012800064928433885,
+   "permutation_std": 0.0008794319203040507,
+   "permutation_rank": 9,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "age_ordinal",
+   "name": "Age band",
+   "mean_abs_shap": 0.010341590745740661,
+   "mean_shap": -0.0021093054158970305,
+   "rank": 5,
+   "permutation_mean": 0.0020520265264072136,
+   "permutation_std": 0.0006509966330665212,
+   "permutation_rank": 7,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "diabetesMed",
+   "name": "Diabetes medication prescribed",
+   "mean_abs_shap": 0.008126532680819804,
+   "mean_shap": 0.0004209122364208214,
+   "rank": 6,
+   "permutation_mean": 0.0007039760812023843,
+   "permutation_std": 0.001142140071307241,
+   "permutation_rank": 15,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "time_in_hospital",
+   "name": "Length of stay",
+   "mean_abs_shap": 0.008029839363698625,
+   "mean_shap": 0.0005746026822075556,
+   "rank": 7,
+   "permutation_mean": 0.003277236562039376,
+   "permutation_std": 0.0008057801164161007,
+   "permutation_rank": 4,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "payer_code",
+   "name": "Payer",
+   "mean_abs_shap": 0.006523719964216479,
+   "mean_shap": 0.0011707289149073784,
+   "rank": 8,
+   "permutation_mean": 0.002225622819901174,
+   "permutation_std": 0.001076683289945108,
+   "permutation_rank": 6,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.39722352625578433
+  },
+  {
+   "feature": "diag_1_group",
+   "name": "Primary diagnosis group",
+   "mean_abs_shap": 0.006482559786648242,
+   "mean_shap": 0.001233840007975868,
+   "rank": 9,
+   "permutation_mean": 0.0027261564722914854,
+   "permutation_std": 0.0005082456795448108,
+   "permutation_rank": 5,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0001341291663872309
+  },
+  {
+   "feature": "num_lab_procedures",
+   "name": "Lab tests during stay",
+   "mean_abs_shap": 0.006317625931895283,
+   "mean_shap": -0.0008257496996836823,
+   "rank": 10,
+   "permutation_mean": 0.0006318217400296478,
+   "permutation_std": 0.0006549933221285946,
+   "permutation_rank": 16,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "num_medications",
+   "name": "Medications during stay",
+   "mean_abs_shap": 0.006218213051043429,
+   "mean_shap": -0.0016546667533127316,
+   "rank": 11,
+   "permutation_mean": 0.001637837219876137,
+   "permutation_std": 0.0007310385293311631,
+   "permutation_rank": 8,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "n_meds_used",
+   "name": "Diabetes medications used",
+   "mean_abs_shap": 0.004724861481590672,
+   "mean_shap": 0.0005181004248912551,
+   "rank": 12,
+   "permutation_mean": 0.0012113167469108622,
+   "permutation_std": 0.0001906234468774557,
+   "permutation_rank": 10,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "metformin",
+   "name": "Metformin at discharge",
+   "mean_abs_shap": 0.004718407851130256,
+   "mean_shap": 0.00022441301994780545,
+   "rank": 13,
+   "permutation_mean": 0.0007747690197114965,
+   "permutation_std": 0.00023816780688791492,
+   "permutation_rank": 12,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "insulin",
+   "name": "Insulin at discharge",
+   "mean_abs_shap": 0.004130038853699373,
+   "mean_shap": -1.7953509443278926e-05,
+   "rank": 14,
+   "permutation_mean": 0.0004215722978992975,
+   "permutation_std": 0.0005003404291235883,
+   "permutation_rank": 19,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "medical_specialty",
+   "name": "Admitting specialty",
+   "mean_abs_shap": 0.0031982054216721954,
+   "mean_shap": 0.0008678425098442933,
+   "rank": 15,
+   "permutation_mean": 0.0009155781990562329,
+   "permutation_std": 0.0002293605143915436,
+   "permutation_rank": 11,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.5009724364563074
+  },
+  {
+   "feature": "number_emergency",
+   "name": "Emergency visits in prior year",
+   "mean_abs_shap": 0.0030373539622328707,
+   "mean_shap": 0.0010472361269118651,
+   "rank": 16,
+   "permutation_mean": 0.0002745495371667017,
+   "permutation_std": 0.00047763492691886604,
+   "permutation_rank": 20,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "num_procedures",
+   "name": "Procedures during stay",
+   "mean_abs_shap": 0.0029154219260738774,
+   "mean_shap": 0.00017934647374487348,
+   "rank": 17,
+   "permutation_mean": -0.00034570028022213873,
+   "permutation_std": 0.00022934877648851757,
+   "permutation_rank": 30,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "A1Cresult",
+   "name": "HbA1c test during stay",
+   "mean_abs_shap": 0.0029108689714149334,
+   "mean_shap": -0.00017989002172665787,
+   "rank": 18,
+   "permutation_mean": 0.0007131655491819045,
+   "permutation_std": 0.0004698635179860434,
+   "permutation_rank": 14,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "admission_type",
+   "name": "Admission type",
+   "mean_abs_shap": 0.0025456877334414153,
+   "mean_shap": -0.0003033920020018446,
+   "rank": 19,
+   "permutation_mean": 0.0004553891909863994,
+   "permutation_std": 0.00024042584025876697,
+   "permutation_rank": 18,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "diag_2_group",
+   "name": "Secondary diagnosis group",
+   "mean_abs_shap": 0.002466503905145381,
+   "mean_shap": -0.0002842217730810886,
+   "rank": 20,
+   "permutation_mean": 0.00016239962927953045,
+   "permutation_std": 0.00035666819749357193,
+   "permutation_rank": 22,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0032190999932935416
+  },
+  {
+   "feature": "diag_3_group",
+   "name": "Additional diagnosis group",
+   "mean_abs_shap": 0.002344952809262932,
+   "mean_shap": 8.464543633331703e-05,
+   "rank": 21,
+   "permutation_mean": 9.329971715985597e-05,
+   "permutation_std": 0.0003482360993440688,
+   "permutation_rank": 23,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.01314465830594863
+  },
+  {
+   "feature": "admission_source",
+   "name": "Admission source",
+   "mean_abs_shap": 0.0022348544327030597,
+   "mean_shap": -0.00042138101429621284,
+   "rank": 22,
+   "permutation_mean": 0.0006312195811591925,
+   "permutation_std": 0.00046632486256887137,
+   "permutation_rank": 17,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "n_meds_changed",
+   "name": "Diabetes medications changed",
+   "mean_abs_shap": 0.0022294732510756616,
+   "mean_shap": 5.7100533473437875e-05,
+   "rank": 23,
+   "permutation_mean": 0.0002224409775219982,
+   "permutation_std": 0.0001166662708566731,
+   "permutation_rank": 21,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "number_outpatient",
+   "name": "Outpatient visits in prior year",
+   "mean_abs_shap": 0.0018797332527505472,
+   "mean_shap": -0.0009218055986780558,
+   "rank": 24,
+   "permutation_mean": 0.0007666442384304251,
+   "permutation_std": 0.0003772979936056779,
+   "permutation_rank": 13,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "gender",
+   "name": "Gender",
+   "mean_abs_shap": 0.0018727751377618164,
+   "mean_shap": 0.00033246096639203603,
+   "rank": 25,
+   "permutation_mean": -0.00014745038080006269,
+   "permutation_std": 0.0002642737504767517,
+   "permutation_rank": 28,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "n_meds_down",
+   "name": "Diabetes medications decreased",
+   "mean_abs_shap": 0.001788337351162614,
+   "mean_shap": -0.0002706059506351367,
+   "rank": 26,
+   "permutation_mean": 9.019292646594845e-05,
+   "permutation_std": 7.51692356970558e-05,
+   "permutation_rank": 25,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "race",
+   "name": "Race",
+   "mean_abs_shap": 0.0013136468989989787,
+   "mean_shap": 0.00022158587336203336,
+   "rank": 27,
+   "permutation_mean": 7.431862233027164e-05,
+   "permutation_std": 0.00014750552760552774,
+   "permutation_rank": 26,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.018711018711018712
+  },
+  {
+   "feature": "change",
+   "name": "Diabetes medication changed",
+   "mean_abs_shap": 0.0009629749872669886,
+   "mean_shap": -4.9932075766957035e-05,
+   "rank": 28,
+   "permutation_mean": -0.00018008041002661734,
+   "permutation_std": 0.00018195038966762196,
+   "permutation_rank": 29,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "n_meds_up",
+   "name": "Diabetes medications increased",
+   "mean_abs_shap": 0.00017177665849264323,
+   "mean_shap": -2.9700935764506105e-05,
+   "rank": 29,
+   "permutation_mean": -9.398914543234937e-06,
+   "permutation_std": 2.1773969264984883e-05,
+   "permutation_rank": 27,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  },
+  {
+   "feature": "max_glu_serum",
+   "name": "Serum glucose test",
+   "mean_abs_shap": 0.0001281257904565949,
+   "mean_shap": 1.4018677952827443e-05,
+   "rank": 30,
+   "permutation_mean": 9.124888622420446e-05,
+   "permutation_std": 3.704428564050415e-05,
+   "permutation_rank": 24,
+   "std_coef": null,
+   "std_coef_rank": null,
+   "missing_share": 0.0
+  }
+ ],
+ "agreement": {
+  "shap_vs_permutation": {
+   "spearman": 0.857174638487208,
+   "top5_overlap": 3,
+   "n_features": 30
+  },
+  "shap_vs_std_coef": null
+ },
+ "disagreements": {
+  "permutation": [
+   {
+    "feature": "number_diagnoses",
+    "shap_rank": 4,
+    "permutation_rank": 9,
+    "related": {},
+    "missing_share": 0.0,
+    "permutation_within_noise": true
+   },
+   {
+    "feature": "diabetesMed",
+    "shap_rank": 6,
+    "permutation_rank": 15,
+    "related": {
+     "n_meds_used": "derived"
+    },
+    "missing_share": 0.0,
+    "permutation_within_noise": true
+   },
+   {
+    "feature": "num_lab_procedures",
+    "shap_rank": 10,
+    "permutation_rank": 16,
+    "related": {},
+    "missing_share": 0.0,
+    "permutation_within_noise": true
+   }
+  ],
+  "std_coef": []
+ },
+ "subgroups": [
+  {
+   "key": "age_90_100",
+   "label": "Age [90-100)",
+   "n": 84,
+   "flagged_phase07": true,
+   "top": [
+    {
+     "feature": "discharge_disposition",
+     "mean_abs_shap": 0.0405033170834532,
+     "rank": 1,
+     "overall_rank": 1
+    },
+    {
+     "feature": "number_inpatient",
+     "mean_abs_shap": 0.037114500248582004,
+     "rank": 2,
+     "overall_rank": 2
+    },
+    {
+     "feature": "total_prior_visits",
+     "mean_abs_shap": 0.027411781748306437,
+     "rank": 3,
+     "overall_rank": 3
+    },
+    {
+     "feature": "diabetesMed",
+     "mean_abs_shap": 0.011300439710557894,
+     "rank": 4,
+     "overall_rank": 6
+    },
+    {
+     "feature": "number_diagnoses",
+     "mean_abs_shap": 0.00809868057884558,
+     "rank": 5,
+     "overall_rank": 4
+    }
+   ]
+  }
+ ],
+ "figures": [
+  "shap_bar.html",
+  "shap_bar.png",
+  "shap_beeswarm.html",
+  "shap_beeswarm.png",
+  "dependence_1_discharge_disposition.html",
+  "dependence_1_discharge_disposition.png",
+  "dependence_2_number_inpatient.html",
+  "dependence_2_number_inpatient.png",
+  "dependence_3_total_prior_visits.html",
+  "dependence_3_total_prior_visits.png",
+  "dependence_4_number_diagnoses.html",
+  "dependence_4_number_diagnoses.png",
+  "dependence_5_age_ordinal.html",
+  "dependence_5_age_ordinal.png"
+ ],
+ "examples": {
+  "high": {
+   "quantile": 0.95,
+   "validation_row": 5010,
+   "explanation": {
+    "schema_version": "1.0",
+    "model_id": "module_c.readmit_30d",
+    "model_version": "module_c-readmit_30d-c48b492a58",
+    "method": "SHAP TreeExplainer",
+    "explained_output": "probability",
+    "background": {
+     "source": "TRAIN",
+     "rows": 500
+    },
+    "base_value": 0.428489,
+    "model_output": 0.665529,
+    "probability": 0.248,
+    "top_increasing": [
+     {
+      "feature": "number_inpatient",
+      "name": "Inpatient admissions in prior year",
+      "value": 4,
+      "value_display": "4 admissions",
+      "unit": "admissions",
+      "phrase": "4 admissions as an inpatient in the prior year",
+      "direction": "higher",
+      "contribution": 0.158246
+     },
+     {
+      "feature": "total_prior_visits",
+      "name": "All visits in prior year",
+      "value": 6,
+      "value_display": "6 visits",
+      "unit": "visits",
+      "phrase": "6 visits in total in the prior year",
+      "direction": "higher",
+      "contribution": 0.122837
+     },
+     {
+      "feature": "number_emergency",
+      "name": "Emergency visits in prior year",
+      "value": 1,
+      "value_display": "1 visit",
+      "unit": "visits",
+      "phrase": "1 visit to the emergency department in the prior year",
+      "direction": "higher",
+      "contribution": 0.024408
+     }
+    ],
+    "top_decreasing": [
+     {
+      "feature": "discharge_disposition",
+      "name": "Discharge destination",
+      "value": "Discharged to home",
+      "value_display": "Discharged to home",
+      "unit": null,
+      "phrase": "discharge destination \"Discharged to home\"",
+      "direction": "lower",
+      "contribution": -0.0158
+     },
+     {
+      "feature": "diabetesMed",
+      "name": "Diabetes medication prescribed",
+      "value": "No",
+      "value_display": "no diabetes medication prescribed",
+      "unit": null,
+      "phrase": "no diabetes medication prescribed",
+      "direction": "lower",
+      "contribution": -0.01054
+     },
+     {
+      "feature": "time_in_hospital",
+      "name": "Length of stay",
+      "value": 1,
+      "value_display": "1 day",
+      "unit": "days",
+      "phrase": "length of stay of 1 day",
+      "direction": "lower",
+      "contribution": -0.010439
+     }
+    ],
+    "text": "Compared with the average profile in the model's training data, 4 admissions as an inpatient in the prior year, 6 visits in total in the prior year and 1 visit to the emergency department in the prior year were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", no diabetes medication prescribed and length of stay of 1 day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "waterfall": {
+     "base_value": 0.428489,
+     "steps": [
+      {
+       "feature": "number_inpatient",
+       "name": "Inpatient admissions in prior year",
+       "value_display": "4 admissions",
+       "contribution": 0.158246
+      },
+      {
+       "feature": "total_prior_visits",
+       "name": "All visits in prior year",
+       "value_display": "6 visits",
+       "contribution": 0.122837
+      },
+      {
+       "feature": "number_emergency",
+       "name": "Emergency visits in prior year",
+       "value_display": "1 visit",
+       "contribution": 0.024408
+      },
+      {
+       "feature": "discharge_disposition",
+       "name": "Discharge destination",
+       "value_display": "Discharged to home",
+       "contribution": -0.0158
+      },
+      {
+       "feature": "diabetesMed",
+       "name": "Diabetes medication prescribed",
+       "value_display": "no diabetes medication prescribed",
+       "contribution": -0.01054
+      },
+      {
+       "feature": "time_in_hospital",
+       "name": "Length of stay",
+       "value_display": "1 day",
+       "contribution": -0.010439
+      },
+      {
+       "feature": "number_diagnoses",
+       "name": "Number of diagnoses",
+       "value_display": "5 diagnoses",
+       "contribution": -0.010273
+      },
+      {
+       "feature": "num_lab_procedures",
+       "name": "Lab tests during stay",
+       "value_display": "1 test",
+       "contribution": -0.009632
+      },
+      {
+       "feature": "insulin",
+       "name": "Insulin at discharge",
+       "value_display": "no insulin",
+       "contribution": -0.00515
+      },
+      {
+       "feature": "admission_source",
+       "name": "Admission source",
+       "value_display": "NULL",
+       "contribution": -0.004983
+      },
+      {
+       "feature": null,
+       "name": "20 other features",
+       "value_display": null,
+       "contribution": -0.00163
+      }
+     ],
+     "model_output": 0.665529,
+     "output_space": "probability"
+    },
+    "notes": [
+     "Contributions explain the model before calibration (probability); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
+    ]
+   }
+  },
+  "low": {
+   "quantile": 0.05,
+   "validation_row": 10416,
+   "explanation": {
+    "schema_version": "1.0",
+    "model_id": "module_c.readmit_30d",
+    "model_version": "module_c-readmit_30d-c48b492a58",
+    "method": "SHAP TreeExplainer",
+    "explained_output": "probability",
+    "background": {
+     "source": "TRAIN",
+     "rows": 500
+    },
+    "base_value": 0.428489,
+    "model_output": 0.246811,
+    "probability": 0.0403,
+    "top_increasing": [
+     {
+      "feature": "medical_specialty",
+      "name": "Admitting specialty",
+      "value": "Missing",
+      "value_display": "admitting specialty not recorded",
+      "unit": null,
+      "phrase": "admitting specialty not recorded",
+      "direction": "higher",
+      "contribution": 0.006422
+     },
+     {
+      "feature": "num_procedures",
+      "name": "Procedures during stay",
+      "value": 0,
+      "value_display": "0 procedures",
+      "unit": "procedures",
+      "phrase": "0 procedures during the stay",
+      "direction": "higher",
+      "contribution": 0.003345
+     },
+     {
+      "feature": "num_lab_procedures",
+      "name": "Lab tests during stay",
+      "value": 54,
+      "value_display": "54 tests",
+      "unit": "tests",
+      "phrase": "54 tests during the stay",
+      "direction": "higher",
+      "contribution": 0.003295
+     }
+    ],
+    "top_decreasing": [
+     {
+      "feature": "discharge_disposition",
+      "name": "Discharge destination",
+      "value": "Discharged to home",
+      "value_display": "Discharged to home",
+      "unit": null,
+      "phrase": "discharge destination \"Discharged to home\"",
+      "direction": "lower",
+      "contribution": -0.045641
+     },
+     {
+      "feature": "number_inpatient",
+      "name": "Inpatient admissions in prior year",
+      "value": 0,
+      "value_display": "0 admissions",
+      "unit": "admissions",
+      "phrase": "0 admissions as an inpatient in the prior year",
+      "direction": "lower",
+      "contribution": -0.031584
+     },
+     {
+      "feature": "total_prior_visits",
+      "name": "All visits in prior year",
+      "value": 0,
+      "value_display": "0 visits",
+      "unit": "visits",
+      "phrase": "0 visits in total in the prior year",
+      "direction": "lower",
+      "contribution": -0.027723
+     }
+    ],
+    "text": "Compared with the average profile in the model's training data, admitting specialty not recorded, 0 procedures during the stay and 54 tests during the stay were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", 0 admissions as an inpatient in the prior year and 0 visits in total in the prior year were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "waterfall": {
+     "base_value": 0.428489,
+     "steps": [
+      {
+       "feature": "discharge_disposition",
+       "name": "Discharge destination",
+       "value_display": "Discharged to home",
+       "contribution": -0.045641
+      },
+      {
+       "feature": "number_inpatient",
+       "name": "Inpatient admissions in prior year",
+       "value_display": "0 admissions",
+       "contribution": -0.031584
+      },
+      {
+       "feature": "total_prior_visits",
+       "name": "All visits in prior year",
+       "value_display": "0 visits",
+       "contribution": -0.027723
+      },
+      {
+       "feature": "age_ordinal",
+       "name": "Age band",
+       "value_display": "age 50-59",
+       "contribution": -0.019514
+      },
+      {
+       "feature": "diabetesMed",
+       "name": "Diabetes medication prescribed",
+       "value_display": "no diabetes medication prescribed",
+       "contribution": -0.019109
+      },
+      {
+       "feature": "time_in_hospital",
+       "name": "Length of stay",
+       "value_display": "1 day",
+       "contribution": -0.015756
+      },
+      {
+       "feature": "num_medications",
+       "name": "Medications during stay",
+       "value_display": "6 medications",
+       "contribution": -0.012918
+      },
+      {
+       "feature": "medical_specialty",
+       "name": "Admitting specialty",
+       "value_display": "admitting specialty not recorded",
+       "contribution": 0.006422
+      },
+      {
+       "feature": "n_meds_used",
+       "name": "Diabetes medications used",
+       "value_display": "0 medications",
+       "contribution": -0.006202
+      },
+      {
+       "feature": "payer_code",
+       "name": "Payer",
+       "value_display": "UN",
+       "contribution": -0.004579
+      },
+      {
+       "feature": null,
+       "name": "20 other features",
+       "value_display": null,
+       "contribution": -0.005075
+      }
+     ],
+     "model_output": 0.246811,
+     "output_space": "probability"
+    },
+    "notes": [
+     "Contributions explain the model before calibration (probability); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
+    ]
+   }
+  }
+ }
+}
