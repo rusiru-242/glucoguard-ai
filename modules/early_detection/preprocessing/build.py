@@ -266,8 +266,10 @@ def quality_report(
         "",
         md_table(["cycle", "with FPG"], fast_rows),
         "",
-        "Participants outside the fasting subsample can only be labelled positive via HbA1c, "
-        "so label sensitivity is higher in the fasting subsample.",
+        "Primary labels (`elevated_risk`, `undiagnosed_diabetes`) use HbA1c only, so the "
+        "definition is the same for every participant. The `*_fpg` labels (HbA1c or FPG) "
+        "are defined only for the fasting subsample (missing elsewhere) and are for "
+        "sensitivity analysis only; they are never training targets for the main models.",
         "",
         "## Harmonised variables by cycle (drift check)",
         "",
@@ -315,7 +317,7 @@ def summarise(result: ModuleResult) -> list[list[Any]]:
     rows = []
     for lab in result.manifest["labels"]:
         for name, entry in result.manifest["splits"].items():
-            n, pos = entry["rows"], entry["positives"][lab]
+            n, pos = entry["labelled"][lab], entry["positives"][lab]
             rows.append([result.module, lab, name, n, pos, f"{100 * pos / n:.1f}%" if n else "-"])
     return rows
 

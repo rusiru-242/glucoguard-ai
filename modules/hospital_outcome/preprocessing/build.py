@@ -332,9 +332,9 @@ def summarise(res: ModuleResult) -> list[list[Any]]:
             res.module,
             label,
             n,
-            e["rows"],
+            e["labelled"][label],
             e["positives"][label],
-            f"{100 * e['positives'][label] / e['rows']:.1f}%",
+            f"{100 * e['positives'][label] / e['labelled'][label]:.1f}%",
         ]
         for n, e in res.manifest["splits"].items()
     ]

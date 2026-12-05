@@ -42,6 +42,10 @@ def test_module_a_test_set_is_only_held_out_cycle(
         assert "2021-2023" not in set(res.splits[name]["cycle"])
     for name, df in res.splits.items():
         assert df["elevated_risk"].notna().all(), name
+        assert (df["elevated_risk"] == (df["LBXGH"] >= 5.7).astype("Int8")).all(), name
+        fasting = df["LBXGLU"].notna()
+        for lab in ("elevated_risk_fpg", "undiagnosed_diabetes_fpg"):
+            assert df.loc[~fasting, lab].isna().all() and df.loc[fasting, lab].notna().all()
         assert (df["RIDAGEYR"] >= 20).all()
         assert "DIQ010" not in df.columns  # diagnosis question is never stored in Module A
         spec = FeatureSpec.from_config(cfg_a)

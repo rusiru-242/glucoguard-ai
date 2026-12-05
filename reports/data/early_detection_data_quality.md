@@ -6,32 +6,46 @@
 
 | label | split | n | positives | prevalence |
 |---|---:|---:|---:|---:|
-| elevated_risk | train | 13,827 | 6,258 | 45.3% |
-| elevated_risk | val | 3,457 | 1,565 | 45.3% |
-| elevated_risk | test | 4,826 | 2,227 | 46.1% |
-| undiagnosed_diabetes | train | 13,827 | 683 | 4.9% |
-| undiagnosed_diabetes | val | 3,457 | 161 | 4.7% |
-| undiagnosed_diabetes | test | 4,826 | 201 | 4.2% |
+| elevated_risk | train | 13,827 | 4,550 | 32.9% |
+| elevated_risk | val | 3,457 | 1,137 | 32.9% |
+| elevated_risk | test | 4,826 | 1,474 | 30.5% |
+| undiagnosed_diabetes | train | 13,827 | 430 | 3.1% |
+| undiagnosed_diabetes | val | 3,457 | 137 | 4.0% |
+| undiagnosed_diabetes | test | 4,826 | 128 | 2.7% |
+| elevated_risk_fpg | train | 6,653 | 3,898 | 58.6% |
+| elevated_risk_fpg | val | 1,644 | 991 | 60.3% |
+| elevated_risk_fpg | test | 2,686 | 1,582 | 58.9% |
+| undiagnosed_diabetes_fpg | train | 6,653 | 432 | 6.5% |
+| undiagnosed_diabetes_fpg | val | 1,644 | 119 | 7.2% |
+| undiagnosed_diabetes_fpg | test | 2,686 | 156 | 5.8% |
 
 ## Label prevalence by cycle (cycle drift)
 
 | label | 2011-2012 | 2013-2014 | 2015-2016 | 2017-2018 | 2021-2023 |
 |---|---:|---:|---:|---:|---:|
-| elevated_risk | 43.7% (1,873/4,288) | 40.7% (1,877/4,607) | 46.8% (2,009/4,294) | 50.4% (2,064/4,095) | 46.1% (2,227/4,826) |
-| undiagnosed_diabetes | 5.0% (214/4,288) | 4.3% (198/4,607) | 4.8% (207/4,294) | 5.5% (225/4,095) | 4.2% (201/4,826) |
+| elevated_risk | 33.0% (1,415/4,288) | 29.6% (1,363/4,607) | 33.5% (1,440/4,294) | 35.9% (1,469/4,095) | 30.5% (1,474/4,826) |
+| undiagnosed_diabetes | 3.5% (152/4,288) | 2.8% (131/4,607) | 3.0% (127/4,294) | 3.8% (157/4,095) | 2.7% (128/4,826) |
+| elevated_risk_fpg | 54.6% (1,141/2,091) | 53.2% (1,188/2,232) | 63.0% (1,267/2,012) | 65.9% (1,293/1,962) | 58.9% (1,582/2,686) |
+| undiagnosed_diabetes_fpg | 6.6% (137/2,091) | 6.0% (134/2,232) | 7.3% (147/2,012) | 6.8% (133/1,962) | 5.8% (156/2,686) |
 
 ## Which criterion triggered the label
 
 | label | criterion | n |
 |---|---|---:|
-| elevated_risk | none | 12,060 |
-| elevated_risk | hba1c | 4,566 |
-| elevated_risk | fpg | 2,889 |
-| elevated_risk | hba1c+fpg | 2,595 |
-| undiagnosed_diabetes | none | 21,065 |
-| undiagnosed_diabetes | hba1c | 468 |
-| undiagnosed_diabetes | fpg | 350 |
-| undiagnosed_diabetes | hba1c+fpg | 227 |
+| elevated_risk | none | 14,949 |
+| elevated_risk | hba1c | 7,161 |
+| undiagnosed_diabetes | none | 21,415 |
+| undiagnosed_diabetes | hba1c | 695 |
+| elevated_risk_fpg | <NA> | 11,127 |
+| elevated_risk_fpg | none | 4,512 |
+| elevated_risk_fpg | fpg | 2,889 |
+| elevated_risk_fpg | hba1c+fpg | 2,595 |
+| elevated_risk_fpg | hba1c | 987 |
+| undiagnosed_diabetes_fpg | <NA> | 11,127 |
+| undiagnosed_diabetes_fpg | none | 10,276 |
+| undiagnosed_diabetes_fpg | fpg | 350 |
+| undiagnosed_diabetes_fpg | hba1c+fpg | 227 |
+| undiagnosed_diabetes_fpg | hba1c | 130 |
 
 ## Fasting-subsample share by cycle (FPG criterion available)
 
@@ -43,7 +57,7 @@
 | 2017-2018 | 47.9% |
 | 2021-2023 | 55.7% |
 
-Participants outside the fasting subsample can only be labelled positive via HbA1c, so label sensitivity is higher in the fasting subsample.
+Primary labels (`elevated_risk`, `undiagnosed_diabetes`) use HbA1c only, so the definition is the same for every participant. The `*_fpg` labels (HbA1c or FPG) are defined only for the fasting subsample (missing elsewhere) and are for sensitivity analysis only; they are never training targets for the main models.
 
 ## Harmonised variables by cycle (drift check)
 

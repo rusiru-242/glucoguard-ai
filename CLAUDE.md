@@ -192,7 +192,8 @@ GlucoGuard-AI/
   for CV survival. MIMIC-IV, ACCORD (BioLINCC) and UK Biobank are future work (credentialed
   access). Cross-sectional outputs are associations, not predictions of future complications.
   See documentation/datasets/module_b_dataset_decision.md.
-- **2026-12-05 – Module A cohort and labels (configs/module_a.yaml).** NHANES 2011-2018 + 2021-2023,
+- **2026-12-05 – Module A cohort and labels (configs/module_a.yaml).** *(Label definition superseded
+  by the HbA1c-only entry below; cohort unchanged.)* NHANES 2011-2018 + 2021-2023,
   age >= 20, not pregnant, DIQ010 answered and not "yes", no insulin (DIQ050) or pills (DIQ070),
   HbA1c measured. `elevated_risk` = HbA1c >= 5.7 % or FPG >= 100 mg/dL; `undiagnosed_diabetes` =
   HbA1c >= 6.5 % or FPG >= 126 mg/dL. FPG exists only in the fasting subsample, so label
@@ -215,3 +216,8 @@ GlucoGuard-AI/
   build time) are excluded. All encounters are kept (`first_encounter_only: false`), and the
   70/15/15 split groups by `patient_nbr` with an overlap assertion. `weight` is dropped (mostly
   missing); missing payer, specialty and race become the category "Missing".
+- **2026-12-05 – Module A primary labels are HbA1c-only.** `elevated_risk` = HbA1c >= 5.7 % and
+  `undiagnosed_diabetes` = HbA1c >= 6.5 % for every participant, so the definition no longer
+  depends on fasting-subsample membership. The HbA1c-or-FPG versions are kept as
+  `elevated_risk_fpg` / `undiagnosed_diabetes_fpg`, defined only for the fasting subsample
+  (missing elsewhere), for sensitivity analysis only. Splits stay stratified by `elevated_risk`.

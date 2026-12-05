@@ -6,7 +6,7 @@ from typing import Any
 
 import pandas as pd
 
-from shared.data_processing.rules import evaluate
+from shared.data_processing.rules import evaluate, evaluate_all
 
 
 def apply_label(df: pd.DataFrame, spec: dict[str, Any]) -> tuple[pd.Series, pd.Series]:
@@ -16,6 +16,9 @@ def apply_label(df: pd.DataFrame, spec: dict[str, Any]) -> tuple[pd.Series, pd.S
     - label = 0 if no criterion is met and every column in ``spec["requires"]`` is present;
     - otherwise missing (``<NA>``).
 
+    Optional ``spec["population"]`` (a list of rules, all must hold) restricts the label to a
+    subpopulation: rows outside it are missing whatever the criteria say.
+
     ``criterion`` names the triggered criteria joined with ``+`` (e.g. ``"hba1c+fpg"``),
     ``"none"`` for negatives and missing when the label is missing.
     """
@@ -23,6 +26,11 @@ def apply_label(df: pd.DataFrame, spec: dict[str, Any]) -> tuple[pd.Series, pd.S
     positive = hits.any(axis=1)
     requires = list(spec.get("requires", []))
     complete = df[requires].notna().all(axis=1) if requires else pd.Series(True, index=df.index)
+    population = spec.get("population")
+    if population:
+        inside = evaluate_all(df, population)
+        positive &= inside
+        complete &= inside
 
     label = pd.Series(pd.NA, index=df.index, dtype="Int8")
     label[positive] = 1

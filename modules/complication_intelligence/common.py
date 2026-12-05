@@ -292,7 +292,7 @@ def summarise(manifest: dict[str, Any]) -> list[list[Any]]:
     for name, c in manifest["complications"].items():
         for lab in c["labels"]:
             for s, e in c["splits"].items():
-                n, pos = e["rows"], e["positives"][lab]
+                n, pos = e["labelled"][lab], e["positives"][lab]
                 rows.append(
                     [f"complications/{name}", lab, s, n, pos, f"{100 * pos / n:.1f}%" if n else "-"]
                 )

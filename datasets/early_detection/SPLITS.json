@@ -4,6 +4,9 @@
   "external": {
     "pima_check": {
       "file": "datasets/early_detection/processed/pima_check.parquet",
+      "labelled": {
+        "Outcome": 768
+      },
       "positives": {
         "Outcome": 268
       },
@@ -46,7 +49,9 @@
   },
   "labels": [
     "elevated_risk",
-    "undiagnosed_diabetes"
+    "undiagnosed_diabetes",
+    "elevated_risk_fpg",
+    "undiagnosed_diabetes_fpg"
   ],
   "module": "early_detection",
   "primary_label": "elevated_risk",
@@ -57,12 +62,20 @@
         "2021-2023"
       ],
       "file": "datasets/early_detection/processed/test.parquet",
+      "labelled": {
+        "elevated_risk": 4826,
+        "elevated_risk_fpg": 2686,
+        "undiagnosed_diabetes": 4826,
+        "undiagnosed_diabetes_fpg": 2686
+      },
       "positives": {
-        "elevated_risk": 2227,
-        "undiagnosed_diabetes": 201
+        "elevated_risk": 1474,
+        "elevated_risk_fpg": 1582,
+        "undiagnosed_diabetes": 128,
+        "undiagnosed_diabetes_fpg": 156
       },
       "rows": 4826,
-      "sha256": "18d8e53ee56c1c1488add1b47f5ee3c928683df6411e406e98ccf58d607dce03"
+      "sha256": "c02a16e51b3a702d4fa13201ff20394e64dee7710e4dc2b1d76b7ae2959e1a64"
     },
     "train": {
       "cycles": [
@@ -72,12 +85,20 @@
         "2017-2018"
       ],
       "file": "datasets/early_detection/processed/train.parquet",
+      "labelled": {
+        "elevated_risk": 13827,
+        "elevated_risk_fpg": 6653,
+        "undiagnosed_diabetes": 13827,
+        "undiagnosed_diabetes_fpg": 6653
+      },
       "positives": {
-        "elevated_risk": 6258,
-        "undiagnosed_diabetes": 683
+        "elevated_risk": 4550,
+        "elevated_risk_fpg": 3898,
+        "undiagnosed_diabetes": 430,
+        "undiagnosed_diabetes_fpg": 432
       },
       "rows": 13827,
-      "sha256": "b05c08c5a257a32f9ea712ff49a75230106e3ac38fcae262f0e490b6395a6301"
+      "sha256": "c57e234a438e1a771930e379a12eedcc8c259662ca365338ae2af5ecb0555181"
     },
     "val": {
       "cycles": [
@@ -87,12 +108,20 @@
         "2017-2018"
       ],
       "file": "datasets/early_detection/processed/val.parquet",
+      "labelled": {
+        "elevated_risk": 3457,
+        "elevated_risk_fpg": 1644,
+        "undiagnosed_diabetes": 3457,
+        "undiagnosed_diabetes_fpg": 1644
+      },
       "positives": {
-        "elevated_risk": 1565,
-        "undiagnosed_diabetes": 161
+        "elevated_risk": 1137,
+        "elevated_risk_fpg": 991,
+        "undiagnosed_diabetes": 137,
+        "undiagnosed_diabetes_fpg": 119
       },
       "rows": 3457,
-      "sha256": "548e145504bae6b9da4bcfdd904990b276830be83c53fb4675d85bfb0794b34f"
+      "sha256": "def15d4bd47c21b7ba13fc0e0271171f2e4dba10adf94e13af1639adeda54add"
     }
   }
 }

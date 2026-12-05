@@ -40,6 +40,8 @@ def test_configured_features_are_never_forbidden(cfg_a: dict, cfg_b: dict, cfg_c
         "diabetes_treatment",
         "elevated_risk",
         "undiagnosed_diabetes",
+        "elevated_risk_fpg",
+        "undiagnosed_diabetes_fpg",
         "elevated_risk_criterion",
         "LBXTLG",
         "LBDLDL",

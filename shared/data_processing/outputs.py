@@ -30,6 +30,7 @@ def split_entry(
     entry: dict[str, Any] = {
         "file": path.resolve().relative_to(root.resolve()).as_posix(),
         "rows": int(len(df)),
+        "labelled": {lab: int(df[lab].notna().sum()) for lab in labels},
         "positives": {
             lab: int(pd.to_numeric(df[lab], errors="coerce").fillna(0).sum()) for lab in labels
         },

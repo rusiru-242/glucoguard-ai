@@ -27,18 +27,33 @@ cohort:
   - {name: "HbA1c available", column: LBXGH, op: notna}
 
 # A label is 1 if ANY criterion is met, 0 if none is met and every `requires` column is
-# present, otherwise missing. FPG exists only for the morning fasting subsample.
+# present, otherwise missing. `population` (optional) restricts a label to a subpopulation.
+# Primary labels use HbA1c only, so the definition is identical for every participant
+# (decision 2026-12-05). FPG exists only for the morning fasting subsample, so the
+# HbA1c-or-FPG versions are defined only there and are for sensitivity analysis only.
 labels:
   elevated_risk:
     criteria:
       - {name: hba1c, column: LBXGH, op: ">=", value: 5.7}
-      - {name: fpg, column: LBXGLU, op: ">=", value: 100}
     requires: [LBXGH]
   undiagnosed_diabetes:
     criteria:
       - {name: hba1c, column: LBXGH, op: ">=", value: 6.5}
-      - {name: fpg, column: LBXGLU, op: ">=", value: 126}
     requires: [LBXGH]
+  elevated_risk_fpg:          # sensitivity analysis only; fasting subsample
+    population:
+      - {column: LBXGLU, op: notna}
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 5.7}
+      - {name: fpg, column: LBXGLU, op: ">=", value: 100}
+    requires: [LBXGH, LBXGLU]
+  undiagnosed_diabetes_fpg:   # sensitivity analysis only; fasting subsample
+    population:
+      - {column: LBXGLU, op: notna}
+    criteria:
+      - {name: hba1c, column: LBXGH, op: ">=", value: 6.5}
+      - {name: fpg, column: LBXGLU, op: ">=", value: 126}
+    requires: [LBXGH, LBXGLU]
 primary_label: elevated_risk
 
 # Columns kept next to features for weighted evaluation (never model inputs).
@@ -59,7 +74,8 @@ features:
 # Never allowed in a feature matrix (exact names or regular expressions).
 forbidden:
   columns: [LBXGH, LBXGLU, LBDGLUSI, LBXSGL, LBDSGLSI, LBXIN, LBDINSI, WTPH2YR,
-            elevated_risk, undiagnosed_diabetes, SEQN, cycle]
+            elevated_risk, undiagnosed_diabetes, elevated_risk_fpg,
+            undiagnosed_diabetes_fpg, SEQN, cycle]
   patterns:
     - "^DIQ"                  # any diabetes questionnaire variable
     - "^DID"

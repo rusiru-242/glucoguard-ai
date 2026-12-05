@@ -109,10 +109,10 @@ def main(argv: list[str] | None = None) -> int:
         summary += module_c.summarise(res_c)
         warnings += [f"[C] {w}" for w in res_c.warnings]
 
-    print("\nClass balance (rows and positives per split)")
+    print("\nClass balance (labelled rows and positives per split)")
     print(
         format_table(
-            ["dataset", "label", "split", "rows", "positives", "prevalence"],
+            ["dataset", "label", "split", "labelled", "positives", "prevalence"],
             [[str(c) if not isinstance(c, int) else f"{c:,}" for c in r] for r in summary],
         )
     )

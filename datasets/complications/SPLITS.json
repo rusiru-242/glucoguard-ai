@@ -46,6 +46,9 @@
             "2017-2018"
           ],
           "file": "datasets/complications/processed/cardiovascular/test.parquet",
+          "labelled": {
+            "cvd_any": 870
+          },
           "positives": {
             "cvd_any": 272
           },
@@ -59,6 +62,9 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/cardiovascular/train.parquet",
+          "labelled": {
+            "cvd_any": 1801
+          },
           "positives": {
             "cvd_any": 502
           },
@@ -72,13 +78,17 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/cardiovascular/val.parquet",
+          "labelled": {
+            "cvd_any": 451
+          },
           "positives": {
             "cvd_any": 126
           },
           "rows": 451,
           "sha256": "fb3d164064a86a8356b9f1d7a9a71644939e7ef07442085db9b819b92f959e6f"
         }
-      }
+      },
+      "status": "primary"
     },
     "cardiovascular_survival": {
       "dropped_features": {},
@@ -127,6 +137,9 @@
             "2017-2018"
           ],
           "file": "datasets/complications/processed/cardiovascular_survival/test.parquet",
+          "labelled": {
+            "cv_death": 832
+          },
           "positives": {
             "cv_death": 13
           },
@@ -140,6 +153,9 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/cardiovascular_survival/train.parquet",
+          "labelled": {
+            "cv_death": 1751
+          },
           "positives": {
             "cv_death": 110
           },
@@ -153,6 +169,9 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/cardiovascular_survival/val.parquet",
+          "labelled": {
+            "cv_death": 438
+          },
           "positives": {
             "cv_death": 28
           },
@@ -208,6 +227,9 @@
             "2017-2018"
           ],
           "file": "datasets/complications/processed/eye/test.parquet",
+          "labelled": {
+            "retinopathy": 867
+          },
           "positives": {
             "retinopathy": 175
           },
@@ -221,6 +243,9 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/eye/train.parquet",
+          "labelled": {
+            "retinopathy": 1797
+          },
           "positives": {
             "retinopathy": 391
           },
@@ -234,13 +259,17 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/eye/val.parquet",
+          "labelled": {
+            "retinopathy": 450
+          },
           "positives": {
             "retinopathy": 98
           },
           "rows": 450,
           "sha256": "26b7a500ccfddbed3ad7108080b3b8da76b6c5f104debd200fccd128f90a61d9"
         }
-      }
+      },
+      "status": "primary"
     },
     "kidney": {
       "dropped_features": {},
@@ -288,6 +317,9 @@
             "2017-2018"
           ],
           "file": "datasets/complications/processed/kidney/test.parquet",
+          "labelled": {
+            "kidney_disease": 796
+          },
           "positives": {
             "kidney_disease": 364
           },
@@ -301,6 +333,9 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/kidney/train.parquet",
+          "labelled": {
+            "kidney_disease": 1648
+          },
           "positives": {
             "kidney_disease": 701
           },
@@ -314,13 +349,17 @@
             "2015-2016"
           ],
           "file": "datasets/complications/processed/kidney/val.parquet",
+          "labelled": {
+            "kidney_disease": 413
+          },
           "positives": {
             "kidney_disease": 176
           },
           "rows": 413,
           "sha256": "5819df68fb9317907c103cd64fa59297ebd27bb6121b2bfac2d95ecf06022c35"
         }
-      }
+      },
+      "status": "primary"
     },
     "neuropathy": {
       "dropped_features": {},
@@ -357,6 +396,9 @@
             "2003-2004"
           ],
           "file": "datasets/complications/processed/neuropathy/test.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 219
+          },
           "positives": {
             "peripheral_neuropathy": 69
           },
@@ -370,6 +412,9 @@
             "2003-2004"
           ],
           "file": "datasets/complications/processed/neuropathy/train.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 700
+          },
           "positives": {
             "peripheral_neuropathy": 219
           },
@@ -383,13 +428,17 @@
             "2003-2004"
           ],
           "file": "datasets/complications/processed/neuropathy/val.parquet",
+          "labelled": {
+            "peripheral_neuropathy": 176
+          },
           "positives": {
             "peripheral_neuropathy": 55
           },
           "rows": 176,
           "sha256": "00b44edb1808102ed8fca3ff840b6f8751ffb5b6d970c7b137b658602f6d076d"
         }
-      }
+      },
+      "status": "primary"
     }
   },
   "config": "configs/module_b.yaml",

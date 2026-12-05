@@ -47,6 +47,9 @@
   "splits": {
     "test": {
       "file": "datasets/readmission/processed/test.parquet",
+      "labelled": {
+        "readmit_30d": 14913
+      },
       "patients": 10499,
       "positives": {
         "readmit_30d": 1658
@@ -56,6 +59,9 @@
     },
     "train": {
       "file": "datasets/readmission/processed/train.parquet",
+      "labelled": {
+        "readmit_30d": 69519
+      },
       "patients": 48993,
       "positives": {
         "readmit_30d": 7916
@@ -65,6 +71,9 @@
     },
     "val": {
       "file": "datasets/readmission/processed/val.parquet",
+      "labelled": {
+        "readmit_30d": 14911
+      },
       "patients": 10498,
       "positives": {
         "readmit_30d": 1740
