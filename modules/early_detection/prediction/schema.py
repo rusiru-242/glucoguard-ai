@@ -118,6 +118,7 @@ FIELD_MAP: dict[str, str] = {
     "smoking_status": "smoking_status",
 }
 
+
 ELIGIBILITY_FIELDS = ["age_years", "pregnant", "diagnosed_diabetes", "taking_diabetes_medication"]
 
 __all__ = ["ELIGIBILITY_FIELDS", "FIELD_MAP", "ModuleAInput"]

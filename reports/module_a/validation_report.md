@@ -12,10 +12,10 @@ cross-sectional: these models estimate a *current* HbA1c-defined category, not f
 
 ## Summary (validation, calibrated selected models)
 
-| label | role | model | weights | calibration | threshold | ROC-AUC | PR-AUC | sensitivity | specificity | PPV | NPV |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| elevated_risk | primary | logistic_regression | unweighted | isotonic | 0.3045 | 0.774 | 0.583 | 0.801 | 0.616 | 0.506 | 0.863 |
-| undiagnosed_diabetes | secondary | logistic_regression | unweighted | isotonic | 0.0325 | 0.796 | 0.112 | 0.803 | 0.632 | 0.083 | 0.987 |
+| label | role | model | weights | calibration | threshold | ROC-AUC | PR-AUC | sensitivity | specificity | PPV | NPV | flagged |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| elevated_risk | primary | logistic_regression | unweighted | isotonic | 0.3045 | 0.774 | 0.583 | 0.801 | 0.616 | 0.506 | 0.863 | 52.1% |
+| undiagnosed_diabetes | secondary | logistic_regression | unweighted | isotonic | 0.0325 | 0.796 | 0.112 | 0.803 | 0.632 | 0.083 | 0.987 | 38.5% |
 
 ## Data
 
@@ -36,10 +36,10 @@ CV = mean ± SD over the stratified folds on TRAIN for the best hyperparameters.
 
 | model | CV roc_auc (train) | CV ROC-AUC | CV PR-AUC | val ROC-AUC | val PR-AUC | val Brier | in-sample roc_auc | tuning time (s) | refit time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **logistic_regression** | 0.784 ± 0.011 | 0.784 ± 0.011 | 0.606 ± 0.022 | 0.775 | 0.595 | 0.1963 | 0.788 | 10.5 | 0.1 |
-| random_forest | 0.778 ± 0.012 | 0.778 ± 0.012 | 0.594 ± 0.023 | 0.775 | 0.585 | 0.1906 | 0.869 | 121.0 | 10.5 |
-| xgboost | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.594 | 0.1929 | 0.830 | 25.9 | 1.4 |
-| lightgbm | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.592 | 0.1935 | 0.823 | 23.5 | 0.7 |
+| **logistic_regression** | 0.784 ± 0.011 | 0.784 ± 0.011 | 0.606 ± 0.022 | 0.775 | 0.595 | 0.1963 | 0.788 | 10.4 | 0.1 |
+| random_forest | 0.778 ± 0.012 | 0.778 ± 0.012 | 0.594 ± 0.023 | 0.775 | 0.585 | 0.1906 | 0.869 | 118.6 | 10.5 |
+| xgboost | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.594 | 0.1929 | 0.830 | 27.4 | 1.3 |
+| lightgbm | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.592 | 0.1935 | 0.823 | 25.9 | 0.7 |
 
 At each model's own validation threshold (min_sensitivity 0.8):
 
@@ -102,7 +102,7 @@ Calibration curve on validation (calibrated model):
 - **Survey weighting:** unweighted.
 - **Calibration:** isotonic.
 - **Threshold:** 0.3045 (calibrated probability), the highest threshold with validation sensitivity ≥ 0.8 (rule `min_sensitivity`). `p ≥ threshold` → "Elevated risk", otherwise "Lower risk".
-- **Version:** `module_a-elevated_risk-logistic_regression-7b4f382716`
+- **Version:** `module_a-elevated_risk-logistic_regression-a0a207135d`
 
 | validation metric | unweighted | survey-weighted |
 |---|---:|---:|
@@ -167,9 +167,9 @@ CV = mean ± SD over the stratified folds on TRAIN for the best hyperparameters.
 
 | model | CV pr_auc (train) | CV ROC-AUC | CV PR-AUC | val ROC-AUC | val PR-AUC | val Brier | in-sample pr_auc | tuning time (s) | refit time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **logistic_regression** | 0.113 ± 0.015 | 0.802 ± 0.018 | 0.113 ± 0.015 | 0.798 | 0.121 | 0.1890 | 0.120 | 10.0 | 0.2 |
-| random_forest | 0.111 ± 0.015 | 0.797 ± 0.020 | 0.111 ± 0.015 | 0.795 | 0.107 | 0.0722 | 0.877 | 106.0 | 3.4 |
-| xgboost | 0.114 ± 0.011 | 0.805 ± 0.009 | 0.114 ± 0.011 | 0.796 | 0.132 | 0.1664 | 0.186 | 24.0 | 0.9 |
+| **logistic_regression** | 0.113 ± 0.015 | 0.802 ± 0.018 | 0.113 ± 0.015 | 0.798 | 0.121 | 0.1890 | 0.120 | 10.2 | 0.2 |
+| random_forest | 0.111 ± 0.015 | 0.797 ± 0.020 | 0.111 ± 0.015 | 0.795 | 0.107 | 0.0722 | 0.877 | 106.2 | 3.5 |
+| xgboost | 0.114 ± 0.011 | 0.805 ± 0.009 | 0.114 ± 0.011 | 0.796 | 0.132 | 0.1664 | 0.186 | 23.6 | 0.9 |
 | lightgbm | 0.116 ± 0.024 | 0.801 ± 0.015 | 0.116 ± 0.024 | 0.798 | 0.130 | 0.0647 | 0.999 | 24.3 | 1.1 |
 
 At each model's own validation threshold (min_sensitivity 0.8):
@@ -227,7 +227,7 @@ Calibration curve on validation (calibrated model):
 - **Survey weighting:** unweighted.
 - **Calibration:** isotonic.
 - **Threshold:** 0.0325 (calibrated probability), the highest threshold with validation sensitivity ≥ 0.8 (rule `min_sensitivity`). `p ≥ threshold` → "Elevated risk", otherwise "Lower risk".
-- **Version:** `module_a-undiagnosed_diabetes-logistic_regression-7b4f382716`
+- **Version:** `module_a-undiagnosed_diabetes-logistic_regression-a0a207135d`
 
 | validation metric | unweighted | survey-weighted |
 |---|---:|---:|
@@ -246,6 +246,18 @@ Calibration curve on validation (calibrated model):
 | F1 | 0.150 | 0.136 |
 
 Confusion matrix (participants): TP 110 · FP 1,221 · FN 27 · TN 2,099.
+
+**User-facing flag `recommend_lab_test`** — shown as "Consider an HbA1c or fasting glucose test" when the calibrated probability is ≥ 0.0325. It is a suggestion to test, not a prediction of diabetes. Validation yield:
+
+| flag | unweighted | survey-weighted |
+|---|---:|---:|
+| flag_rate | 0.385 | 0.272 |
+| ppv | 0.083 | 0.075 |
+| npv | 0.987 | 0.992 |
+| sensitivity | 0.803 | 0.767 |
+| specificity | 0.632 | 0.742 |
+
+About 1 in 12 people flagged has HbA1c ≥ 6.5 % (PPV 0.083); 38.5% of the validation sample is flagged.
 
 ### Subgroup check (validation, calibrated model)
 

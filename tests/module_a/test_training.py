@@ -248,3 +248,29 @@ def test_training_is_deterministic_with_seed(tmp_path: Path) -> None:
     for name in a.candidates:
         assert a.candidates[name].tuning.best_params == b.candidates[name].tuning.best_params
     assert a.metadata["version"] == b.metadata["version"]
+
+
+def test_secondary_model_metadata_has_lab_test_flag_yield(trained: Trained) -> None:
+    root, cfg, results = trained
+    by = {r.label: r for r in results}
+    assert by["elevated_risk"].metadata["flag"] is None
+    meta = json.loads(
+        (root / cfg["output"]["models_dir"] / "undiagnosed_diabetes" / "metadata.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    flag = meta["flag"]
+    assert flag["name"] == "recommend_lab_test"
+    assert flag["display"] == "Consider an HbA1c or fasting glucose test"
+    res = by["undiagnosed_diabetes"]
+    at = res.final["at_threshold"]
+    assert flag["validation"]["ppv"] == pytest.approx(at["precision"])
+    assert flag["validation"]["npv"] == pytest.approx(at["npv"])
+    flagged = float(np.mean(res.val_proba >= res.final["threshold"]))
+    assert flag["validation"]["flag_rate"] == pytest.approx(flagged)
+    assert "recommend_lab_test" in build_report(results, cfg)
+
+
+def test_threshold_metrics_positive_rate() -> None:
+    m = threshold_metrics(np.array([1, 0, 0, 0]), np.array([0.9, 0.8, 0.1, 0.2]), 0.5)
+    assert m["positive_rate"] == 0.5

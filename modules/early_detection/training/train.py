@@ -227,6 +227,28 @@ def _concerns(
     return out
 
 
+def _flag_metadata(lab_cfg: dict[str, Any], final: dict[str, Any]) -> dict[str, Any] | None:
+    """User-facing flag set by this model (e.g. recommend_lab_test) and its validation yield."""
+    flag = lab_cfg.get("flag")
+    if not flag:
+        return None
+    t, tw = final["at_threshold"], final["at_threshold_weighted"]
+    keys = {
+        "ppv": "precision",
+        "npv": "npv",
+        "flag_rate": "positive_rate",
+        "sensitivity": "recall",
+        "specificity": "specificity",
+    }
+    return {
+        "name": flag["name"],
+        "display": flag["display"],
+        "threshold": final["threshold"],
+        "validation": {k: t[v] for k, v in keys.items()},
+        "validation_weighted": {k: tw[v] for k, v in keys.items()},
+    }
+
+
 def _version(label: str, model: str, train_cfg: dict[str, Any], manifest: dict[str, Any]) -> str:
     payload = json.dumps(
         {
@@ -350,6 +372,7 @@ def train_label(
             },
             "test": "not used in Phase 04 (evaluated in Phase 07)",
         },
+        "flag": _flag_metadata(lab_cfg, final),
         "cv_metrics_train": sel.tuning.cv,
         "validation_metrics": final,
         "subgroup_check": {

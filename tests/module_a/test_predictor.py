@@ -99,7 +99,9 @@ def test_predict_one_ok(predictor: ModuleAPredictor) -> None:
     assert out["risk_category"] in {"Lower risk", "Elevated risk"}
     assert out["threshold"] == pytest.approx(predictor.primary.threshold, abs=1e-4)
     assert out["model_version"] == predictor.primary.version
-    assert isinstance(out["possible_undiagnosed_diabetes"], bool)
+    assert isinstance(out["recommend_lab_test"], bool)
+    text = "Consider an HbA1c or fasting glucose test"
+    assert out["recommend_lab_test_text"] == (text if out["recommend_lab_test"] else None)
     assert out["disclaimer"] == DISCLAIMER and "not a clinical diagnosis" in DISCLAIMER
     assert out["patient_id"] == "p1"
     expected = "Elevated risk" if out["probability"] >= out["threshold"] else "Lower risk"
@@ -175,12 +177,13 @@ def test_thresholds_come_from_metadata(models_dir: Path, tmp_path: Path) -> None
     _set_threshold(d, "undiagnosed_diabetes", 0.0)
     low = ModuleAPredictor(models_dir=d, root=models_dir.parents[1]).predict_one(GOOD)
     assert low["threshold"] == 0.0 and low["risk_category"] == "Elevated risk"
-    assert low["possible_undiagnosed_diabetes"] is True
+    assert low["recommend_lab_test"] is True
+    assert low["recommend_lab_test_text"] == "Consider an HbA1c or fasting glucose test"
     _set_threshold(d, "elevated_risk", 1.01)
     _set_threshold(d, "undiagnosed_diabetes", 1.01)
     high = ModuleAPredictor(models_dir=d, root=models_dir.parents[1]).predict_one(GOOD)
     assert high["risk_category"] == "Lower risk"
-    assert high["possible_undiagnosed_diabetes"] is False
+    assert high["recommend_lab_test"] is False and high["recommend_lab_test_text"] is None
 
 
 def test_tampered_model_is_rejected(models_dir: Path, tmp_path: Path) -> None:

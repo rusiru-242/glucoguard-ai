@@ -225,6 +225,28 @@ def _final(res: LabelResult) -> list[str]:
         "",
         f"Confusion matrix (participants): {_cm(t['confusion_matrix'])}.",
         "",
+        *_flag_lines(res),
+    ]
+
+
+def _flag_lines(res: LabelResult) -> list[str]:
+    flag = res.metadata.get("flag")
+    if not flag:
+        return []
+    v, vw = flag["validation"], flag["validation_weighted"]
+    rows = [
+        [k, _f(v[k]), _f(vw[k])] for k in ("flag_rate", "ppv", "npv", "sensitivity", "specificity")
+    ]
+    return [
+        f"**User-facing flag `{flag['name']}`** — shown as \"{flag['display']}\" when the "
+        f"calibrated probability is ≥ {flag['threshold']:.4f}. It is a suggestion to test, not a "
+        "prediction of diabetes. Validation yield:",
+        "",
+        md_table(["flag", "unweighted", "survey-weighted"], rows),
+        "",
+        f"About 1 in {1 / v['ppv']:.0f} people flagged has HbA1c ≥ 6.5 % (PPV {v['ppv']:.3f}); "
+        f"{v['flag_rate']:.1%} of the validation sample is flagged.",
+        "",
     ]
 
 
@@ -319,6 +341,7 @@ def build_report(results: list[LabelResult], train_cfg: dict[str, Any]) -> str:
             _f(r.final["at_threshold"]["specificity"]),
             _f(r.final["at_threshold"]["precision"]),
             _f(r.final["at_threshold"]["npv"]),
+            f"{r.final['at_threshold']['positive_rate']:.1%}",
         ]
         for r in results
     ]
@@ -344,6 +367,7 @@ def build_report(results: list[LabelResult], train_cfg: dict[str, Any]) -> str:
                 "specificity",
                 "PPV",
                 "NPV",
+                "flagged",
             ],
             summary,
         ),
@@ -397,6 +421,7 @@ def metrics_payload(results: list[LabelResult]) -> dict[str, Any]:
             "subgroups": r.subgroups,
             "concerns": r.concerns,
             "version": r.metadata["version"],
+            "flag": r.metadata.get("flag"),
         }
     return to_jsonable(out)
 
