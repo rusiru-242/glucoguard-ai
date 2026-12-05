@@ -1,0 +1,97 @@
+# Module C – Hospital Outcome (30-day readmission), UCI Diabetes 130-US Hospitals.
+# Read by modules/hospital_outcome/preprocessing/build.py.
+
+module: readmission
+seed: 42
+data:
+  encounters: datasets/readmission/raw/uci_130/diabetic_data.csv   # zip-sourced original
+  ids_mapping: datasets/readmission/raw/uci_130/IDS_mapping.csv
+  missing_token: "?"
+
+output:
+  processed_dir: datasets/readmission/processed
+  splits_manifest: datasets/readmission/SPLITS.json
+  cohort_report: reports/data/readmission_cohort.md
+  quality_report: reports/data/readmission_data_quality.md
+
+# Patients discharged to death or hospice cannot be readmitted. The IDs are checked against
+# IDS_mapping.csv: each description must contain one of the keywords.
+exclude_discharge:
+  ids: [11, 13, 14, 19, 20, 21]
+  description_keywords: [Expired, Hospice]
+
+# false: keep every encounter (patients with several encounters are grouped in one split).
+# true:  keep only each patient's first encounter (lowest encounter_id) — independent rows,
+#        smaller sample.
+first_encounter_only: false
+
+label:
+  name: readmit_30d
+  column: readmitted
+  positive_values: ["<30"]           # ">30" and "NO" -> 0
+
+drop_columns: [weight]               # mostly missing
+missing_category_columns: [payer_code, medical_specialty, race]   # NaN -> "Missing"
+
+id_mappings:                         # column -> IDS_mapping.csv section header
+  admission_type_id: admission_type
+  discharge_disposition_id: discharge_disposition
+  admission_source_id: admission_source
+
+age_ordinal: {column: age, output: age_ordinal}   # "[70-80)" -> 7
+
+# ICD-9 grouping (Strack et al. 2014). First matching group wins; unmatched -> other.
+icd9_groups:
+  diabetes: {prefixes: ["250"]}
+  circulatory: {ranges: [[390, 459], [785, 785]]}
+  respiratory: {ranges: [[460, 519], [786, 786]]}
+  digestive: {ranges: [[520, 579], [787, 787]]}
+  injury: {ranges: [[800, 999]]}
+  musculoskeletal: {ranges: [[710, 739]]}
+  genitourinary: {ranges: [[580, 629], [788, 788]]}
+  neoplasms: {ranges: [[140, 239]]}
+icd9_columns: [diag_1, diag_2, diag_3]
+icd9_other: other
+
+medications: [metformin, repaglinide, nateglinide, chlorpropamide, glimepiride, acetohexamide,
+              glipizide, glyburide, tolbutamide, pioglitazone, rosiglitazone, acarbose,
+              miglitol, troglitazone, tolazamide, examide, citoglipton, insulin,
+              glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone,
+              metformin-rosiglitazone, metformin-pioglitazone]
+prior_visit_columns: [number_outpatient, number_emergency, number_inpatient]
+
+design_columns: [encounter_id, patient_nbr]
+
+features:
+  numeric: [age_ordinal, time_in_hospital, num_lab_procedures, num_procedures,
+            num_medications, number_outpatient, number_emergency, number_inpatient,
+            total_prior_visits, number_diagnoses, n_meds_used, n_meds_changed, n_meds_up,
+            n_meds_down]
+  categorical: [race, gender, admission_type, discharge_disposition, admission_source,
+                payer_code, medical_specialty, diag_1_group, diag_2_group, diag_3_group,
+                max_glu_serum, A1Cresult, insulin, metformin, change, diabetesMed]
+
+forbidden:
+  columns: [readmitted, readmit_30d, encounter_id, patient_nbr, weight]
+  patterns: ["_criterion$"]
+
+split:
+  group_column: patient_nbr
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+documented_exclusions:
+  weight: "Mostly missing."
+  encounter_id/patient_nbr: "Identifiers; patient_nbr is used only for grouping splits."
+  examide/citoglipton: "Individual medication columns are summarised as counts; only insulin and metformin kept as categorical."
+  diag_1/diag_2/diag_3 (raw codes): "Replaced by ICD-9 clinical groups."
+
+preprocessing:
+  numeric_impute: median
+  categorical_impute: constant
+  scale_numeric: false
+
+quality:
+  high_missingness: 0.5
+  min_positives: 100
