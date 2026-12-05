@@ -172,7 +172,7 @@ GlucoGuard-AI/
 
 ## Phase Tracker
 - [x] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
-- [ ] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
+- [x] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
 - [ ] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
 - [ ] Phase 04 – Module A: Early Detection & Risk Screening
 - [ ] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
