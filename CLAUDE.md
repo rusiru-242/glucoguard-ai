@@ -1,0 +1,188 @@
+# GlucoGuard AI – Project Context for Claude Code
+
+## What this project is
+GlucoGuard AI is a **research-prototype** AI/ML decision-support platform for diabetes.
+It is NOT a clinical diagnosis tool. Every UI screen, report and README must say so.
+
+Three independent prediction engines (Detect → Protect → Predict):
+
+| Module | Population | Target | Dataset | Candidate models |
+|---|---|---|---|---|
+| A – Early Detection | Adults with no diagnosed diabetes | Lower-risk / Elevated-risk screening | CDC NHANES (train/val on some cycles, test on a held-out cycle); Pima Indians as external check | Logistic Regression, Random Forest, XGBoost |
+| B – Complication Intelligence | Diagnosed diabetes patients | Kidney, cardiovascular, neurological, eye complication risk (one model per complication) | Longitudinal clinical data – TO BE DECIDED in Phase 02 | XGBoost, LightGBM, survival analysis |
+| C – Hospital Outcome | Hospitalised diabetes patients at discharge | 30-day readmission (`readmitted == "<30"` vs everything else) | UCI Diabetes 130-US Hospitals | Random Forest, XGBoost, CatBoost |
+
+Two prediction modes for every module: **Individual** (form) and **Batch** (CSV/Excel, 1,000–10,000+ rows).
+A combined A+B+C report is produced per patient. If a module lacks its required fields or the patient
+is not eligible, it returns `not_applicable` or `insufficient_data` – never a guessed prediction.
+
+## Non-negotiable research rules
+1. **No data leakage.** If a label is derived from HbA1c / fasting glucose / diagnosis questions, those
+   variables must NOT be model inputs. Fit all preprocessing (imputers, scalers, encoders) on the
+   training split only. For UCI, split by `patient_nbr` (group split), not by row.
+2. **Independent test sets.** Test data is never touched during training, tuning or feature selection.
+3. **Never fabricate numbers.** Do not invent metrics, dataset sizes, or results in code, docs or UI.
+   Metrics in docs come only from files written by the evaluation pipeline.
+4. **No clinical claims.** Do not describe performance as diagnostic accuracy. NHANES is cross-sectional
+   survey data; it cannot validate future risk.
+5. **Reproducibility.** Fixed random seeds, config files for every experiment, saved model + metadata
+   (features, version, training data hash, metrics).
+6. **Raw data is not committed.** `datasets/**/raw/` and large files are git-ignored; download scripts
+   and checksums are committed instead.
+
+## Tech stack
+- Python 3.11, pandas, numpy, scikit-learn, xgboost, lightgbm, catboost, lifelines, shap, plotly
+- Backend: FastAPI + Pydantic v2, SQLAlchemy, PostgreSQL (SQLite allowed for local dev)
+- Frontend: React + TypeScript (Vite)
+- Tests: pytest (backend/ML), Vitest (frontend)
+- Quality: ruff, black, mypy (gradual), pre-commit
+
+## Folder structure (target)
+```
+GlucoGuard-AI/
+├── datasets/
+│   ├── early_detection/{raw,interim,processed}/
+│   ├── complications/{raw,interim,processed}/
+│   └── readmission/{raw,interim,processed}/
+├── modules/
+│   ├── early_detection/{preprocessing,training,prediction}/
+│   ├── complication_intelligence/{kidney,cardiovascular,neurological,eye}/
+│   └── hospital_outcome/{preprocessing,training,prediction}/
+├── shared/{evaluation,explainability,utilities}/
+├── configs/            # YAML experiment configs
+├── models/             # saved artifacts (git-ignored except metadata)
+├── reports/            # generated metrics/figures
+├── notebooks/          # exploration only; logic lives in modules/
+├── scripts/            # download / train / evaluate entry points
+├── backend/
+├── frontend/
+├── tests/
+├── documentation/
+├── requirements.txt / pyproject.toml
+└── README.md
+```
+
+## How we work
+- One phase at a time. Do not start the next phase until the current one is reviewed.
+- At the start of a phase: read this file, inspect the repo, propose a short plan, then build.
+- At the end of a phase: run tests/lint, update the Phase Tracker below, summarise what changed,
+  and make a commit like `phase-01: project foundation`.
+- Do not delete existing files without asking.
+- Keep notebooks for exploration; reusable code goes into `modules/` or `shared/` with tests.
+
+## Git workflow
+- One branch per phase: `phase-01-foundation`, `phase-02-datasets`, ... Merge to `main` via PR when the phase is reviewed.
+- Small, focused commits using Conventional Commits: `type(scope): summary`
+  - types: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `data`, `ci`
+  - scopes: `repo`, `env`, `shared`, `data`, `module-a`, `module-b`, `module-c`, `eval`, `xai`, `api`, `ui`, `deploy`
+- Run ruff + pytest before every commit. Never commit raw datasets, `.env`, or model binaries.
+- Do not push until the user confirms.
+
+### Planned commits per phase
+**Phase 01 – Foundation**
+1. `chore(repo): add CLAUDE.md project context`
+2. `chore(repo): create project folder structure`
+3. `chore(env): add pyproject, requirements and .gitignore`
+4. `chore(env): add pre-commit config and .env.example`
+5. `feat(shared): add config loader, seed, logging and paths utilities`
+6. `test(shared): add unit tests for shared utilities`
+7. `docs(repo): add README skeleton and architecture overview`
+
+**Phase 02 – Datasets**
+1. `feat(data): add NHANES download script with checksums`
+2. `feat(data): add UCI diabetes 130-US hospitals download script`
+3. `feat(data): add Pima Indians external dataset loader`
+4. `docs(data): document Module B dataset options and decision`
+5. `docs(data): add data dictionary and dataset cards`
+
+**Phase 03 – Data Engineering**
+1. `feat(data): merge NHANES components into analysis table`
+2. `feat(data): define Module A screening label from lab criteria`
+3. `feat(data): add UCI cleaning and 30-day readmission label`
+4. `feat(shared): add leakage-safe preprocessing pipelines`
+5. `feat(data): add patient-grouped train/val/test splits`
+6. `test(data): add leakage and split integrity tests`
+
+**Phase 04 – Module A**
+1. `feat(module-a): add feature set excluding label-generating variables`
+2. `feat(module-a): add logistic regression baseline`
+3. `feat(module-a): add random forest and XGBoost training`
+4. `feat(module-a): add risk categorisation thresholds`
+5. `feat(module-a): add individual and batch predictor`
+6. `test(module-a): add training and prediction tests`
+
+**Phase 05 – Module B**
+1. `feat(module-b): add shared complication pipeline`
+2. `feat(module-b): add kidney complication model`
+3. `feat(module-b): add cardiovascular complication model`
+4. `feat(module-b): add neurological complication model`
+5. `feat(module-b): add eye complication model`
+6. `feat(module-b): add survival analysis variant`
+7. `test(module-b): add complication model tests`
+
+**Phase 06 – Module C**
+1. `feat(module-c): add readmission feature engineering`
+2. `feat(module-c): add random forest, XGBoost and CatBoost training`
+3. `feat(module-c): handle class imbalance`
+4. `feat(module-c): add individual and batch predictor`
+5. `test(module-c): add readmission model tests`
+
+**Phase 07 – Evaluation**
+1. `feat(eval): add metrics suite (accuracy, precision, recall, F1, ROC-AUC, PR-AUC)`
+2. `feat(eval): add confusion matrix and FP/FN analysis`
+3. `feat(eval): add calibration curves and Brier score`
+4. `feat(eval): add cross-validation and model comparison report`
+5. `feat(eval): add external validation on held-out NHANES cycle and Pima`
+6. `docs(eval): add generated evaluation report`
+
+**Phase 08 – Explainable AI**
+1. `feat(xai): add global SHAP importance per module`
+2. `feat(xai): add patient-level SHAP explanations`
+3. `feat(xai): add plain-language explanation formatter`
+4. `test(xai): add explanation tests`
+
+**Phase 09 – Backend API**
+1. `feat(api): scaffold FastAPI app and config`
+2. `feat(api): add Pydantic schemas for modules A, B, C`
+3. `feat(api): add individual prediction endpoints`
+4. `feat(api): add CSV/Excel batch prediction endpoint`
+5. `feat(api): add combined A+B+C report endpoint`
+6. `feat(api): add PostgreSQL persistence for predictions`
+7. `test(api): add endpoint tests`
+
+**Phase 10 – Frontend**
+1. `feat(ui): scaffold React + TypeScript app`
+2. `feat(ui): add individual patient form`
+3. `feat(ui): add CSV/Excel upload and batch results table`
+4. `feat(ui): add combined report view with SHAP charts`
+5. `feat(ui): add evaluation and model comparison dashboard`
+6. `feat(ui): add CSV/Excel/PDF export`
+
+**Phase 11 – Integration & Testing**
+1. `test(api): add end-to-end A+B+C integration tests`
+2. `feat(api): add input validation, file size limits and rate limiting`
+3. `fix: resolve integration issues`
+4. `ci: add GitHub Actions for lint and tests`
+
+**Phase 12 – Deployment & Docs**
+1. `chore(deploy): add Dockerfiles and docker-compose`
+2. `chore(deploy): add deployment configuration`
+3. `docs(repo): complete README with setup, usage and limitations`
+4. `docs(repo): add final report and demo guide`
+
+## Phase Tracker
+- [ ] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
+- [ ] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
+- [ ] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
+- [ ] Phase 04 – Module A: Early Detection & Risk Screening
+- [ ] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
+- [ ] Phase 06 – Module C: 30-Day Readmission
+- [ ] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
+- [ ] Phase 08 – Explainable AI (SHAP global + patient-level)
+- [ ] Phase 09 – Backend API (FastAPI individual + batch endpoints)
+- [ ] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
+- [ ] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
+- [ ] Phase 12 – Deployment & Documentation (deploy, README, final report, demo)
+
+## Decisions log
+(Append dated decisions here, e.g. dataset chosen for Module B, label definitions, thresholds.)
