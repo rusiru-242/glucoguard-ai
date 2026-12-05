@@ -62,7 +62,7 @@ def write_outputs(results: dict[str, Any], out_dir: Path, png: bool) -> dict[str
                 for m in results[key]["models"].values()]  # fmt: skip
     write_model_cards(selected, figures, out_dir / "model_cards")
     (out_dir / "final_evaluation_report.md").write_text(
-        build_report(results, figures), encoding="utf-8"
+        build_report(results, figures, root=ROOT), encoding="utf-8"
     )
     (out_dir / "test_results.json").write_text(
         json.dumps(clean(results), indent=1, sort_keys=True) + "\n", encoding="utf-8"
@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         results = run_modules(plan, session, modules)
         results["run"] = {**session.run, "plan": session.record["plan"]}
         results["run"].pop("summary", None)
-        write_outputs(results, out_dir, png=not args.no_png)
+        figures = write_outputs(results, out_dir, png=not args.no_png)
     except BaseException as exc:
         session.fail(f"{type(exc).__name__}: {exc}")
         raise
@@ -126,6 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         results["run"] = {**session.run, "plan": session.record["plan"]}
         (out_dir / "test_results.json").write_text(
             json.dumps(clean(results), indent=1, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        # rebuild the report so its header shows the final run status
+        (out_dir / "final_evaluation_report.md").write_text(
+            build_report(results, figures, root=ROOT), encoding="utf-8"
         )
     for mid, s in summary(results).items():
         print(f"{mid:45s} test ROC-AUC {s['test_roc_auc']:.3f}  drop flagged "

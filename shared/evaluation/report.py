@@ -8,6 +8,7 @@ do not show.
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Any
 
 from shared.evaluation.dashboard import iter_models
@@ -506,7 +507,11 @@ WHAT_IT_SHOWS = {
 }
 
 
-def build_report(results: dict[str, Any], figures: dict[str, list[str]]) -> str:
+def build_report(
+    results: dict[str, Any], figures: dict[str, list[str]], root: Path | None = None
+) -> str:
+    """``root``: project root, used only to read split row/positive counts from SPLITS.json
+    (never a test split) for the deviations section."""
     run = results["run"]
     lines = [
         "# GlucoGuard AI - Phase 07 final test evaluation",

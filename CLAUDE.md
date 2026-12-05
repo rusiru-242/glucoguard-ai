@@ -419,6 +419,8 @@ GlucoGuard-AI/
     0.853 (0.751-0.934).
   - **Module C tiers on test.** Lower 0.056, Average 0.114, High 0.210 (prevalence 0.111);
     capacity flagged 19.5%.
-  - **Known report cosmetic issue.** The generated report header says "Run: 1 (started)"
-    because it is written before the lock is marked completed; TEST_RUN.json says completed.
-    Left as generated pending the user's decision.
+  - **Report header fixed (2026-12-06).** The first report header said "Run: 1 (started)"
+    because it was written before the lock was marked completed. By the user's decision it was
+    regenerated from the saved test_results.json by scripts/regenerate_evaluation_report.py
+    (no test split opened; TEST_RUN.json bytes checked unchanged, still 1 run). Only the header
+    line changed. evaluate_all.py now rewrites the report after completion.

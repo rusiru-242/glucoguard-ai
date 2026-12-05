@@ -2,7 +2,7 @@
 
 > **Research prototype - not a clinical diagnosis tool.** These are results on held-out research data. They are not diagnostic accuracy, and they do not show that any model improves care.
 
-- **Run:** 1 (started), started 2026-12-05T18:56:50+00:00; git commit `02f758aec9f84c7d63d187e7cde7da0e99357ce7`.
+- **Run:** 1 (completed), started 2026-12-05T18:56:50+00:00; git commit `02f758aec9f84c7d63d187e7cde7da0e99357ce7`.
 - **Plan:** `configs/evaluation_plan.yaml` (sha256 `631724c2578b420ed8c0c8bf8446e0887bcbcfb92ead131b52c77b985c38422e`), pre-registered before any test split was loaded; see documentation/evaluation_plan.md.
 - **Lock:** reports/evaluation/TEST_RUN.json records the hash of every test split and model file read in this run.
 - **Rules:** saved models only (never retrained), thresholds from validation applied unchanged; no retuning, threshold change or model switch after seeing these results.
