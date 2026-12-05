@@ -186,3 +186,9 @@ GlucoGuard-AI/
 
 ## Decisions log
 (Append dated decisions here, e.g. dataset chosen for Module B, label definitions, thresholds.)
+- **2026-12-05 – Module B data source.** Use NHANES cross-sectional complication indicators
+  (2011-2018: kidney ACR/eGFR/KIQ, self-reported CVD, retinopathy; 1999-2004 LEXPN for
+  neuropathy, optional) plus NHANES public-use Linked Mortality Files (follow-up to 2019-12-31)
+  for CV survival. MIMIC-IV, ACCORD (BioLINCC) and UK Biobank are future work (credentialed
+  access). Cross-sectional outputs are associations, not predictions of future complications.
+  See documentation/datasets/module_b_dataset_decision.md.
