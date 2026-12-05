@@ -178,7 +178,7 @@ GlucoGuard-AI/
 - [x] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
 - [x] Phase 06 – Module C: 30-Day Readmission
 - [x] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
-- [ ] Phase 08 – Explainable AI (SHAP global + patient-level)
+- [x] Phase 08 – Explainable AI (SHAP global + patient-level)
 - [ ] Phase 09 – Backend API (FastAPI individual + batch endpoints)
 - [ ] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
 - [ ] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
@@ -424,3 +424,35 @@ GlucoGuard-AI/
     regenerated from the saved test_results.json by scripts/regenerate_evaluation_report.py
     (no test split opened; TEST_RUN.json bytes checked unchanged, still 1 run). Only the header
     line changed. evaluate_all.py now rewrites the report after completion.
+- **2026-12-06 – Phase 08 explainers (configs/xai.yaml).** Models unchanged; SHAP reads TRAIN
+  (background) and VALIDATION (summaries) only, through model-metadata paths with hash and
+  test-manifest checks. LR -> LinearExplainer, trees -> interventional TreeExplainer (CatBoost:
+  tree-path-dependent). The base model before calibration is explained: log-odds for LR and
+  boosted trees, but **probability for the random forest** (Module C): a forest's log-odds is
+  not additive over trees, so it cannot be split exactly. Sigmoid/isotonic calibration is
+  monotonic, so ranks and directions carry over; values are not calibrated-probability units.
+  Additivity (base + sum SHAP = explained output, tol 1e-4) is checked on every call.
+- **2026-12-06 – Phase 08 backgrounds.** 500 labelled TRAIN rows per model, seed 42;
+  `xai_background.json` (committed) holds row positions and the model, metadata and TRAIN
+  hashes; the cached parquet is git-ignored. A background whose hashes do not match is refused.
+- **2026-12-06 – Phase 08 global summaries.** One-hot and missing-indicator columns are summed to
+  the original feature. Module C SHAP uses a seeded 3,000-row VALIDATION subsample (about 0.1 s
+  per row for the forest); permutation importance (ROC-AUC drop of the base model, 5 shuffles)
+  uses every VALIDATION row. Large rank gaps (top 10, >= 5 ranks) are listed with correlated /
+  derived partners and a flag when the permutation drop is within 2 SD of zero. Results in
+  reports/xai/xai_report.md (SHAP vs permutation Spearman 0.65-0.86).
+- **2026-12-06 – Phase 08 patient explanations.** Top 3 up / down, friendly names and units from
+  configs/feature_display.yaml (shared with API and UI), waterfall JSON (top 10 + "other"), text
+  ending with the fixed research-prototype sentence; schema in
+  documentation/api/explanation_schema.md. `predict_one(explain=True)` / `predict_batch(explain=
+  "top3")`; non-ok rows and complications never get explanations; `explain=False` output is
+  unchanged (tested). Module C batch with explanations is slow (about 29 s per 1,000 rows on the
+  dev machine, 8 workers); Phase 09 should cap or queue it.
+- **2026-12-06 – Phase 08 findings to keep in mind (reported, nothing changed).** The Module B
+  predictor serves the full `kidney` model (with BUN), while Phase 07 made `kidney_reduced` the
+  primary kidney result; decide in Phase 09 which one the API returns. Missing labs push some
+  estimates up sharply (e.g. full kidney model: BUN / uric acid "not provided"), a missingness
+  pattern of the training data. Collinear BP inputs give counter-intuitive signs in some LR
+  models (e.g. Module A "told of high blood pressure" lowers the estimate next to BP medication).
+  The Module C forest's base value (about 0.43) is far above prevalence because of class
+  weighting; calibration corrects the probability, not the SHAP scale.
