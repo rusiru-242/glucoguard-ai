@@ -17,7 +17,7 @@
     "method": "isotonic"
   },
   "config": "configs/module_a_training.yaml",
-  "created_at": "2026-12-05T11:54:58+00:00",
+  "created_at": "2026-12-05T12:10:46+00:00",
   "cv_metrics_train": {
     "brier": {
       "mean": 0.17995524066013643,

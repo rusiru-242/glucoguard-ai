@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import pytest
 from pydantic import ValidationError
@@ -300,3 +301,29 @@ def test_predictor_features_match_training_tables(
     direct = predictor.primary.model.predict_proba(val[predictor.primary.features])[:, 1]
     got = batch.results.loc[ok, "probability"].to_numpy(dtype=float)
     assert got == pytest.approx(direct[ok].round(4), abs=1e-4)
+
+
+def test_missing_core_mask_matches_predictor_eligibility(
+    predictor: ModuleAPredictor, models_dir: Path
+) -> None:
+    from modules.early_detection.prediction.schema import FIELD_MAP, missing_core_mask
+
+    rng = np.random.default_rng(3)
+    root = models_dir.parents[1]
+    val = pd.read_parquet(root / "datasets/early_detection/processed/val.parquet").head(200)
+    val = val.copy()
+    for col in ("sbp_mean", "BMXBMI", "BMXWAIST", "BMXHT", "RIAGENDR"):
+        val.loc[rng.random(len(val)) < 0.3, col] = None
+    inputs = pd.DataFrame({f: val[c] for f, c in FIELD_MAP.items()})
+    for col in (
+        "told_high_bp",
+        "on_bp_medication",
+        "told_high_cholesterol",
+        "drank_alcohol_past_year",
+    ):
+        inputs[col] = inputs[col].map({1.0: True, 0.0: False})
+    inputs["diastolic_bp"] = None  # avoid dbp >= sbp checks when sbp is blanked
+    res = predictor.predict_batch(inputs).results
+    assert (res["status"] == "insufficient_data").to_numpy().tolist() == (
+        missing_core_mask(val).to_numpy().tolist()
+    )

@@ -326,6 +326,165 @@ def _label_section(res: LabelResult, figures_rel: str) -> list[str]:
     return parts
 
 
+def _worst_bin(rows: list[dict[str, Any]], min_n: int = 50) -> dict[str, Any] | None:
+    big = [r for r in rows if r["n"] >= min_n]
+    return max(big, key=lambda r: abs(r["observed"] - r["mean_predicted"])) if big else None
+
+
+def _limitations(results: list[LabelResult], train_cfg: dict[str, Any]) -> list[str]:
+    """Limitations and fairness notes, every number taken from the results."""
+    if not results:
+        return []
+    notes = results[0].data_notes  # same validation rows for both labels
+    drop = train_cfg["subgroups"]["max_auc_drop"]
+    parts = [
+        "## Limitations and fairness",
+        "",
+        "These limit how the Module A outputs may be used. They are generated from the "
+        "validation results in this report and are re-checked on the test cycle in Phase 07.",
+        "",
+        "**Subgroup gaps.** Groups with validation ROC-AUC more than "
+        f"{drop} below the overall value, plus the Mexican American group for every label:",
+        "",
+    ]
+    rows = []
+    miscal = []
+    for r in results:
+        overall = r.final["val"]["roc_auc"]
+        for g in r.subgroups:
+            show = (g["flagged"] and g["variable"] != "age_group") or (
+                g["variable"] == "RIDRETH3" and g["group"] == "mexican_american"
+            )
+            obs, pred = g["prevalence"], g["mean_predicted"]
+            if show and abs(obs - pred) >= 0.01 and abs(obs - pred) >= 0.25 * max(obs, pred):
+                miscal.append(
+                    f"- `{r.label}`, {g['variable']} = {g['group']}: observed {obs:.3f} vs mean "
+                    f"predicted {pred:.3f} ({'under' if obs > pred else 'over'}-prediction"
+                    + (", few cases" if g["unstable"] else "")
+                    + ")."
+                )
+            if show:
+                rows.append(
+                    [
+                        r.label,
+                        f"{g['variable']} = {g['group']}",
+                        _f(g["roc_auc"]),
+                        _f(overall),
+                        f"{g['roc_auc'] - overall:+.3f}",
+                        f"{g['n']:,} / {g['positives']:,}",
+                        f"{_f(g['prevalence'])} / {_f(g['mean_predicted'])}",
+                        ("flagged" if g["flagged"] else "")
+                        + (", unstable (few cases)" if g["unstable"] else ""),
+                    ]
+                )
+    parts += [
+        md_table(
+            [
+                "label",
+                "group",
+                "ROC-AUC",
+                "overall",
+                "gap",
+                "n / positives",
+                "observed / mean predicted",
+                "",
+            ],
+            rows,
+        ),
+        "",
+        'The model ranks risk less well within these groups, so a "Lower risk" result is '
+        "less reassuring there. Where observed and mean predicted risk differ, the calibrated "
+        "probability is also off for the group. Age bands are also flagged (see each label's "
+        "subgroup table); that is partly expected, because restricting to one band removes "
+        "age, the strongest predictor.",
+        "",
+        *(
+            [
+                "Groups whose average predicted risk is off by at least 25 % (and 0.01):",
+                "",
+                *miscal,
+                "",
+            ]
+            if miscal
+            else []
+        ),
+        "**Calibration.** Largest |observed − predicted| on validation in a probability bin "
+        "with n ≥ 50:",
+        "",
+    ]
+    for r in results:
+        b = _worst_bin(r.calibration["curve_after"])
+        if b:
+            parts.append(
+                f"- `{r.label}`: {abs(b['observed'] - b['mean_predicted']):.3f} in bin "
+                f"{b['bin_low']:.1f}–{b['bin_high']:.1f} (mean predicted "
+                f"{b['mean_predicted']:.3f}, observed {b['observed']:.3f}, n = {b['n']:,}); "
+                f"flag level {train_cfg['concerns']['max_calibration_error']}."
+            )
+    age = notes["age_top_coded"]
+    parts += [
+        "",
+        f"**Ages 80 and over.** NHANES records every age of 80 or more as 80 "
+        f"({age['n']:,} validation participants, {age['share']:.1%}). The model cannot tell an "
+        "80-year-old from a 95-year-old, and the predictor scores any age above 80 as 80, so "
+        "estimates for the oldest adults rest on that pooled group.",
+        "",
+        "**Blood-pressure method.** NHANES moved from auscultatory (BPX) to oscillometric "
+        "(BPXO) readings in 2017-2018, and the 2021-2023 test cycle is oscillometric only. "
+        "Validation mix:",
+        "",
+    ]
+    auc = {
+        (r.label, g["group"]): g["roc_auc"]
+        for r in results
+        for g in r.subgroups
+        if g["variable"] == "bp_method"
+    }
+    bp_rows = [
+        [
+            m,
+            f"{d['n']:,} ({d['share']:.1%})",
+            _f(d["sbp_mean"], 1),
+            _f(d["dbp_mean"], 1),
+            *[_f(auc.get((r.label, m))) for r in results],
+        ]
+        for m, d in notes["bp_method"].items()
+    ]
+    parts += [
+        md_table(
+            [
+                "bp_method",
+                "n (share)",
+                "mean SBP",
+                "mean DBP",
+                *[f"ROC-AUC {r.label}" for r in results],
+            ],
+            bp_rows,
+        ),
+        "",
+        "Training data are mostly auscultatory, so the BP features may behave differently on "
+        "an all-oscillometric test cycle. Phase 07 should report performance by method.",
+        "",
+        "**Optimistic validation thresholds.** Each threshold was chosen on the validation set "
+        "and its sensitivity, specificity, PPV and NPV are reported on that same set, so the "
+        "sensitivity target is met by construction. Phase 07 measures them on the untouched "
+        "2021-2023 cycle, for all four candidate models.",
+        "",
+        f"**Missing core fields.** {notes['insufficient_data']['n']:,} of {notes['n']:,} "
+        f"validation participants ({notes['insufficient_data']['share']:.1%}) lack a core field "
+        "(age, sex, "
+        "BMI or waist, systolic BP); the predictor returns `insufficient_data` for them instead "
+        "of a score. They were in training (with imputation), but deployed results cover only "
+        "people with these measurements, who may differ from those without.",
+        "",
+        "**Scope.** Labels are HbA1c categories measured at one visit in a cross-sectional "
+        "survey: the models estimate current status, not future risk, and are not a "
+        "diagnostic test.",
+        "",
+    ]
+    return parts
+
+
 def build_report(results: list[LabelResult], train_cfg: dict[str, Any]) -> str:
     summary = [
         [
@@ -372,6 +531,7 @@ def build_report(results: list[LabelResult], train_cfg: dict[str, Any]) -> str:
             summary,
         ),
         "",
+        *_limitations(results, train_cfg),
         "## Data",
         "",
         md_table(["split", "file", "sha256 (SPLITS.json)"], data_rows),
@@ -420,6 +580,7 @@ def metrics_payload(results: list[LabelResult]) -> dict[str, Any]:
             "final": r.final,
             "subgroups": r.subgroups,
             "concerns": r.concerns,
+            "data_notes": r.data_notes,
             "version": r.metadata["version"],
             "flag": r.metadata.get("flag"),
         }
@@ -441,7 +602,7 @@ def write_report(results: list[LabelResult], train_cfg: dict[str, Any], root: Pa
             cols = [
                 col
                 for col in c.tuning.cv_results.columns
-                if col.startswith(("param_", "mean_test", "std_test", "rank_test", "mean_fit"))
+                if col.startswith(("param_", "mean_test", "std_test", "rank_test"))  # no timings
             ]
             c.tuning.cv_results[cols].to_csv(
                 cv_dir / f"{r.label}_{name}.csv", index=False, float_format="%.6g"

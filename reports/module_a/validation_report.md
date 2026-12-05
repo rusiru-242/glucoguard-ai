@@ -17,6 +17,48 @@ cross-sectional: these models estimate a *current* HbA1c-defined category, not f
 | elevated_risk | primary | logistic_regression | unweighted | isotonic | 0.3045 | 0.774 | 0.583 | 0.801 | 0.616 | 0.506 | 0.863 | 52.1% |
 | undiagnosed_diabetes | secondary | logistic_regression | unweighted | isotonic | 0.0325 | 0.796 | 0.112 | 0.803 | 0.632 | 0.083 | 0.987 | 38.5% |
 
+## Limitations and fairness
+
+These limit how the Module A outputs may be used. They are generated from the validation results in this report and are re-checked on the test cycle in Phase 07.
+
+**Subgroup gaps.** Groups with validation ROC-AUC more than 0.05 below the overall value, plus the Mexican American group for every label:
+
+| label | group | ROC-AUC | overall | gap | n / positives | observed / mean predicted |  |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| elevated_risk | RIDRETH3 = mexican_american | 0.724 | 0.774 | -0.050 | 454 / 158 | 0.348 / 0.349 | flagged |
+| undiagnosed_diabetes | RIDRETH3 = mexican_american | 0.817 | 0.796 | +0.020 | 454 / 23 | 0.051 / 0.035 |  |
+| undiagnosed_diabetes | RIDRETH3 = other_multi | 0.735 | 0.796 | -0.062 | 127 / 6 | 0.047 / 0.030 | flagged, unstable (few cases) |
+
+The model ranks risk less well within these groups, so a "Lower risk" result is less reassuring there. Where observed and mean predicted risk differ, the calibrated probability is also off for the group. Age bands are also flagged (see each label's subgroup table); that is partly expected, because restricting to one band removes age, the strongest predictor.
+
+Groups whose average predicted risk is off by at least 25 % (and 0.01):
+
+- `undiagnosed_diabetes`, RIDRETH3 = mexican_american: observed 0.051 vs mean predicted 0.035 (under-prediction).
+- `undiagnosed_diabetes`, RIDRETH3 = other_multi: observed 0.047 vs mean predicted 0.030 (under-prediction, few cases).
+
+**Calibration.** Largest |observed − predicted| on validation in a probability bin with n ≥ 50:
+
+- `elevated_risk`: 0.065 in bin 0.5–0.6 (mean predicted 0.533, observed 0.468, n = 436); flag level 0.05.
+- `undiagnosed_diabetes`: 0.013 in bin 0.1–0.2 (mean predicted 0.123, observed 0.137, n = 249); flag level 0.05.
+
+**Ages 80 and over.** NHANES records every age of 80 or more as 80 (200 validation participants, 5.8%). The model cannot tell an 80-year-old from a 95-year-old, and the predictor scores any age above 80 as 80, so estimates for the oldest adults rest on that pooled group.
+
+**Blood-pressure method.** NHANES moved from auscultatory (BPX) to oscillometric (BPXO) readings in 2017-2018, and the 2021-2023 test cycle is oscillometric only. Validation mix:
+
+| bp_method | n (share) | mean SBP | mean DBP | ROC-AUC elevated_risk | ROC-AUC undiagnosed_diabetes |
+|---|---:|---:|---:|---:|---:|
+| Missing | 180 (5.2%) | – | – | 0.765 | 0.918 |
+| auscultatory | 2,543 (73.6%) | 123.3 | 70.9 | 0.785 | 0.799 |
+| oscillometric | 734 (21.2%) | 123.6 | 74.8 | 0.740 | 0.755 |
+
+Training data are mostly auscultatory, so the BP features may behave differently on an all-oscillometric test cycle. Phase 07 should report performance by method.
+
+**Optimistic validation thresholds.** Each threshold was chosen on the validation set and its sensitivity, specificity, PPV and NPV are reported on that same set, so the sensitivity target is met by construction. Phase 07 measures them on the untouched 2021-2023 cycle, for all four candidate models.
+
+**Missing core fields.** 203 of 3,457 validation participants (5.9%) lack a core field (age, sex, BMI or waist, systolic BP); the predictor returns `insufficient_data` for them instead of a score. They were in training (with imputation), but deployed results cover only people with these measurements, who may differ from those without.
+
+**Scope.** Labels are HbA1c categories measured at one visit in a cross-sectional survey: the models estimate current status, not future risk, and are not a diagnostic test.
+
 ## Data
 
 | split | file | sha256 (SPLITS.json) |
@@ -36,10 +78,10 @@ CV = mean ± SD over the stratified folds on TRAIN for the best hyperparameters.
 
 | model | CV roc_auc (train) | CV ROC-AUC | CV PR-AUC | val ROC-AUC | val PR-AUC | val Brier | in-sample roc_auc | tuning time (s) | refit time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **logistic_regression** | 0.784 ± 0.011 | 0.784 ± 0.011 | 0.606 ± 0.022 | 0.775 | 0.595 | 0.1963 | 0.788 | 10.4 | 0.1 |
-| random_forest | 0.778 ± 0.012 | 0.778 ± 0.012 | 0.594 ± 0.023 | 0.775 | 0.585 | 0.1906 | 0.869 | 118.6 | 10.5 |
-| xgboost | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.594 | 0.1929 | 0.830 | 27.4 | 1.3 |
-| lightgbm | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.592 | 0.1935 | 0.823 | 25.9 | 0.7 |
+| **logistic_regression** | 0.784 ± 0.011 | 0.784 ± 0.011 | 0.606 ± 0.022 | 0.775 | 0.595 | 0.1963 | 0.788 | 11.5 | 0.1 |
+| random_forest | 0.778 ± 0.012 | 0.778 ± 0.012 | 0.594 ± 0.023 | 0.775 | 0.585 | 0.1906 | 0.869 | 137.8 | 10.6 |
+| xgboost | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.594 | 0.1929 | 0.830 | 27.2 | 1.3 |
+| lightgbm | 0.785 ± 0.012 | 0.785 ± 0.012 | 0.609 ± 0.027 | 0.780 | 0.592 | 0.1935 | 0.823 | 26.9 | 0.7 |
 
 At each model's own validation threshold (min_sensitivity 0.8):
 
@@ -167,10 +209,10 @@ CV = mean ± SD over the stratified folds on TRAIN for the best hyperparameters.
 
 | model | CV pr_auc (train) | CV ROC-AUC | CV PR-AUC | val ROC-AUC | val PR-AUC | val Brier | in-sample pr_auc | tuning time (s) | refit time (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **logistic_regression** | 0.113 ± 0.015 | 0.802 ± 0.018 | 0.113 ± 0.015 | 0.798 | 0.121 | 0.1890 | 0.120 | 10.2 | 0.2 |
-| random_forest | 0.111 ± 0.015 | 0.797 ± 0.020 | 0.111 ± 0.015 | 0.795 | 0.107 | 0.0722 | 0.877 | 106.2 | 3.5 |
-| xgboost | 0.114 ± 0.011 | 0.805 ± 0.009 | 0.114 ± 0.011 | 0.796 | 0.132 | 0.1664 | 0.186 | 23.6 | 0.9 |
-| lightgbm | 0.116 ± 0.024 | 0.801 ± 0.015 | 0.116 ± 0.024 | 0.798 | 0.130 | 0.0647 | 0.999 | 24.3 | 1.1 |
+| **logistic_regression** | 0.113 ± 0.015 | 0.802 ± 0.018 | 0.113 ± 0.015 | 0.798 | 0.121 | 0.1890 | 0.120 | 10.5 | 0.2 |
+| random_forest | 0.111 ± 0.015 | 0.797 ± 0.020 | 0.111 ± 0.015 | 0.795 | 0.107 | 0.0722 | 0.877 | 125.3 | 4.1 |
+| xgboost | 0.114 ± 0.011 | 0.805 ± 0.009 | 0.114 ± 0.011 | 0.796 | 0.132 | 0.1664 | 0.186 | 31.0 | 0.9 |
+| lightgbm | 0.116 ± 0.024 | 0.801 ± 0.015 | 0.116 ± 0.024 | 0.798 | 0.130 | 0.0647 | 0.999 | 27.2 | 1.2 |
 
 At each model's own validation threshold (min_sensitivity 0.8):
 

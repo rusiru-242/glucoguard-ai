@@ -274,3 +274,21 @@ def test_secondary_model_metadata_has_lab_test_flag_yield(trained: Trained) -> N
 def test_threshold_metrics_positive_rate() -> None:
     m = threshold_metrics(np.array([1, 0, 0, 0]), np.array([0.9, 0.8, 0.1, 0.2]), 0.5)
     assert m["positive_rate"] == 0.5
+
+
+def test_report_has_limitations_and_fairness_section(trained: Trained) -> None:
+    _, cfg, results = trained
+    text = build_report(results, cfg)
+    section = text[text.index("## Limitations and fairness") : text.index("## Data")]
+    assert "mexican_american" in section
+    for phrase in (
+        "Calibration",
+        "Ages 80 and over",
+        "Blood-pressure method",
+        "Optimistic validation thresholds",
+        "Missing core fields",
+    ):
+        assert phrase in section, phrase
+    notes = results[0].data_notes
+    assert f"{notes['insufficient_data']['share']:.1%}" in section
+    assert set(notes["bp_method"]) <= {"auscultatory", "oscillometric", "Missing"}
