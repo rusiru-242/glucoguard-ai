@@ -72,7 +72,7 @@
     "age_years",
     "sex"
   ],
-  "created_at": "2026-12-05T12:42:20+00:00",
+  "created_at": "2026-12-05T12:56:39+00:00",
   "disclaimer": "EXPLORATORY research output - not a clinical tool. Few cardiovascular deaths in the training data; not used for model selection or performance claims.",
   "estimator": "lifelines.CoxPHFitter",
   "events": {
@@ -97,7 +97,7 @@
     "xgboost": "3.2.0"
   },
   "model_file": "models/module_b/cardiovascular_survival/model.joblib",
-  "model_sha256": "747a686e10a88359fbb631f8ab73aa1d0d9487d1fcef7764cd17151315dba445",
+  "model_sha256": "2c67ad3c4521960438751bf09b7c257d0ba28582f4d18f1ef790cb726da6b6e1",
   "model_type": "cox_ph_ridge",
   "module": "complication_intelligence",
   "predictors": [

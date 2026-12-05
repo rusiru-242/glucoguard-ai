@@ -34,7 +34,7 @@ from modules.complication_intelligence.training.tuning import select_model
 from shared.data_processing.features import LeakageError
 from tests.module_b.conftest import small_config
 
-CLASSIFIERS = ["kidney", "cardiovascular", "eye", "neuropathy"]
+CLASSIFIERS = ["kidney", "kidney_reduced", "cardiovascular", "eye", "neuropathy"]
 
 # The rules committed in `docs(module-b): pre-register model selection rules`.
 PREREGISTERED = {
@@ -56,6 +56,7 @@ LEAKS = {
     "eye": ["DIQ080", "VIQ200", "retinopathy"],
     "neuropathy": ["LEALPN", "LEXRPN", "peripheral_neuropathy"],
 }
+LEAKS["kidney_reduced"] = LEAKS["kidney"]
 
 
 def test_config_holds_the_preregistered_rules() -> None:
@@ -233,3 +234,24 @@ def test_report_builds_from_results(trained: Any, tmp_path: Path) -> None:
     write_report(results, survival, cfg, tmp_path, png=False)
     out = cfg["modelling"]["output"]
     assert (tmp_path / out["report"]).exists() and (tmp_path / out["metrics_json"]).exists()
+
+
+def test_kidney_reduced_model_is_saved_without_bun_and_uric_acid(
+    trained: Any, models_dir: Path
+) -> None:
+    _, cfg, results, _ = trained
+    r = next(r for r in results if r.name == "kidney_reduced")
+    full = next(r for r in results if r.name == "kidney")
+    used = r.metadata["features"]["numeric"] + r.metadata["features"]["categorical"]
+    assert not {"LBXSBU", "LBXSUA"} & set(used)
+    assert set(used) == set(
+        full.metadata["features"]["numeric"] + full.metadata["features"]["categorical"]
+    ) - {"LBXSBU", "LBXSUA"}
+    assert r.metadata["dataset"] == "kidney" and r.label == full.label
+    assert r.metadata["training_data"]["train"]["sha256"] == (
+        full.metadata["training_data"]["train"]["sha256"]
+    )
+    assert r.metadata["version"] != full.metadata["version"]
+    assert (models_dir / "kidney_reduced" / "metadata.json").exists()
+    assert (models_dir / "kidney_reduced" / "model.joblib").exists()
+    assert r.stem == "kidney_reduced" and full.stem == "kidney_disease"

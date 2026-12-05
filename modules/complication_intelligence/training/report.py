@@ -263,7 +263,7 @@ def _classifier_section(r: ClassifierResult, figures_rel: str) -> list[str]:
     lines += _sensitivity(r)
     lines += ["### Concerns", ""]
     lines += [f"- {c}" for c in r.concerns] or ["- none raised by the automatic checks"]
-    stem = r.label
+    stem = r.stem
     lines += [
         "",
         f"Figures: [ROC]({figures_rel}/{stem}_roc.html) · [PR]({figures_rel}/{stem}_pr.html) · "

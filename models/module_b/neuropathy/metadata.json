@@ -91,7 +91,7 @@
     "hba1c",
     "diabetes_duration"
   ],
-  "created_at": "2026-12-05T12:42:17+00:00",
+  "created_at": "2026-12-05T12:56:37+00:00",
   "cv_metrics_train": {
     "brier": {
       "mean": 0.22898560115724317,
@@ -106,6 +106,7 @@
       "std": 0.04050562366725292
     }
   },
+  "dataset": "neuropathy",
   "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
   "estimator": "LogisticRegression",
   "exploratory": false,
@@ -330,5 +331,5 @@
       }
     }
   },
-  "version": "module_b-neuropathy-logistic_regression-9e8169c0ac"
+  "version": "module_b-neuropathy-logistic_regression-6d1f81cbde"
 }

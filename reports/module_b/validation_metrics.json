@@ -719,7 +719,7 @@
         "variable": "race"
       }
     ],
-    "version": "module_b-cardiovascular-logistic_regression-9f80af099e"
+    "version": "module_b-cardiovascular-logistic_regression-4846af79f4"
   },
   "cardiovascular_survival": {
     "age_top_code": 80.0,
@@ -1680,7 +1680,7 @@
         "variable": "race"
       }
     ],
-    "version": "module_b-eye-logistic_regression-98967a47e8"
+    "version": "module_b-eye-logistic_regression-81e7af96f4"
   },
   "kidney": {
     "calibration": {
@@ -2508,7 +2508,734 @@
         "variable": "race"
       }
     ],
-    "version": "module_b-kidney-logistic_regression-4ff71ebd89"
+    "version": "module_b-kidney-logistic_regression-aa3ae4c232"
+  },
+  "kidney_reduced": {
+    "calibration": {
+      "curve_after": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "mean_predicted": 0.06053472382675555,
+          "n": 17,
+          "observed": 0.17647058823529413
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "mean_predicted": 0.1506797702029162,
+          "n": 62,
+          "observed": 0.1774193548387097
+        },
+        {
+          "bin_high": 0.30000000000000004,
+          "bin_low": 0.2,
+          "mean_predicted": 0.25064799169144547,
+          "n": 68,
+          "observed": 0.2647058823529412
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.30000000000000004,
+          "mean_predicted": 0.3478706061615552,
+          "n": 66,
+          "observed": 0.3181818181818182
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "mean_predicted": 0.44695087311819515,
+          "n": 61,
+          "observed": 0.4426229508196721
+        },
+        {
+          "bin_high": 0.6000000000000001,
+          "bin_low": 0.5,
+          "mean_predicted": 0.5478310345824959,
+          "n": 65,
+          "observed": 0.5692307692307692
+        },
+        {
+          "bin_high": 0.7000000000000001,
+          "bin_low": 0.6000000000000001,
+          "mean_predicted": 0.6431834694129301,
+          "n": 35,
+          "observed": 0.7428571428571429
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7000000000000001,
+          "mean_predicted": 0.7418399040625413,
+          "n": 23,
+          "observed": 0.7391304347826086
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "mean_predicted": 0.8511567826968129,
+          "n": 8,
+          "observed": 1.0
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "mean_predicted": 0.973560536668777,
+          "n": 8,
+          "observed": 1.0
+        }
+      ],
+      "curve_before": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "mean_predicted": 0.07294940206652123,
+          "n": 12,
+          "observed": 0.16666666666666666
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "mean_predicted": 0.15913089941330777,
+          "n": 32,
+          "observed": 0.125
+        },
+        {
+          "bin_high": 0.30000000000000004,
+          "bin_low": 0.2,
+          "mean_predicted": 0.24913526683002765,
+          "n": 57,
+          "observed": 0.19298245614035087
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.30000000000000004,
+          "mean_predicted": 0.34924365564841797,
+          "n": 65,
+          "observed": 0.3230769230769231
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "mean_predicted": 0.4507037063545789,
+          "n": 66,
+          "observed": 0.3333333333333333
+        },
+        {
+          "bin_high": 0.6000000000000001,
+          "bin_low": 0.5,
+          "mean_predicted": 0.553585914026417,
+          "n": 65,
+          "observed": 0.47692307692307695
+        },
+        {
+          "bin_high": 0.7000000000000001,
+          "bin_low": 0.6000000000000001,
+          "mean_predicted": 0.6488349015415893,
+          "n": 63,
+          "observed": 0.6825396825396826
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7000000000000001,
+          "mean_predicted": 0.7546320851665761,
+          "n": 30,
+          "observed": 0.7333333333333333
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "mean_predicted": 0.834423146626865,
+          "n": 12,
+          "observed": 0.75
+        },
+        {
+          "bin_high": 1.0,
+          "bin_low": 0.9,
+          "mean_predicted": 0.9577187982150156,
+          "n": 11,
+          "observed": 1.0
+        }
+      ],
+      "cv_brier_train": {
+        "isotonic": {
+          "mean": 0.19795602211686006,
+          "std": 0.00961179404771604
+        },
+        "none": {
+          "mean": 0.19950366982592932,
+          "std": 0.009757842627159247
+        },
+        "sigmoid": {
+          "mean": 0.1958351455444821,
+          "std": 0.010022315241214377
+        }
+      },
+      "max_error_after": 0.029688787979737008,
+      "max_error_before": 0.11737037302124559,
+      "mean_predicted_val": 0.40537350553318263,
+      "method": "sigmoid",
+      "observed_val": 0.4261501210653753,
+      "rule": "CV Brier on TRAIN: sigmoid 0.19584, isotonic 0.19796 (difference 0.00212); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid",
+      "val_brier_after": 0.19719425555287903,
+      "val_brier_before": 0.1992709340989161,
+      "val_roc_auc_after": 0.7528528960490987,
+      "val_roc_auc_before": 0.7528528960490987
+    },
+    "candidates": {
+      "lightgbm": {
+        "best_params": {
+          "colsample_bytree": 0.808897907718663,
+          "learning_rate": 0.01580213186410389,
+          "max_depth": 4,
+          "min_child_samples": 40,
+          "num_leaves": 6,
+          "reg_lambda": 15.882886211970037,
+          "subsample": 0.8187021504122962
+        },
+        "cv": {
+          "brier": {
+            "mean": 0.19775670640776563,
+            "std": 0.008278915689573464
+          },
+          "pr_auc": {
+            "mean": 0.7001453970861288,
+            "std": 0.030972859983630717
+          },
+          "roc_auc": {
+            "mean": 0.7620231534970865,
+            "std": 0.021310475415352127
+          }
+        },
+        "cv_folds": {
+          "brier": [
+            0.21059452344854088,
+            0.1901983563571406,
+            0.19814059659275954,
+            0.19976854845650205,
+            0.18440588625147852,
+            0.20137622783663578,
+            0.19993086879351443,
+            0.1845696507751553,
+            0.20087221087454601,
+            0.20510136426736475,
+            0.1986169377544076,
+            0.20043890184059565,
+            0.1850378587621784,
+            0.2091567224751007,
+            0.19814194163056373
+          ],
+          "pr_auc": [
+            0.6406287600603422,
+            0.7371380660709832,
+            0.7203275174384653,
+            0.6967053264329719,
+            0.7292131538168665,
+            0.6887087215173817,
+            0.7170626035799537,
+            0.7227789586615521,
+            0.6627512006118377,
+            0.6875594799082193,
+            0.7093989071324562,
+            0.7097447427325816,
+            0.740117557013585,
+            0.6457391237212291,
+            0.6943068375935072
+          ],
+          "roc_auc": [
+            0.7332706766917293,
+            0.7772932330827068,
+            0.7608540658186048,
+            0.7561602418745276,
+            0.8003779289493574,
+            0.7492857142857143,
+            0.7517293233082707,
+            0.7972531802319037,
+            0.7585034013605442,
+            0.7391534391534391,
+            0.7715413533834588,
+            0.7551503759398495,
+            0.7892603850050659,
+            0.7329176114890401,
+            0.7575963718820861
+          ]
+        },
+        "in_sample": {
+          "brier": 0.16837743134280914,
+          "pr_auc": 0.789171925585531,
+          "prevalence": 0.4253640776699029,
+          "roc_auc": 0.8351849145962849
+        },
+        "val": {
+          "brier": 0.20317401328581694,
+          "pr_auc": 0.7033409427877445,
+          "prevalence": 0.4261501210653753,
+          "roc_auc": 0.7418009205983889
+        },
+        "val_ci": {
+          "pr_auc": {
+            "estimate": 0.7033409427877445,
+            "high": 0.7685403409176956,
+            "low": 0.6340130510684727,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.7418009205983889,
+            "high": 0.7917368530970882,
+            "low": 0.6947163894459518,
+            "n": 1000
+          }
+        }
+      },
+      "logistic_regression": {
+        "best_params": {
+          "C": 0.03148911647956861
+        },
+        "cv": {
+          "brier": {
+            "mean": 0.1996954349913472,
+            "std": 0.00576892780935527
+          },
+          "pr_auc": {
+            "mean": 0.7070951986489044,
+            "std": 0.023748127350599845
+          },
+          "roc_auc": {
+            "mean": 0.7573261500029482,
+            "std": 0.014817530302445456
+          }
+        },
+        "cv_folds": {
+          "brier": [
+            0.2062364392498101,
+            0.20155683022164803,
+            0.19678844281242944,
+            0.19954630395315748,
+            0.19333368917170476,
+            0.19659460514379135,
+            0.20932855597391647,
+            0.19071317855699246,
+            0.20463915238040764,
+            0.19601668063496833,
+            0.20092751603136005,
+            0.20171115794048844,
+            0.19034093132783175,
+            0.20717122546560365,
+            0.20052681600609806
+          ],
+          "pr_auc": [
+            0.6684652422790757,
+            0.7012533984100473,
+            0.7148773022481687,
+            0.7179823002434262,
+            0.7385460486213398,
+            0.7190453043360417,
+            0.6886880979312695,
+            0.7351471612593142,
+            0.6961551918431884,
+            0.7012946222282115,
+            0.7322542303208177,
+            0.7014647493997879,
+            0.7365141524643031,
+            0.6618491980512653,
+            0.6928909800973088
+          ],
+          "roc_auc": [
+            0.7467669172932332,
+            0.7515037593984961,
+            0.7655446733460917,
+            0.7575963718820862,
+            0.7689342403628118,
+            0.758421052631579,
+            0.7278571428571429,
+            0.7869338436714323,
+            0.7513227513227514,
+            0.7635298563869992,
+            0.7642105263157895,
+            0.7540977443609023,
+            0.7747757889601862,
+            0.7342403628117914,
+            0.7541572184429327
+          ]
+        },
+        "in_sample": {
+          "brier": 0.19226090840557786,
+          "pr_auc": 0.7317760133141401,
+          "prevalence": 0.4253640776699029,
+          "roc_auc": 0.7768868429020542
+        },
+        "val": {
+          "brier": 0.1992709340989161,
+          "pr_auc": 0.7163891184253657,
+          "prevalence": 0.4261501210653753,
+          "roc_auc": 0.7528528960490987
+        },
+        "val_ci": {
+          "pr_auc": {
+            "estimate": 0.7163891184253657,
+            "high": 0.7790424654199368,
+            "low": 0.64854967428237,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.7528528960490987,
+            "high": 0.8008172711559047,
+            "low": 0.7046890709394189,
+            "n": 1000
+          }
+        }
+      },
+      "xgboost": {
+        "best_params": {
+          "colsample_bytree": 0.6168578594140872,
+          "learning_rate": 0.023246728489504348,
+          "max_depth": 3,
+          "min_child_weight": 6.159939388197641,
+          "reg_lambda": 11.2361953452204,
+          "subsample": 0.7147385973801488
+        },
+        "cv": {
+          "brier": {
+            "mean": 0.1965418693467975,
+            "std": 0.008276178788183439
+          },
+          "pr_auc": {
+            "mean": 0.7033975897558735,
+            "std": 0.030313689580054922
+          },
+          "roc_auc": {
+            "mean": 0.7648851840848322,
+            "std": 0.02102247329226987
+          }
+        },
+        "cv_folds": {
+          "brier": [
+            0.20723885148244908,
+            0.18971298000416578,
+            0.19736642456335535,
+            0.19614145229085145,
+            0.18323370444004594,
+            0.19880427742078502,
+            0.1956711360079302,
+            0.1820960999865622,
+            0.20494549584166177,
+            0.20498365233582064,
+            0.19902813661353225,
+            0.20003039350990573,
+            0.18556736037843763,
+            0.2076716783847902,
+            0.19563639694166893
+          ],
+          "pr_auc": [
+            0.6518995655146813,
+            0.7400048391320294,
+            0.7183278182531861,
+            0.7085561955238966,
+            0.7338333045805966,
+            0.6950012629879219,
+            0.7264161833002097,
+            0.7373986904619235,
+            0.6592838114125811,
+            0.6832650613410087,
+            0.702131966512043,
+            0.708862335524565,
+            0.734681122039169,
+            0.6528558597074898,
+            0.6984458300468027
+          ],
+          "roc_auc": [
+            0.7410902255639097,
+            0.778609022556391,
+            0.763255656872678,
+            0.7649281934996219,
+            0.801700680272109,
+            0.7527443609022556,
+            0.7604135338345865,
+            0.8068595444481969,
+            0.7527966742252457,
+            0.7392290249433107,
+            0.7682706766917293,
+            0.7551503759398497,
+            0.7853953244024168,
+            0.7363945578231292,
+            0.7664399092970521
+          ]
+        },
+        "in_sample": {
+          "brier": 0.1643182412003998,
+          "pr_auc": 0.8032998672785983,
+          "prevalence": 0.4253640776699029,
+          "roc_auc": 0.8434774880356467
+        },
+        "val": {
+          "brier": 0.20290893157896953,
+          "pr_auc": 0.7078545964354008,
+          "prevalence": 0.4261501210653753,
+          "roc_auc": 0.7401467203682393
+        },
+        "val_ci": {
+          "pr_auc": {
+            "estimate": 0.7078545964354008,
+            "high": 0.7680064630680585,
+            "low": 0.6401321441635391,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.7401467203682393,
+            "high": 0.7882838666955209,
+            "low": 0.6937050630334859,
+            "n": 1000
+          }
+        }
+      }
+    },
+    "concerns": [
+      "subgroup age_group=40-59: ROC-AUC 0.663 is more than 0.05 below overall (n=129, positives=43)"
+    ],
+    "data_notes": {
+      "age_top_code": 80.0,
+      "age_top_coded_val": 44,
+      "feature_missing_share_val": {
+        "BMXBMI": 0.009685230024213076,
+        "BMXWAIST": 0.07506053268765134,
+        "INDFMPIR": 0.0774818401937046,
+        "LBDHDD": 0.01937046004842615,
+        "LBXGH": 0.01694915254237288,
+        "LBXTC": 0.01937046004842615,
+        "RIAGENDR": 0.0,
+        "RIDAGEYR": 0.0,
+        "RIDRETH3": 0.0,
+        "dbp_mean": 0.029055690072639227,
+        "diabetes_duration": 0.009685230024213076,
+        "diabetes_treatment": 0.0,
+        "hypertension": 0.009685230024213076,
+        "sbp_mean": 0.026634382566585957,
+        "smoking_status": 0.0
+      },
+      "n": 413
+    },
+    "feature_budget": {
+      "budget": 70,
+      "counted": "before one-hot expansion",
+      "events_per_variable": 10,
+      "n_features": 15,
+      "train_positives": 701,
+      "train_positives_config": 701
+    },
+    "final": {
+      "at_threshold": {
+        "accuracy": 0.639225181598063,
+        "confusion_matrix": {
+          "fn": 35,
+          "fp": 114,
+          "tn": 123,
+          "tp": 141
+        },
+        "f1": 0.654292343387471,
+        "npv": 0.7784810126582279,
+        "positive_rate": 0.6174334140435835,
+        "precision": 0.5529411764705883,
+        "recall": 0.8011363636363636,
+        "specificity": 0.5189873417721519,
+        "threshold": 0.3168457809647745
+      },
+      "threshold": 0.3168457809647745,
+      "threshold_rule": {
+        "chosen_on": "validation",
+        "rule": "min_sensitivity",
+        "target": 0.8
+      },
+      "val": {
+        "brier": 0.19719425555287903,
+        "pr_auc": 0.7163891184253657,
+        "prevalence": 0.4261501210653753,
+        "roc_auc": 0.7528528960490987
+      },
+      "val_ci": {
+        "pr_auc": {
+          "estimate": 0.7163891184253657,
+          "high": 0.7790424654199368,
+          "low": 0.64854967428237,
+          "n": 1000
+        },
+        "roc_auc": {
+          "estimate": 0.7528528960490987,
+          "high": 0.8008172711559047,
+          "low": 0.7046890709394189,
+          "n": 1000
+        }
+      }
+    },
+    "label": "kidney_disease",
+    "n": {
+      "train": 1648,
+      "train_pos": 701,
+      "val": 413,
+      "val_pos": 176
+    },
+    "prevalence": {
+      "train": 0.4253640776699029,
+      "val": 0.4261501210653753
+    },
+    "selected": "logistic_regression",
+    "selection_reason": "pre-registered rule: best CV mean roc_auc xgboost 0.7649; tied (within 1.0 SD = 0.0210): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [xgboost 0.7649, lightgbm 0.7620, logistic_regression 0.7573]",
+    "sensitivity_analyses": {},
+    "subgroups": [
+      {
+        "below_gap": false,
+        "column": "RIAGENDR",
+        "flagged": false,
+        "group": "female",
+        "mean_predicted": 0.4067315703866932,
+        "n": 199,
+        "positives": 81,
+        "pr_auc": 0.7332984383380415,
+        "prevalence": 0.40703517587939697,
+        "roc_auc": 0.7617702448210922,
+        "unstable": false,
+        "variable": "RIAGENDR"
+      },
+      {
+        "below_gap": false,
+        "column": "RIAGENDR",
+        "flagged": false,
+        "group": "male",
+        "mean_predicted": 0.40411063214136667,
+        "n": 214,
+        "positives": 95,
+        "pr_auc": 0.7004034457306072,
+        "prevalence": 0.4439252336448598,
+        "roc_auc": 0.7430340557275542,
+        "unstable": false,
+        "variable": "RIAGENDR"
+      },
+      {
+        "below_gap": true,
+        "column": "age_group",
+        "flagged": false,
+        "group": "20-39",
+        "mean_predicted": 0.17388889187448245,
+        "n": 28,
+        "positives": 4,
+        "pr_auc": 0.23707542457542458,
+        "prevalence": 0.14285714285714285,
+        "roc_auc": 0.625,
+        "unstable": true,
+        "variable": "age_group"
+      },
+      {
+        "below_gap": true,
+        "column": "age_group",
+        "flagged": true,
+        "group": "40-59",
+        "mean_predicted": 0.2900889403473849,
+        "n": 129,
+        "positives": 43,
+        "pr_auc": 0.4892067002703983,
+        "prevalence": 0.3333333333333333,
+        "roc_auc": 0.6630611141157382,
+        "unstable": false,
+        "variable": "age_group"
+      },
+      {
+        "below_gap": false,
+        "column": "age_group",
+        "flagged": false,
+        "group": "60+",
+        "mean_predicted": 0.4887847480777589,
+        "n": 256,
+        "positives": 129,
+        "pr_auc": 0.7838479169255472,
+        "prevalence": 0.50390625,
+        "roc_auc": 0.771958737715925,
+        "unstable": false,
+        "variable": "age_group"
+      },
+      {
+        "below_gap": false,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "mexican_american",
+        "mean_predicted": 0.3230441627772876,
+        "n": 68,
+        "positives": 23,
+        "pr_auc": 0.6119569488242963,
+        "prevalence": 0.3382352941176471,
+        "roc_auc": 0.7594202898550725,
+        "unstable": true,
+        "variable": "race"
+      },
+      {
+        "below_gap": false,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "nh_asian",
+        "mean_predicted": 0.3200383937996505,
+        "n": 48,
+        "positives": 18,
+        "pr_auc": 0.6491917831623714,
+        "prevalence": 0.375,
+        "roc_auc": 0.7962962962962963,
+        "unstable": true,
+        "variable": "race"
+      },
+      {
+        "below_gap": false,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "nh_black",
+        "mean_predicted": 0.45896234787149265,
+        "n": 114,
+        "positives": 57,
+        "pr_auc": 0.7955665449571545,
+        "prevalence": 0.5,
+        "roc_auc": 0.7297630040012311,
+        "unstable": false,
+        "variable": "race"
+      },
+      {
+        "below_gap": false,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "nh_white",
+        "mean_predicted": 0.4584986389855921,
+        "n": 118,
+        "positives": 54,
+        "pr_auc": 0.7538630012579518,
+        "prevalence": 0.4576271186440678,
+        "roc_auc": 0.8072916666666667,
+        "unstable": false,
+        "variable": "race"
+      },
+      {
+        "below_gap": true,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "other_hispanic",
+        "mean_predicted": 0.3593682577388292,
+        "n": 53,
+        "positives": 18,
+        "pr_auc": 0.5518189817268904,
+        "prevalence": 0.33962264150943394,
+        "roc_auc": 0.5809523809523809,
+        "unstable": true,
+        "variable": "race"
+      },
+      {
+        "below_gap": true,
+        "column": "RIDRETH3",
+        "flagged": false,
+        "group": "other_multi",
+        "mean_predicted": 0.3849455913464745,
+        "n": 12,
+        "positives": 6,
+        "pr_auc": 0.7529461279461279,
+        "prevalence": 0.5,
+        "roc_auc": 0.6666666666666666,
+        "unstable": true,
+        "variable": "race"
+      }
+    ],
+    "version": "module_b-kidney_reduced-logistic_regression-bb00641fc1"
   },
   "neuropathy": {
     "calibration": {
@@ -3165,6 +3892,6 @@
         "variable": "race"
       }
     ],
-    "version": "module_b-neuropathy-logistic_regression-9e8169c0ac"
+    "version": "module_b-neuropathy-logistic_regression-6d1f81cbde"
   }
 }
