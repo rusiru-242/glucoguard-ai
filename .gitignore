@@ -25,8 +25,12 @@ env/
 # --- Data (raw & interim are never committed; keep folder markers)
 datasets/**/raw/*
 datasets/**/interim/*
+datasets/**/external/*
 !datasets/**/raw/.gitkeep
 !datasets/**/interim/.gitkeep
+# Partial downloads
+*.part
+# MANIFEST.json files (datasets/<module>/MANIFEST.json) are committed on purpose.
 
 # --- Model binaries (metadata files may be committed)
 models/**/*.pkl

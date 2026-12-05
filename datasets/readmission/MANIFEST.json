@@ -1,0 +1,29 @@
+{
+  "module": "readmission",
+  "files": [
+    {
+      "file": "datasets/readmission/raw/uci_130/IDS_mapping.csv",
+      "dataset": "uci_readmission",
+      "required": true,
+      "url": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
+      "sha256": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e",
+      "bytes": 2547,
+      "rows": 68,
+      "cols": null,
+      "valid": true,
+      "downloaded_at": "2026-12-05T09:14:45+00:00"
+    },
+    {
+      "file": "datasets/readmission/raw/uci_130/diabetic_data.csv",
+      "dataset": "uci_readmission",
+      "required": true,
+      "url": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
+      "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+      "bytes": 19159383,
+      "rows": 101766,
+      "cols": 50,
+      "valid": true,
+      "downloaded_at": "2026-12-05T09:14:45+00:00"
+    }
+  ]
+}

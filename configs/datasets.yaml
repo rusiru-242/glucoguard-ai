@@ -1,0 +1,167 @@
+# Single source of truth for every dataset GlucoGuard AI downloads.
+# Read by scripts/download_*.py and scripts/verify_datasets.py via shared.data_acquisition.
+#
+# Paths are relative to the project root. Raw/external data are git-ignored; the per-module
+# MANIFEST.json files (written by the downloaders and scripts/verify_datasets.py) are committed.
+
+download:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  timeout_seconds: 120
+  retries: 3
+  backoff_seconds: 2.0
+
+# Where each module's checksum manifest lives.
+manifests:
+  early_detection: datasets/early_detection/MANIFEST.json
+  complications: datasets/complications/MANIFEST.json
+  readmission: datasets/readmission/MANIFEST.json
+
+# ---------------------------------------------------------------------------------------------
+# A. NHANES continuous survey, SAS transport (.xpt) files
+# ---------------------------------------------------------------------------------------------
+nhanes:
+  url_template: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/{start_year}/DataFiles/{file}.xpt"
+  doc_template: "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/{start_year}/DataFiles/{file}.htm"
+  validation:
+    reader: xpt
+    min_rows: 1
+    required_columns: [SEQN]
+
+  sets:
+    # Module A training + independent held-out test cycles. Module B reuses the 2011-2018
+    # files from this folder (they are not downloaded twice).
+    nhanes:
+      label: "NHANES 2011-2023"
+      module: early_detection
+      required: true
+      target_dir: datasets/early_detection/raw/nhanes
+      components: [DEMO, DIQ, GHB, GLU, BMX, BPQ, SMQ, PAQ, ALQ, MCQ,
+                   TCHOL, HDL, TRIGLY, BIOPRO, ALB_CR, KIQ_U]
+      cycles:
+        - {cycle: "2011-2012", start_year: 2011, suffix: "_G", role: train, extra_components: [BPX]}
+        - {cycle: "2013-2014", start_year: 2013, suffix: "_H", role: train, extra_components: [BPX]}
+        - {cycle: "2015-2016", start_year: 2015, suffix: "_I", role: train, extra_components: [BPX]}
+        - {cycle: "2017-2018", start_year: 2017, suffix: "_J", role: train, extra_components: [BPXO]}
+        - {cycle: "2021-2023", start_year: 2021, suffix: "_L", role: test, extra_components: [BPXO]}
+
+    # Module B optional peripheral-neuropathy set. File names differ from later cycles; each was
+    # looked up on https://wwwn.cdc.gov/nchs/nhanes/search/datapage.aspx (2026-12-05).
+    nhanes_neuropathy:
+      label: "NHANES 1999-2004 neuropathy"
+      module: complications
+      required: false
+      target_dir: datasets/complications/raw/nhanes_1999_2004
+      cycles:
+        - cycle: "1999-2000"
+          start_year: 1999
+          role: neuropathy
+          files:            # Demographics, Questionnaire, Examination x3, Laboratory
+            DEMO: DEMO
+            DIQ: DIQ
+            BMX: BMX
+            BPX: BPX
+            LEXPN: LEXPN    # Lower Extremity Disease - Peripheral Neuropathy
+            GHB: LAB10      # Glycohemoglobin
+        - cycle: "2001-2002"
+          start_year: 2001
+          role: neuropathy
+          files:
+            DEMO: DEMO_B
+            DIQ: DIQ_B
+            BMX: BMX_B
+            BPX: BPX_B
+            LEXPN: LEXPN_B
+            GHB: L10_B
+        - cycle: "2003-2004"
+          start_year: 2003
+          role: neuropathy
+          files:
+            DEMO: DEMO_C
+            DIQ: DIQ_C
+            BMX: BMX_C
+            BPX: BPX_C
+            LEXPN: LEXPN_C
+            GHB: L10_C
+
+# ---------------------------------------------------------------------------------------------
+# B. NHANES public-use Linked Mortality Files (follow-up through 2019-12-31)
+# ---------------------------------------------------------------------------------------------
+linked_mortality:
+  base_url: "https://ftp.cdc.gov/pub/health_statistics/NCHs/datalinkage/linked_mortality"
+  file_template: "NHANES_{years}_MORT_2019_PUBLIC.dat"
+  data_dictionary_url: "https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf"
+  module: complications
+  target_dir: datasets/complications/raw/linked_mortality
+  read_in_program:
+    file: R_ReadInProgramAllSurveys.R
+    required: true
+    section_marker: "NHANES VERSION"
+  validation:
+    reader: lmf
+    min_rows: 1
+    required_columns: [SEQN, ELIGSTAT, MORTSTAT, UCOD_LEADING, DIABETES, HYPERTEN,
+                       PERMTH_INT, PERMTH_EXM]
+  sets:
+    linked_mortality:
+      label: "Linked mortality 2011-2018"
+      required: true
+      years: ["2011_2012", "2013_2014", "2015_2016", "2017_2018"]  # quoted: YAML reads 2011_2012 as an int
+    linked_mortality_neuropathy:
+      label: "Linked mortality 1999-2004"
+      required: false
+      years: ["1999_2000", "2001_2002", "2003_2004"]
+
+# ---------------------------------------------------------------------------------------------
+# C. UCI Diabetes 130-US Hospitals for Years 1999-2008 (UCI id 296)
+# ---------------------------------------------------------------------------------------------
+uci_readmission:
+  label: "UCI Diabetes 130-US"
+  module: readmission
+  required: true
+  target_dir: datasets/readmission/raw/uci_130
+  dataset_page: "https://archive.ics.uci.edu/dataset/296"
+  # The full zip (the only source of IDS_mapping.csv) is found on the dataset page.
+  zip_href_regex: '/static/public/296/[^"''\s\\]+\.zip'
+  # Fallbacks for diabetic_data.csv only. NOTE: data.csv codes missing values as "NaN"
+  # whereas the original diabetic_data.csv uses "?".
+  fallback_csv_url: "https://archive.ics.uci.edu/static/public/296/data.csv"
+  ucimlrepo_id: 296
+  files:
+    diabetic_data.csv:
+      validation:
+        reader: csv
+        rows: 101766
+        required_columns: [encounter_id, patient_nbr, readmitted]
+    IDS_mapping.csv:
+      validation:
+        reader: csv_raw     # several stacked lookup tables; checked for content only
+        contains: [admission_type_id, discharge_disposition_id, admission_source_id]
+
+# ---------------------------------------------------------------------------------------------
+# D. Pima Indians Diabetes (limited external sanity check for Module A)
+# ---------------------------------------------------------------------------------------------
+pima:
+  label: "Pima Indians"
+  module: early_detection
+  required: true
+  target_dir: datasets/early_detection/external/pima
+  file: diabetes.csv
+  url: "https://raw.githubusercontent.com/plotly/datasets/master/diabetes.csv"
+  openml_data_id: 37
+  # OpenML column names -> primary-source column names (used only by the fallback).
+  openml_rename:
+    preg: Pregnancies
+    plas: Glucose
+    pres: BloodPressure
+    skin: SkinThickness
+    insu: Insulin
+    mass: BMI
+    pedi: DiabetesPedigreeFunction
+    age: Age
+    class: Outcome
+  openml_outcome_map: {tested_positive: 1, tested_negative: 0}
+  validation:
+    reader: csv
+    rows: 768
+    n_columns: 9
+    required_columns: [Outcome]

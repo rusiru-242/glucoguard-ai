@@ -16,7 +16,7 @@ built on public datasets, with explainable (SHAP-based) outputs.
 | Module | Population | Prediction target | Data source |
 |---|---|---|---|
 | **A – Early Detection** | Adults with no diagnosed diabetes | Lower-risk vs elevated-risk screening | CDC NHANES (held-out cycle for testing); Pima Indians as an external check |
-| **B – Complication Intelligence** | Patients with diagnosed diabetes | Kidney, cardiovascular, neurological and eye complication risk (one model each) | To be decided in Phase 02 |
+| **B – Complication Intelligence** | Patients with diagnosed diabetes | Kidney, cardiovascular, neurological and eye complication risk (one model each) | NHANES complication indicators + NHANES public-use Linked Mortality Files ([decision](documentation/datasets/module_b_dataset_decision.md)) |
 | **C – Hospital Outcome** | Hospitalised diabetes patients at discharge | 30-day readmission | UCI Diabetes 130-US Hospitals |
 
 A combined A + B + C report can be produced per patient. When a patient is not eligible for a
@@ -82,6 +82,15 @@ cp .env.example .env
 pre-commit install
 ```
 
+**Download the datasets** (about 190 MB; idempotent, raw data stays git-ignored)
+
+```bash
+python scripts/download_all.py
+```
+
+See [documentation/datasets/](documentation/datasets/README.md) for dataset cards, terms of use
+and the data dictionary.
+
 **Checks**
 
 ```bash
@@ -94,7 +103,7 @@ pytest
 ## Roadmap
 
 - [x] Phase 01 – Project Foundation
-- [ ] Phase 02 – Dataset Acquisition
+- [x] Phase 02 – Dataset Acquisition
 - [ ] Phase 03 – Data Engineering
 - [ ] Phase 04 – Module A: Early Detection & Risk Screening
 - [ ] Phase 05 – Module B: Complication Risk
