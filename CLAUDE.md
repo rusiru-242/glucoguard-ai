@@ -310,3 +310,11 @@ GlucoGuard-AI/
   splits: friendly-schema predictions equal scoring the stored features for all four models (a
   unit test covers the same on synthetic data). Two neuropathy validation rows have recorded DBP
   < 30 mmHg and are rejected by the schema, as in Module A.
+- **2026-12-05 – Module B Phase 07 reporting pre-registered (before any test evaluation).** The kidney
+  model is reported on the 2017-2018 test cycle both with and without BUN (LBXSBU) and uric acid
+  (LBXSUA). The reduced model (`kidney_reduced`, same pre-registered selection, calibration and
+  threshold rules, own metadata in models/module_b/kidney_reduced/) is the **primary** result for
+  any kidney claim, because BUN is itself a kidney-function marker; the full model is secondary.
+  The eye model is a weak signal (validation ROC-AUC 0.637) and is described as such. The
+  `bp_method` shift (2011-2016 auscultatory vs 2017-2018 oscillometric) must be checked on the test
+  cycle (BP distributions and performance by method).
