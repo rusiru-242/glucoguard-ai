@@ -300,6 +300,7 @@
           "told_high_chol",
           "on_chol_meds",
           "LBXSUA",
+          "LBXSBU",
           "LBXGH",
           "diabetes_duration",
           "ltpa_weekly",
@@ -325,7 +326,7 @@
             "kidney_disease": 364
           },
           "rows": 796,
-          "sha256": "bae24f9cd7389633c7d2ad931376990d95dc7fad2ee4b7f70101a6a9487c1f36"
+          "sha256": "e357ef8f45f7478afdfa96a3bdb311830d1082d24521b80417e0518e39463925"
         },
         "train": {
           "cycles": [
@@ -341,7 +342,7 @@
             "kidney_disease": 701
           },
           "rows": 1648,
-          "sha256": "5984c0a31d516dca198527e5b526513ca9d2626f8bf3beeceebf21a9ed9a14e0"
+          "sha256": "b8713c3f6dad00bb57668e5a0d907040c01a35854b3f15700322e11a1f6641ad"
         },
         "val": {
           "cycles": [
@@ -357,7 +358,7 @@
             "kidney_disease": 176
           },
           "rows": 413,
-          "sha256": "5819df68fb9317907c103cd64fa59297ebd27bb6121b2bfac2d95ecf06022c35"
+          "sha256": "66b1a9c62850d0b0b887d4699fd43da003726786a0173ed92f4a82d6c2e92016"
         }
       },
       "status": "primary"

@@ -51,7 +51,14 @@ complications:
         - {name: egfr, column: egfr_ckd_epi_2021, op: "<", value: 60}
       requires: [URDACT, egfr_ckd_epi_2021]     # negative only if both are measured
     audit_columns: [URDACT, egfr_ckd_epi_2021]
-    features: {numeric: *common_numeric, categorical: *common_categorical}
+    features:
+      # common list + blood urea nitrogen (LBXSBU, BIOPRO): allowed for kidney, with a
+      # sensitivity analysis without BUN and uric acid (see modelling.classifiers.kidney).
+      numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, waist_height_ratio, sbp_mean, dbp_mean,
+                hypertension, told_high_bp, on_bp_meds, LBXTC, LBDHDD, non_hdl, told_high_chol,
+                on_chol_meds, LBXSUA, LBXSBU, LBXGH, diabetes_duration, ltpa_weekly, PAD680,
+                alcohol_past_year, drinks_per_day]
+      categorical: *common_categorical
     forbidden:
       columns: *base_forbidden
       patterns: ["^URX|^URD", "^LBXSCR|^LBDSCR", "(?i)egfr", "^KIQ", "^kidney_", "_criterion$"]
