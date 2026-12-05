@@ -330,227 +330,239 @@ Cox model trained on 110 cardiovascular deaths; hazard ratio per SD of the predi
 
 One higher and one lower estimate per model: the VALIDATION rows nearest the 95th and 5th percentiles of the calibrated probability. Contributions are on the explained scale of each model (see Method). The same block is returned by the predictors with `explain=True` (schema: documentation/api/explanation_schema.md).
 
+Patient-facing items group correlated features (blood pressure, body size, alcohol use, prior hospital use) and leave out values that were not provided. **Share** is the item's |contribution| as a percentage of all display-level |contributions| and, with the direction, is what a UI shows. The contribution column is for research readers only.
+
 ### Examples: `module_a.elevated_risk`
 
 **High estimate** (VALIDATION row 69, near the 95th percentile; calibrated probability 0.699, base value -0.2680 -> model output 1.8629):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Age | 63 years | +0.7917 |
-| higher | Race/ethnicity | non-Hispanic Black race/ethnicity | +0.6277 |
-| higher | Blood pressure medication | yes | +0.3081 |
-| lower | Systolic blood pressure | not provided | -0.1711 |
-| lower | Told of high blood pressure | yes | -0.1573 |
-| lower | Smoking | never smoking | -0.0657 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Age | 63 years | 26.9% | +0.7917 |
+| higher | Race/ethnicity | non-Hispanic Black race/ethnicity | 21.3% | +0.6277 |
+| higher | Body size | BMI 37.6 kg/m², waist 106 cm, waist-to-height ratio 0.64, height 165 cm, weight 102 kg | 14.7% | +0.4342 |
+| lower | Smoking | never smoking | 2.2% | -0.0657 |
+| lower | Education | some college education | 1.9% | -0.0574 |
+| lower | Told of high cholesterol | no | 1.7% | -0.0495 |
 
-> Compared with the average profile in the model's training data, age of 63 years, non-Hispanic Black race/ethnicity and taking blood pressure medication were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Systolic blood pressure not provided, having been told of high blood pressure and never smoking were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): Systolic blood pressure, Diastolic blood pressure; 8.0% of all contributions, net -0.1059.
+
+> Compared with the average profile in the model's training data, age of 63 years, non-Hispanic Black race/ethnicity and body size (BMI 37.6 kg/m², waist 106 cm, waist-to-height ratio 0.64, height 165 cm, weight 102 kg) were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Never smoking, some college education and never told of high cholesterol were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 2, near the 5th percentile; calibrated probability 0.031, base value -0.2680 -> model output -2.3885):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Told of high blood pressure | no | +0.0754 |
-| higher | Sedentary time | 300 min/day | +0.0320 |
-| higher | Waist circumference | 89 cm | +0.0117 |
-| lower | Age | 34 years | -0.6377 |
-| lower | Race/ethnicity | non-Hispanic White race/ethnicity | -0.4717 |
-| lower | BMI | 23.3 kg/m² | -0.1595 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Sedentary time | 300 min/day | 1.5% | +0.0320 |
+| higher | Serum creatinine | 0.65 mg/dL | 0.5% | +0.0109 |
+| lower | Age | 34 years | 28.9% | -0.6377 |
+| lower | Race/ethnicity | non-Hispanic White race/ethnicity | 21.4% | -0.4717 |
+| lower | Body size | BMI 23.3 kg/m², waist 89 cm, waist-to-height ratio 0.52, height 172 cm, weight 69 kg | 16.3% | -0.3595 |
 
-> Compared with the average profile in the model's training data, never told of high blood pressure, sedentary time of 300 min/day and waist circumference of 89 cm were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Age of 34 years, non-Hispanic White race/ethnicity and BMI of 23.3 kg/m² were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, sedentary time of 300 min/day and serum creatinine of 0.65 mg/dL were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Age of 34 years, non-Hispanic White race/ethnicity and body size (BMI 23.3 kg/m², waist 89 cm, waist-to-height ratio 0.52, height 172 cm, weight 69 kg) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_a.undiagnosed_diabetes`
 
 **High estimate** (VALIDATION row 4, near the 95th percentile; calibrated probability 0.109, base value -1.0800 -> model output 2.0097):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Height | not provided | +3.1479 |
-| higher | Age | 70 years | +1.2793 |
-| higher | Weight | not provided | +0.7540 |
-| lower | BMI | not provided | -3.1933 |
-| lower | Waist circumference | not provided | -0.6663 |
-| lower | Drinks per drinking day | 3 drinks/day | -0.3373 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Age | 70 years | 10.2% | +1.2793 |
+| higher | Race/ethnicity | non-Hispanic Black race/ethnicity | 5.4% | +0.6777 |
+| higher | HDL cholesterol | 35 mg/dL | 4.6% | +0.5807 |
+| lower | Non-HDL cholesterol | 83 mg/dL | 2.4% | -0.3029 |
+| lower | Age group | age group 60+ | 1.3% | -0.1683 |
+| lower | Smoking | former smoking | 1.3% | -0.1670 |
 
-> Compared with the average profile in the model's training data, height not provided, age of 70 years and weight not provided were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. BMI not provided, waist circumference not provided and 3 drinks/day on drinking days were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): BMI, Height, Weight, Waist-to-height ratio, Waist circumference, BMI category; 67.9% of all contributions, net +0.7252.
+
+> Compared with the average profile in the model's training data, age of 70 years, non-Hispanic Black race/ethnicity and HDL cholesterol of 35 mg/dL were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Non-HDL cholesterol of 83 mg/dL, age group 60+ and former smoking were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 2, near the 5th percentile; calibrated probability 0.000, base value -1.0800 -> model output -3.7985):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Alcohol in the past year | yes | +0.2369 |
-| higher | Uric acid | 3.6 mg/dL | +0.1112 |
-| higher | Serum creatinine | 0.65 mg/dL | +0.1033 |
-| lower | Age | 34 years | -0.7177 |
-| lower | Race/ethnicity | non-Hispanic White race/ethnicity | -0.7047 |
-| lower | Waist-to-height ratio | 0.52 | -0.2592 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Uric acid | 3.6 mg/dL | 3.3% | +0.1112 |
+| higher | Serum creatinine | 0.65 mg/dL | 3.0% | +0.1033 |
+| higher | Sedentary time | 300 min/day | 1.6% | +0.0550 |
+| lower | Age | 34 years | 21.2% | -0.7177 |
+| lower | Race/ethnicity | non-Hispanic White race/ethnicity | 20.8% | -0.7047 |
+| lower | Body size | BMI 23.3 kg/m², waist 89 cm, waist-to-height ratio 0.52, height 172 cm, weight 69 kg | 16.3% | -0.5530 |
 
-> Compared with the average profile in the model's training data, drinking alcohol in the past year, uric acid of 3.6 mg/dL and serum creatinine of 0.65 mg/dL were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Age of 34 years, non-Hispanic White race/ethnicity and waist-to-height ratio of 0.52 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, uric acid of 3.6 mg/dL, serum creatinine of 0.65 mg/dL and sedentary time of 300 min/day were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Age of 34 years, non-Hispanic White race/ethnicity and body size (BMI 23.3 kg/m², waist 89 cm, waist-to-height ratio 0.52, height 172 cm, weight 69 kg) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_b.kidney_reduced`
 
 **High estimate** (VALIDATION row 378, near the 95th percentile; calibrated probability 0.764, base value -0.0971 -> model output 1.4173):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Age | 80 years | +0.6704 |
-| higher | Waist circumference | 127 cm | +0.2274 |
-| higher | Diabetes treatment | treatment with insulin and diabetes pills | +0.1319 |
-| lower | BMI | 34.9 kg/m² | -0.0362 |
-| lower | Total cholesterol | 127 mg/dL | -0.0313 |
-| lower | Systolic blood pressure | 132 mmHg | -0.0038 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Age | 80 years | 42.3% | +0.6704 |
+| higher | Body size | BMI 34.9 kg/m², waist 127 cm | 12.1% | +0.1912 |
+| higher | Blood pressure | systolic 132 mmHg, diastolic 60 mmHg, high blood pressure, measured or treated: yes | 10.0% | +0.1591 |
+| lower | Total cholesterol | 127 mg/dL | 2.0% | -0.0313 |
+| lower | Sex | male sex | 0.2% | -0.0036 |
 
-> Compared with the average profile in the model's training data, age of 80 years, waist circumference of 127 cm and treatment with insulin and diabetes pills were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). BMI of 34.9 kg/m², total cholesterol of 127 mg/dL and systolic blood pressure of 132 mmHg were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, age of 80 years, body size (BMI 34.9 kg/m², waist 127 cm) and blood pressure (systolic 132 mmHg, diastolic 60 mmHg, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Total cholesterol of 127 mg/dL and male sex were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 229, near the 5th percentile; calibrated probability 0.107, base value -0.0971 -> model output -1.7489):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Smoking | former smoking | +0.0590 |
-| higher | BMI | 25.2 kg/m² | +0.0478 |
-| lower | High blood pressure (measured or treated) | no | -0.4193 |
-| lower | Systolic blood pressure | 117 mmHg | -0.2698 |
-| lower | Years since diabetes diagnosis | 1 year | -0.2481 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Smoking | former smoking | 3.3% | +0.0590 |
+| lower | Blood pressure | systolic 117 mmHg, diastolic 75 mmHg, high blood pressure, measured or treated: no | 41.0% | -0.7248 |
+| lower | Years since diabetes diagnosis | 1 year | 14.0% | -0.2481 |
+| lower | Age | 56 years | 8.8% | -0.1554 |
 
-> Compared with the average profile in the model's training data, former smoking and BMI of 25.2 kg/m² were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). No high blood pressure recorded, systolic blood pressure of 117 mmHg and diabetes diagnosed 1 year ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, former smoking was most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Blood pressure (systolic 117 mmHg, diastolic 75 mmHg, high blood pressure, measured or treated: no), diabetes diagnosed 1 year ago and age of 56 years were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_b.kidney`
 
 **High estimate** (VALIDATION row 25, near the 95th percentile; calibrated probability 0.938, base value -0.0054 -> model output 2.7056):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Uric acid | not provided | +1.1612 |
-| higher | Blood urea nitrogen (BUN) | not provided | +1.0335 |
-| higher | Systolic blood pressure | 158 mmHg | +0.5006 |
-| lower | HbA1c | 6.1% | -0.2672 |
-| lower | Years since diabetes diagnosis | 0 years | -0.2169 |
-| lower | Smoking | never smoking | -0.0971 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Blood pressure | systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes | 13.9% | +0.5706 |
+| higher | Age | 80 years | 10.7% | +0.4412 |
+| higher | Race/ethnicity | non-Hispanic White race/ethnicity | 2.2% | +0.0889 |
+| lower | HbA1c | 6.1% | 6.5% | -0.2672 |
+| lower | Years since diabetes diagnosis | 0 years | 5.3% | -0.2169 |
+| lower | Smoking | never smoking | 2.4% | -0.0971 |
 
-> Compared with the average profile in the model's training data, uric acid not provided, blood urea nitrogen (BUN) not provided and systolic blood pressure of 158 mmHg were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). HbA1c of 6.1%, diabetes diagnosed 0 years ago and never smoking were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): Uric acid, Blood urea nitrogen (BUN); 53.4% of all contributions, net +2.1947.
+
+> Compared with the average profile in the model's training data, blood pressure (systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes), age of 80 years and non-Hispanic White race/ethnicity were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). HbA1c of 6.1%, diabetes diagnosed 0 years ago and never smoking were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 54, near the 5th percentile; calibrated probability 0.074, base value -0.0054 -> model output -2.0046):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Uric acid | 8.2 mg/dL | +0.5554 |
-| higher | Diabetes treatment | treatment with insulin only | +0.2107 |
-| higher | BMI | 23.0 kg/m² | +0.1492 |
-| lower | Systolic blood pressure | 95 mmHg | -0.7179 |
-| lower | Blood urea nitrogen (BUN) | 11 mg/dL | -0.5656 |
-| lower | Age | 39 years | -0.4872 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Uric acid | 8.2 mg/dL | 15.3% | +0.5554 |
+| higher | Diabetes treatment | treatment with insulin only | 5.8% | +0.2107 |
+| higher | Smoking | former smoking | 1.4% | +0.0500 |
+| lower | Blood pressure | systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no | 27.3% | -0.9928 |
+| lower | Blood urea nitrogen (BUN) | 11 mg/dL | 15.6% | -0.5656 |
+| lower | Age | 39 years | 13.4% | -0.4872 |
 
-> Compared with the average profile in the model's training data, uric acid of 8.2 mg/dL, treatment with insulin only and BMI of 23.0 kg/m² were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Systolic blood pressure of 95 mmHg, blood urea nitrogen of 11 mg/dL and age of 39 years were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, uric acid of 8.2 mg/dL, treatment with insulin only and former smoking were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Blood pressure (systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no), blood urea nitrogen of 11 mg/dL and age of 39 years were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_b.cardiovascular`
 
 **High estimate** (VALIDATION row 73, near the 95th percentile; calibrated probability 0.605, base value -0.1821 -> model output 1.3447):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Age | 80 years | +0.7574 |
-| higher | Diabetes treatment | treatment with insulin only | +0.3370 |
-| higher | HDL cholesterol | 33 mg/dL | +0.2024 |
-| lower | Race/ethnicity | Mexican American race/ethnicity | -0.3057 |
-| lower | Systolic blood pressure | 175 mmHg | -0.0799 |
-| lower | Waist circumference | 102 cm | -0.0507 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Age | 80 years | 33.2% | +0.7574 |
+| higher | Diabetes treatment | treatment with insulin only | 14.7% | +0.3370 |
+| higher | HDL cholesterol | 33 mg/dL | 8.9% | +0.2024 |
+| lower | Race/ethnicity | Mexican American race/ethnicity | 13.4% | -0.3057 |
+| lower | Body size | waist 102 cm | 2.2% | -0.0507 |
+| lower | Sex | female sex | 1.0% | -0.0225 |
 
-> Compared with the average profile in the model's training data, age of 80 years, treatment with insulin only and HDL cholesterol of 33 mg/dL were most associated with a higher estimated risk of reported cardiovascular disease. Mexican American race/ethnicity, systolic blood pressure of 175 mmHg and waist circumference of 102 cm were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): BMI; 6.9% of all contributions, net +0.1582.
+
+> Compared with the average profile in the model's training data, age of 80 years, treatment with insulin only and HDL cholesterol of 33 mg/dL were most associated with a higher estimated risk of reported cardiovascular disease. Mexican American race/ethnicity, body size (waist 102 cm) and female sex were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 148, near the 5th percentile; calibrated probability 0.065, base value -0.1821 -> model output -1.7102):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Waist circumference | not provided | +0.3147 |
-| higher | BMI | 45.5 kg/m² | +0.2125 |
-| higher | Systolic blood pressure | 110 mmHg | +0.0666 |
-| lower | Age | 39 years | -0.8945 |
-| lower | High blood pressure (measured or treated) | no | -0.3999 |
-| lower | Race/ethnicity | Mexican American race/ethnicity | -0.3057 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Body size | BMI 45.5 kg/m² | 7.7% | +0.2125 |
+| higher | Family income-to-poverty ratio | 1.94 | 1.5% | +0.0412 |
+| higher | HbA1c | 6.5% | 1.4% | +0.0388 |
+| lower | Age | 39 years | 32.6% | -0.8945 |
+| lower | Blood pressure | systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no | 11.6% | -0.3195 |
+| lower | Race/ethnicity | Mexican American race/ethnicity | 11.1% | -0.3057 |
 
-> Compared with the average profile in the model's training data, waist circumference not provided, BMI of 45.5 kg/m² and systolic blood pressure of 110 mmHg were most associated with a higher estimated risk of reported cardiovascular disease. Age of 39 years, no high blood pressure recorded and Mexican American race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): Waist circumference; 11.5% of all contributions, net +0.3147.
+
+> Compared with the average profile in the model's training data, body size (BMI 45.5 kg/m²), family income-to-poverty ratio of 1.94 and HbA1c of 6.5% were most associated with a higher estimated risk of reported cardiovascular disease. Age of 39 years, blood pressure (systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no) and Mexican American race/ethnicity were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_b.eye`
 
 **High estimate** (VALIDATION row 133, near the 95th percentile; calibrated probability 0.448, base value -0.1968 -> model output 1.3594):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Diabetes treatment | treatment with insulin only | +0.9774 |
-| higher | Years since diabetes diagnosis | 29 years | +0.5291 |
-| higher | Diastolic blood pressure | 55 mmHg | +0.2658 |
-| lower | Race/ethnicity | non-Hispanic Black race/ethnicity | -0.2075 |
-| lower | Family income-to-poverty ratio | 5.00 | -0.1888 |
-| lower | Systolic blood pressure | 125 mmHg | -0.1578 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Diabetes treatment | treatment with insulin only | 35.1% | +0.9774 |
+| higher | Years since diabetes diagnosis | 29 years | 19.0% | +0.5291 |
+| higher | Blood pressure | systolic 125 mmHg, diastolic 55 mmHg, high blood pressure, measured or treated: yes | 7.9% | +0.2194 |
+| lower | Race/ethnicity | non-Hispanic Black race/ethnicity | 7.5% | -0.2075 |
+| lower | Family income-to-poverty ratio | 5.00 | 6.8% | -0.1888 |
+| lower | Total cholesterol | 90 mg/dL | 5.2% | -0.1440 |
 
-> Compared with the average profile in the model's training data, treatment with insulin only, diabetes diagnosed 29 years ago and diastolic blood pressure of 55 mmHg were most associated with a higher estimated risk of reported retinopathy. Non-Hispanic Black race/ethnicity, family income-to-poverty ratio of 5.00 and systolic blood pressure of 125 mmHg were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, treatment with insulin only, diabetes diagnosed 29 years ago and blood pressure (systolic 125 mmHg, diastolic 55 mmHg, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of reported retinopathy. Non-Hispanic Black race/ethnicity, family income-to-poverty ratio of 5.00 and total cholesterol of 90 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 121, near the 5th percentile; calibrated probability 0.094, base value -0.1968 -> model output -1.3027):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Sex | male sex | +0.1865 |
-| higher | Diastolic blood pressure | 69 mmHg | +0.1181 |
-| higher | Waist circumference | 89 cm | +0.0997 |
-| lower | High blood pressure (measured or treated) | no | -0.3720 |
-| lower | Diabetes treatment | treatment with diabetes pills only | -0.2857 |
-| lower | BMI | 22.4 kg/m² | -0.2466 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Sex | male sex | 10.9% | +0.1865 |
+| higher | Total cholesterol | 190 mg/dL | 2.8% | +0.0473 |
+| higher | HDL cholesterol | 45 mg/dL | 1.7% | +0.0291 |
+| lower | Blood pressure | systolic 125 mmHg, diastolic 69 mmHg, high blood pressure, measured or treated: no | 24.1% | -0.4126 |
+| lower | Diabetes treatment | treatment with diabetes pills only | 16.7% | -0.2857 |
+| lower | Years since diabetes diagnosis | 4 years | 14.2% | -0.2441 |
 
-> Compared with the average profile in the model's training data, male sex, diastolic blood pressure of 69 mmHg and waist circumference of 89 cm were most associated with a higher estimated risk of reported retinopathy. No high blood pressure recorded, treatment with diabetes pills only and BMI of 22.4 kg/m² were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, male sex, total cholesterol of 190 mg/dL and HDL cholesterol of 45 mg/dL were most associated with a higher estimated risk of reported retinopathy. Blood pressure (systolic 125 mmHg, diastolic 69 mmHg, high blood pressure, measured or treated: no), treatment with diabetes pills only and diabetes diagnosed 4 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_b.neuropathy`
 
 **High estimate** (VALIDATION row 155, near the 95th percentile; calibrated probability 0.549, base value -0.1136 -> model output 1.3751):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Age | 85 years | +0.8631 |
-| higher | Diabetes treatment | treatment with insulin and diabetes pills | +0.4992 |
-| higher | Systolic blood pressure | 90 mmHg | +0.2621 |
-| lower | Waist circumference | not provided | -0.2732 |
-| lower | Diastolic blood pressure | 54 mmHg | -0.0891 |
-| lower | Race/ethnicity | non-Hispanic White race/ethnicity | -0.0754 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Age | 85 years | 36.8% | +0.8631 |
+| higher | Diabetes treatment | treatment with insulin and diabetes pills | 21.3% | +0.4992 |
+| higher | Sex | male sex | 10.8% | +0.2527 |
+| lower | Race/ethnicity | non-Hispanic White race/ethnicity | 3.2% | -0.0754 |
+| lower | Years since diabetes diagnosis | 10 years | 2.4% | -0.0555 |
+| lower | Body size | BMI 31.8 kg/m² | 1.0% | -0.0244 |
 
-> Compared with the average profile in the model's training data, age of 85 years, treatment with insulin and diabetes pills and systolic blood pressure of 90 mmHg were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Waist circumference not provided, diastolic blood pressure of 54 mmHg and non-Hispanic White race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): Waist circumference; 11.6% of all contributions, net -0.2732.
+
+> Compared with the average profile in the model's training data, age of 85 years, treatment with insulin and diabetes pills and male sex were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Non-Hispanic White race/ethnicity, diabetes diagnosed 10 years ago and body size (BMI 31.8 kg/m²) were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 165, near the 5th percentile; calibrated probability 0.151, base value -0.1136 -> model output -1.3761):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Race/ethnicity | Mexican American race/ethnicity | +0.2045 |
-| higher | Systolic blood pressure | 124 mmHg | +0.0613 |
-| lower | Waist circumference | 92 cm | -0.3668 |
-| lower | Sex | female sex | -0.2782 |
-| lower | Family income-to-poverty ratio | 4.54 | -0.2164 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Race/ethnicity | Mexican American race/ethnicity | 12.2% | +0.2045 |
+| lower | Body size | BMI 32.4 kg/m², waist 92 cm | 24.0% | -0.4010 |
+| lower | Sex | female sex | 16.6% | -0.2782 |
+| lower | Family income-to-poverty ratio | 4.54 | 12.9% | -0.2164 |
 
-> Compared with the average profile in the model's training data, Mexican American race/ethnicity and systolic blood pressure of 124 mmHg were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Waist circumference of 92 cm, female sex and family income-to-poverty ratio of 4.54 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, Mexican American race/ethnicity was most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Body size (BMI 32.4 kg/m², waist 92 cm), female sex and family income-to-poverty ratio of 4.54 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ### Examples: `module_c.readmit_30d`
 
 **High estimate** (VALIDATION row 5010, near the 95th percentile; calibrated probability 0.248, base value 0.4285 -> model output 0.6655):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Inpatient admissions in prior year | 4 admissions | +0.1582 |
-| higher | All visits in prior year | 6 visits | +0.1228 |
-| higher | Emergency visits in prior year | 1 visit | +0.0244 |
-| lower | Discharge destination | Discharged to home | -0.0158 |
-| lower | Diabetes medication prescribed | no diabetes medication prescribed | -0.0105 |
-| lower | Length of stay | 1 day | -0.0104 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Prior hospital use | inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits | 76.8% | +0.3039 |
+| higher | Age band | age 70-79 | 1.2% | +0.0049 |
+| higher | Metformin at discharge | no metformin | 0.8% | +0.0030 |
+| lower | Discharge destination | Discharged to home | 4.0% | -0.0158 |
+| lower | Diabetes medication prescribed | no diabetes medication prescribed | 2.7% | -0.0105 |
+| lower | Length of stay | 1 day | 2.6% | -0.0104 |
 
-> Compared with the average profile in the model's training data, 4 admissions as an inpatient in the prior year, 6 visits in total in the prior year and 1 visit to the emergency department in the prior year were most associated with a higher estimated risk of readmission within 30 days. Discharge destination "Discharged to home", no diabetes medication prescribed and length of stay of 1 day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+> Compared with the average profile in the model's training data, prior hospital use (inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits), age 70-79 and no metformin were most associated with a higher estimated risk of readmission within 30 days. Discharge destination "Discharged to home", no diabetes medication prescribed and length of stay of 1 day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 **Low estimate** (VALIDATION row 10416, near the 5th percentile; calibrated probability 0.040, base value 0.4285 -> model output 0.2468):
 
-| Direction | Feature | Value | Contribution |
-|---|---|---|---|
-| higher | Admitting specialty | admitting specialty not recorded | +0.0064 |
-| higher | Procedures during stay | 0 procedures | +0.0033 |
-| higher | Lab tests during stay | 54 tests | +0.0033 |
-| lower | Discharge destination | Discharged to home | -0.0456 |
-| lower | Inpatient admissions in prior year | 0 admissions | -0.0316 |
-| lower | All visits in prior year | 0 visits | -0.0277 |
+| Direction | Feature or group | Value | Share | Contribution |
+|---|---|---|---|---|
+| higher | Procedures during stay | 0 procedures | 1.6% | +0.0033 |
+| higher | Lab tests during stay | 54 tests | 1.5% | +0.0033 |
+| higher | Metformin at discharge | no metformin | 1.1% | +0.0024 |
+| lower | Prior hospital use | inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits | 28.4% | -0.0613 |
+| lower | Discharge destination | Discharged to home | 21.2% | -0.0456 |
+| lower | Age band | age 50-59 | 9.0% | -0.0195 |
 
-> Compared with the average profile in the model's training data, admitting specialty not recorded, 0 procedures during the stay and 54 tests during the stay were most associated with a higher estimated risk of readmission within 30 days. Discharge destination "Discharged to home", 0 admissions as an inpatient in the prior year and 0 visits in total in the prior year were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
+Not provided (left out of the list and text): Admitting specialty; 3.0% of all contributions, net +0.0064.
+
+> Compared with the average profile in the model's training data, 0 procedures during the stay, 54 tests during the stay and no metformin were most associated with a higher estimated risk of readmission within 30 days. Prior hospital use (inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits), discharge destination "Discharged to home" and age 50-59 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.
 
 ## Latency with explanations
 
@@ -558,12 +570,12 @@ Machine: Windows 10, Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, 12 log
 
 | Predictor | Explained model(s) | Rows | Seconds, explain off | Seconds, explain on | ms per row, on |
 |---|---|---|---|---|---|
-| Module A | elevated_risk + undiagnosed_diabetes | 1 | 0.024 | 0.052 | 52.4 |
-| Module A | elevated_risk + undiagnosed_diabetes | 1,000 | 0.063 | 0.648 | 0.6 |
-| Module B | kidney + cardiovascular + eye + neuropathy | 1 | 0.045 | 0.097 | 96.9 |
-| Module B | kidney + cardiovascular + eye + neuropathy | 1,000 | 0.112 | 1.022 | 1.0 |
-| Module C | readmit_30d | 1 | 0.029 | 0.218 | 217.8 |
-| Module C | readmit_30d | 1,000 | 0.123 | 29.404 | 29.4 |
+| Module A | elevated_risk + undiagnosed_diabetes | 1 | 0.025 | 0.051 | 50.5 |
+| Module A | elevated_risk + undiagnosed_diabetes | 1,000 | 0.069 | 1.037 | 1.0 |
+| Module B | kidney + cardiovascular + eye + neuropathy | 1 | 0.045 | 0.090 | 90.0 |
+| Module B | kidney + cardiovascular + eye + neuropathy | 1,000 | 0.112 | 1.363 | 1.4 |
+| Module C | readmit_30d | 1 | 0.030 | 0.210 | 209.9 |
+| Module C | readmit_30d | 1,000 | 0.122 | 29.735 | 29.7 |
 
 ## Limitations
 

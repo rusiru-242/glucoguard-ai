@@ -398,7 +398,7 @@
    "quantile": 0.95,
    "validation_row": 73,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_b.cardiovascular",
     "model_version": "module_b-cardiovascular-logistic_regression-4846af79f4",
     "method": "SHAP LinearExplainer",
@@ -412,6 +412,7 @@
     "probability": 0.6045,
     "top_increasing": [
      {
+      "kind": "feature",
       "feature": "RIDAGEYR",
       "name": "Age",
       "value": 80.0,
@@ -419,9 +420,12 @@
       "unit": "years",
       "phrase": "age of 80 years",
       "direction": "higher",
-      "contribution": 0.757389
+      "share": 33.2,
+      "contribution": 0.757389,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "diabetes_treatment",
       "name": "Diabetes treatment",
       "value": "insulin_only",
@@ -429,9 +433,12 @@
       "unit": null,
       "phrase": "treatment with insulin only",
       "direction": "higher",
-      "contribution": 0.336964
+      "share": 14.7,
+      "contribution": 0.336964,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "LBDHDD",
       "name": "HDL cholesterol",
       "value": 33.0,
@@ -439,11 +446,14 @@
       "unit": "mg/dL",
       "phrase": "HDL cholesterol of 33 mg/dL",
       "direction": "higher",
-      "contribution": 0.202426
+      "share": 8.9,
+      "contribution": 0.202426,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
+      "kind": "feature",
       "feature": "RIDRETH3",
       "name": "Race/ethnicity",
       "value": "mexican_american",
@@ -451,30 +461,53 @@
       "unit": null,
       "phrase": "Mexican American race/ethnicity",
       "direction": "lower",
-      "contribution": -0.305722
+      "share": 13.4,
+      "contribution": -0.305722,
+      "members": []
      },
      {
-      "feature": "sbp_mean",
-      "name": "Systolic blood pressure",
-      "value": 175.33333333333334,
-      "value_display": "175 mmHg",
-      "unit": "mmHg",
-      "phrase": "systolic blood pressure of 175 mmHg",
+      "kind": "group",
+      "feature": "body_size",
+      "name": "Body size",
+      "value": null,
+      "value_display": "waist 102 cm",
+      "unit": null,
+      "phrase": "body size (waist 102 cm)",
       "direction": "lower",
-      "contribution": -0.07994
+      "share": 2.2,
+      "contribution": -0.050671,
+      "members": [
+       {
+        "feature": "BMXWAIST",
+        "name": "Waist circumference",
+        "value": 101.8,
+        "value_display": "102 cm"
+       }
+      ]
      },
      {
-      "feature": "BMXWAIST",
-      "name": "Waist circumference",
-      "value": 101.8,
-      "value_display": "102 cm",
-      "unit": "cm",
-      "phrase": "waist circumference of 102 cm",
+      "kind": "feature",
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "female",
+      "value_display": "female sex",
+      "unit": null,
+      "phrase": "female sex",
       "direction": "lower",
-      "contribution": -0.050671
+      "share": 1.0,
+      "contribution": -0.022494,
+      "members": []
      }
     ],
-    "text": "Compared with the average profile in the model's training data, age of 80 years, treatment with insulin only and HDL cholesterol of 33 mg/dL were most associated with a higher estimated risk of reported cardiovascular disease. Mexican American race/ethnicity, systolic blood pressure of 175 mmHg and waist circumference of 102 cm were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "not_provided": {
+     "features": [
+      "BMI"
+     ],
+     "direction": "higher",
+     "share": 6.9,
+     "contribution": 0.158178
+    },
+    "text": "Compared with the average profile in the model's training data, age of 80 years, treatment with insulin only and HDL cholesterol of 33 mg/dL were most associated with a higher estimated risk of reported cardiovascular disease. Mexican American race/ethnicity, body size (waist 102 cm) and female sex were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
     "waterfall": {
      "base_value": -0.182132,
      "steps": [
@@ -482,74 +515,242 @@
        "feature": "RIDAGEYR",
        "name": "Age",
        "value_display": "80 years",
+       "direction": "higher",
+       "share": 33.2,
        "contribution": 0.757389
       },
       {
        "feature": "diabetes_treatment",
        "name": "Diabetes treatment",
        "value_display": "treatment with insulin only",
+       "direction": "higher",
+       "share": 14.7,
        "contribution": 0.336964
       },
       {
        "feature": "RIDRETH3",
        "name": "Race/ethnicity",
        "value_display": "Mexican American race/ethnicity",
+       "direction": "lower",
+       "share": 13.4,
        "contribution": -0.305722
       },
       {
        "feature": "LBDHDD",
        "name": "HDL cholesterol",
        "value_display": "33 mg/dL",
+       "direction": "higher",
+       "share": 8.9,
        "contribution": 0.202426
       },
       {
        "feature": "INDFMPIR",
        "name": "Family income-to-poverty ratio",
        "value_display": "1.15",
+       "direction": "higher",
+       "share": 7.8,
        "contribution": 0.178839
       },
       {
-       "feature": "BMXBMI",
-       "name": "BMI",
-       "value_display": "not provided",
-       "contribution": 0.158178
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 175 mmHg, diastolic 59 mmHg, high blood pressure, measured or treated: yes",
+       "direction": "higher",
+       "share": 4.8,
+       "contribution": 0.110199
       },
       {
-       "feature": "dbp_mean",
-       "name": "Diastolic blood pressure",
-       "value_display": "59 mmHg",
-       "contribution": 0.100422
-      },
-      {
-       "feature": "hypertension",
-       "name": "High blood pressure (measured or treated)",
-       "value_display": "yes",
-       "contribution": 0.089717
-      },
-      {
-       "feature": "sbp_mean",
-       "name": "Systolic blood pressure",
-       "value_display": "175 mmHg",
-       "contribution": -0.07994
-      },
-      {
-       "feature": "BMXWAIST",
-       "name": "Waist circumference",
-       "value_display": "102 cm",
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "waist 102 cm",
+       "direction": "lower",
+       "share": 2.2,
        "contribution": -0.050671
       },
       {
+       "feature": "diabetes_duration",
+       "name": "Years since diabetes diagnosis",
+       "value_display": "15 years",
+       "direction": "higher",
+       "share": 2.1,
+       "contribution": 0.048955
+      },
+      {
+       "feature": "LBXGH",
+       "name": "HbA1c",
+       "value_display": "6.3%",
+       "direction": "higher",
+       "share": 1.9,
+       "contribution": 0.043425
+      },
+      {
+       "feature": "smoking_status",
+       "name": "Smoking",
+       "value_display": "former smoking",
+       "direction": "higher",
+       "share": 1.9,
+       "contribution": 0.043066
+      },
+      {
        "feature": null,
-       "name": "5 other features",
+       "name": "2 other features",
        "value_display": null,
-       "contribution": 0.139216
+       "direction": "higher",
+       "share": 2.1,
+       "contribution": 0.00377
+      },
+      {
+       "feature": null,
+       "name": "Values not provided",
+       "value_display": null,
+       "direction": "higher",
+       "share": 6.9,
+       "contribution": 0.158178
       }
      ],
      "model_output": 1.344685,
      "output_space": "log_odds"
     },
+    "details": [
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 80.0,
+      "value_display": "80 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.757389
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "insulin_only",
+      "value_display": "treatment with insulin only",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.336964
+     },
+     {
+      "feature": "RIDRETH3",
+      "name": "Race/ethnicity",
+      "value": "mexican_american",
+      "value_display": "Mexican American race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.305722
+     },
+     {
+      "feature": "LBDHDD",
+      "name": "HDL cholesterol",
+      "value": 33.0,
+      "value_display": "33 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.202426
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 1.15,
+      "value_display": "1.15",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.178839
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": null,
+      "value_display": "not provided",
+      "not_provided": true,
+      "group": "body_size",
+      "contribution": 0.158178
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 58.666666666666664,
+      "value_display": "59 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.100422
+     },
+     {
+      "feature": "hypertension",
+      "name": "High blood pressure (measured or treated)",
+      "value": 1.0,
+      "value_display": "yes",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.089717
+     },
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 175.33333333333334,
+      "value_display": "175 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.07994
+     },
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": 101.8,
+      "value_display": "102 cm",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.050671
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 15.0,
+      "value_display": "15 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.048955
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 6.3,
+      "value_display": "6.3%",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.043425
+     },
+     {
+      "feature": "smoking_status",
+      "name": "Smoking",
+      "value": "former",
+      "value_display": "former smoking",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.043066
+     },
+     {
+      "feature": "LBXTC",
+      "name": "Total cholesterol",
+      "value": 158.0,
+      "value_display": "158 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.026264
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "female",
+      "value_display": "female sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.022494
+     }
+    ],
     "notes": [
      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "Some values were not provided, so this estimate is less certain.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
     ]
    }
@@ -558,7 +759,7 @@
    "quantile": 0.05,
    "validation_row": 148,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_b.cardiovascular",
     "model_version": "module_b-cardiovascular-logistic_regression-4846af79f4",
     "method": "SHAP LinearExplainer",
@@ -572,38 +773,55 @@
     "probability": 0.0653,
     "top_increasing": [
      {
-      "feature": "BMXWAIST",
-      "name": "Waist circumference",
+      "kind": "group",
+      "feature": "body_size",
+      "name": "Body size",
       "value": null,
-      "value_display": "not provided",
-      "unit": "cm",
-      "phrase": "waist circumference not provided",
+      "value_display": "BMI 45.5 kg/m\u00b2",
+      "unit": null,
+      "phrase": "body size (BMI 45.5 kg/m\u00b2)",
       "direction": "higher",
-      "contribution": 0.314746
+      "share": 7.7,
+      "contribution": 0.212478,
+      "members": [
+       {
+        "feature": "BMXBMI",
+        "name": "BMI",
+        "value": 45.5,
+        "value_display": "45.5 kg/m\u00b2"
+       }
+      ]
      },
      {
-      "feature": "BMXBMI",
-      "name": "BMI",
-      "value": 45.5,
-      "value_display": "45.5 kg/m\u00b2",
-      "unit": "kg/m\u00b2",
-      "phrase": "BMI of 45.5 kg/m\u00b2",
+      "kind": "feature",
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 1.94,
+      "value_display": "1.94",
+      "unit": null,
+      "phrase": "family income-to-poverty ratio of 1.94",
       "direction": "higher",
-      "contribution": 0.212478
+      "share": 1.5,
+      "contribution": 0.041234,
+      "members": []
      },
      {
-      "feature": "sbp_mean",
-      "name": "Systolic blood pressure",
-      "value": 110.0,
-      "value_display": "110 mmHg",
-      "unit": "mmHg",
-      "phrase": "systolic blood pressure of 110 mmHg",
+      "kind": "feature",
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 6.5,
+      "value_display": "6.5%",
+      "unit": "%",
+      "phrase": "HbA1c of 6.5%",
       "direction": "higher",
-      "contribution": 0.066632
+      "share": 1.4,
+      "contribution": 0.038782,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
+      "kind": "feature",
       "feature": "RIDAGEYR",
       "name": "Age",
       "value": 39.0,
@@ -611,19 +829,44 @@
       "unit": "years",
       "phrase": "age of 39 years",
       "direction": "lower",
-      "contribution": -0.89454
+      "share": 32.6,
+      "contribution": -0.89454,
+      "members": []
      },
      {
-      "feature": "hypertension",
-      "name": "High blood pressure (measured or treated)",
-      "value": 0.0,
-      "value_display": "no",
+      "kind": "group",
+      "feature": "blood_pressure",
+      "name": "Blood pressure",
+      "value": null,
+      "value_display": "systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no",
       "unit": null,
-      "phrase": "no high blood pressure recorded",
+      "phrase": "blood pressure (systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no)",
       "direction": "lower",
-      "contribution": -0.399853
+      "share": 11.6,
+      "contribution": -0.319458,
+      "members": [
+       {
+        "feature": "sbp_mean",
+        "name": "Systolic blood pressure",
+        "value": 110.0,
+        "value_display": "110 mmHg"
+       },
+       {
+        "feature": "dbp_mean",
+        "name": "Diastolic blood pressure",
+        "value": 65.33333333333333,
+        "value_display": "65 mmHg"
+       },
+       {
+        "feature": "hypertension",
+        "name": "High blood pressure (measured or treated)",
+        "value": 0.0,
+        "value_display": "no"
+       }
+      ]
      },
      {
+      "kind": "feature",
       "feature": "RIDRETH3",
       "name": "Race/ethnicity",
       "value": "mexican_american",
@@ -631,10 +874,20 @@
       "unit": null,
       "phrase": "Mexican American race/ethnicity",
       "direction": "lower",
-      "contribution": -0.305722
+      "share": 11.1,
+      "contribution": -0.305722,
+      "members": []
      }
     ],
-    "text": "Compared with the average profile in the model's training data, waist circumference not provided, BMI of 45.5 kg/m\u00b2 and systolic blood pressure of 110 mmHg were most associated with a higher estimated risk of reported cardiovascular disease. Age of 39 years, no high blood pressure recorded and Mexican American race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "not_provided": {
+     "features": [
+      "Waist circumference"
+     ],
+     "direction": "higher",
+     "share": 11.5,
+     "contribution": 0.314746
+    },
+    "text": "Compared with the average profile in the model's training data, body size (BMI 45.5 kg/m\u00b2), family income-to-poverty ratio of 1.94 and HbA1c of 6.5% were most associated with a higher estimated risk of reported cardiovascular disease. Age of 39 years, blood pressure (systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no) and Mexican American race/ethnicity were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
     "waterfall": {
      "base_value": -0.182132,
      "steps": [
@@ -642,74 +895,242 @@
        "feature": "RIDAGEYR",
        "name": "Age",
        "value_display": "39 years",
+       "direction": "lower",
+       "share": 32.6,
        "contribution": -0.89454
       },
       {
-       "feature": "hypertension",
-       "name": "High blood pressure (measured or treated)",
-       "value_display": "no",
-       "contribution": -0.399853
-      },
-      {
-       "feature": "BMXWAIST",
-       "name": "Waist circumference",
-       "value_display": "not provided",
-       "contribution": 0.314746
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 110 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no",
+       "direction": "lower",
+       "share": 11.6,
+       "contribution": -0.319458
       },
       {
        "feature": "RIDRETH3",
        "name": "Race/ethnicity",
        "value_display": "Mexican American race/ethnicity",
+       "direction": "lower",
+       "share": 11.1,
        "contribution": -0.305722
       },
       {
-       "feature": "BMXBMI",
-       "name": "BMI",
-       "value_display": "45.5 kg/m\u00b2",
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "BMI 45.5 kg/m\u00b2",
+       "direction": "higher",
+       "share": 7.7,
        "contribution": 0.212478
       },
       {
        "feature": "diabetes_treatment",
        "name": "Diabetes treatment",
        "value_display": "treatment with diabetes pills only",
+       "direction": "lower",
+       "share": 6.7,
        "contribution": -0.184927
       },
       {
        "feature": "LBDHDD",
        "name": "HDL cholesterol",
        "value_display": "60 mg/dL",
+       "direction": "lower",
+       "share": 6.5,
        "contribution": -0.178158
       },
       {
        "feature": "LBXTC",
        "name": "Total cholesterol",
        "value_display": "270 mg/dL",
+       "direction": "lower",
+       "share": 5.8,
        "contribution": -0.157837
-      },
-      {
-       "feature": "sbp_mean",
-       "name": "Systolic blood pressure",
-       "value_display": "110 mmHg",
-       "contribution": 0.066632
       },
       {
        "feature": "smoking_status",
        "name": "Smoking",
        "value_display": "never smoking",
+       "direction": "lower",
+       "share": 2.3,
        "contribution": -0.062087
       },
       {
+       "feature": "INDFMPIR",
+       "name": "Family income-to-poverty ratio",
+       "value_display": "1.94",
+       "direction": "higher",
+       "share": 1.5,
+       "contribution": 0.041234
+      },
+      {
+       "feature": "LBXGH",
+       "name": "HbA1c",
+       "value_display": "6.5%",
+       "direction": "higher",
+       "share": 1.4,
+       "contribution": 0.038782
+      },
+      {
        "feature": null,
-       "name": "5 other features",
+       "name": "2 other features",
        "value_display": null,
-       "contribution": 0.061233
+       "direction": "lower",
+       "share": 1.2,
+       "contribution": -0.032546
+      },
+      {
+       "feature": null,
+       "name": "Values not provided",
+       "value_display": null,
+       "direction": "higher",
+       "share": 11.5,
+       "contribution": 0.314746
       }
      ],
      "model_output": -1.710165,
      "output_space": "log_odds"
     },
+    "details": [
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 39.0,
+      "value_display": "39 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.89454
+     },
+     {
+      "feature": "hypertension",
+      "name": "High blood pressure (measured or treated)",
+      "value": 0.0,
+      "value_display": "no",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.399853
+     },
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": null,
+      "value_display": "not provided",
+      "not_provided": true,
+      "group": "body_size",
+      "contribution": 0.314746
+     },
+     {
+      "feature": "RIDRETH3",
+      "name": "Race/ethnicity",
+      "value": "mexican_american",
+      "value_display": "Mexican American race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.305722
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": 45.5,
+      "value_display": "45.5 kg/m\u00b2",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": 0.212478
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "pills_only",
+      "value_display": "treatment with diabetes pills only",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.184927
+     },
+     {
+      "feature": "LBDHDD",
+      "name": "HDL cholesterol",
+      "value": 60.0,
+      "value_display": "60 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.178158
+     },
+     {
+      "feature": "LBXTC",
+      "name": "Total cholesterol",
+      "value": 270.0,
+      "value_display": "270 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.157837
+     },
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 110.0,
+      "value_display": "110 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.066632
+     },
+     {
+      "feature": "smoking_status",
+      "name": "Smoking",
+      "value": "never",
+      "value_display": "never smoking",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.062087
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 1.94,
+      "value_display": "1.94",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.041234
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 6.5,
+      "value_display": "6.5%",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.038782
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "female",
+      "value_display": "female sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.022494
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 65.33333333333333,
+      "value_display": "65 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.013763
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 12.0,
+      "value_display": "12 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.010052
+     }
+    ],
     "notes": [
      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "Some values were not provided, so this estimate is less certain.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
     ]
    }

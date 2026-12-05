@@ -8,49 +8,49 @@
    "predictor": "Module A",
    "model": "elevated_risk + undiagnosed_diabetes",
    "rows": 1,
-   "first_call_seconds": 0.1550897000124678,
-   "seconds_without": 0.023773499997332692,
-   "seconds_with": 0.05237209994811565
+   "first_call_seconds": 0.1509550999617204,
+   "seconds_without": 0.024665100034326315,
+   "seconds_with": 0.05050589994061738
   },
   {
    "predictor": "Module A",
    "model": "elevated_risk + undiagnosed_diabetes",
    "rows": 1000,
    "first_call_seconds": null,
-   "seconds_without": 0.06312900001648813,
-   "seconds_with": 0.6483024000190198
+   "seconds_without": 0.06888140004593879,
+   "seconds_with": 1.0369692000094801
   },
   {
    "predictor": "Module B",
    "model": "kidney + cardiovascular + eye + neuropathy",
    "rows": 1,
-   "first_call_seconds": 0.13781830004882067,
-   "seconds_without": 0.04543289996217936,
-   "seconds_with": 0.0969198999227956
+   "first_call_seconds": 0.129063899978064,
+   "seconds_without": 0.04502610000781715,
+   "seconds_with": 0.09001330006867647
   },
   {
    "predictor": "Module B",
    "model": "kidney + cardiovascular + eye + neuropathy",
    "rows": 1000,
    "first_call_seconds": null,
-   "seconds_without": 0.11153190000914037,
-   "seconds_with": 1.0216380999190733
+   "seconds_without": 0.11238219996448606,
+   "seconds_with": 1.3627833999926224
   },
   {
    "predictor": "Module C",
    "model": "readmit_30d",
    "rows": 1,
-   "first_call_seconds": 0.2612362999934703,
-   "seconds_without": 0.029332100064493716,
-   "seconds_with": 0.21776040003169328
+   "first_call_seconds": 0.25868850003462285,
+   "seconds_without": 0.029536899994127452,
+   "seconds_with": 0.20993120002094656
   },
   {
    "predictor": "Module C",
    "model": "readmit_30d",
    "rows": 1000,
    "first_call_seconds": null,
-   "seconds_without": 0.1232920999173075,
-   "seconds_with": 29.403718100045808
+   "seconds_without": 0.12207499996293336,
+   "seconds_with": 29.735226800083183
   }
  ]
 }

@@ -511,7 +511,7 @@
    "quantile": 0.95,
    "validation_row": 5010,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_c.readmit_30d",
     "model_version": "module_c-readmit_30d-c48b492a58",
     "method": "SHAP TreeExplainer",
@@ -525,38 +525,73 @@
     "probability": 0.248,
     "top_increasing": [
      {
-      "feature": "number_inpatient",
-      "name": "Inpatient admissions in prior year",
-      "value": 4,
-      "value_display": "4 admissions",
-      "unit": "admissions",
-      "phrase": "4 admissions as an inpatient in the prior year",
+      "kind": "group",
+      "feature": "prior_hospital_use",
+      "name": "Prior hospital use",
+      "value": null,
+      "value_display": "inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits",
+      "unit": null,
+      "phrase": "prior hospital use (inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits)",
       "direction": "higher",
-      "contribution": 0.158246
+      "share": 76.8,
+      "contribution": 0.303905,
+      "members": [
+       {
+        "feature": "number_inpatient",
+        "name": "Inpatient admissions in prior year",
+        "value": 4,
+        "value_display": "4 admissions"
+       },
+       {
+        "feature": "number_emergency",
+        "name": "Emergency visits in prior year",
+        "value": 1,
+        "value_display": "1 visit"
+       },
+       {
+        "feature": "number_outpatient",
+        "name": "Outpatient visits in prior year",
+        "value": 1,
+        "value_display": "1 visit"
+       },
+       {
+        "feature": "total_prior_visits",
+        "name": "All visits in prior year",
+        "value": 6,
+        "value_display": "6 visits"
+       }
+      ]
      },
      {
-      "feature": "total_prior_visits",
-      "name": "All visits in prior year",
-      "value": 6,
-      "value_display": "6 visits",
-      "unit": "visits",
-      "phrase": "6 visits in total in the prior year",
+      "kind": "feature",
+      "feature": "age_ordinal",
+      "name": "Age band",
+      "value": 7,
+      "value_display": "age 70-79",
+      "unit": null,
+      "phrase": "age 70-79",
       "direction": "higher",
-      "contribution": 0.122837
+      "share": 1.2,
+      "contribution": 0.004943,
+      "members": []
      },
      {
-      "feature": "number_emergency",
-      "name": "Emergency visits in prior year",
-      "value": 1,
-      "value_display": "1 visit",
-      "unit": "visits",
-      "phrase": "1 visit to the emergency department in the prior year",
+      "kind": "feature",
+      "feature": "metformin",
+      "name": "Metformin at discharge",
+      "value": "No",
+      "value_display": "no metformin",
+      "unit": null,
+      "phrase": "no metformin",
       "direction": "higher",
-      "contribution": 0.024408
+      "share": 0.8,
+      "contribution": 0.003019,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
+      "kind": "feature",
       "feature": "discharge_disposition",
       "name": "Discharge destination",
       "value": "Discharged to home",
@@ -564,9 +599,12 @@
       "unit": null,
       "phrase": "discharge destination \"Discharged to home\"",
       "direction": "lower",
-      "contribution": -0.0158
+      "share": 4.0,
+      "contribution": -0.0158,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "diabetesMed",
       "name": "Diabetes medication prescribed",
       "value": "No",
@@ -574,9 +612,12 @@
       "unit": null,
       "phrase": "no diabetes medication prescribed",
       "direction": "lower",
-      "contribution": -0.01054
+      "share": 2.7,
+      "contribution": -0.01054,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "time_in_hospital",
       "name": "Length of stay",
       "value": 1,
@@ -584,83 +625,385 @@
       "unit": "days",
       "phrase": "length of stay of 1 day",
       "direction": "lower",
-      "contribution": -0.010439
+      "share": 2.6,
+      "contribution": -0.010439,
+      "members": []
      }
     ],
-    "text": "Compared with the average profile in the model's training data, 4 admissions as an inpatient in the prior year, 6 visits in total in the prior year and 1 visit to the emergency department in the prior year were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", no diabetes medication prescribed and length of stay of 1 day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "not_provided": {
+     "features": [],
+     "direction": "none",
+     "share": 0.0,
+     "contribution": 0.0
+    },
+    "text": "Compared with the average profile in the model's training data, prior hospital use (inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits), age 70-79 and no metformin were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", no diabetes medication prescribed and length of stay of 1 day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
     "waterfall": {
      "base_value": 0.428489,
      "steps": [
       {
-       "feature": "number_inpatient",
-       "name": "Inpatient admissions in prior year",
-       "value_display": "4 admissions",
-       "contribution": 0.158246
-      },
-      {
-       "feature": "total_prior_visits",
-       "name": "All visits in prior year",
-       "value_display": "6 visits",
-       "contribution": 0.122837
-      },
-      {
-       "feature": "number_emergency",
-       "name": "Emergency visits in prior year",
-       "value_display": "1 visit",
-       "contribution": 0.024408
+       "feature": "prior_hospital_use",
+       "name": "Prior hospital use",
+       "value_display": "inpatient 4 admissions, emergency 1 visit, outpatient 1 visit, total 6 visits",
+       "direction": "higher",
+       "share": 76.8,
+       "contribution": 0.303905
       },
       {
        "feature": "discharge_disposition",
        "name": "Discharge destination",
        "value_display": "Discharged to home",
+       "direction": "lower",
+       "share": 4.0,
        "contribution": -0.0158
       },
       {
        "feature": "diabetesMed",
        "name": "Diabetes medication prescribed",
        "value_display": "no diabetes medication prescribed",
+       "direction": "lower",
+       "share": 2.7,
        "contribution": -0.01054
       },
       {
        "feature": "time_in_hospital",
        "name": "Length of stay",
        "value_display": "1 day",
+       "direction": "lower",
+       "share": 2.6,
        "contribution": -0.010439
       },
       {
        "feature": "number_diagnoses",
        "name": "Number of diagnoses",
        "value_display": "5 diagnoses",
+       "direction": "lower",
+       "share": 2.6,
        "contribution": -0.010273
       },
       {
        "feature": "num_lab_procedures",
        "name": "Lab tests during stay",
        "value_display": "1 test",
+       "direction": "lower",
+       "share": 2.4,
        "contribution": -0.009632
       },
       {
        "feature": "insulin",
        "name": "Insulin at discharge",
        "value_display": "no insulin",
+       "direction": "lower",
+       "share": 1.3,
        "contribution": -0.00515
       },
       {
        "feature": "admission_source",
        "name": "Admission source",
        "value_display": "NULL",
+       "direction": "lower",
+       "share": 1.3,
        "contribution": -0.004983
       },
       {
+       "feature": "age_ordinal",
+       "name": "Age band",
+       "value_display": "age 70-79",
+       "direction": "higher",
+       "share": 1.2,
+       "contribution": 0.004943
+      },
+      {
+       "feature": "admission_type",
+       "name": "Admission type",
+       "value_display": "Not Available",
+       "direction": "lower",
+       "share": 1.1,
+       "contribution": -0.00435
+      },
+      {
        "feature": null,
-       "name": "20 other features",
+       "name": "17 other features",
        "value_display": null,
-       "contribution": -0.00163
+       "direction": "lower",
+       "share": 4.0,
+       "contribution": -0.000637
       }
      ],
      "model_output": 0.665529,
      "output_space": "probability"
     },
+    "details": [
+     {
+      "feature": "number_inpatient",
+      "name": "Inpatient admissions in prior year",
+      "value": 4,
+      "value_display": "4 admissions",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": 0.158246
+     },
+     {
+      "feature": "total_prior_visits",
+      "name": "All visits in prior year",
+      "value": 6,
+      "value_display": "6 visits",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": 0.122837
+     },
+     {
+      "feature": "number_emergency",
+      "name": "Emergency visits in prior year",
+      "value": 1,
+      "value_display": "1 visit",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": 0.024408
+     },
+     {
+      "feature": "discharge_disposition",
+      "name": "Discharge destination",
+      "value": "Discharged to home",
+      "value_display": "Discharged to home",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.0158
+     },
+     {
+      "feature": "diabetesMed",
+      "name": "Diabetes medication prescribed",
+      "value": "No",
+      "value_display": "no diabetes medication prescribed",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.01054
+     },
+     {
+      "feature": "time_in_hospital",
+      "name": "Length of stay",
+      "value": 1,
+      "value_display": "1 day",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.010439
+     },
+     {
+      "feature": "number_diagnoses",
+      "name": "Number of diagnoses",
+      "value": 5,
+      "value_display": "5 diagnoses",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.010273
+     },
+     {
+      "feature": "num_lab_procedures",
+      "name": "Lab tests during stay",
+      "value": 1,
+      "value_display": "1 test",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.009632
+     },
+     {
+      "feature": "insulin",
+      "name": "Insulin at discharge",
+      "value": "No",
+      "value_display": "no insulin",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.00515
+     },
+     {
+      "feature": "admission_source",
+      "name": "Admission source",
+      "value": "NULL",
+      "value_display": "NULL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.004983
+     },
+     {
+      "feature": "age_ordinal",
+      "name": "Age band",
+      "value": 7,
+      "value_display": "age 70-79",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.004943
+     },
+     {
+      "feature": "admission_type",
+      "name": "Admission type",
+      "value": "Not Available",
+      "value_display": "Not Available",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.00435
+     },
+     {
+      "feature": "metformin",
+      "name": "Metformin at discharge",
+      "value": "No",
+      "value_display": "no metformin",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.003019
+     },
+     {
+      "feature": "n_meds_used",
+      "name": "Diabetes medications used",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.002472
+     },
+     {
+      "feature": "gender",
+      "name": "Gender",
+      "value": "Male",
+      "value_display": "male gender",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.002239
+     },
+     {
+      "feature": "diag_1_group",
+      "name": "Primary diagnosis group",
+      "value": "digestive",
+      "value_display": "a digestive diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001752
+     },
+     {
+      "feature": "number_outpatient",
+      "name": "Outpatient visits in prior year",
+      "value": 1,
+      "value_display": "1 visit",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": -0.001586
+     },
+     {
+      "feature": "A1Cresult",
+      "name": "HbA1c test during stay",
+      "value": "None",
+      "value_display": "no HbA1c test during the stay",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.001435
+     },
+     {
+      "feature": "payer_code",
+      "name": "Payer",
+      "value": "MC",
+      "value_display": "MC",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001161
+     },
+     {
+      "feature": "n_meds_changed",
+      "name": "Diabetes medications changed",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000897
+     },
+     {
+      "feature": "num_medications",
+      "name": "Medications during stay",
+      "value": 8,
+      "value_display": "8 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000887
+     },
+     {
+      "feature": "n_meds_down",
+      "name": "Diabetes medications decreased",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000733
+     },
+     {
+      "feature": "medical_specialty",
+      "name": "Admitting specialty",
+      "value": "Gastroenterology",
+      "value_display": "Gastroenterology",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.0004
+     },
+     {
+      "feature": "diag_3_group",
+      "name": "Additional diagnosis group",
+      "value": "circulatory",
+      "value_display": "a circulatory diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.000358
+     },
+     {
+      "feature": "num_procedures",
+      "name": "Procedures during stay",
+      "value": 2,
+      "value_display": "2 procedures",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000256
+     },
+     {
+      "feature": "race",
+      "name": "Race",
+      "value": "Caucasian",
+      "value_display": "recorded race Caucasian",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.00013
+     },
+     {
+      "feature": "max_glu_serum",
+      "name": "Serum glucose test",
+      "value": "None",
+      "value_display": "no serum glucose test",
+      "not_provided": false,
+      "group": null,
+      "contribution": -6.2e-05
+     },
+     {
+      "feature": "change",
+      "name": "Diabetes medication changed",
+      "value": "No",
+      "value_display": "no change in diabetes medication",
+      "not_provided": false,
+      "group": null,
+      "contribution": -2.7e-05
+     },
+     {
+      "feature": "diag_2_group",
+      "name": "Secondary diagnosis group",
+      "value": "circulatory",
+      "value_display": "a circulatory diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": 2.2e-05
+     },
+     {
+      "feature": "n_meds_up",
+      "name": "Diabetes medications increased",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": 7e-06
+     }
+    ],
     "notes": [
      "Contributions explain the model before calibration (probability); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
@@ -671,7 +1014,7 @@
    "quantile": 0.05,
    "validation_row": 10416,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_c.readmit_30d",
     "model_version": "module_c-readmit_30d-c48b492a58",
     "method": "SHAP TreeExplainer",
@@ -685,16 +1028,7 @@
     "probability": 0.0403,
     "top_increasing": [
      {
-      "feature": "medical_specialty",
-      "name": "Admitting specialty",
-      "value": "Missing",
-      "value_display": "admitting specialty not recorded",
-      "unit": null,
-      "phrase": "admitting specialty not recorded",
-      "direction": "higher",
-      "contribution": 0.006422
-     },
-     {
+      "kind": "feature",
       "feature": "num_procedures",
       "name": "Procedures during stay",
       "value": 0,
@@ -702,9 +1036,12 @@
       "unit": "procedures",
       "phrase": "0 procedures during the stay",
       "direction": "higher",
-      "contribution": 0.003345
+      "share": 1.6,
+      "contribution": 0.003345,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "num_lab_procedures",
       "name": "Lab tests during stay",
       "value": 54,
@@ -712,11 +1049,65 @@
       "unit": "tests",
       "phrase": "54 tests during the stay",
       "direction": "higher",
-      "contribution": 0.003295
+      "share": 1.5,
+      "contribution": 0.003295,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "metformin",
+      "name": "Metformin at discharge",
+      "value": "No",
+      "value_display": "no metformin",
+      "unit": null,
+      "phrase": "no metformin",
+      "direction": "higher",
+      "share": 1.1,
+      "contribution": 0.002361,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
+      "kind": "group",
+      "feature": "prior_hospital_use",
+      "name": "Prior hospital use",
+      "value": null,
+      "value_display": "inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits",
+      "unit": null,
+      "phrase": "prior hospital use (inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits)",
+      "direction": "lower",
+      "share": 28.4,
+      "contribution": -0.061341,
+      "members": [
+       {
+        "feature": "number_inpatient",
+        "name": "Inpatient admissions in prior year",
+        "value": 0,
+        "value_display": "0 admissions"
+       },
+       {
+        "feature": "number_emergency",
+        "name": "Emergency visits in prior year",
+        "value": 0,
+        "value_display": "0 visits"
+       },
+       {
+        "feature": "number_outpatient",
+        "name": "Outpatient visits in prior year",
+        "value": 0,
+        "value_display": "0 visits"
+       },
+       {
+        "feature": "total_prior_visits",
+        "name": "All visits in prior year",
+        "value": 0,
+        "value_display": "0 visits"
+       }
+      ]
+     },
+     {
+      "kind": "feature",
       "feature": "discharge_disposition",
       "name": "Discharge destination",
       "value": "Discharged to home",
@@ -724,6 +1115,144 @@
       "unit": null,
       "phrase": "discharge destination \"Discharged to home\"",
       "direction": "lower",
+      "share": 21.2,
+      "contribution": -0.045641,
+      "members": []
+     },
+     {
+      "kind": "feature",
+      "feature": "age_ordinal",
+      "name": "Age band",
+      "value": 5,
+      "value_display": "age 50-59",
+      "unit": null,
+      "phrase": "age 50-59",
+      "direction": "lower",
+      "share": 9.0,
+      "contribution": -0.019514,
+      "members": []
+     }
+    ],
+    "not_provided": {
+     "features": [
+      "Admitting specialty"
+     ],
+     "direction": "higher",
+     "share": 3.0,
+     "contribution": 0.006422
+    },
+    "text": "Compared with the average profile in the model's training data, 0 procedures during the stay, 54 tests during the stay and no metformin were most associated with a higher estimated risk of readmission within 30 days. Prior hospital use (inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits), discharge destination \"Discharged to home\" and age 50-59 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "waterfall": {
+     "base_value": 0.428489,
+     "steps": [
+      {
+       "feature": "prior_hospital_use",
+       "name": "Prior hospital use",
+       "value_display": "inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits",
+       "direction": "lower",
+       "share": 28.4,
+       "contribution": -0.061341
+      },
+      {
+       "feature": "discharge_disposition",
+       "name": "Discharge destination",
+       "value_display": "Discharged to home",
+       "direction": "lower",
+       "share": 21.2,
+       "contribution": -0.045641
+      },
+      {
+       "feature": "age_ordinal",
+       "name": "Age band",
+       "value_display": "age 50-59",
+       "direction": "lower",
+       "share": 9.0,
+       "contribution": -0.019514
+      },
+      {
+       "feature": "diabetesMed",
+       "name": "Diabetes medication prescribed",
+       "value_display": "no diabetes medication prescribed",
+       "direction": "lower",
+       "share": 8.9,
+       "contribution": -0.019109
+      },
+      {
+       "feature": "time_in_hospital",
+       "name": "Length of stay",
+       "value_display": "1 day",
+       "direction": "lower",
+       "share": 7.3,
+       "contribution": -0.015756
+      },
+      {
+       "feature": "num_medications",
+       "name": "Medications during stay",
+       "value_display": "6 medications",
+       "direction": "lower",
+       "share": 6.0,
+       "contribution": -0.012918
+      },
+      {
+       "feature": "n_meds_used",
+       "name": "Diabetes medications used",
+       "value_display": "0 medications",
+       "direction": "lower",
+       "share": 2.9,
+       "contribution": -0.006202
+      },
+      {
+       "feature": "payer_code",
+       "name": "Payer",
+       "value_display": "UN",
+       "direction": "lower",
+       "share": 2.1,
+       "contribution": -0.004579
+      },
+      {
+       "feature": "num_procedures",
+       "name": "Procedures during stay",
+       "value_display": "0 procedures",
+       "direction": "higher",
+       "share": 1.6,
+       "contribution": 0.003345
+      },
+      {
+       "feature": "num_lab_procedures",
+       "name": "Lab tests during stay",
+       "value_display": "54 tests",
+       "direction": "higher",
+       "share": 1.5,
+       "contribution": 0.003295
+      },
+      {
+       "feature": null,
+       "name": "16 other features",
+       "value_display": null,
+       "direction": "lower",
+       "share": 8.1,
+       "contribution": -0.009681
+      },
+      {
+       "feature": null,
+       "name": "Values not provided",
+       "value_display": null,
+       "direction": "higher",
+       "share": 3.0,
+       "contribution": 0.006422
+      }
+     ],
+     "model_output": 0.246811,
+     "output_space": "probability"
+    },
+    "details": [
+     {
+      "feature": "discharge_disposition",
+      "name": "Discharge destination",
+      "value": "Discharged to home",
+      "value_display": "Discharged to home",
+      "not_provided": false,
+      "group": null,
       "contribution": -0.045641
      },
      {
@@ -731,9 +1260,8 @@
       "name": "Inpatient admissions in prior year",
       "value": 0,
       "value_display": "0 admissions",
-      "unit": "admissions",
-      "phrase": "0 admissions as an inpatient in the prior year",
-      "direction": "lower",
+      "not_provided": false,
+      "group": "prior_hospital_use",
       "contribution": -0.031584
      },
      {
@@ -741,86 +1269,254 @@
       "name": "All visits in prior year",
       "value": 0,
       "value_display": "0 visits",
-      "unit": "visits",
-      "phrase": "0 visits in total in the prior year",
-      "direction": "lower",
+      "not_provided": false,
+      "group": "prior_hospital_use",
       "contribution": -0.027723
+     },
+     {
+      "feature": "age_ordinal",
+      "name": "Age band",
+      "value": 5,
+      "value_display": "age 50-59",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.019514
+     },
+     {
+      "feature": "diabetesMed",
+      "name": "Diabetes medication prescribed",
+      "value": "No",
+      "value_display": "no diabetes medication prescribed",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.019109
+     },
+     {
+      "feature": "time_in_hospital",
+      "name": "Length of stay",
+      "value": 1,
+      "value_display": "1 day",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.015756
+     },
+     {
+      "feature": "num_medications",
+      "name": "Medications during stay",
+      "value": 6,
+      "value_display": "6 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.012918
+     },
+     {
+      "feature": "medical_specialty",
+      "name": "Admitting specialty",
+      "value": "Missing",
+      "value_display": "admitting specialty not recorded",
+      "not_provided": true,
+      "group": null,
+      "contribution": 0.006422
+     },
+     {
+      "feature": "n_meds_used",
+      "name": "Diabetes medications used",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.006202
+     },
+     {
+      "feature": "payer_code",
+      "name": "Payer",
+      "value": "UN",
+      "value_display": "UN",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.004579
+     },
+     {
+      "feature": "num_procedures",
+      "name": "Procedures during stay",
+      "value": 0,
+      "value_display": "0 procedures",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.003345
+     },
+     {
+      "feature": "num_lab_procedures",
+      "name": "Lab tests during stay",
+      "value": 54,
+      "value_display": "54 tests",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.003295
+     },
+     {
+      "feature": "diag_3_group",
+      "name": "Additional diagnosis group",
+      "value": "diabetes",
+      "value_display": "a diabetes diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.002587
+     },
+     {
+      "feature": "metformin",
+      "name": "Metformin at discharge",
+      "value": "No",
+      "value_display": "no metformin",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.002361
+     },
+     {
+      "feature": "insulin",
+      "name": "Insulin at discharge",
+      "value": "No",
+      "value_display": "no insulin",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.002099
+     },
+     {
+      "feature": "n_meds_changed",
+      "name": "Diabetes medications changed",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001876
+     },
+     {
+      "feature": "number_emergency",
+      "name": "Emergency visits in prior year",
+      "value": 0,
+      "value_display": "0 visits",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": -0.001766
+     },
+     {
+      "feature": "admission_source",
+      "name": "Admission source",
+      "value": "Emergency Room",
+      "value_display": "Emergency Room",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001403
+     },
+     {
+      "feature": "diag_2_group",
+      "name": "Secondary diagnosis group",
+      "value": "genitourinary",
+      "value_display": "a genitourinary diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001396
+     },
+     {
+      "feature": "number_diagnoses",
+      "name": "Number of diagnoses",
+      "value": 7,
+      "value_display": "7 diagnoses",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001318
+     },
+     {
+      "feature": "n_meds_down",
+      "name": "Diabetes medications decreased",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.001284
+     },
+     {
+      "feature": "A1Cresult",
+      "name": "HbA1c test during stay",
+      "value": "None",
+      "value_display": "no HbA1c test during the stay",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.001127
+     },
+     {
+      "feature": "diag_1_group",
+      "name": "Primary diagnosis group",
+      "value": "genitourinary",
+      "value_display": "a genitourinary diagnosis",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000784
+     },
+     {
+      "feature": "gender",
+      "name": "Gender",
+      "value": "Female",
+      "value_display": "female gender",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000489
+     },
+     {
+      "feature": "admission_type",
+      "name": "Admission type",
+      "value": "Emergency",
+      "value_display": "Emergency",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.000488
+     },
+     {
+      "feature": "number_outpatient",
+      "name": "Outpatient visits in prior year",
+      "value": 0,
+      "value_display": "0 visits",
+      "not_provided": false,
+      "group": "prior_hospital_use",
+      "contribution": -0.000268
+     },
+     {
+      "feature": "change",
+      "name": "Diabetes medication changed",
+      "value": "No",
+      "value_display": "no change in diabetes medication",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.000253
+     },
+     {
+      "feature": "race",
+      "name": "Race",
+      "value": "Caucasian",
+      "value_display": "recorded race Caucasian",
+      "not_provided": false,
+      "group": null,
+      "contribution": -9.7e-05
+     },
+     {
+      "feature": "n_meds_up",
+      "name": "Diabetes medications increased",
+      "value": 0,
+      "value_display": "0 medications",
+      "not_provided": false,
+      "group": null,
+      "contribution": -3.7e-05
+     },
+     {
+      "feature": "max_glu_serum",
+      "name": "Serum glucose test",
+      "value": "None",
+      "value_display": "no serum glucose test",
+      "not_provided": false,
+      "group": null,
+      "contribution": -3.4e-05
      }
     ],
-    "text": "Compared with the average profile in the model's training data, admitting specialty not recorded, 0 procedures during the stay and 54 tests during the stay were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", 0 admissions as an inpatient in the prior year and 0 visits in total in the prior year were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
-    "waterfall": {
-     "base_value": 0.428489,
-     "steps": [
-      {
-       "feature": "discharge_disposition",
-       "name": "Discharge destination",
-       "value_display": "Discharged to home",
-       "contribution": -0.045641
-      },
-      {
-       "feature": "number_inpatient",
-       "name": "Inpatient admissions in prior year",
-       "value_display": "0 admissions",
-       "contribution": -0.031584
-      },
-      {
-       "feature": "total_prior_visits",
-       "name": "All visits in prior year",
-       "value_display": "0 visits",
-       "contribution": -0.027723
-      },
-      {
-       "feature": "age_ordinal",
-       "name": "Age band",
-       "value_display": "age 50-59",
-       "contribution": -0.019514
-      },
-      {
-       "feature": "diabetesMed",
-       "name": "Diabetes medication prescribed",
-       "value_display": "no diabetes medication prescribed",
-       "contribution": -0.019109
-      },
-      {
-       "feature": "time_in_hospital",
-       "name": "Length of stay",
-       "value_display": "1 day",
-       "contribution": -0.015756
-      },
-      {
-       "feature": "num_medications",
-       "name": "Medications during stay",
-       "value_display": "6 medications",
-       "contribution": -0.012918
-      },
-      {
-       "feature": "medical_specialty",
-       "name": "Admitting specialty",
-       "value_display": "admitting specialty not recorded",
-       "contribution": 0.006422
-      },
-      {
-       "feature": "n_meds_used",
-       "name": "Diabetes medications used",
-       "value_display": "0 medications",
-       "contribution": -0.006202
-      },
-      {
-       "feature": "payer_code",
-       "name": "Payer",
-       "value_display": "UN",
-       "contribution": -0.004579
-      },
-      {
-       "feature": null,
-       "name": "20 other features",
-       "value_display": null,
-       "contribution": -0.005075
-      }
-     ],
-     "model_output": 0.246811,
-     "output_space": "probability"
-    },
     "notes": [
      "Contributions explain the model before calibration (probability); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."

@@ -417,7 +417,7 @@
    "quantile": 0.95,
    "validation_row": 25,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_b.kidney",
     "model_version": "module_b-kidney-logistic_regression-aa3ae4c232",
     "method": "SHAP LinearExplainer",
@@ -431,38 +431,67 @@
     "probability": 0.9383,
     "top_increasing": [
      {
-      "feature": "LBXSUA",
-      "name": "Uric acid",
+      "kind": "group",
+      "feature": "blood_pressure",
+      "name": "Blood pressure",
       "value": null,
-      "value_display": "not provided",
-      "unit": "mg/dL",
-      "phrase": "uric acid not provided",
+      "value_display": "systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes",
+      "unit": null,
+      "phrase": "blood pressure (systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes)",
       "direction": "higher",
-      "contribution": 1.161192
+      "share": 13.9,
+      "contribution": 0.570639,
+      "members": [
+       {
+        "feature": "sbp_mean",
+        "name": "Systolic blood pressure",
+        "value": 158.0,
+        "value_display": "158 mmHg"
+       },
+       {
+        "feature": "dbp_mean",
+        "name": "Diastolic blood pressure",
+        "value": 63.333333333333336,
+        "value_display": "63 mmHg"
+       },
+       {
+        "feature": "hypertension",
+        "name": "High blood pressure (measured or treated)",
+        "value": 1.0,
+        "value_display": "yes"
+       }
+      ]
      },
      {
-      "feature": "LBXSBU",
-      "name": "Blood urea nitrogen (BUN)",
-      "value": null,
-      "value_display": "not provided",
-      "unit": "mg/dL",
-      "phrase": "blood urea nitrogen (BUN) not provided",
+      "kind": "feature",
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 80.0,
+      "value_display": "80 years",
+      "unit": "years",
+      "phrase": "age of 80 years",
       "direction": "higher",
-      "contribution": 1.033505
+      "share": 10.7,
+      "contribution": 0.441167,
+      "members": []
      },
      {
-      "feature": "sbp_mean",
-      "name": "Systolic blood pressure",
-      "value": 158.0,
-      "value_display": "158 mmHg",
-      "unit": "mmHg",
-      "phrase": "systolic blood pressure of 158 mmHg",
+      "kind": "feature",
+      "feature": "RIDRETH3",
+      "name": "Race/ethnicity",
+      "value": "nh_white",
+      "value_display": "non-Hispanic White race/ethnicity",
+      "unit": null,
+      "phrase": "non-Hispanic White race/ethnicity",
       "direction": "higher",
-      "contribution": 0.500634
+      "share": 2.2,
+      "contribution": 0.08892,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
+      "kind": "feature",
       "feature": "LBXGH",
       "name": "HbA1c",
       "value": 6.1,
@@ -470,9 +499,12 @@
       "unit": "%",
       "phrase": "HbA1c of 6.1%",
       "direction": "lower",
-      "contribution": -0.267199
+      "share": 6.5,
+      "contribution": -0.267199,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "diabetes_duration",
       "name": "Years since diabetes diagnosis",
       "value": 0.0,
@@ -480,9 +512,12 @@
       "unit": "years",
       "phrase": "diabetes diagnosed 0 years ago",
       "direction": "lower",
-      "contribution": -0.216873
+      "share": 5.3,
+      "contribution": -0.216873,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "smoking_status",
       "name": "Smoking",
       "value": "never",
@@ -490,85 +525,282 @@
       "unit": null,
       "phrase": "never smoking",
       "direction": "lower",
-      "contribution": -0.097057
+      "share": 2.4,
+      "contribution": -0.097057,
+      "members": []
      }
     ],
-    "text": "Compared with the average profile in the model's training data, uric acid not provided, blood urea nitrogen (BUN) not provided and systolic blood pressure of 158 mmHg were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). HbA1c of 6.1%, diabetes diagnosed 0 years ago and never smoking were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "not_provided": {
+     "features": [
+      "Uric acid",
+      "Blood urea nitrogen (BUN)"
+     ],
+     "direction": "higher",
+     "share": 53.4,
+     "contribution": 2.194697
+    },
+    "text": "Compared with the average profile in the model's training data, blood pressure (systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes), age of 80 years and non-Hispanic White race/ethnicity were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). HbA1c of 6.1%, diabetes diagnosed 0 years ago and never smoking were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
     "waterfall": {
      "base_value": -0.005408,
      "steps": [
       {
-       "feature": "LBXSUA",
-       "name": "Uric acid",
-       "value_display": "not provided",
-       "contribution": 1.161192
-      },
-      {
-       "feature": "LBXSBU",
-       "name": "Blood urea nitrogen (BUN)",
-       "value_display": "not provided",
-       "contribution": 1.033505
-      },
-      {
-       "feature": "sbp_mean",
-       "name": "Systolic blood pressure",
-       "value_display": "158 mmHg",
-       "contribution": 0.500634
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 158 mmHg, diastolic 63 mmHg, high blood pressure, measured or treated: yes",
+       "direction": "higher",
+       "share": 13.9,
+       "contribution": 0.570639
       },
       {
        "feature": "RIDAGEYR",
        "name": "Age",
        "value_display": "80 years",
+       "direction": "higher",
+       "share": 10.7,
        "contribution": 0.441167
       },
       {
        "feature": "LBXGH",
        "name": "HbA1c",
        "value_display": "6.1%",
+       "direction": "lower",
+       "share": 6.5,
        "contribution": -0.267199
       },
       {
        "feature": "diabetes_duration",
        "name": "Years since diabetes diagnosis",
        "value_display": "0 years",
+       "direction": "lower",
+       "share": 5.3,
        "contribution": -0.216873
       },
       {
        "feature": "smoking_status",
        "name": "Smoking",
        "value_display": "never smoking",
+       "direction": "lower",
+       "share": 2.4,
        "contribution": -0.097057
       },
       {
        "feature": "RIDRETH3",
        "name": "Race/ethnicity",
        "value_display": "non-Hispanic White race/ethnicity",
+       "direction": "higher",
+       "share": 2.2,
        "contribution": 0.08892
       },
       {
        "feature": "RIAGENDR",
        "name": "Sex",
        "value_display": "male sex",
+       "direction": "lower",
+       "share": 2.0,
        "contribution": -0.082298
       },
       {
        "feature": "INDFMPIR",
        "name": "Family income-to-poverty ratio",
        "value_display": "1.70",
+       "direction": "higher",
+       "share": 2.0,
        "contribution": 0.080415
       },
       {
+       "feature": "LBXTC",
+       "name": "Total cholesterol",
+       "value_display": "165 mg/dL",
+       "direction": "lower",
+       "share": 0.5,
+       "contribution": -0.019186
+      },
+      {
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "BMI 27.7 kg/m\u00b2, waist 106 cm",
+       "direction": "higher",
+       "share": 0.4,
+       "contribution": 0.017967
+      },
+      {
        "feature": null,
-       "name": "7 other features",
+       "name": "2 other features",
        "value_display": null,
-       "contribution": 0.068623
+       "direction": "lower",
+       "share": 0.8,
+       "contribution": -0.000163
+      },
+      {
+       "feature": null,
+       "name": "Values not provided",
+       "value_display": null,
+       "direction": "higher",
+       "share": 53.4,
+       "contribution": 2.194697
       }
      ],
      "model_output": 2.705622,
      "output_space": "log_odds"
     },
+    "details": [
+     {
+      "feature": "LBXSUA",
+      "name": "Uric acid",
+      "value": null,
+      "value_display": "not provided",
+      "not_provided": true,
+      "group": null,
+      "contribution": 1.161192
+     },
+     {
+      "feature": "LBXSBU",
+      "name": "Blood urea nitrogen (BUN)",
+      "value": null,
+      "value_display": "not provided",
+      "not_provided": true,
+      "group": null,
+      "contribution": 1.033505
+     },
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 158.0,
+      "value_display": "158 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.500634
+     },
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 80.0,
+      "value_display": "80 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.441167
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 6.1,
+      "value_display": "6.1%",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.267199
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 0.0,
+      "value_display": "0 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.216873
+     },
+     {
+      "feature": "smoking_status",
+      "name": "Smoking",
+      "value": "never",
+      "value_display": "never smoking",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.097057
+     },
+     {
+      "feature": "RIDRETH3",
+      "name": "Race/ethnicity",
+      "value": "nh_white",
+      "value_display": "non-Hispanic White race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.08892
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "male",
+      "value_display": "male sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.082298
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 1.7,
+      "value_display": "1.70",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.080415
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": 27.7,
+      "value_display": "27.7 kg/m\u00b2",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": 0.067181
+     },
+     {
+      "feature": "hypertension",
+      "name": "High blood pressure (measured or treated)",
+      "value": 1.0,
+      "value_display": "yes",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.057723
+     },
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": 105.8,
+      "value_display": "106 cm",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.049214
+     },
+     {
+      "feature": "LBXTC",
+      "name": "Total cholesterol",
+      "value": 165.0,
+      "value_display": "165 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.019186
+     },
+     {
+      "feature": "LBDHDD",
+      "name": "HDL cholesterol",
+      "value": 46.0,
+      "value_display": "46 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.015986
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "none",
+      "value_display": "no insulin or diabetes pills",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.015823
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 63.333333333333336,
+      "value_display": "63 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.012282
+     }
+    ],
     "notes": [
      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+     "Some values were not provided, so this estimate is less certain.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
     ]
    }
@@ -577,7 +809,7 @@
    "quantile": 0.05,
    "validation_row": 54,
    "explanation": {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "model_id": "module_b.kidney",
     "model_version": "module_b-kidney-logistic_regression-aa3ae4c232",
     "method": "SHAP LinearExplainer",
@@ -591,6 +823,7 @@
     "probability": 0.0743,
     "top_increasing": [
      {
+      "kind": "feature",
       "feature": "LBXSUA",
       "name": "Uric acid",
       "value": 8.2,
@@ -598,9 +831,12 @@
       "unit": "mg/dL",
       "phrase": "uric acid of 8.2 mg/dL",
       "direction": "higher",
-      "contribution": 0.555387
+      "share": 15.3,
+      "contribution": 0.555387,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "diabetes_treatment",
       "name": "Diabetes treatment",
       "value": "insulin_only",
@@ -608,31 +844,59 @@
       "unit": null,
       "phrase": "treatment with insulin only",
       "direction": "higher",
-      "contribution": 0.210703
+      "share": 5.8,
+      "contribution": 0.210703,
+      "members": []
      },
      {
-      "feature": "BMXBMI",
-      "name": "BMI",
-      "value": 23.0,
-      "value_display": "23.0 kg/m\u00b2",
-      "unit": "kg/m\u00b2",
-      "phrase": "BMI of 23.0 kg/m\u00b2",
+      "kind": "feature",
+      "feature": "smoking_status",
+      "name": "Smoking",
+      "value": "former",
+      "value_display": "former smoking",
+      "unit": null,
+      "phrase": "former smoking",
       "direction": "higher",
-      "contribution": 0.149246
+      "share": 1.4,
+      "contribution": 0.049981,
+      "members": []
      }
     ],
     "top_decreasing": [
      {
-      "feature": "sbp_mean",
-      "name": "Systolic blood pressure",
-      "value": 95.33333333333333,
-      "value_display": "95 mmHg",
-      "unit": "mmHg",
-      "phrase": "systolic blood pressure of 95 mmHg",
+      "kind": "group",
+      "feature": "blood_pressure",
+      "name": "Blood pressure",
+      "value": null,
+      "value_display": "systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no",
+      "unit": null,
+      "phrase": "blood pressure (systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no)",
       "direction": "lower",
-      "contribution": -0.717893
+      "share": 27.3,
+      "contribution": -0.992791,
+      "members": [
+       {
+        "feature": "sbp_mean",
+        "name": "Systolic blood pressure",
+        "value": 95.33333333333333,
+        "value_display": "95 mmHg"
+       },
+       {
+        "feature": "dbp_mean",
+        "name": "Diastolic blood pressure",
+        "value": 64.66666666666667,
+        "value_display": "65 mmHg"
+       },
+       {
+        "feature": "hypertension",
+        "name": "High blood pressure (measured or treated)",
+        "value": 0.0,
+        "value_display": "no"
+       }
+      ]
      },
      {
+      "kind": "feature",
       "feature": "LBXSBU",
       "name": "Blood urea nitrogen (BUN)",
       "value": 11.0,
@@ -640,9 +904,12 @@
       "unit": "mg/dL",
       "phrase": "blood urea nitrogen of 11 mg/dL",
       "direction": "lower",
-      "contribution": -0.56558
+      "share": 15.6,
+      "contribution": -0.56558,
+      "members": []
      },
      {
+      "kind": "feature",
       "feature": "RIDAGEYR",
       "name": "Age",
       "value": 39.0,
@@ -650,83 +917,268 @@
       "unit": "years",
       "phrase": "age of 39 years",
       "direction": "lower",
-      "contribution": -0.487177
+      "share": 13.4,
+      "contribution": -0.487177,
+      "members": []
      }
     ],
-    "text": "Compared with the average profile in the model's training data, uric acid of 8.2 mg/dL, treatment with insulin only and BMI of 23.0 kg/m\u00b2 were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Systolic blood pressure of 95 mmHg, blood urea nitrogen of 11 mg/dL and age of 39 years were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
+    "not_provided": {
+     "features": [],
+     "direction": "none",
+     "share": 0.0,
+     "contribution": 0.0
+    },
+    "text": "Compared with the average profile in the model's training data, uric acid of 8.2 mg/dL, treatment with insulin only and former smoking were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Blood pressure (systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no), blood urea nitrogen of 11 mg/dL and age of 39 years were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis.",
     "waterfall": {
      "base_value": -0.005408,
      "steps": [
       {
-       "feature": "sbp_mean",
-       "name": "Systolic blood pressure",
-       "value_display": "95 mmHg",
-       "contribution": -0.717893
+       "feature": "blood_pressure",
+       "name": "Blood pressure",
+       "value_display": "systolic 95 mmHg, diastolic 65 mmHg, high blood pressure, measured or treated: no",
+       "direction": "lower",
+       "share": 27.3,
+       "contribution": -0.992791
       },
       {
        "feature": "LBXSBU",
        "name": "Blood urea nitrogen (BUN)",
        "value_display": "11 mg/dL",
+       "direction": "lower",
+       "share": 15.6,
        "contribution": -0.56558
       },
       {
        "feature": "LBXSUA",
        "name": "Uric acid",
        "value_display": "8.2 mg/dL",
+       "direction": "higher",
+       "share": 15.3,
        "contribution": 0.555387
       },
       {
        "feature": "RIDAGEYR",
        "name": "Age",
        "value_display": "39 years",
+       "direction": "lower",
+       "share": 13.4,
        "contribution": -0.487177
       },
       {
        "feature": "INDFMPIR",
        "name": "Family income-to-poverty ratio",
        "value_display": "5.00",
+       "direction": "lower",
+       "share": 9.7,
        "contribution": -0.352623
-      },
-      {
-       "feature": "hypertension",
-       "name": "High blood pressure (measured or treated)",
-       "value_display": "no",
-       "contribution": -0.287269
-      },
-      {
-       "feature": "BMXWAIST",
-       "name": "Waist circumference",
-       "value_display": "92 cm",
-       "contribution": -0.21751
       },
       {
        "feature": "diabetes_treatment",
        "name": "Diabetes treatment",
        "value_display": "treatment with insulin only",
+       "direction": "higher",
+       "share": 5.8,
        "contribution": 0.210703
-      },
-      {
-       "feature": "BMXBMI",
-       "name": "BMI",
-       "value_display": "23.0 kg/m\u00b2",
-       "contribution": 0.149246
       },
       {
        "feature": "LBXGH",
        "name": "HbA1c",
        "value_display": "6.8%",
+       "direction": "lower",
+       "share": 3.7,
        "contribution": -0.13438
       },
       {
+       "feature": "RIAGENDR",
+       "name": "Sex",
+       "value_display": "male sex",
+       "direction": "lower",
+       "share": 2.3,
+       "contribution": -0.082298
+      },
+      {
+       "feature": "diabetes_duration",
+       "name": "Years since diabetes diagnosis",
+       "value_display": "8 years",
+       "direction": "lower",
+       "share": 2.1,
+       "contribution": -0.077193
+      },
+      {
+       "feature": "body_size",
+       "name": "Body size",
+       "value_display": "BMI 23.0 kg/m\u00b2, waist 92 cm",
+       "direction": "lower",
+       "share": 1.9,
+       "contribution": -0.068264
+      },
+      {
        "feature": null,
-       "name": "7 other features",
+       "name": "4 other features",
        "value_display": null,
-       "contribution": -0.152098
+       "direction": "lower",
+       "share": 2.9,
+       "contribution": -0.004978
       }
      ],
      "model_output": -2.004601,
      "output_space": "log_odds"
     },
+    "details": [
+     {
+      "feature": "sbp_mean",
+      "name": "Systolic blood pressure",
+      "value": 95.33333333333333,
+      "value_display": "95 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.717893
+     },
+     {
+      "feature": "LBXSBU",
+      "name": "Blood urea nitrogen (BUN)",
+      "value": 11.0,
+      "value_display": "11 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.56558
+     },
+     {
+      "feature": "LBXSUA",
+      "name": "Uric acid",
+      "value": 8.2,
+      "value_display": "8.2 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.555387
+     },
+     {
+      "feature": "RIDAGEYR",
+      "name": "Age",
+      "value": 39.0,
+      "value_display": "39 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.487177
+     },
+     {
+      "feature": "INDFMPIR",
+      "name": "Family income-to-poverty ratio",
+      "value": 5.0,
+      "value_display": "5.00",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.352623
+     },
+     {
+      "feature": "hypertension",
+      "name": "High blood pressure (measured or treated)",
+      "value": 0.0,
+      "value_display": "no",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": -0.287269
+     },
+     {
+      "feature": "BMXWAIST",
+      "name": "Waist circumference",
+      "value": 92.4,
+      "value_display": "92 cm",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": -0.21751
+     },
+     {
+      "feature": "diabetes_treatment",
+      "name": "Diabetes treatment",
+      "value": "insulin_only",
+      "value_display": "treatment with insulin only",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.210703
+     },
+     {
+      "feature": "BMXBMI",
+      "name": "BMI",
+      "value": 23.0,
+      "value_display": "23.0 kg/m\u00b2",
+      "not_provided": false,
+      "group": "body_size",
+      "contribution": 0.149246
+     },
+     {
+      "feature": "LBXGH",
+      "name": "HbA1c",
+      "value": 6.8,
+      "value_display": "6.8%",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.13438
+     },
+     {
+      "feature": "RIAGENDR",
+      "name": "Sex",
+      "value": "male",
+      "value_display": "male sex",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.082298
+     },
+     {
+      "feature": "diabetes_duration",
+      "name": "Years since diabetes diagnosis",
+      "value": 8.0,
+      "value_display": "8 years",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.077193
+     },
+     {
+      "feature": "smoking_status",
+      "name": "Smoking",
+      "value": "former",
+      "value_display": "former smoking",
+      "not_provided": false,
+      "group": null,
+      "contribution": 0.049981
+     },
+     {
+      "feature": "RIDRETH3",
+      "name": "Race/ethnicity",
+      "value": "other_multi",
+      "value_display": "other or multiracial race/ethnicity",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.034109
+     },
+     {
+      "feature": "LBXTC",
+      "name": "Total cholesterol",
+      "value": 153.0,
+      "value_display": "153 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.016539
+     },
+     {
+      "feature": "dbp_mean",
+      "name": "Diastolic blood pressure",
+      "value": 64.66666666666667,
+      "value_display": "65 mmHg",
+      "not_provided": false,
+      "group": "blood_pressure",
+      "contribution": 0.012371
+     },
+     {
+      "feature": "LBDHDD",
+      "name": "HDL cholesterol",
+      "value": 42.0,
+      "value_display": "42 mg/dL",
+      "not_provided": false,
+      "group": null,
+      "contribution": -0.004311
+     }
+    ],
     "notes": [
      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
      "This explains the model's estimate, not the cause of any condition. Research prototype \u2014 not for clinical diagnosis."
