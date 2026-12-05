@@ -58,12 +58,12 @@ Uncalibrated candidate calibration curves: [figure](figures/readmit_30d_candidat
 <!-- risk-tiers:start -->
 ### Risk tiers (presentation only)
 
-Decided 2026-12-05, after validation results, before any test evaluation; presentation only. The model, calibration and both thresholds are unchanged: below the primary threshold (0.0806) → "Lower risk"; from the primary up to the capacity threshold (0.1604) → "Elevated risk"; at or above the capacity threshold (top 20% on validation) → "High risk". `in_top_20_percent` is kept and equals the top tier.
+Decided 2026-12-05, after validation results, before any test evaluation; presentation only. The model, calibration and both thresholds are unchanged: below the primary threshold (0.0806) → "Lower risk"; from the primary up to the capacity threshold (0.1604) → "Average risk"; at or above the capacity threshold (top 20% on validation) → "High risk". `in_top_20_percent` is kept and equals the top tier.
 
 | Tier | From | Below | Validation n | Share | Readmitted | Observed rate (PPV of the tier) | PPV at this tier or above |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Lower risk | – | 0.0806 | 5,510 | 0.370 | 348 | 0.063 | 0.117 |
-| Elevated risk | 0.0806 | 0.1604 | 6,419 | 0.430 | 717 | 0.112 | 0.148 |
+| Average risk | 0.0806 | 0.1604 | 6,419 | 0.430 | 717 | 0.112 | 0.148 |
 | High risk | 0.1604 | – | 2,982 | 0.200 | 675 | 0.226 | 0.226 |
 
 Validation prevalence 0.117. Tier rates are validation estimates; the thresholds were chosen on the same data, so they are optimistic.

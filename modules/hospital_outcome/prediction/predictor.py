@@ -3,7 +3,7 @@
 Per encounter the predictor returns one of:
 
 - ``ok``                -- calibrated probability, a presentation risk tier
-                           ("Lower risk" below the primary threshold, "Elevated risk" from the
+                           ("Lower risk" below the primary threshold, "Average risk" from the
                            primary up to the capacity threshold, "High risk" at or above the
                            capacity threshold) with the tier's validation readmission rate,
                            ``in_top_20_percent`` (capacity threshold), both thresholds with their

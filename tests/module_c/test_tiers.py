@@ -17,7 +17,7 @@ from modules.hospital_outcome.training.tiers import (
 
 def test_tier_config_is_presentation_only_and_dated() -> None:
     cfg = load_tier_config()
-    assert cfg["names"] == {"lower": "Lower risk", "elevated": "Elevated risk", "high": "High risk"}
+    assert cfg["names"] == {"lower": "Lower risk", "average": "Average risk", "high": "High risk"}
     assert "2026-12-05" in cfg["decided"] and "before any test evaluation" in cfg["decided"]
 
 
@@ -26,8 +26,8 @@ def test_assignment_boundaries() -> None:
     assert list(assign_tiers(p, 0.1, 0.25)) == [
         "lower",
         "lower",
-        "elevated",
-        "elevated",
+        "average",
+        "average",
         "high",
         "high",
     ]
@@ -45,8 +45,8 @@ def test_summary_adds_up_and_matches_operating_points() -> None:
     assert sum(t["n"] for t in s.values()) == len(p)
     assert sum(t["positives"] for t in s.values()) == y.sum()
     assert s["high"]["ppv_at_or_above"] == pytest.approx(y[p >= 0.8].mean())
-    assert s["elevated"]["ppv_at_or_above"] == pytest.approx(y[p >= 0.3].mean())
-    assert s["elevated"]["observed_rate"] == pytest.approx(y[(p >= 0.3) & (p < 0.8)].mean())
+    assert s["average"]["ppv_at_or_above"] == pytest.approx(y[p >= 0.3].mean())
+    assert s["average"]["observed_rate"] == pytest.approx(y[(p >= 0.3) & (p < 0.8)].mean())
     assert s["lower"]["ppv_at_or_above"] == pytest.approx(y.mean())
 
 
