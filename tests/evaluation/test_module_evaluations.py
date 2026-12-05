@@ -262,6 +262,10 @@ def test_outputs_report_cards_dashboard_and_figures(
     assert report.startswith("# GlucoGuard AI - Phase 07 final test evaluation")
     assert "not a clinical diagnosis tool" in report
     assert report.count("What this does and does not show") == 3
+    assert report.index("## Headline results") < report.index("## Summary")
+    head = report.split("## Headline results")[1].split("## Summary")[0]
+    assert "`module_b.kidney_reduced`" in head and "`module_b.kidney`" not in head
+    assert "capacity threshold" in head and head.count("*What it does not mean:*") == 7
     assert "## Deviations from the pre-registered plan" in report
     assert "No 5-year survival calibration" in report
     for mid in ("module_a.elevated_risk", "module_b.kidney_reduced", "module_c.readmit_30d",

@@ -508,6 +508,124 @@ WHAT_IT_SHOWS = {
 }
 
 
+#: Headline order and wording: (module key, model name, title, what it means, what it does not).
+#: ``{...}`` fields are filled from the test results; no number is typed here.
+HEADLINES: list[tuple[str, str, str, str, str]] = [
+    (
+        "A", "elevated_risk", "Module A - elevated HbA1c (>= 5.7%)",
+        "Survey answers and body measurements rank adults without diagnosed diabetes by how "
+        "likely a single HbA1c is >= 5.7%: {sens} of such adults were flagged, and {ppv} of "
+        "flagged adults had one (prevalence {prev}).",
+        "It does not diagnose prediabetes or predict future diabetes: the label is one HbA1c "
+        "measurement in cross-sectional survey data.",
+    ),
+    (
+        "A", "undiagnosed_diabetes", "Module A - lab-test suggestion (HbA1c >= 6.5%)",
+        "As a prompt to consider an HbA1c or fasting glucose test, it flags {flag} of adults "
+        "and includes {sens} of those whose HbA1c was >= 6.5%.",
+        "It is not a diabetes prediction: only {ppv} of flagged adults had an HbA1c in that "
+        "range.",
+    ),
+    (
+        "B", "kidney_reduced", "Module B - kidney disease indicator (reduced model, no BUN / "
+        "uric acid)",
+        "Among adults with diagnosed diabetes, the profile is associated with ACR >= 30 mg/g or "
+        "eGFR < 60 at the same visit: {sens} of those with the indicator were flagged, PPV "
+        "{ppv}. The full model with BUN scores {kidney_full} but partly measures kidney "
+        "function itself.",
+        "It is a cross-sectional association, not a forecast of kidney disease, and no "
+        "substitute for ACR / eGFR testing.",
+    ),
+    (
+        "B", "cardiovascular", "Module B - cardiovascular disease (self-reported)",
+        "The profile is associated with a self-reported history of cardiovascular disease: "
+        "{sens} of those reporting it were flagged, PPV {ppv}.",
+        "It does not predict future cardiovascular events; the label is a history reported at "
+        "the survey visit.",
+    ),
+    (
+        "B", "eye", "Module B - retinopathy (self-reported)",
+        "A weak association: flagging {flag} of patients includes {sens} of those reporting "
+        "retinopathy, with PPV {ppv}.",
+        "It cannot stand in for an eye examination, and the signal is weak.",
+    ),
+    (
+        "B", "neuropathy", "Module B - peripheral neuropathy (monofilament, 1999-2004)",
+        "On a held-out split of the same 1999-2004 survey years, {sens} of those with an "
+        "insensate site were flagged, PPV {ppv}. The CI is wide and the validation-to-test "
+        "drop ({drop}) was flagged.",
+        "It is not a test on a later period and no substitute for a foot examination.",
+    ),
+    (
+        "C", "readmit_30d", "Module C - 30-day readmission",
+        "Among discharged inpatients with diabetes (prevalence {prev}), the primary point flags "
+        "{flag} and includes {sens} of readmissions (PPV {ppv}, lift {lift}); the capacity "
+        "point flags {cap_flag} and includes {cap_sens} (PPV {cap_ppv}, lift {cap_lift}).",
+        "Ranking is modest and comes from the same hospital network and years (1999-2008); it "
+        "is not a basis for discharge or care decisions.",
+    ),
+]  # fmt: skip
+
+
+def _op_text(op: dict[str, Any]) -> str:
+    return (
+        f"threshold {f(op['threshold'], 4)}: sensitivity {pct(op['sensitivity'])}, "
+        f"specificity {pct(op['specificity'])}, PPV {pct(op['ppv'])}, flags "
+        f"{pct(op['flagged_share'])}"
+    )
+
+
+def headline_section(results: dict[str, Any]) -> list[str]:
+    """One line per primary model: test ROC-AUC (CI), operating point, and plain-language
+    meaning. The reduced kidney model is the kidney headline."""
+    lines = []
+    for key, name, title, means, not_means in HEADLINES:
+        m = results.get(key, {}).get("models", {}).get(name)
+        if not m:
+            continue
+        t = m["test"]
+        ops = t["operating_points"]
+        op = ops["primary"]
+        values = {
+            "sens": pct(op["sensitivity"]),
+            "ppv": pct(op["ppv"]),
+            "flag": pct(op["flagged_share"]),
+            "prev": pct(t["prevalence"]),
+            "lift": f(op.get("lift"), 2),
+            "drop": f(m["val_vs_test"]["metrics"]["roc_auc"]["drop"]),
+        }
+        if "capacity" in ops:
+            cap = ops["capacity"]
+            values |= {
+                "cap_flag": pct(cap["flagged_share"]),
+                "cap_sens": pct(cap["sensitivity"]),
+                "cap_ppv": pct(cap["ppv"]),
+                "cap_lift": f(cap.get("lift"), 2),
+            }
+        full = results.get("B", {}).get("models", {}).get("kidney")
+        values["kidney_full"] = ci(full["test"]["discrimination"]["roc_auc"]) if full else "n/a"
+        point = "primary " + _op_text(op)
+        if "capacity" in ops:
+            point += "; capacity " + _op_text(ops["capacity"])
+        lines.append(
+            f"- **{title}** (`{m['id']}`): test ROC-AUC {ci(t['discrimination']['roc_auc'])}; "
+            f"{point}. *What it means:* {means.format(**values)} *What it does not mean:* "
+            f"{not_means.format(**values)}"
+        )
+    if not lines:
+        return []
+    return [
+        "## Headline results",
+        "",
+        "Held-out test sets, 95% bootstrap CIs; operating points are the thresholds fixed on "
+        "validation. PPV and the share flagged depend on the prevalence in each test set. "
+        "Details, subgroups and calibration follow below.",
+        "",
+        *lines,
+        "",
+    ]
+
+
 def _manifest_counts(root: Path | None, complication: str) -> tuple[int, int] | None:
     """(rows, positives) of a Module B test split from SPLITS.json - the manifest written in
     Phase 03, not the split itself."""
@@ -608,6 +726,7 @@ def build_report(
         "- **Rules:** saved models only (never retrained), thresholds from validation applied "
         "unchanged; no retuning, threshold change or model switch after seeing these results.",
         "",
+        *headline_section(results),
         *summary_section(results),
         *deviations_section(results, root),
     ]
@@ -626,4 +745,4 @@ def build_report(
     return "\n".join(lines).rstrip() + "\n"
 
 
-__all__ = ["build_report", "ci", "deviations_section", "f", "pct", "table"]
+__all__ = ["build_report", "ci", "deviations_section", "f", "headline_section", "pct", "table"]
