@@ -176,7 +176,7 @@ GlucoGuard-AI/
 - [x] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
 - [x] Phase 04 – Module A: Early Detection & Risk Screening
 - [x] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
-- [ ] Phase 06 – Module C: 30-Day Readmission
+- [x] Phase 06 – Module C: 30-Day Readmission
 - [ ] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
 - [ ] Phase 08 – Explainable AI (SHAP global + patient-level)
 - [ ] Phase 09 – Backend API (FastAPI individual + batch endpoints)
@@ -318,3 +318,43 @@ GlucoGuard-AI/
   The eye model is a weak signal (validation ROC-AUC 0.637) and is described as such. The
   `bp_method` shift (2011-2016 auscultatory vs 2017-2018 oscillometric) must be checked on the test
   cycle (BP distributions and performance by method).
+- **2026-12-05 – Module C rules pre-registered (configs/module_c_training.yaml) before training.**
+  Label `readmit_30d`; ROC-AUC primary (PR-AUC, Brier reported); StratifiedGroupKFold 5 folds on
+  `patient_nbr` over TRAIN, 12 random candidates; tie rule = within 1 SE (SD / sqrt(5)) of the best
+  CV mean, simplest wins (LR < RF < LightGBM < XGBoost < CatBoost); calibration isotonic vs sigmoid
+  by grouped CV Brier, sigmoid if < 0.001 apart; operating points on VALIDATION: primary = highest
+  threshold with sensitivity >= 0.80, capacity = top 20 % of predicted risk. Class weights /
+  scale_pos_weight only, no resampling. Test split refused in code and tests.
+- **2026-12-05 – Boosted models early-stop on AUC, not log-loss.** With class weights, log-loss
+  early stopping stopped LightGBM after one tree (XGBoost ran to the cap). Module C stops on AUC on an
+  inner patient-grouped split. Module B's LightGBM candidates have the same issue (few trees for
+  cardiovascular, eye, neuropathy); not changed, since LR was selected for all four, but its
+  LightGBM CV numbers understate the model. Revisit only with a new pre-registration.
+- **2026-12-05 – Module C bootstrap resamples patients.** Validation CIs (1,000 draws) and paired
+  differences use a patient cluster bootstrap (`groups=` in shared/evaluation/metrics.py).
+- **2026-12-05 – Module C model selection.** Random forest, by the pre-registered 1-SE rule: CV ROC-AUC
+  LR 0.6615, RF 0.6704, LightGBM 0.6721, XGBoost 0.6723 (best, SE 0.0023), CatBoost 0.6704.
+  Sigmoid calibration (CV Brier difference 0.00002). Validation ROC-AUC 0.671 (0.655-0.685),
+  PR-AUC 0.228 (0.205-0.253), Brier 0.0983, max calibration-bin error 0.034. Noted, not acted on:
+  RF has the largest overfitting gap (in-sample 0.754 vs CV 0.670) and the lowest validation ROC-AUC
+  of the tree models (boosted 0.677-0.679, all CIs overlapping). Phase 07 reports all five
+  candidates on test. See reports/module_c/validation_report.md.
+- **2026-12-05 – Module C operating points (validation).** Primary threshold 0.0806: sensitivity 0.800,
+  specificity 0.392, PPV 0.148, flags 63.0 % of encounters (lift 1.27), so it is a weak
+  discriminator at this sensitivity. Capacity threshold 0.1604 (top 20 %): sensitivity 0.388, PPV
+  0.226, lift 1.94. Both are stored in metadata; the predictor returns risk_category from the
+  primary point and `in_top_20_percent` from the capacity point.
+- **2026-12-05 – Module C sensitivity analyses (validation, reporting only).** First encounter per
+  patient only: val ROC-AUC difference (full - variant) 0.0029 (-0.0008 to 0.0066), PR-AUC 0.0172
+  (0.0012 to 0.0336); on first encounters only 0.0008 (-0.0036 to 0.0050). Dropping payer_code and
+  medical_specialty: ROC-AUC 0.0018 (-0.0004 to 0.0040). Neither changes the selection.
+  Subgroups flagged: age [80-90) ROC-AUC 0.618 (299 positives), [90-100) 0.525 (57 positives).
+- **2026-12-05 – Module C predictor.** IDS ID or description for admission type, discharge and source;
+  payer and specialty must be training categories (an unseen value such as "Dentistry" is invalid);
+  diagnoses as ICD-9, group, or ICD-10 mapped at chapter level (an approximation: the model was
+  trained on ICD-9 groups; noted in the output). `not_applicable` for death / hospice discharge
+  (IDs 11, 13, 14, 19, 20, 21 or matching descriptions); `insufficient_data` when age, admission
+  type, discharge disposition, time_in_hospital, number_inpatient, num_medications or diag_1 is
+  missing. The batch reader keeps "None" (lab not done) and "NULL" (IDS description) as text.
+  Checked once on the real validation split: all 14,906 scorable rows match scoring the stored
+  features within 4-decimal rounding (3 rows invalid: "Dentistry"; 2 insufficient: no diag_1).
