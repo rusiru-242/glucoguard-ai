@@ -177,7 +177,7 @@ GlucoGuard-AI/
 - [x] Phase 04 – Module A: Early Detection & Risk Screening
 - [x] Phase 05 – Module B: Complication Risk (kidney, CV, neuro, eye)
 - [x] Phase 06 – Module C: 30-Day Readmission
-- [ ] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
+- [x] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
 - [ ] Phase 08 – Explainable AI (SHAP global + patient-level)
 - [ ] Phase 09 – Backend API (FastAPI individual + batch endpoints)
 - [ ] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
@@ -371,3 +371,54 @@ GlucoGuard-AI/
   in configs/module_c_risk_tiers.yaml and metadata `risk_tiers`; bounds, counts and the model are
   unchanged. Presentation only, decided before any test evaluation. The pre-registered binary
   `risk_categories` in configs/module_c_training.yaml is left as it was (not shown by the predictor).
+- **2026-12-06 – Phase 07 test evaluation run once (run 1, completed).** Plan
+  configs/evaluation_plan.yaml (sha256 631724c2...) committed before any test split was loaded;
+  run from clean commit 02f758a; reports/evaluation/TEST_RUN.json holds the hashes of all 7 test
+  splits, 11 model files and the Pima file. No model, threshold or plan item was changed after
+  the results. Before the run, a dry run with validation standing in for test reproduced every
+  selected model's and every refitted candidate's stored validation ROC-AUC. Results are final;
+  full numbers in reports/evaluation/final_evaluation_report.md and test_results.json.
+- **2026-12-06 – Phase 07 key findings (test, 95% bootstrap CIs).** Test ROC-AUC:
+  - Module A `elevated_risk` 0.770 (0.756-0.784);
+  - Module A `undiagnosed_diabetes` 0.826 (0.797-0.852);
+  - Module B `kidney_reduced` (primary kidney) 0.746 (0.711-0.781); full `kidney` 0.801;
+  - Module B `cardiovascular` 0.712 (0.677-0.750);
+  - Module B `eye` 0.666 (0.617-0.710);
+  - Module B `neuropathy` 0.664 (0.584-0.743);
+  - Module C `readmit_30d` 0.669 (0.653-0.686).
+
+  Flags:
+  - **Val->test drop.** Only neuropathy is flagged: 0.096 (CI -0.006 to 0.204). Its validation
+    (0.759) was already well above its CV mean (0.668), so this looks like regression from a
+    lucky validation draw (219 test rows, 69 positives).
+  - **Calibration.** No observed/expected or slope flags; all O/E are 0.92-1.09 and slopes
+    0.87-1.11. Max-bin flags only, in sparse high-risk bins (n 56-167).
+  - **Subgroups (> 0.05 below overall, >= 30 positives).**
+    - Age 60+ for A `elevated_risk` (0.668), A `undiagnosed_diabetes` (0.751) and B
+      `cardiovascular` (0.645).
+    - NH Black for A `elevated_risk` (0.677) and B `eye` (0.601).
+    - Mexican American for B `kidney` (0.724) and `kidney_reduced` (0.649), plus age 40-59 for
+      `kidney_reduced`.
+    - Age [90-100) for C (0.578, 49 positives).
+    - The validation Mexican American gap in Module A did not recur on test (0.799).
+
+  Specific checks:
+  - **bp_method.** Test is oscillometric; DBP is about 4-5 mmHg higher on test vs train in
+    Module B. The no-BP variants did not differ materially from the parents (paired ROC-AUC
+    parent - variant: kidney 0.009, -0.006 to 0.026; CVD -0.010, -0.022 to 0.001).
+  - **Pima sanity check** (3 features). ROC-AUC on Pima 0.736 (`elevated_risk` model) and 0.729
+    (`undiagnosed_diabetes`), similar to NHANES test (0.721 / 0.754).
+
+  Surprises (reported only; no switch):
+  - Eye: the paired test difference LR - XGBoost is -0.024 (-0.046 to -0.003).
+  - Kidney: LR beat the boosted models (kidney_reduced LR - XGBoost +0.024, 0.007 to 0.043).
+
+  Other notes:
+  - **Survival (exploratory).** Scored on 12 cardiovascular deaths, not the plan's 13: one event
+    row had zero or missing follow-up and was dropped by the training cleaning rule. C-index
+    0.853 (0.751-0.934).
+  - **Module C tiers on test.** Lower 0.056, Average 0.114, High 0.210 (prevalence 0.111);
+    capacity flagged 19.5%.
+  - **Known report cosmetic issue.** The generated report header says "Run: 1 (started)"
+    because it is written before the lock is marked completed; TEST_RUN.json says completed.
+    Left as generated pending the user's decision.
