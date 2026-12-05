@@ -1,0 +1,7 @@
+# Example experiment config — template only, not a real experiment.
+experiment:
+  name: example
+  seed: 42
+data:
+  module: early_detection
+  stage: processed
