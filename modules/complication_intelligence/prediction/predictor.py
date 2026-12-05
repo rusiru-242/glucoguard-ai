@@ -41,6 +41,11 @@ from modules.early_detection.prediction.predictor import (
     harmonised_features,
 )
 from shared.data_processing.nhanes import load_harmonisation
+from shared.explainability.support import (
+    ModelExplanations,
+    check_batch_mode,
+    compact_columns,
+)
 from shared.utilities.download import sha256_file
 from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
@@ -197,6 +202,10 @@ class ModuleBPredictor:
         self.models = {
             n: load_model(self.base / n, verify_hash) for n in (complications or COMPLICATIONS)
         }
+        self.explanations = {
+            n: ModelExplanations(f"module_b.{n}", self.base / n, m.model, m.metadata, self.root)
+            for n, m in self.models.items()
+        }
         self._survival: LoadedModel | None = None
         self.harm = load_harmonisation()
         supplied = set(FIELD_MAP.values()) | _DERIVED
@@ -265,7 +274,7 @@ class ModuleBPredictor:
         return out
 
     def _score(
-        self, recs: list[ModuleBInput], include_exploratory: bool
+        self, recs: list[ModuleBInput], include_exploratory: bool, explain: bool = False
     ) -> list[dict[str, dict[str, Any]]]:
         frames: dict[float, pd.DataFrame] = {}
 
@@ -279,9 +288,22 @@ class ModuleBPredictor:
             for n, m in self.models.items()
         }
         X_surv = features(self.survival.age_cap) if include_exploratory else None
+        blocks: dict[str, dict[int, dict[str, Any]]] = {}
+        if explain:  # only complications that get a probability are explained
+            for n, m in self.models.items():
+                ok = [
+                    k
+                    for k, r in enumerate(recs)
+                    if all(core_field_present(r, f) for f in m.core_fields)
+                ]
+                X = features(m.age_cap)[m.features].iloc[ok]
+                blocks[n] = dict(zip(ok, self.explanations[n].blocks(X), strict=True))
         out = []
         for k, rec in enumerate(recs):
             comps = {n: self._complication(m, rec, probs[n][k]) for n, m in self.models.items()}
+            for n, c in comps.items():
+                if explain and c["status"] == "ok":
+                    c["explanation"] = blocks[n][k]
             extra = {SURVIVAL_KEY: self._exploratory(rec, X_surv, k)} if X_surv is not None else {}
             out.append({"complications": comps, "exploratory": extra})
         return out
@@ -308,27 +330,39 @@ class ModuleBPredictor:
 
     # ---------------------------------------------------------------- public API
     def predict_one(
-        self, record: dict[str, Any] | ModuleBInput, include_exploratory: bool = False
+        self,
+        record: dict[str, Any] | ModuleBInput,
+        include_exploratory: bool = False,
+        explain: bool = False,
     ) -> dict[str, Any]:
-        """Predict for one person. Invalid input raises ``pydantic.ValidationError``."""
+        """Predict for one person. Invalid input raises ``pydantic.ValidationError``.
+
+        ``explain=True`` adds an ``explanation`` block to every complication whose status is
+        ``ok`` (never to the exploratory survival model).
+        """
         rec = record if isinstance(record, ModuleBInput) else ModuleBInput.model_validate(record)
         status, reasons = eligibility(rec)
         if status:
             return {"patient_id": rec.patient_id, **_top(status, reasons=reasons)}
-        scored = self._score([rec], include_exploratory)[0]
+        scored = self._score([rec], include_exploratory, explain)[0]
         return {
             "patient_id": rec.patient_id,
             **self._finish(rec, scored, _input_notes(rec), include_exploratory),
         }
 
     def predict_batch(
-        self, data: pd.DataFrame | str | Path, include_exploratory: bool = False
+        self,
+        data: pd.DataFrame | str | Path,
+        include_exploratory: bool = False,
+        explain: str = "none",
     ) -> BatchResult:
         """Validate and predict every row; a bad row never stops the batch.
 
         Results are flattened: one row per input row with ``<complication>_status``,
         ``_probability``, ``_risk_category``, ``_threshold`` and ``_model_version`` columns.
+        ``explain="top3"`` adds ``<complication>_top_increasing`` / ``_top_decreasing``.
         """
+        check_batch_mode(explain)
         df = read_table(data) if not isinstance(data, pd.DataFrame) else data
         allowed = set(ModuleBInput.model_fields)
         unknown = [c for c in df.columns if c not in allowed]
@@ -357,14 +391,20 @@ class ModuleBPredictor:
             pending.append((i, rec))
 
         if pending:
-            scored = self._score([rec for _, rec in pending], include_exploratory)
+            scored = self._score(
+                [rec for _, rec in pending], include_exploratory, explain == "top3"
+            )
             for (i, rec), s in zip(pending, scored, strict=True):
                 out[i] = {
                     "patient_id": rec.patient_id,
                     **self._finish(rec, s, _input_notes(rec), include_exploratory),
                 }
 
-        flat = [_flatten(r, list(self.models), include_exploratory) for r in out if r is not None]
+        flat = [
+            _flatten(r, list(self.models), include_exploratory, explain == "top3")
+            for r in out
+            if r is not None
+        ]
         results = pd.DataFrame(flat)
         results.insert(0, "row", np.arange(1, len(results) + 1))
         summary: dict[str, Any] = {
@@ -390,7 +430,9 @@ _DERIVED = {"hypertension", "diabetes_duration", "diabetes_treatment", "RIDRETH1
 _FLAT_KEYS = ["status", "probability", "risk_category", "threshold", "model_version"]
 
 
-def _flatten(r: dict[str, Any], names: list[str], include: bool) -> dict[str, Any]:
+def _flatten(
+    r: dict[str, Any], names: list[str], include: bool, explain: bool = False
+) -> dict[str, Any]:
     flat: dict[str, Any] = {"patient_id": r.get("patient_id"), "status": r["status"]}
     for n in names:
         c = r["complications"].get(n, {})
@@ -398,6 +440,8 @@ def _flatten(r: dict[str, Any], names: list[str], include: bool) -> dict[str, An
             flat[f"{n}_{k}"] = c.get(k)
         flat[f"{n}_reasons"] = "; ".join(c.get("reasons", []))
         flat[f"{n}_notes"] = "; ".join(c.get("notes", []))
+        if explain:
+            flat |= compact_columns(c.get("explanation"), f"{n}_")
     if include:
         e = (r.get("exploratory") or {}).get(SURVIVAL_KEY, {})
         flat[f"{SURVIVAL_KEY}_status"] = e.get("status")

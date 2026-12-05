@@ -41,6 +41,11 @@ from modules.hospital_outcome.prediction.schema import (
     core_present,
 )
 from modules.hospital_outcome.training.tiers import tier_key
+from shared.explainability.support import (
+    ModelExplanations,
+    check_batch_mode,
+    compact_columns,
+)
 from shared.utilities.download import sha256_file
 from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
@@ -154,6 +159,9 @@ class ModuleCPredictor:
         self.root = root or get_project_root()
         base = Path(models_dir) if models_dir else self.root / "models" / "module_c"
         self.m = load_model(base / LABEL, verify_hash)
+        self.explanations = ModelExplanations(
+            f"module_c.{LABEL}", base / LABEL, self.m.model, self.m.metadata, self.root
+        )
         ref = self.m.reference
         self.categories: dict[str, list[str]] = ref["categories"]
         self.id_maps: dict[str, dict[str, str]] = ref["id_mappings"]
@@ -264,13 +272,17 @@ class ModuleCPredictor:
         ]
         return row, {"notes": notes, "missing": optional}
 
-    def _score(self, rows: list[dict[str, Any]]) -> np.ndarray:
+    def _frame(self, rows: list[dict[str, Any]]) -> pd.DataFrame:
         df = pd.DataFrame(rows)
         for c in self.m.metadata["features"]["categorical"]:
             df[c] = df[c].astype(object).where(df[c].notna(), np.nan)
         for c in self.m.metadata["features"]["numeric"]:
             df[c] = pd.to_numeric(df[c], errors="coerce").astype(float)
-        return np.asarray(self.m.model.predict_proba(df[self.m.features])[:, 1], dtype=float)
+        return df[self.m.features]
+
+    def _score(self, rows: list[dict[str, Any]]) -> np.ndarray:
+        X = self._frame(rows)
+        return np.asarray(self.m.model.predict_proba(X)[:, 1], dtype=float)
 
     def _result(self, p: float, info: dict[str, Any]) -> dict[str, Any]:
         ops = self.m.operating_points
@@ -295,16 +307,28 @@ class ModuleCPredictor:
         )
 
     # ------------------------------------------------------------------ public API
-    def predict_one(self, record: dict[str, Any] | ModuleCInput) -> dict[str, Any]:
-        """Predict one encounter. Raises ``ValidationError`` / :class:`InputError` if invalid."""
+    def predict_one(
+        self, record: dict[str, Any] | ModuleCInput, explain: bool = False
+    ) -> dict[str, Any]:
+        """Predict one encounter. Raises ``ValidationError`` / :class:`InputError` if invalid.
+
+        ``explain=True`` adds an ``explanation`` block to ``ok`` results only.
+        """
         rec = record if isinstance(record, ModuleCInput) else ModuleCInput.model_validate(record)
         row, info = self._prepare(rec)
         if row is None:
             return {"patient_id": rec.patient_id, **info}
-        return {"patient_id": rec.patient_id, **self._result(self._score([row])[0], info)}
+        out = {"patient_id": rec.patient_id, **self._result(self._score([row])[0], info)}
+        if explain:
+            out["explanation"] = self.explanations.blocks(self._frame([row]))[0]
+        return out
 
-    def predict_batch(self, data: pd.DataFrame | str | Path) -> BatchResult:
-        """Validate and predict every row; a bad row never stops the batch."""
+    def predict_batch(self, data: pd.DataFrame | str | Path, explain: str = "none") -> BatchResult:
+        """Validate and predict every row; a bad row never stops the batch.
+
+        ``explain="top3"`` adds ``top_increasing`` / ``top_decreasing`` columns (``ok`` rows).
+        """
+        check_batch_mode(explain)
         df = read_table(data) if not isinstance(data, pd.DataFrame) else data
         allowed = set(ModuleCInput.model_fields)
         unknown = [c for c in df.columns if c not in allowed]
@@ -337,9 +361,18 @@ class ModuleCPredictor:
                 pending.append((i, row, info, rec.patient_id))
 
         if pending:
-            probs = self._score([r for _, r, _, _ in pending])
+            rows = [r for _, r, _, _ in pending]
+            probs = self._score(rows)
+            blocks = self.explanations.blocks(self._frame(rows)) if explain == "top3" else None
             for k, (i, _, info, pid) in enumerate(pending):
-                out[i] = {"patient_id": pid, **self._result(probs[k], info)}
+                res = {"patient_id": pid, **self._result(probs[k], info)}
+                if blocks is not None:
+                    res |= compact_columns(blocks[k])
+                out[i] = res
+        if explain == "top3":
+            for r in out:
+                if r is not None and r["status"] != "ok":
+                    r |= compact_columns(None)
 
         results = pd.DataFrame([r for r in out if r is not None])
         results.insert(0, "row", np.arange(1, len(results) + 1))

@@ -31,6 +31,11 @@ from shared.data_processing.nhanes import (
     label_categoricals,
     load_harmonisation,
 )
+from shared.explainability.support import (
+    ModelExplanations,
+    check_batch_mode,
+    compact_columns,
+)
 from shared.utilities.download import sha256_file
 from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
@@ -181,6 +186,12 @@ class ModuleAPredictor:
         base = Path(models_dir) if models_dir else self.root / "models" / "module_a"
         self.primary = load_model(base / PRIMARY, self.root, verify_hash)
         self.secondary = load_model(base / SECONDARY, self.root, verify_hash)
+        self.explanations = {
+            m.label: ModelExplanations(
+                f"module_a.{m.label}", base / m.label, m.model, m.metadata, self.root
+            )
+            for m in (self.primary, self.secondary)
+        }
         self.harm = load_harmonisation()
         if self.secondary.flag.get("name") != "recommend_lab_test":
             raise ModelIntegrityError(
@@ -233,20 +244,40 @@ class ModuleAPredictor:
         return row, {"notes": notes, "missing": missing}
 
     # ---------------------------------------------------------------- public API
-    def predict_one(self, record: dict[str, Any] | ModuleAInput) -> dict[str, Any]:
-        """Predict for one person. Invalid input raises ``pydantic.ValidationError``."""
+    def _explain(self, X: pd.DataFrame) -> dict[str, list[dict[str, Any]]]:
+        return {label: e.blocks(X) for label, e in self.explanations.items()}
+
+    def predict_one(
+        self, record: dict[str, Any] | ModuleAInput, explain: bool = False
+    ) -> dict[str, Any]:
+        """Predict for one person. Invalid input raises ``pydantic.ValidationError``.
+
+        ``explain=True`` adds ``explanation`` (elevated-risk model) and
+        ``lab_test_explanation`` (lab-test prompt model) to ``ok`` results only.
+        """
         rec = record if isinstance(record, ModuleAInput) else ModuleAInput.model_validate(record)
         row, info = self._prepare(rec)
         if row is None:
             return {"patient_id": rec.patient_id, **info}
-        p1, p2 = self._score(self._features([row]))
-        return {
+        X = self._features([row])
+        p1, p2 = self._score(X)
+        out = {
             "patient_id": rec.patient_id,
             **self._result(p1[0], p2[0], info["notes"], info["missing"]),
         }
+        if explain:
+            blocks = self._explain(X)
+            out["explanation"] = blocks[PRIMARY][0]
+            out["lab_test_explanation"] = blocks[SECONDARY][0]
+        return out
 
-    def predict_batch(self, data: pd.DataFrame | str | Path) -> BatchResult:
-        """Validate and predict every row; a bad row never stops the batch."""
+    def predict_batch(self, data: pd.DataFrame | str | Path, explain: str = "none") -> BatchResult:
+        """Validate and predict every row; a bad row never stops the batch.
+
+        ``explain="top3"`` adds compact top-3 columns (``top_increasing``, ``top_decreasing``
+        for the elevated-risk model, ``lab_test_top_*`` for the lab-test model) to ``ok`` rows.
+        """
+        check_batch_mode(explain)
         df = read_table(data) if not isinstance(data, pd.DataFrame) else data
         allowed = set(ModuleAInput.model_fields)
         unknown = [c for c in df.columns if c not in allowed]
@@ -275,12 +306,22 @@ class ModuleAPredictor:
                 pending.append((i, row, info, rec.patient_id))
 
         if pending:
-            p1, p2 = self._score(self._features([r for _, r, _, _ in pending]))
+            X = self._features([r for _, r, _, _ in pending])
+            p1, p2 = self._score(X)
+            blocks = self._explain(X) if explain == "top3" else None
             for k, (i, _, info, pid) in enumerate(pending):
-                out[i] = {
+                res = {
                     "patient_id": pid,
                     **self._result(p1[k], p2[k], info["notes"], info["missing"]),
                 }
+                if blocks is not None:
+                    res |= compact_columns(blocks[PRIMARY][k])
+                    res |= compact_columns(blocks[SECONDARY][k], "lab_test_")
+                out[i] = res
+        if explain == "top3":
+            for r in out:
+                if r is not None and r["status"] != "ok":
+                    r |= compact_columns(None) | compact_columns(None, "lab_test_")
 
         results = pd.DataFrame([r for r in out if r is not None])
         results.insert(0, "row", np.arange(1, len(results) + 1))
