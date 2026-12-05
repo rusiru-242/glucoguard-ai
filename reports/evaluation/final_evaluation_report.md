@@ -24,6 +24,14 @@ ROC-AUC and PR-AUC with 95% bootstrap CIs (1,000 draws; Module C resamples patie
 | `module_b.cardiovascular_no_bp` | no_bp_variant | logistic_regression | 870 / 272 | 0.723 (0.688-0.759) | 0.506 (0.454-0.575) | 0.1887 | 0.739 | 0.016 (-0.043 to 0.077) | calibration, 1 subgroup(s) |
 | `module_c.readmit_30d` | primary | random_forest | 14,913 / 1,658 | 0.669 (0.653-0.686) | 0.218 (0.193-0.246) | 0.0945 | 0.671 | 0.001 (-0.022 to 0.022) | calibration, 1 subgroup(s) |
 
+## Deviations from the pre-registered plan
+
+Documented after the run. None of them changed a model, threshold or plan item, and none was acted on by re-running.
+
+- **Survival scored on 12 cardiovascular deaths, not 13.** The plan stated the test event count from the split manifest. The test manifest (SPLITS.json) lists 832 rows with 13 deaths; 2 rows with zero or missing follow-up were removed by the cleaning rule the model was trained with, 1 of them a death. The C-index uses n = 830. The model is exploratory and supports no claim.
+- **HbA1c instrument period not identifiable.** The HbA1c instrument changed during the 2021-2023 test cycle (Tosoh G8 to Bio-Rad D-100), and the dataset card asks for label consistency across the change to be checked. No stored column records which instrument measured a sample, and the test set is a single cycle, so, as recorded in the plan before the run, the HbA1c distribution was compared between validation and test instead (context only; it cannot separate the instrument change from population differences): mean 5.55% on validation vs 5.50% on test; share >= 5.7% 32.9% vs 30.5%; share >= 6.5% 4.0% vs 2.7%.
+- **No 5-year survival calibration.** Follow-up of the 2017-2018 cycle ends 2019-12-31: median 24 months (Q1 17, Q3 30), shorter than the 60-month horizon, so calibration at 60 months was not evaluated (also recorded in the plan before the run).
+
 ## Module A - early detection (NHANES 2021-2023 test cycle)
 
 ### `module_a.elevated_risk` - elevated_risk

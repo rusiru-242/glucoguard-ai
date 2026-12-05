@@ -54,7 +54,9 @@ def run_modules(plan: dict[str, Any], session: Any, modules: list[str]) -> dict[
     return out
 
 
-def write_outputs(results: dict[str, Any], out_dir: Path, png: bool) -> dict[str, list[str]]:
+def write_outputs(
+    results: dict[str, Any], out_dir: Path, png: bool, root: Path = ROOT
+) -> dict[str, list[str]]:
     fig_dir = out_dir / "figures"
     figures = {m["id"]: model_figures(m, fig_dir, png) for m in iter_models(results)}
     write_dashboard(results, out_dir / "dashboard")
@@ -62,7 +64,7 @@ def write_outputs(results: dict[str, Any], out_dir: Path, png: bool) -> dict[str
                 for m in results[key]["models"].values()]  # fmt: skip
     write_model_cards(selected, figures, out_dir / "model_cards")
     (out_dir / "final_evaluation_report.md").write_text(
-        build_report(results, figures, root=ROOT), encoding="utf-8"
+        build_report(results, figures, root=root), encoding="utf-8"
     )
     (out_dir / "test_results.json").write_text(
         json.dumps(clean(results), indent=1, sort_keys=True) + "\n", encoding="utf-8"

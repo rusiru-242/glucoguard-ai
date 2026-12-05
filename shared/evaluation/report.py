@@ -7,6 +7,7 @@ do not show.
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -507,6 +508,84 @@ WHAT_IT_SHOWS = {
 }
 
 
+def _manifest_counts(root: Path | None, complication: str) -> tuple[int, int] | None:
+    """(rows, positives) of a Module B test split from SPLITS.json - the manifest written in
+    Phase 03, not the split itself."""
+    if root is None:
+        return None
+    path = root / "datasets" / "complications" / "SPLITS.json"
+    if not path.exists():
+        return None
+    entry = json.loads(path.read_text(encoding="utf-8"))["complications"].get(complication)
+    if not entry:
+        return None
+    test = entry.get("splits", {}).get("test", {})
+    positives = test.get("positives") or {}
+    if "rows" not in test or len(positives) != 1:
+        return None
+    return int(test["rows"]), int(next(iter(positives.values())))
+
+
+def deviations_section(results: dict[str, Any], root: Path | None = None) -> list[str]:
+    """Where the run departed from the pre-registered plan (configs/evaluation_plan.yaml) or
+    the Phase 07 specification. Documented after the run; no result was changed."""
+    items = []
+    s = results.get("B", {}).get("extras", {}).get("survival_exploratory")
+    if s:
+        counts = _manifest_counts(root, "cardiovascular_survival")
+        if counts:
+            rows, pos = counts
+            removed = (
+                f"The test manifest (SPLITS.json) lists {f(rows)} rows with {f(pos)} deaths; "
+                f"{f(rows - s['n'])} rows with zero or missing follow-up were removed by the "
+                f"cleaning rule the model was trained with, {f(pos - s['events'])} of them a "
+                "death."
+            )
+            planned = f(pos)
+        else:
+            removed = "Rows with zero or missing follow-up were removed by the training rule."
+            planned = "the planned number of"
+        items.append(
+            f"- **Survival scored on {f(s['events'])} cardiovascular deaths, not {planned}.** "
+            f"The plan stated the test event count from the split manifest. {removed} The "
+            f"C-index uses n = {f(s['n'])}. The model is exploratory and supports no claim."
+        )
+    h = results.get("A", {}).get("extras", {}).get("hba1c_instrument")
+    if h:
+        v, t = h["validation"], h["test"]
+        items.append(
+            "- **HbA1c instrument period not identifiable.** The HbA1c instrument changed "
+            "during the 2021-2023 test cycle (Tosoh G8 to Bio-Rad D-100), and the dataset card "
+            "asks for label consistency across the change to be checked. No stored column "
+            "records which instrument measured a sample, and the test set is a single cycle, "
+            "so, as recorded in the plan before the run, the HbA1c distribution was compared "
+            "between validation and test instead (context only; it cannot separate the "
+            "instrument change from population differences): mean "
+            f"{f(v['mean'], 2)}% on validation vs {f(t['mean'], 2)}% on test; share >= 5.7% "
+            f"{pct(v['share_ge_5_7'])} vs {pct(t['share_ge_5_7'])}; share >= 6.5% "
+            f"{pct(v['share_ge_6_5'])} vs {pct(t['share_ge_6_5'])}."
+        )
+    if s:
+        fu = s["followup_months"]
+        items.append(
+            "- **No 5-year survival calibration.** Follow-up of the 2017-2018 cycle ends "
+            f"2019-12-31: median {f(fu['median'], 0)} months (Q1 {f(fu['q25'], 0)}, Q3 "
+            f"{f(fu['q75'], 0)}), shorter than the 60-month horizon, so calibration at 60 months "
+            "was not evaluated (also recorded in the plan before the run)."
+        )
+    if not items:
+        return []
+    return [
+        "## Deviations from the pre-registered plan",
+        "",
+        "Documented after the run. None of them changed a model, threshold or plan item, and "
+        "none was acted on by re-running.",
+        "",
+        *items,
+        "",
+    ]
+
+
 def build_report(
     results: dict[str, Any], figures: dict[str, list[str]], root: Path | None = None
 ) -> str:
@@ -530,6 +609,7 @@ def build_report(
         "unchanged; no retuning, threshold change or model switch after seeing these results.",
         "",
         *summary_section(results),
+        *deviations_section(results, root),
     ]
     sections = [("A", _module_a_extras), ("B", _module_b_extras), ("C", _module_c_extras)]
     for key, extras in sections:
@@ -546,4 +626,4 @@ def build_report(
     return "\n".join(lines).rstrip() + "\n"
 
 
-__all__ = ["build_report", "ci", "f", "pct", "table"]
+__all__ = ["build_report", "ci", "deviations_section", "f", "pct", "table"]

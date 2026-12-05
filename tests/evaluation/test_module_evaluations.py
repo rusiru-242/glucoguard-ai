@@ -240,7 +240,11 @@ def test_module_c_evaluation(
 
 # --------------------------------------------------------------------------- outputs
 def test_outputs_report_cards_dashboard_and_figures(
-    eval_a: dict[str, Any], eval_b: dict[str, Any], eval_c: dict[str, Any], tmp_path: Path
+    eval_a: dict[str, Any],
+    eval_b: dict[str, Any],
+    eval_c: dict[str, Any],
+    project_b: tuple[Path, dict[str, Any]],
+    tmp_path: Path,
 ) -> None:
     from scripts.evaluate_all import write_outputs
     from shared.evaluation.dashboard import SCHEMA_VERSION
@@ -253,11 +257,13 @@ def test_outputs_report_cards_dashboard_and_figures(
                 "git_dirty": False, "plan": "configs/evaluation_plan.yaml",
                 "plan_sha256": "f" * 64},
     }  # fmt: skip
-    figures = write_outputs(results, tmp_path, png=False)
+    figures = write_outputs(results, tmp_path, png=False, root=project_b[0])
     report = (tmp_path / "final_evaluation_report.md").read_text(encoding="utf-8")
     assert report.startswith("# GlucoGuard AI - Phase 07 final test evaluation")
     assert "not a clinical diagnosis tool" in report
     assert report.count("What this does and does not show") == 3
+    assert "## Deviations from the pre-registered plan" in report
+    assert "No 5-year survival calibration" in report
     for mid in ("module_a.elevated_risk", "module_b.kidney_reduced", "module_c.readmit_30d",
                 "module_b.cardiovascular_no_bp"):  # fmt: skip
         assert f"`{mid}`" in report
@@ -289,3 +295,27 @@ def test_script_refuses_a_second_run_without_reason(tmp_path: Path) -> None:
     open_session(lock, plan_file, tmp_path).complete()
     with pytest.raises(EvaluationLockError):
         open_session(lock, plan_file, tmp_path)
+
+
+def test_deviations_section_counts_rows_removed_from_manifest(tmp_path: Path) -> None:
+    from shared.evaluation.report import deviations_section
+
+    manifest = {"complications": {"cardiovascular_survival": {
+        "labels": ["cv_death"],
+        "splits": {"test": {"rows": 832, "positives": {"cv_death": 13}}},
+    }}}  # fmt: skip
+    (tmp_path / "datasets" / "complications").mkdir(parents=True)
+    (tmp_path / "datasets" / "complications" / "SPLITS.json").write_text(json.dumps(manifest))
+    fu = {"median": 24.0, "q25": 17.0, "q75": 30.0}
+    hba1c = {"mean": 5.5, "share_ge_5_7": 0.3, "share_ge_6_5": 0.03}
+    results = {
+        "A": {"extras": {"hba1c_instrument": {"validation": hba1c, "test": hba1c}}},
+        "B": {"extras": {"survival_exploratory": {"n": 830, "events": 12,
+                                                  "followup_months": fu}}},
+    }  # fmt: skip
+    text = " ".join(deviations_section(results, tmp_path))
+    assert "12 cardiovascular deaths, not 13" in text
+    assert "2 rows with zero or missing follow-up" in text and "1 of them a death" in text
+    assert "HbA1c instrument period not identifiable" in text
+    assert "60-month horizon" in text
+    assert deviations_section({}, tmp_path) == []

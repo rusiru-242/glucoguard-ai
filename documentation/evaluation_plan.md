@@ -174,3 +174,27 @@ These are reported and never acted on. A model is flagged when any of the follow
   `documentation/evaluation_dashboard_schema.md`.
 - `reports/evaluation/figures/` (Plotly HTML + PNG).
 - `reports/evaluation/TEST_RUN.json`.
+
+## Deviations from the pre-registered plan
+
+Recorded on 2026-12-06, after the single test run (run 1). No model, threshold or plan item
+was changed, and nothing was re-run. The numbers below come from
+`reports/evaluation/test_results.json` and the split manifest `datasets/complications/SPLITS.json`.
+The generated report lists the same items in its "Deviations" section.
+
+- **Survival scored on 12 cardiovascular deaths, not 13.**
+  - The plan stated the event count (13) from the test manifest, which has 832 rows.
+  - Two of those rows had zero or missing follow-up and were removed by the cleaning rule the
+    model was trained with. One of the two was a death.
+  - The C-index therefore uses 830 rows and 12 deaths. The model stays exploratory.
+- **HbA1c instrument period not identifiable.**
+  - The HbA1c instrument changed during the 2021-2023 cycle (Tosoh G8 to Bio-Rad D-100).
+  - No stored column records which instrument measured a sample, so results by instrument
+    period could not be produced.
+  - Instead, the HbA1c distribution (mean, share >= 5.7%, share >= 6.5%) was compared between
+    validation and test, as context only. This was already noted in the plan before the run.
+- **No 5-year survival calibration.**
+  - Follow-up of the 2017-2018 test cycle ends on 2019-12-31 (median 24 months), which is
+    shorter than the 60-month horizon.
+  - Calibration at 60 months was therefore not evaluated. This was already noted in the plan
+    before the run.
