@@ -39,10 +39,10 @@ from modules.early_detection.prediction.predictor import (
     ModelIntegrityError,
     _clean_raw,
     harmonised_features,
-    read_table,
 )
 from shared.data_processing.nhanes import load_harmonisation
 from shared.utilities.download import sha256_file
+from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
 
 COMPLICATIONS = ["kidney", "cardiovascular", "eye", "neuropathy"]

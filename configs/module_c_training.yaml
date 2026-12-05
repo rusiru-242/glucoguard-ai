@@ -1,0 +1,119 @@
+# Module C – 30-day readmission: model training, tuning, calibration and operating points
+# (Phase 06). Read by modules/hospital_outcome/training/. Data definitions (cohort, label,
+# features, forbidden inputs, patient-grouped splits) stay in configs/module_c.yaml.
+#
+# PRE-REGISTERED 2026-12-05, committed before any model was trained. These rules are not changed
+# after seeing results. TRAIN and VALIDATION only: the test split is never loaded in this phase
+# (guarded in code); it is evaluated in Phase 07.
+
+data_config: module_c.yaml
+seed: 42
+label: readmit_30d                 # readmitted == "<30" (about 11% of encounters)
+group_column: patient_nbr          # used only to group CV folds, inner splits and bootstraps
+
+# Discrimination on this dataset is expected to be modest; nothing is tuned toward a target.
+primary_metric: roc_auc            # PR-AUC and Brier reported
+candidates: [logistic_regression, random_forest, lightgbm, xgboost, catboost]
+
+# Model selection: candidates whose CV mean ROC-AUC is within `within_se` standard errors of the
+# best are tied (SE = SD of the best candidate's fold scores / sqrt(n_folds)); the first in
+# `simplicity_order` wins.
+tie_rule:
+  within_se: 1.0
+  simplicity_order: [logistic_regression, random_forest, lightgbm, xgboost, catboost]
+
+# CV on TRAIN only: StratifiedGroupKFold, groups = patient_nbr (no patient in two folds).
+cv: {method: stratified_group_kfold, n_splits: 5, shuffle: true}
+search: {n_iter: 12, n_jobs: -1}   # RandomizedSearchCV candidates per model (small budget)
+
+# Operating points, both chosen on VALIDATION from calibrated probabilities.
+operating_points:
+  primary: {rule: min_sensitivity, target: 0.80}   # highest threshold with sensitivity >= 0.80
+  capacity: {rule: top_fraction, fraction: 0.20}    # top 20% of predicted risk
+risk_categories: {negative: "Lower risk", positive: "Elevated risk"}   # at the primary threshold
+
+# Calibration of the selected model: calibrator fitted on out-of-fold TRAIN probabilities
+# (patient-grouped folds); lowest CV Brier on TRAIN, but sigmoid whenever sigmoid and isotonic
+# differ by less than `prefer_sigmoid_below`.
+calibration:
+  methods: [sigmoid, isotonic]
+  prefer_sigmoid_below: 0.001
+  n_splits: 5
+  curve_bins: 10
+
+# Imbalance: class weights / scale_pos_weight only; no resampling of any split.
+# Boosted models stop early on an inner patient-grouped split of each training fold.
+# Distributions: [a, b, ...] = choice; {loguniform|uniform: [lo, hi]}; {randint: [lo, hi)}.
+models:
+  logistic_regression:
+    preprocessing: shared_scaled
+    params: {l1_ratio: 0, class_weight: balanced, max_iter: 5000, solver: lbfgs}   # L2
+    search:
+      C: {loguniform: [0.001, 10.0]}
+  random_forest:
+    preprocessing: shared
+    params: {n_estimators: 300, class_weight: balanced_subsample, n_jobs: 1}
+    search:
+      max_depth: [6, 8, 10, 14]
+      min_samples_leaf: {randint: [20, 201]}
+      max_features: [sqrt, 0.2, 0.3]
+  lightgbm:
+    preprocessing: shared
+    params: {library: lightgbm, n_estimators: 2000, early_stopping_rounds: 50,
+             validation_fraction: 0.15, balance_classes: true}
+    search:
+      learning_rate: {loguniform: [0.02, 0.1]}
+      num_leaves: {randint: [8, 65]}
+      max_depth: [3, 4, 5, 6]
+      min_child_samples: {randint: [50, 501]}
+      subsample: {uniform: [0.6, 0.9]}
+      colsample_bytree: {uniform: [0.5, 0.9]}
+      reg_lambda: {loguniform: [1.0, 50.0]}
+  xgboost:
+    preprocessing: shared
+    params: {library: xgboost, n_estimators: 2000, early_stopping_rounds: 50,
+             validation_fraction: 0.15, balance_classes: true}
+    search:
+      learning_rate: {loguniform: [0.02, 0.1]}
+      max_depth: [3, 4, 5, 6]
+      min_child_weight: {loguniform: [5.0, 100.0]}
+      subsample: {uniform: [0.6, 0.9]}
+      colsample_bytree: {uniform: [0.5, 0.9]}
+      reg_lambda: {loguniform: [1.0, 50.0]}
+  catboost:
+    preprocessing: catboost_native     # categorical columns passed as strings, no one-hot
+    params: {library: catboost, n_estimators: 2000, early_stopping_rounds: 50,
+             validation_fraction: 0.15, balance_classes: true}
+    search:
+      learning_rate: {loguniform: [0.02, 0.1]}
+      max_depth: [4, 5, 6, 7]
+      reg_lambda: {loguniform: [1.0, 30.0]}           # l2_leaf_reg
+
+# Validation uncertainty: percentile bootstrap resampling PATIENTS (all of a patient's
+# encounters together), not encounters.
+bootstrap: {n: 1000, ci: 0.95, method: percentile, resample: patient}
+
+subgroups:
+  columns: [age_band, gender, race, admission_type]
+  flag_auc_gap: 0.05
+  min_positives_to_flag: 30          # smaller groups are shown but never flagged
+
+# Sensitivity analyses on VALIDATION only; the selected model type is re-tuned with the same
+# budget. Reported with paired patient-bootstrap CIs; they never change the selected model.
+sensitivity_analyses:
+  first_encounter_only:
+    description: "train on each patient's first encounter only (lowest encounter_id)"
+    train_filter: first_encounter
+  without_payer_and_specialty:
+    description: "drop payer_code and medical_specialty (40% / 49% Missing)"
+    drop: [payer_code, medical_specialty]
+
+# Automatic concern flags in the report (reporting only; never used for decisions).
+report_flags: {train_cv_gap: 0.05, cv_val_gap: 0.03, max_calibration_error: 0.05}
+
+output:
+  models_dir: models/module_c
+  report: reports/module_c/validation_report.md
+  metrics_json: reports/module_c/validation_metrics.json
+  figures_dir: reports/module_c/figures
+  cv_results_dir: reports/module_c/cv_results

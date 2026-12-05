@@ -129,6 +129,41 @@ def _boot_indices(y: np.ndarray, n: int, seed: int) -> list[np.ndarray]:
     return out
 
 
+def _boot_group_weights(y: np.ndarray, groups: np.ndarray, n: int, seed: int) -> list[np.ndarray]:
+    """Cluster bootstrap: resample groups (e.g. patients) with replacement.
+
+    Returns per-row weights = how many times the row's group was drawn; a weighted metric equals
+    the metric on the resample with duplicated rows. Only resamples with both classes are kept.
+    """
+    codes = np.unique(np.asarray(groups), return_inverse=True)[1].ravel()
+    n_groups = int(codes.max()) + 1 if len(codes) else 0
+    rng = np.random.default_rng(seed)
+    out: list[np.ndarray] = []
+    while len(out) < n:
+        counts = np.bincount(rng.integers(0, n_groups, n_groups), minlength=n_groups)
+        w = counts[codes].astype(float)
+        pos = float(w[y == 1].sum())
+        if 0 < pos < float(w.sum()):
+            out.append(w)
+    return out
+
+
+def _weighted(fn: Any, y: np.ndarray, p: np.ndarray, w: np.ndarray) -> float:
+    m = w > 0
+    return float(fn(y[m], p[m], sample_weight=w[m]))
+
+
+def _ci(estimate: float, stats: np.ndarray, n: int, ci: float, resample: str) -> dict[str, Any]:
+    a = (1 - ci) / 2
+    return {
+        "estimate": float(estimate),
+        "low": float(np.quantile(stats, a)),
+        "high": float(np.quantile(stats, 1 - a)),
+        "n": int(n),
+        **({"resample": resample} if resample != "row" else {}),
+    }
+
+
 def bootstrap_ci(
     y: np.ndarray,
     p: np.ndarray,
@@ -136,19 +171,22 @@ def bootstrap_ci(
     n: int = 1000,
     ci: float = 0.95,
     seed: int = 0,
-) -> dict[str, float]:
-    """Percentile bootstrap CI of ROC-AUC or PR-AUC: ``{"estimate", "low", "high", "n"}``."""
+    groups: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Percentile bootstrap CI of ROC-AUC or PR-AUC: ``{"estimate", "low", "high", "n"}``.
+
+    With ``groups`` (e.g. patient ids) whole groups are resampled, so correlated rows of one
+    patient stay together; the result then also carries ``"resample": "group"``.
+    """
     y = np.asarray(y).astype(int)
     p = np.asarray(p, dtype=float)
     fn = _RANKERS[metric]
-    stats = np.array([fn(y[i], p[i]) for i in _boot_indices(y, n, seed)])
-    a = (1 - ci) / 2
-    return {
-        "estimate": float(fn(y, p)),
-        "low": float(np.quantile(stats, a)),
-        "high": float(np.quantile(stats, 1 - a)),
-        "n": int(n),
-    }
+    if groups is None:
+        stats = np.array([fn(y[i], p[i]) for i in _boot_indices(y, n, seed)])
+        return _ci(fn(y, p), stats, n, ci, "row")
+    ws = _boot_group_weights(y, np.asarray(groups), n, seed)
+    stats = np.array([_weighted(fn, y, p, w) for w in ws])
+    return _ci(fn(y, p), stats, n, ci, "group")
 
 
 def paired_bootstrap_diff(
@@ -159,18 +197,23 @@ def paired_bootstrap_diff(
     n: int = 1000,
     ci: float = 0.95,
     seed: int = 0,
-) -> dict[str, float]:
-    """CI of metric(a) - metric(b) on the same resamples (paired comparison)."""
+    groups: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """CI of metric(a) - metric(b) on the same resamples (paired comparison).
+
+    ``groups``: resample whole groups (patients) instead of rows, as in :func:`bootstrap_ci`.
+    """
     y = np.asarray(y).astype(int)
+    p_a = np.asarray(p_a, dtype=float)
+    p_b = np.asarray(p_b, dtype=float)
     fn = _RANKERS[metric]
-    diffs = np.array([fn(y[i], p_a[i]) - fn(y[i], p_b[i]) for i in _boot_indices(y, n, seed)])
-    a = (1 - ci) / 2
-    return {
-        "estimate": float(fn(y, p_a) - fn(y, p_b)),
-        "low": float(np.quantile(diffs, a)),
-        "high": float(np.quantile(diffs, 1 - a)),
-        "n": int(n),
-    }
+    est = fn(y, p_a) - fn(y, p_b)
+    if groups is None:
+        diffs = np.array([fn(y[i], p_a[i]) - fn(y[i], p_b[i]) for i in _boot_indices(y, n, seed)])
+        return _ci(est, diffs, n, ci, "row")
+    ws = _boot_group_weights(y, np.asarray(groups), n, seed)
+    diffs = np.array([_weighted(fn, y, p_a, w) - _weighted(fn, y, p_b, w) for w in ws])
+    return _ci(est, diffs, n, ci, "group")
 
 
 __all__ = [

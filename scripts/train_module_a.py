@@ -124,9 +124,9 @@ def main(argv: list[str] | None = None) -> int:
     print("\nConcerns")
     any_c = False
     for r in results:
-        for c in r.concerns:
+        for concern in r.concerns:
             any_c = True
-            print(f"  - [{r.label}] {c}")
+            print(f"  - [{r.label}] {concern}")
     if not any_c:
         print("  - none")
     log.info("report: %s", cfg["output"]["report"])

@@ -13,6 +13,7 @@ Automatic concern flags (reporting only): in-sample − CV ROC-AUC > 0.05, |CV �
 | Complication | Label | Train n / pos | Val n / pos | Selected | Val ROC-AUC (95% CI) | Val PR-AUC (95% CI) | Threshold | Sens / Spec | PPV / NPV |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | kidney | `kidney_disease` | 1,648 / 701 | 413 / 176 | logistic_regression | 0.801 (0.758–0.841) | 0.788 (0.734–0.837) | 0.3147 | 0.801 / 0.667 | 0.641 / 0.819 |
+| kidney_reduced | `kidney_disease` | 1,648 / 701 | 413 / 176 | logistic_regression | 0.753 (0.705–0.801) | 0.716 (0.649–0.779) | 0.3168 | 0.801 / 0.519 | 0.553 / 0.778 |
 | cardiovascular | `cvd_any` | 1,801 / 502 | 451 / 126 | logistic_regression | 0.739 (0.692–0.788) | 0.486 (0.420–0.591) | 0.2194 | 0.802 / 0.578 | 0.424 / 0.883 |
 | eye | `retinopathy` | 1,797 / 391 | 450 / 98 | logistic_regression | 0.637 (0.571–0.697) | 0.310 (0.246–0.398) | 0.1445 | 0.806 / 0.330 | 0.251 / 0.859 |
 | neuropathy | `peripheral_neuropathy` | 700 / 219 | 176 / 55 | logistic_regression | 0.759 (0.683–0.829) | 0.535 (0.419–0.676) | 0.2905 | 0.800 / 0.620 | 0.489 / 0.872 |
@@ -100,6 +101,79 @@ Selected model type (logistic_regression) re-tuned on TRAIN without `LBXSBU`, `L
 - subgroup age_group=40-59: ROC-AUC 0.734 is more than 0.05 below overall (n=129, positives=43)
 
 Figures: [ROC](figures/kidney_disease_roc.html) · [PR](figures/kidney_disease_pr.html) · [calibration](figures/kidney_disease_calibration.html) · [subgroups](figures/kidney_disease_subgroups.html)
+
+## kidney_reduced – `kidney_disease`
+
+- TRAIN 1,648 rows (701 positive, prevalence 0.425); VALIDATION 413 rows (176 positive, prevalence 0.426).
+- Features (15, budget 70 = 701 train positives / 10, counted before one-hot expansion): `RIDAGEYR`, `INDFMPIR`, `BMXBMI`, `BMXWAIST`, `sbp_mean`, `dbp_mean`, `hypertension`, `LBXGH`, `diabetes_duration`, `LBXTC`, `LBDHDD`, `RIAGENDR`, `RIDRETH3`, `smoking_status`, `diabetes_treatment`.
+
+### Candidates (TRAIN CV, in-sample and VALIDATION)
+
+| Candidate | CV ROC-AUC (mean ± SD) | CV PR-AUC (mean ± SD) | In-sample ROC-AUC | In-sample − CV | Val ROC-AUC (95% CI) | Val PR-AUC (95% CI) | Val Brier | Trees (refit) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **logistic_regression** | 0.757 ± 0.015 | 0.707 ± 0.024 | 0.777 | 0.020 | 0.753 (0.705–0.801) | 0.716 (0.649–0.779) | 0.1993 | – |
+| lightgbm | 0.762 ± 0.021 | 0.700 ± 0.031 | 0.835 | 0.073 | 0.742 (0.695–0.792) | 0.703 (0.634–0.769) | 0.2032 | 473 |
+| xgboost | 0.765 ± 0.021 | 0.703 ± 0.030 | 0.843 | 0.079 | 0.740 (0.694–0.788) | 0.708 (0.640–0.768) | 0.2029 | 343 |
+
+**Selected: logistic_regression.** pre-registered rule: best CV mean roc_auc xgboost 0.7649; tied (within 1.0 SD = 0.0210): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [xgboost 0.7649, lightgbm 0.7620, logistic_regression 0.7573].
+
+### Calibration
+
+- Rule: CV Brier on TRAIN: sigmoid 0.19584, isotonic 0.19796 (difference 0.00212); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid.
+- Validation Brier 0.1993 (uncalibrated) → 0.1972 (calibrated); ROC-AUC 0.753 → 0.753.
+- Mean predicted 0.405 vs observed 0.426; max |observed − predicted| in bins with n ≥ 50: 0.030.
+
+| Bin | n | Mean predicted | Observed |
+|---|---:|---:|---:|
+| 0.0–0.1 | 17 | 0.061 | 0.176 |
+| 0.1–0.2 | 62 | 0.151 | 0.177 |
+| 0.2–0.3 | 68 | 0.251 | 0.265 |
+| 0.3–0.4 | 66 | 0.348 | 0.318 |
+| 0.4–0.5 | 61 | 0.447 | 0.443 |
+| 0.5–0.6 | 65 | 0.548 | 0.569 |
+| 0.6–0.7 | 35 | 0.643 | 0.743 |
+| 0.7–0.8 | 23 | 0.742 | 0.739 |
+| 0.8–0.9 | 8 | 0.851 | 1.000 |
+| 0.9–1.0 | 8 | 0.974 | 1.000 |
+
+### At the threshold
+
+| Validation metric | Value |
+|---|---:|
+| Threshold (calibrated probability) | 0.3168 |
+| Accuracy | 0.639 |
+| Precision (PPV) | 0.553 |
+| Recall (sensitivity) | 0.801 |
+| Specificity | 0.519 |
+| NPV | 0.778 |
+| F1 | 0.654 |
+| Flagged share | 0.617 |
+| Brier | 0.1972 |
+| Confusion matrix | TP 141 · FP 114 · FN 35 · TN 123 |
+
+### Subgroups
+
+Overall validation ROC-AUC 0.753. Flag rule (pre-registered): ROC-AUC more than 0.05 below overall **and** >= 30 positives in the subgroup. Race column: `RIDRETH3`.
+
+| Variable | Group | n | Positives | ROC-AUC | Observed | Mean predicted | Flag |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RIAGENDR | female | 199 | 81 | 0.762 | 0.407 | 0.407 |  |
+| RIAGENDR | male | 214 | 95 | 0.743 | 0.444 | 0.404 |  |
+| age_group | 20-39 | 28 | 4 | 0.625 | 0.143 | 0.174 | below gap, < min positives (not flagged) |
+| age_group | 40-59 | 129 | 43 | 0.663 | 0.333 | 0.290 | **flagged** |
+| age_group | 60+ | 256 | 129 | 0.772 | 0.504 | 0.489 |  |
+| race | mexican_american | 68 | 23 | 0.759 | 0.338 | 0.323 |  |
+| race | nh_asian | 48 | 18 | 0.796 | 0.375 | 0.320 |  |
+| race | nh_black | 114 | 57 | 0.730 | 0.500 | 0.459 |  |
+| race | nh_white | 118 | 54 | 0.807 | 0.458 | 0.458 |  |
+| race | other_hispanic | 53 | 18 | 0.581 | 0.340 | 0.359 | below gap, < min positives (not flagged) |
+| race | other_multi | 12 | 6 | 0.667 | 0.500 | 0.385 | below gap, < min positives (not flagged) |
+
+### Concerns
+
+- subgroup age_group=40-59: ROC-AUC 0.663 is more than 0.05 below overall (n=129, positives=43)
+
+Figures: [ROC](figures/kidney_reduced_roc.html) · [PR](figures/kidney_reduced_pr.html) · [calibration](figures/kidney_reduced_calibration.html) · [subgroups](figures/kidney_reduced_subgroups.html)
 
 ## cardiovascular – `cvd_any`
 

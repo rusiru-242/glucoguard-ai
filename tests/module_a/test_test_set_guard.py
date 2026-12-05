@@ -85,7 +85,7 @@ def test_training_never_reads_the_test_file(
 
     def spy(path: object, *args: object, **kwargs: object) -> pd.DataFrame:
         read.append(Path(str(path)).name)
-        return real(path, *args, **kwargs)  # type: ignore[arg-type]
+        return real(path, *args, **kwargs)
 
     monkeypatch.setattr(data_mod.pd, "read_parquet", spy)
     cfg = small_training_config(models=["logistic_regression"])

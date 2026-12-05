@@ -173,11 +173,12 @@ def subgroup_figure(res: LabelResult) -> go.Figure:
 
 
 def write_figures(res: LabelResult, out_dir: Path, png: bool = True) -> list[Path]:
+    stem = getattr(res, "stem", res.label)  # Module B: two models can share a label
     paths: list[Path] = []
-    paths += _save(roc_figure(res), out_dir, f"{res.label}_roc", png)
-    paths += _save(pr_figure(res), out_dir, f"{res.label}_pr", png)
-    paths += _save(calibration_figure(res), out_dir, f"{res.label}_calibration", png)
-    paths += _save(subgroup_figure(res), out_dir, f"{res.label}_subgroups", png)
+    paths += _save(roc_figure(res), out_dir, f"{stem}_roc", png)
+    paths += _save(pr_figure(res), out_dir, f"{stem}_pr", png)
+    paths += _save(calibration_figure(res), out_dir, f"{stem}_calibration", png)
+    paths += _save(subgroup_figure(res), out_dir, f"{stem}_subgroups", png)
     return paths
 
 

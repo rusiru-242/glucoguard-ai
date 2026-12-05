@@ -268,6 +268,18 @@ modelling:
       sensitivity_analyses:
         without_bun_uric_acid: {drop: [LBXSBU, LBXSUA]}
       core_fields: [age_years, sex, hba1c, systolic_bp]
+    # Added 2026-12-05 before any test evaluation: the kidney model without BUN and uric acid
+    # (both kidney-function related), trained with the same rules on the kidney dataset. It is
+    # the primary kidney result in Phase 07; `kidney` above is secondary.
+    kidney_reduced:
+      dataset: kidney
+      label: kidney_disease
+      train_positives: 701                  # -> budget 70
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, sbp_mean, dbp_mean, hypertension,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      core_fields: [age_years, sex, hba1c, systolic_bp]
     cardiovascular:
       label: cvd_any
       train_positives: 502                  # -> budget 50

@@ -106,9 +106,14 @@ def classifier_data_config(cfg: dict[str, Any], name: str) -> dict[str, Any]:
     clf = cfg["modelling"]["classifiers"][name]
     return {
         "features": copy.deepcopy(clf["features"]),
-        "forbidden": copy.deepcopy(cfg["complications"][name]["forbidden"]),
+        "forbidden": copy.deepcopy(cfg["complications"][dataset_name(cfg, name)]["forbidden"]),
         "preprocessing": copy.deepcopy(cfg.get("preprocessing", {})),
     }
+
+
+def dataset_name(cfg: dict[str, Any], name: str) -> str:
+    """Dataset a classifier is trained on (``dataset`` key; defaults to the classifier name)."""
+    return str(cfg["modelling"]["classifiers"][name].get("dataset", name))
 
 
 def feature_spec(data_cfg: dict[str, Any]) -> FeatureSpec:
@@ -157,6 +162,7 @@ __all__ = [
     "assert_not_test",
     "check_feature_budget",
     "classifier_data_config",
+    "dataset_name",
     "feature_budget",
     "feature_spec",
     "label_data",

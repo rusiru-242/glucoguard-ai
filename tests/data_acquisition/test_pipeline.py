@@ -178,5 +178,5 @@ def test_verify_keeps_manifest_entries_for_missing_files(tmp_path: Path, mini_cf
     mf.write_text(json.dumps({"module": "readmission", "files": [entry]}), encoding="utf-8")
     records = verify_all(mini_cfg, tmp_path)
     assert verify_exit_code(records) == 1  # required files are missing locally
-    kept = _manifest(tmp_path, "readmission")[entry["file"]]
+    kept = _manifest(tmp_path, "readmission")[str(entry["file"])]
     assert kept["sha256"] == entry["sha256"]

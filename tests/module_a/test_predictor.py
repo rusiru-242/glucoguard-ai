@@ -327,3 +327,20 @@ def test_missing_core_mask_matches_predictor_eligibility(
     assert (res["status"] == "insufficient_data").to_numpy().tolist() == (
         missing_core_mask(val).to_numpy().tolist()
     )
+
+
+def test_batch_file_keeps_text_ids_and_blank_markers(
+    predictor: ModuleAPredictor, tmp_path: Path
+) -> None:
+    """Shared safe reader: IDs "NA"/"None"/"NULL" survive; "NA" is blank; "None" is not."""
+    rows = [
+        {**GOOD, "patient_id": "NA"},
+        {**GOOD, "patient_id": "None", "income_poverty_ratio": "NA"},
+        {**GOOD, "patient_id": "NULL", "income_poverty_ratio": "None"},
+    ]
+    path = tmp_path / "ids.csv"
+    pd.DataFrame(rows).to_csv(path, index=False)
+    res = predictor.predict_batch(path).results
+    assert list(res["patient_id"]) == ["NA", "None", "NULL"]
+    assert list(res["status"]) == ["ok", "ok", "invalid"]
+    assert "income_poverty_ratio" in res.loc[1, "missing_optional_fields"]

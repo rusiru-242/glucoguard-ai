@@ -25,6 +25,7 @@ from modules.complication_intelligence.training.data import (
     LabelData,
     check_feature_budget,
     classifier_data_config,
+    dataset_name,
     feature_spec,
     label_data,
     load_manifest,
@@ -100,7 +101,9 @@ class ClassifierResult:
 
     @property
     def stem(self) -> str:
-        return self.name
+        """File stem for figures: the label, or the classifier name when it shares a dataset."""
+        same = self.metadata.get("dataset", self.name) == self.name
+        return self.label if same else self.name
 
 
 def _boot(y: np.ndarray, p: np.ndarray, modelling: dict[str, Any]) -> dict[str, dict[str, float]]:
@@ -314,10 +317,14 @@ def _concerns(
 
 
 def _version(name: str, model: str, cfg: dict[str, Any], entry: dict[str, Any]) -> str:
+    """Hash of everything that defines this model: rules, candidate spaces, its own classifier
+    entry, its dataset definition and the split files."""
+    modelling = {k: v for k, v in cfg["modelling"].items() if k not in {"classifiers", "survival"}}
     payload = json.dumps(
         {
-            "modelling": cfg["modelling"],
-            "dataset": cfg["complications"][name],
+            "modelling": modelling,
+            "classifier": cfg["modelling"]["classifiers"][name],
+            "dataset": cfg["complications"][dataset_name(cfg, name)],
             "train": entry["splits"]["train"]["sha256"],
             "val": entry["splits"]["val"]["sha256"],
         },
@@ -412,7 +419,7 @@ def train_classifier(
     )
     val_pos = int(va.y.sum())
     concerns = _concerns(sel, calibration, groups, val_pos, final_ci, modelling)
-    entry = manifest["complications"][name]
+    entry = manifest["complications"][dataset_name(cfg, name)]
     budget_info = {
         "events_per_variable": int(modelling["feature_budget"]["events_per_variable"]),
         "train_positives": train_pos,
@@ -433,6 +440,7 @@ def train_classifier(
     metadata = {
         "module": "complication_intelligence",
         "complication": name,
+        "dataset": dataset_name(cfg, name),
         "label": label,
         "exploratory": False,
         "version": _version(name, selected, cfg, entry),
@@ -554,7 +562,7 @@ def train_classifiers(
     models_dir = root / cfg["modelling"]["output"]["models_dir"]
     results = []
     for name in names or list(cfg["modelling"]["classifiers"]):
-        train_df, val_df = load_frames(name, cfg, root, manifest)
+        train_df, val_df = load_frames(dataset_name(cfg, name), cfg, root, manifest)
         res = train_classifier(name, cfg, train_df, val_df, manifest)
         res.metadata = save_artifacts(name, res.model, res.metadata, models_dir, root)
         results.append(res)

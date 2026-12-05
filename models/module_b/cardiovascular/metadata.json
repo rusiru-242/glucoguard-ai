@@ -88,7 +88,7 @@
     "sex",
     "systolic_bp"
   ],
-  "created_at": "2026-12-05T12:41:42+00:00",
+  "created_at": "2026-12-05T12:56:01+00:00",
   "cv_metrics_train": {
     "brier": {
       "mean": 0.2082009976235507,
@@ -103,6 +103,7 @@
       "std": 0.02108073125298885
     }
   },
+  "dataset": "cardiovascular",
   "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
   "estimator": "LogisticRegression",
   "exploratory": false,
@@ -332,5 +333,5 @@
       }
     }
   },
-  "version": "module_b-cardiovascular-logistic_regression-9f80af099e"
+  "version": "module_b-cardiovascular-logistic_regression-4846af79f4"
 }
