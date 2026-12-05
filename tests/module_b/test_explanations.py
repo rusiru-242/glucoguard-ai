@@ -8,7 +8,12 @@ from typing import Any
 import pandas as pd
 import pytest
 
-from modules.complication_intelligence.prediction.predictor import COMPLICATIONS, ModuleBPredictor
+from modules.complication_intelligence.prediction.predictor import (
+    COMPLICATIONS,
+    MODEL_DIRS,
+    RESEARCH_MODELS,
+    ModuleBPredictor,
+)
 from shared.explainability.background import build_background
 from tests.explainability.checks import check_block
 from tests.module_b.test_predictor import FULL
@@ -17,8 +22,8 @@ from tests.module_b.test_predictor import FULL
 @pytest.fixture(scope="module")
 def predictor(models_dir: Path, trained: Any) -> ModuleBPredictor:
     root = trained[0]
-    for n in COMPLICATIONS:
-        build_background(models_dir / n, root, max_rows=200, seed=42)
+    for d in {*MODEL_DIRS.values(), *RESEARCH_MODELS.values()}:
+        build_background(models_dir / d, root, max_rows=200, seed=42)
     return ModuleBPredictor(models_dir=models_dir, root=root)
 
 
@@ -27,7 +32,7 @@ def test_every_ok_complication_is_explained(predictor: ModuleBPredictor) -> None
     for n, c in res["complications"].items():
         assert c["status"] == "ok"
         check_block(c["explanation"], c["probability"])
-        assert c["explanation"]["model_id"] == f"module_b.{n}"
+        assert c["explanation"]["model_id"] == f"module_b.{MODEL_DIRS[n]}"
 
 
 def test_insufficient_complication_has_no_explanation(predictor: ModuleBPredictor) -> None:

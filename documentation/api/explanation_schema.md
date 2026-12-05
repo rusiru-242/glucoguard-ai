@@ -20,6 +20,12 @@ which the API and UI also read.
 - A block is added only when the result (Module B: the complication) has status `ok`.
   `not_applicable`, `insufficient_data` and `invalid` never carry one.
 - The exploratory survival model is never explained.
+- **Module B kidney.** `complications.kidney` is served by the reduced kidney model
+  (`kidney_reduced`, no BUN or uric acid), the primary kidney result from Phase 07. Its block has
+  `model_id` `module_b.kidney_reduced`. The full kidney model (with BUN and uric acid, which are
+  themselves kidney-function markers) is a research model: it appears only with
+  `include_research_models=True`, as `complications.kidney_full` (marked `research_model: true`,
+  `model_id` `module_b.kidney`). Batch output adds `kidney_full_*` columns only in that case.
 - With `explain=False` (the default), the output is exactly what it was before Phase 08.
 
 ## Explanation block
@@ -27,7 +33,7 @@ which the API and UI also read.
 | Field | Type | Meaning |
 |---|---|---|
 | `schema_version` | string | `"1.0"` |
-| `model_id` | string | e.g. `module_b.kidney` |
+| `model_id` | string | e.g. `module_b.kidney_reduced` |
 | `model_version` | string | same as the prediction's model version |
 | `method` | string | `SHAP LinearExplainer` or `SHAP TreeExplainer` |
 | `explained_output` | string | `log_odds` (logistic regression) or `probability` (random forest); see below |
