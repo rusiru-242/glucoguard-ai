@@ -901,6 +901,57 @@
       "within_se": 1.0
     }
   },
+  "risk_tiers": {
+    "bounds": {
+      "capacity": 0.16037940760234287,
+      "primary": 0.08059284627964068
+    },
+    "config": "configs/module_c_risk_tiers.yaml",
+    "decided": "2026-12-05, after validation results, before any test evaluation; presentation only",
+    "names": {
+      "elevated": "Elevated risk",
+      "high": "High risk",
+      "lower": "Lower risk"
+    },
+    "presentation_only": true,
+    "prevalence_val": 0.11669237475689088,
+    "rule": "p < primary -> lower; primary <= p < capacity -> elevated; p >= capacity -> high",
+    "validation": [
+      {
+        "below": 0.08059284627964068,
+        "from": null,
+        "n": 5510,
+        "name": "Lower risk",
+        "observed_rate": 0.06315789473684211,
+        "positives": 348,
+        "ppv_at_or_above": 0.11669237475689088,
+        "share": 0.36952585339682115,
+        "tier": "lower"
+      },
+      {
+        "below": 0.16037940760234287,
+        "from": 0.08059284627964068,
+        "n": 6419,
+        "name": "Elevated risk",
+        "observed_rate": 0.11169964168873657,
+        "positives": 717,
+        "ppv_at_or_above": 0.14806935432400808,
+        "share": 0.4304875595198176,
+        "tier": "elevated"
+      },
+      {
+        "below": null,
+        "from": 0.16037940760234287,
+        "n": 2982,
+        "name": "High risk",
+        "observed_rate": 0.22635814889336017,
+        "positives": 675,
+        "ppv_at_or_above": 0.22635814889336017,
+        "share": 0.19998658708336128,
+        "tier": "high"
+      }
+    ]
+  },
   "seed": 42,
   "selection": {
     "primary_metric": "roc_auc",

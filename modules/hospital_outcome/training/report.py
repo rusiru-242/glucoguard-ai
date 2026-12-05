@@ -13,6 +13,7 @@ import plotly.graph_objects as go
 
 from modules.early_detection.training.figures import LAYOUT, PALETTE, _save, write_figures
 from modules.early_detection.training.train import to_jsonable
+from modules.hospital_outcome.training.tiers import tier_report_section
 from modules.hospital_outcome.training.train import DISCLAIMER, ReadmissionResult
 from shared.data_processing.outputs import md_table
 
@@ -247,6 +248,15 @@ def _limitations(r: ReadmissionResult) -> list[str]:
     ]
 
 
+def _tier_text(r: ReadmissionResult) -> str:
+    if "risk_tiers" in r.metadata:
+        return tier_report_section(r.metadata["risk_tiers"])
+    return (
+        f"Risk category: \"{r.metadata['threshold']['categories']['positive']}\" at or above the "
+        "primary threshold; `in_top_20_percent` at or above the capacity threshold."
+    )
+
+
 def build_report(r: ReadmissionResult, cfg: dict[str, Any]) -> str:
     out = cfg["output"]
     figures_rel = Path(out["figures_dir"]).relative_to(Path(out["report"]).parent).as_posix()
@@ -290,8 +300,7 @@ def build_report(r: ReadmissionResult, cfg: dict[str, Any]) -> str:
         "",
         *_operating_points(r),
         "",
-        f"Risk category: \"{r.metadata['threshold']['categories']['positive']}\" at or above the "
-        "primary threshold; `in_top_20_percent` at or above the capacity threshold.",
+        _tier_text(r),
         "",
         "## Subgroups",
         "",

@@ -36,6 +36,7 @@ from modules.hospital_outcome.training.data import (
 )
 from modules.hospital_outcome.training.features import subgroup_values
 from modules.hospital_outcome.training.importance import feature_importance
+from modules.hospital_outcome.training.tiers import load_tier_config, tier_metadata
 from modules.hospital_outcome.training.tuning import (
     TuningResult,
     build_pipeline,
@@ -493,6 +494,7 @@ def train_readmission(
             "categories": cfg["risk_categories"],
         },
         "operating_points": op_meta,
+        "risk_tiers": tier_metadata(load_tier_config(), va.y, p_after, ops),
         "features": {"numeric": spec.numeric, "categorical": spec.categorical},
         "forbidden": {
             "columns": list(data_cfg["forbidden"].get("columns", [])),

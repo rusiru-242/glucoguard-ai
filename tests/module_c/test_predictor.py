@@ -91,21 +91,29 @@ def test_ok_output_uses_both_operating_points_from_metadata(
     assert "not a clinical decision tool" in out["disclaimer"]
 
 
-def test_categories_follow_the_loaded_thresholds(predictor: ModuleCPredictor) -> None:
+def test_three_tiers_follow_the_loaded_thresholds(predictor: ModuleCPredictor) -> None:
     p = predictor.predict_one(BASE)["probability"]
-    cats = predictor.m.metadata["threshold"]["categories"]
     md = predictor.m.metadata
+    names = md["risk_tiers"]["names"]
+    assert names == {"lower": "Lower risk", "elevated": "Elevated risk", "high": "High risk"}
     old = json.loads(json.dumps(md["operating_points"]))
+    cases = [  # (primary, capacity) -> expected tier for probability p
+        ((p + 0.01, p + 0.02), "lower", False),
+        ((p - 0.01, p + 0.01), "elevated", False),
+        ((p - 0.02, p - 0.01), "high", True),
+        ((p - 0.01, p), "high", True),  # at the capacity threshold -> high
+    ]
     try:
-        for t, cat in ((p - 0.01, cats["positive"]), (p + 0.01, cats["negative"])):
-            md["operating_points"]["primary"]["threshold"] = t
-            md["operating_points"]["capacity"]["threshold"] = t
+        for (prim, cap), key, top in cases:
+            md["operating_points"]["primary"]["threshold"] = prim
+            md["operating_points"]["capacity"]["threshold"] = cap
             out = predictor.predict_one(BASE)
-            assert out["risk_category"] == cat
-            assert out["in_top_20_percent"] is (cat == cats["positive"])
+            assert out["risk_category"] == names[key]
+            assert out["in_top_20_percent"] is top
+            tier = next(t for t in md["risk_tiers"]["validation"] if t["tier"] == key)
+            assert out["risk_tier_validation_rate"] == tier["observed_rate"]
     finally:
         md["operating_points"] = old
-    assert set(cats.values()) == {"Lower risk", "Elevated risk"}
 
 
 def test_tampered_model_or_threshold_is_refused(models_dir: Path, tmp_path: Path) -> None:
@@ -117,6 +125,11 @@ def test_tampered_model_or_threshold_is_refused(models_dir: Path, tmp_path: Path
     with pytest.raises(ModelIntegrityError):
         ModuleCPredictor(tmp_path)
     meta["threshold"] = dict(meta["threshold"], value=meta["threshold"]["value"] + 0.1)
+    (dst / "metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+    with pytest.raises(ModelIntegrityError):
+        ModuleCPredictor(tmp_path)
+    meta["threshold"]["value"] -= 0.1
+    meta["risk_tiers"]["bounds"]["capacity"] += 0.05  # tiers must reuse the stored thresholds
     (dst / "metadata.json").write_text(json.dumps(meta), encoding="utf-8")
     with pytest.raises(ModelIntegrityError):
         ModuleCPredictor(tmp_path)

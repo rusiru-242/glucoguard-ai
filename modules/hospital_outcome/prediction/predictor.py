@@ -2,10 +2,12 @@
 
 Per encounter the predictor returns one of:
 
-- ``ok``                -- calibrated probability, risk category at the primary threshold
-                           ("Lower risk" / "Elevated risk"), ``in_top_20_percent`` (capacity
-                           threshold), both thresholds with their validation sensitivity / PPV,
-                           model version;
+- ``ok``                -- calibrated probability, a presentation risk tier
+                           ("Lower risk" below the primary threshold, "Elevated risk" from the
+                           primary up to the capacity threshold, "High risk" at or above the
+                           capacity threshold) with the tier's validation readmission rate,
+                           ``in_top_20_percent`` (capacity threshold), both thresholds with their
+                           validation sensitivity / PPV, model version;
 - ``not_applicable``    -- discharged to death or hospice (cannot be readmitted);
 - ``insufficient_data`` -- a core field is missing (age, admission type, discharge disposition,
                            time in hospital, prior inpatient admissions, medications, diag 1);
@@ -38,6 +40,7 @@ from modules.hospital_outcome.prediction.schema import (
     ModuleCInput,
     core_present,
 )
+from modules.hospital_outcome.training.tiers import tier_key
 from shared.utilities.download import sha256_file
 from shared.utilities.io import read_table
 from shared.utilities.paths import get_project_root
@@ -99,6 +102,13 @@ def load_model(model_dir: Path, verify_hash: bool = True) -> LoadedModel:
         raise ModelIntegrityError(f"{path} does not match metadata.json (model_sha256)")
     if float(meta["operating_points"]["primary"]["threshold"]) != float(meta["threshold"]["value"]):
         raise ModelIntegrityError("primary operating point and threshold disagree in metadata")
+    bounds = meta["risk_tiers"]["bounds"]
+    ops = meta["operating_points"]
+    if (float(bounds["primary"]), float(bounds["capacity"])) != (
+        float(ops["primary"]["threshold"]),
+        float(ops["capacity"]["threshold"]),
+    ):
+        raise ModelIntegrityError("risk tier bounds differ from the operating-point thresholds")
     return LoadedModel(joblib.load(path), meta)
 
 
@@ -114,6 +124,7 @@ def _status(status: str, **kw: Any) -> dict[str, Any]:
         "status": status,
         "probability": None,
         "risk_category": None,
+        "risk_tier_validation_rate": None,
         "in_top_20_percent": None,
         "primary_threshold": None,
         "capacity_threshold": None,
@@ -263,11 +274,14 @@ class ModuleCPredictor:
 
     def _result(self, p: float, info: dict[str, Any]) -> dict[str, Any]:
         ops = self.m.operating_points
-        cats = self.m.metadata["threshold"]["categories"]
+        tiers = self.m.metadata["risk_tiers"]
+        key = tier_key(float(p), self.m.primary_threshold, self.m.capacity_threshold)
+        tier_val = next(t for t in tiers["validation"] if t["tier"] == key)
         return _status(
             "ok",
             probability=round(float(p), 4),
-            risk_category=cats["positive"] if p >= self.m.primary_threshold else cats["negative"],
+            risk_category=tiers["names"][key],
+            risk_tier_validation_rate=tier_val["observed_rate"],
             in_top_20_percent=bool(p >= self.m.capacity_threshold),
             primary_threshold=round(self.m.primary_threshold, 4),
             capacity_threshold=round(self.m.capacity_threshold, 4),

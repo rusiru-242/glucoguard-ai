@@ -358,3 +358,11 @@ GlucoGuard-AI/
   missing. The batch reader keeps "None" (lab not done) and "NULL" (IDS description) as text.
   Checked once on the real validation split: all 14,906 scorable rows match scoring the stored
   features within 4-decimal rounding (3 rows invalid: "Dentistry"; 2 insufficient: no diag_1).
+- **2026-12-05 – Module C three risk tiers (presentation only).** Decided after seeing VALIDATION
+  results and before any test evaluation; the model, calibration and both pre-registered
+  thresholds are unchanged. p < primary (0.0806) -> "Lower risk"; primary <= p < capacity (0.1604)
+  -> "Elevated risk"; p >= capacity (top 20 %) -> "High risk". `in_top_20_percent` is kept and
+  equals the top tier. Validation: Lower 5,510 (37.0 %), observed readmission 0.063; Elevated
+  6,419 (43.0 %), 0.112; High 2,982 (20.0 %), 0.226 (prevalence 0.117). The Elevated band's rate is
+  close to the prevalence, so it separates little on its own. Config: configs/module_c_risk_tiers.yaml
+  (kept apart from the pre-registered training config); stored in metadata `risk_tiers`.
