@@ -17,6 +17,7 @@ ENDING = (
     "This explains the model's estimate, not the cause of any condition. "
     "Research prototype — not for clinical diagnosis."
 )
+MISSING_NOTE = "Some values were not provided, so this estimate is less certain."
 BANNED = ("causes", "because", "you should", "diagnosis of")
 _BANNED_RE = re.compile("|".join(re.escape(b) for b in BANNED), re.IGNORECASE)
 
@@ -42,11 +43,12 @@ def format_explanation(
     increasing: list[dict[str, Any]],
     decreasing: list[dict[str, Any]],
     outcome: str = "",
+    missing_note: bool = False,
 ) -> str:
     """Text from the top increasing / decreasing items (each with a ``phrase``).
 
     ``outcome`` names what is estimated, e.g. "of an HbA1c of 5.7% or higher"; it follows
-    "a higher estimated risk".
+    "a higher estimated risk". ``missing_note`` adds :data:`MISSING_NOTE` before the ending.
     """
     target = f"a higher estimated risk {outcome}".strip()
     up = [str(i["phrase"]) for i in increasing]
@@ -66,8 +68,17 @@ def format_explanation(
         )
     else:
         sentences.append("No feature was associated with a lower estimated risk.")
+    if missing_note:
+        sentences.append(MISSING_NOTE)
     sentences.append(ENDING)
     return check_text(" ".join(sentences))
 
 
-__all__ = ["BANNED", "ENDING", "BannedWordError", "check_text", "format_explanation"]
+__all__ = [
+    "BANNED",
+    "ENDING",
+    "MISSING_NOTE",
+    "BannedWordError",
+    "check_text",
+    "format_explanation",
+]

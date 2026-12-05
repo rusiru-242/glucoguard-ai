@@ -15,6 +15,13 @@
 
 missing_default: "{name} not provided"
 
+# Patient-facing text. A feature whose value was not provided (None / NaN, or the categorical
+# "Missing" category) is left out of the top lists and the text; its contribution is reported
+# in the explanation's `not_provided` and `details` blocks. When not-provided features carry at
+# least this share of all |contributions|, the text adds "Some values were not provided, so this
+# estimate is less certain."
+missing_note_min_share: 0.05
+
 # What each model estimates, by label; completes "a higher estimated risk ...".
 outcomes:
   elevated_risk: "of an HbA1c of 5.7% or higher"

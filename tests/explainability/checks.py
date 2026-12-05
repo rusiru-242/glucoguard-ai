@@ -18,7 +18,9 @@ BLOCK_KEYS = {
     "probability",
     "top_increasing",
     "top_decreasing",
+    "not_provided",
     "text",
+    "details",
     "waterfall",
     "notes",
 }
@@ -42,6 +44,19 @@ def check_block(block: dict[str, Any], probability: float | None = None) -> None
     wf = block["waterfall"]
     total = wf["base_value"] + sum(s["contribution"] for s in wf["steps"])
     assert abs(total - wf["model_output"]) < 1e-4  # waterfall adds up (rounded to 1e-6)
+    details = block["details"]
+    assert {d["feature"] for d in details} >= {i["feature"] for i in up + down}
+    # raw contributions add up to the model output
+    raw = block["base_value"] + sum(d["contribution"] for d in details)
+    assert abs(raw - block["model_output"]) < 1e-4
+    # nothing not provided reaches the patient-facing lists or text
+    missing = {d["feature"] for d in details if d["not_provided"]}
+    assert not missing & {i["feature"] for i in up + down}
+    for d in details:
+        if d["not_provided"]:
+            assert d["name"] in block["not_provided"]["features"]
+    np_sum = sum(d["contribution"] for d in details if d["not_provided"])
+    assert abs(block["not_provided"]["contribution"] - np_sum) < 1e-5
     if probability is not None:
         assert abs(block["probability"] - probability) < 1e-4
 

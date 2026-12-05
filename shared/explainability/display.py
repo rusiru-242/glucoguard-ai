@@ -17,6 +17,7 @@ import yaml
 from shared.utilities.paths import get_project_root
 
 KINDS = {"numeric", "binary", "categorical"}
+MISSING_CATEGORY = "Missing"  # imputer fill value for categorical features
 SINGULAR = {
     "years": "year",
     "days": "day",
@@ -56,6 +57,7 @@ class FeatureDisplay:
         self.features: dict[str, dict[str, Any]] = dict(cfg["features"])
         self.missing_default = str(cfg.get("missing_default", "{name} not provided"))
         self.outcomes: dict[str, str] = dict(cfg.get("outcomes") or {})
+        self.missing_note_min_share = float(cfg.get("missing_note_min_share", 0.05))
         for name, e in self.features.items():
             if e.get("kind") not in KINDS or not e.get("name"):
                 raise ValueError(f"feature_display: {name} needs a name and a kind in {KINDS}")
@@ -66,6 +68,12 @@ class FeatureDisplay:
 
     def outcome(self, label: str) -> str:
         return self.outcomes.get(label, "")
+
+    def not_provided(self, feature: str, value: Any) -> bool:
+        """True when the value was not provided: None / NaN, or the category "Missing"."""
+        if is_missing(value):
+            return True
+        return self.entry(feature)["kind"] == "categorical" and value == MISSING_CATEGORY
 
     def entry(self, feature: str) -> dict[str, Any]:
         if feature not in self.features:
@@ -127,4 +135,4 @@ def _load(path: str) -> FeatureDisplay:
     return FeatureDisplay(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
 
 
-__all__ = ["FeatureDisplay", "is_missing", "json_value"]
+__all__ = ["MISSING_CATEGORY", "FeatureDisplay", "is_missing", "json_value"]

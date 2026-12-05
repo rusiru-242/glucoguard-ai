@@ -32,7 +32,7 @@ which the API and UI also read.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"1.0"` |
+| `schema_version` | string | `"1.1"` |
 | `model_id` | string | e.g. `module_b.kidney_reduced` |
 | `model_version` | string | same as the prediction's model version |
 | `method` | string | `SHAP LinearExplainer` or `SHAP TreeExplainer` |
@@ -41,11 +41,13 @@ which the API and UI also read.
 | `base_value` | number | the model's average output over the background, on the explained scale |
 | `model_output` | number | the model's output for this person, on the explained scale |
 | `probability` | number | the calibrated probability (the prediction shown to users) |
-| `top_increasing` | item[] | up to 3 features with the largest positive contributions, largest first |
-| `top_decreasing` | item[] | up to 3 features with the largest negative contributions, most negative first |
+| `top_increasing` | item[] | up to 3 provided features with the largest positive contributions, largest first |
+| `top_decreasing` | item[] | up to 3 provided features with the largest negative contributions, most negative first |
+| `not_provided` | object | the features whose value was not provided, and their summed contribution (below) |
 | `text` | string | plain-language summary (rules below) |
 | `waterfall` | object | data for the waterfall chart (below) |
-| `notes` | string[] | the calibration note and the closing statement |
+| `details` | detail[] | every feature's raw contribution, largest absolute first; research use, not for patient display |
+| `notes` | string[] | the calibration note, the missing-value note when it applies, and the closing statement |
 
 ### Item (`top_increasing[]`, `top_decreasing[]`)
 
@@ -60,12 +62,40 @@ which the API and UI also read.
 | `direction` | string | `higher` or `lower`: whether the feature moved the estimate up or down |
 | `contribution` | number | SHAP value on the explained scale |
 
+### Values not provided
+
+A value counts as **not provided** when it is null / NaN, or the categorical category
+`"Missing"`. The model imputed it (training median, or the "Missing" category), so its
+contribution reflects the missingness pattern of the training data rather than anything about
+the person. These features:
+
+- never appear in `top_increasing`, `top_decreasing` or `text`;
+- are summed in `not_provided`: `{features: [friendly names], contribution, direction,
+  abs_fraction}`, where `direction` is `higher`, `lower` or `none` and `abs_fraction` is the
+  share of the sum of all |contributions| that they carry;
+- add the sentence *"Some values were not provided, so this estimate is less certain."* to
+  `text` (before the closing statement) and to `notes` when `abs_fraction` is at least
+  `missing_note_min_share` in `configs/feature_display.yaml` (0.05).
+
+For a provided numeric value, the small contribution of its missing-indicator column (value 0
+versus the background's rate of missingness) stays with the feature.
+
+### Detail (`details[]`)
+
+| Field | Type | Meaning |
+|---|---|---|
+| `feature`, `name`, `value`, `value_display` | | as in an item |
+| `not_provided` | boolean | the value was not provided (see above) |
+| `contribution` | number | SHAP value on the explained scale |
+
+`base_value` plus the sum of `details[].contribution` equals `model_output`, within 1e-4.
+
 ### `waterfall`
 
 | Field | Type | Meaning |
 |---|---|---|
 | `base_value` | number | where the chart starts |
-| `steps[]` | array | the 10 largest contributions by absolute value, then one `"N other features"` step holding the sum of the rest. Each step has `feature` (null for "other"), `name`, `value_display` and `contribution` |
+| `steps[]` | array | the 10 largest contributions of provided features by absolute value, then one `"N other features"` step holding the sum of the rest, then one `"Values not provided"` step when any value was not provided. Each step has `feature` (null for the summary steps), `name`, `value_display` and `contribution` |
 | `model_output` | number | where the chart ends. `base_value` plus the sum of the steps equals `model_output`, within rounding |
 | `output_space` | string | same as `explained_output` |
 
@@ -95,6 +125,7 @@ which the API and UI also read.
   "causes" or "because".
 - No advice, and nothing addressed to the reader (never "you should").
 - The text never says "diagnosis of".
+- Values that were not provided are never named in the text.
 - The text always ends with: *"This explains the model's estimate, not the cause of any
   condition. Research prototype — not for clinical diagnosis."*
 

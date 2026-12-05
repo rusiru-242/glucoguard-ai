@@ -8,14 +8,13 @@ from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
-
 from shared.explainability.display import FeatureDisplay, json_value
 from shared.explainability.explainer import Explanation
-from shared.explainability.text import ENDING, format_explanation
+from shared.explainability.text import ENDING, MISSING_NOTE, format_explanation
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 WATERFALL_TOP = 10
+NOT_PROVIDED_NAME = "Values not provided"
 CALIBRATION_NOTE = (
     "Contributions explain the model before calibration ({space}); calibration is monotonic, "
     "so the order and direction of contributions also hold for the calibrated probability."
@@ -35,29 +34,32 @@ def _item(feature: str, value: Any, shap_value: float, display: FeatureDisplay) 
     }
 
 
-def patient_explanation(
-    expl: Explanation,
-    i: int,
-    display: FeatureDisplay,
-    model_id: str,
-    model_version: str,
-    label: str,
-    top_k: int = 3,
-    background_rows: int | None = None,
-) -> dict[str, Any]:
-    """Explanation block for row ``i`` of ``expl``."""
-    shap_row = expl.shap_values[i]
-    x = expl.X.iloc[i]
-    items = [
-        _item(f, x[f], float(v), display) for f, v in zip(expl.features, shap_row, strict=True)
-    ]
-    order = np.argsort(-np.abs(shap_row), kind="stable")
-    up = sorted((it for it in items if it["contribution"] > 0), key=lambda d: -d["contribution"])
-    down = sorted((it for it in items if it["contribution"] < 0), key=lambda d: d["contribution"])
-    top_up, top_down = up[:top_k], down[:top_k]
+def _detail(feature: str, value: Any, shap_value: float, display: FeatureDisplay) -> dict[str, Any]:
+    """Raw per-feature contribution (research use; model units, not for patient display)."""
+    return {
+        "feature": feature,
+        "name": display.name(feature),
+        "value": json_value(value),
+        "value_display": display.value_text(feature, value),
+        "not_provided": display.not_provided(feature, value),
+        "contribution": round(float(shap_value), 6),
+    }
 
-    shown = [items[j] for j in order[:WATERFALL_TOP]]
-    rest = [items[j] for j in order[WATERFALL_TOP:]]
+
+def _not_provided(missing: list[dict[str, Any]], total_abs: float) -> dict[str, Any]:
+    net = float(sum(d["contribution"] for d in missing))
+    abs_sum = float(sum(abs(d["contribution"]) for d in missing))
+    return {
+        "features": [d["name"] for d in missing],
+        "contribution": round(net, 6),
+        "direction": "higher" if net > 0 else "lower" if net < 0 else "none",
+        "abs_fraction": round(abs_sum / total_abs, 6) if total_abs > 0 else 0.0,
+    }
+
+
+def _waterfall_steps(items: list[dict[str, Any]], missing: dict[str, Any]) -> list[dict[str, Any]]:
+    order = sorted(items, key=lambda it: -abs(it["contribution"]))
+    shown, rest = order[:WATERFALL_TOP], order[WATERFALL_TOP:]
     steps = [
         {k: it[k] for k in ("feature", "name", "value_display", "contribution")} for it in shown
     ]
@@ -70,7 +72,58 @@ def patient_explanation(
                 "contribution": round(float(sum(it["contribution"] for it in rest)), 6),
             }
         )
+    if missing["features"]:
+        steps.append(
+            {
+                "feature": None,
+                "name": NOT_PROVIDED_NAME,
+                "value_display": None,
+                "contribution": missing["contribution"],
+            }
+        )
+    return steps
+
+
+def patient_explanation(
+    expl: Explanation,
+    i: int,
+    display: FeatureDisplay,
+    model_id: str,
+    model_version: str,
+    label: str,
+    top_k: int = 3,
+    background_rows: int | None = None,
+) -> dict[str, Any]:
+    """Explanation block for row ``i`` of ``expl``.
+
+    Features whose value was not provided are kept out of the top lists and the text; their
+    contributions are summed in ``not_provided``. Every raw contribution is in ``details``.
+    """
+    shap_row = expl.shap_values[i]
+    x = expl.X.iloc[i]
+    details = [
+        _detail(f, x[f], float(v), display) for f, v in zip(expl.features, shap_row, strict=True)
+    ]
+    details.sort(key=lambda d: -abs(d["contribution"]))
+    missing_rows = [d for d in details if d["not_provided"]]
+    items = [
+        _item(d["feature"], x[d["feature"]], d["contribution"], display)
+        for d in details
+        if not d["not_provided"]
+    ]
+    total_abs = float(sum(abs(d["contribution"]) for d in details))
+    missing = _not_provided(missing_rows, total_abs)
+
+    up = sorted((it for it in items if it["contribution"] > 0), key=lambda d: -d["contribution"])
+    down = sorted((it for it in items if it["contribution"] < 0), key=lambda d: d["contribution"])
+    top_up, top_down = up[:top_k], down[:top_k]
+    note = bool(missing_rows) and missing["abs_fraction"] >= display.missing_note_min_share
+
     output = float(expl.output[i])
+    notes = [CALIBRATION_NOTE.format(space=expl.output_space.replace("_", "-"))]
+    if note:
+        notes.append(MISSING_NOTE)
+    notes.append(ENDING)
     return {
         "schema_version": SCHEMA_VERSION,
         "model_id": model_id,
@@ -83,17 +136,16 @@ def patient_explanation(
         "probability": round(float(expl.probability[i]), 4),
         "top_increasing": top_up,
         "top_decreasing": top_down,
-        "text": format_explanation(top_up, top_down, display.outcome(label)),
+        "not_provided": missing,
+        "text": format_explanation(top_up, top_down, display.outcome(label), missing_note=note),
         "waterfall": {
             "base_value": round(expl.base_value, 6),
-            "steps": steps,
+            "steps": _waterfall_steps(items, missing),
             "model_output": round(output, 6),
             "output_space": expl.output_space,
         },
-        "notes": [
-            CALIBRATION_NOTE.format(space=expl.output_space.replace("_", "-")),
-            ENDING,
-        ],
+        "details": details,
+        "notes": notes,
     }
 
 
