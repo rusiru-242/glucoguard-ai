@@ -456,3 +456,32 @@ GlucoGuard-AI/
   models (e.g. Module A "told of high blood pressure" lowers the estimate next to BP medication).
   The Module C forest's base value (about 0.43) is far above prevalence because of class
   weighting; calibration corrects the probability, not the SHAP scale.
+- **2026-12-06 – Phase 08 follow-up: presentation only, before push.** No model, threshold or
+  SHAP-computation change. The global summaries and the examples' validation rows and
+  probabilities are unchanged. Explanation schema 1.1.
+  - **Module B kidney default.** The predictor serves `kidney_reduced` (no BUN / uric acid) as
+    `complications.kidney`, resolving the Phase 08 finding above. The full model is
+    research-only: `kidney_full`, marked `research_model: true`, appears only with
+    `include_research_models=True` (batch: `kidney_full_*` columns).
+  - **Not-provided values.**
+    - **What counts.** None / NaN, or the categorical "Missing" category.
+    - **Where they go.** They are kept out of the top-3 lists and the text, summed into
+      `not_provided`, and added as a "Values not provided" waterfall step.
+    - **Note.** At >= 5% share (`missing_note_min_share` in configs/feature_display.yaml), the
+      text and notes add "Some values were not provided, so this estimate is less certain."
+    - **Raw values.** Every raw per-feature contribution stays in `details` (research use).
+  - **Display groups** (configs/feature_display.yaml `groups`).
+    - **Members.** Blood pressure (SBP, DBP, told_high_bp, on_bp_meds, hypertension); Body size
+      (BMI, waist, WHtR, height, weight); Alcohol use (drinks per day, alcohol past year);
+      Prior hospital use (inpatient, emergency, outpatient, total visits).
+    - **Summing.** Each group sums the SHAP of its provided members; grouped sums equal
+      ungrouped sums (tested).
+    - **Left ungrouped by the spec.** BMI category and age group are shown on their own.
+  - **UI-safe fields.**
+    - **Fields.** Display items, waterfall steps and `not_provided` carry `direction` and
+      `share` (% of all display-level |contributions|; they add up to 100).
+    - **UI rule.** The UI shows direction + share only, never raw SHAP (scales differ; the
+      forest's base value of 0.43 is a class-weighting artefact).
+    - **Batch cells.** `Name (value) [direction, share%]`.
+  - **Latency.** Re-measured: 1,000 rows with explanations take 1.04 s (A), 1.36 s (B) and
+    29.7 s (C).
