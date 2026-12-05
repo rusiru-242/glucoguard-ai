@@ -171,7 +171,7 @@ GlucoGuard-AI/
 4. `docs(repo): add final report and demo guide`
 
 ## Phase Tracker
-- [ ] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
+- [x] Phase 01 – Project Foundation (repo inspection, architecture, folders, environment)
 - [ ] Phase 02 – Dataset Acquisition (NHANES, complication datasets, UCI readmission)
 - [ ] Phase 03 – Data Engineering (cleaning, missing values, feature engineering)
 - [ ] Phase 04 – Module A: Early Detection & Risk Screening
