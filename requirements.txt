@@ -11,6 +11,7 @@ plotly>=5.20
 pyyaml>=6.0
 openpyxl>=3.1
 requests>=2.31
+ucimlrepo>=0.0.7   # fallback source for UCI 130-US
 
 # Backend
 fastapi>=0.110
