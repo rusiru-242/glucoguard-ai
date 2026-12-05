@@ -1,0 +1,183 @@
+# Phase 07 test evaluation plan: PRE-REGISTERED.
+# Written and committed on 2026-12-05 BEFORE any test split was loaded. scripts/evaluate_all.py
+# reads this file and records its sha256 in reports/evaluation/TEST_RUN.json; it refuses to run
+# twice unless --rerun-reason is given (the reason is logged). Nothing here may be changed after
+# test results are seen: no retuning, no threshold changes, no model switching.
+# Human-readable version: documentation/evaluation_plan.md.
+
+plan_version: 1
+decided: "2026-12-05, before any test split was loaded"
+seed: 42
+
+# ---------------------------------------------------------------------------------------------
+# Rules that apply to every module
+# ---------------------------------------------------------------------------------------------
+rules:
+  selected_models: load saved model.joblib + metadata.json; never retrained; sha256 must match
+  thresholds: the stored VALIDATION-chosen thresholds, applied unchanged
+  validation_reproduction: >-
+    validation predictions are recomputed from the saved model on the validation split and must
+    reproduce the stored validation ROC-AUC within 1e-6, otherwise the run stops
+  alternative_candidates: >-
+    non-selected candidates are refitted on TRAIN from their stored best hyperparameters (the
+    same deterministic refit the tuning search performed); a candidate whose recomputed
+    validation ROC-AUC differs from the stored value by more than 0.001 is still reported, marked
+    "not reproduced". Secondary, transparency only.
+  results_are_final: no retuning, no threshold changes, no model switching after seeing test
+
+metrics:
+  ranking: [roc_auc, pr_auc]          # with bootstrap 95% CIs
+  probability: [brier]
+  calibration:
+    in_the_large: observed prevalence minus mean predicted risk; also observed / expected ratio
+    slope: coefficient of logit(p) in an unpenalised logistic regression of y on logit(p)
+    intercept: intercept of the logistic recalibration model with logit(p) as offset
+    curve: {bins: 10, binning: equal_width, report_min_n: 50}
+    clip_probabilities: [1.0e-6, 0.999999]   # before logit
+  at_threshold: [sensitivity, specificity, ppv, npv, f1, accuracy, flagged_share, confusion_matrix]
+  lift: [module_c]                   # PPV / prevalence at each operating point
+  decision_curve: {thresholds: {start: 0.05, stop: 0.50, step: 0.01}, compare: [treat_all, treat_none]}
+
+bootstrap:
+  n: 1000
+  ci: 0.95
+  method: percentile
+  resample: {module_a: participant, module_b: participant, module_c: patient}   # C: patient_nbr
+
+val_vs_test:
+  metrics: [roc_auc, pr_auc, brier, sensitivity, specificity, ppv]
+  drop: validation minus test
+  ci: independent bootstrap of the validation and test sets (1,000 each, same seed), percentile
+  flag_roc_auc_drop_above: 0.05      # point estimate of the drop
+
+paired_comparison:
+  what: selected model minus best alternative, on the same test bootstrap resamples
+  best_alternative: >-
+    the non-selected candidate with the highest CV mean primary metric on TRAIN (already
+    recorded before testing; never chosen by test results)
+  probabilities: uncalibrated for both (like-for-like, as in the validation comparisons)
+  metrics: [roc_auc, pr_auc]
+  use: reported only; never used to switch models
+
+subgroups:
+  flag_auc_gap: 0.05                 # ROC-AUC more than this below the model's overall test ROC-AUC
+  min_positives_to_flag: 30          # smaller groups are reported (n, positives) but never flagged
+  report: [n, positives, prevalence, roc_auc, pr_auc, mean_predicted, observed, sensitivity, ppv]
+
+calibration_problem_flags:           # reported, never acted on
+  observed_expected_ratio_outside: [0.8, 1.25]
+  slope_outside: [0.8, 1.2]
+  max_bin_error_above: 0.05          # bins with n >= 50
+
+# ---------------------------------------------------------------------------------------------
+# Module A - early detection (NHANES 2021-2023 test cycle)
+# ---------------------------------------------------------------------------------------------
+module_a:
+  test_split: datasets/early_detection/processed/test.parquet
+  primary:
+    - {label: elevated_risk, model: models/module_a/elevated_risk, selected: logistic_regression,
+       primary_metric: roc_auc}
+    - {label: undiagnosed_diabetes, model: models/module_a/undiagnosed_diabetes,
+       selected: logistic_regression, primary_metric: pr_auc,
+       note: "drives the recommend_lab_test flag; a prompt to test, not a diabetes prediction"}
+  secondary_candidates: [random_forest, xgboost, lightgbm]   # uncalibrated, as on validation
+  subgroups: [RIAGENDR, age_group, RIDRETH3, bp_method]
+  explicit_subgroup: {RIDRETH3: mexican_american}   # always shown, flagged or not
+  extras:
+    survey_weighted:
+      weight: WTMEC2YR
+      metrics: [roc_auc, pr_auc, brier, sensitivity, specificity, ppv, npv, flagged_share]
+      note: point estimates only; design-based (strata / PSU) CIs are not computed
+    fpg_sensitivity_labels:
+      labels: {elevated_risk: elevated_risk_fpg, undiagnosed_diabetes: undiagnosed_diabetes_fpg}
+      population: fasting subsample (FPG labels are missing elsewhere)
+      metrics: [roc_auc, pr_auc, sensitivity, specificity, ppv]
+    hba1c_instrument:
+      status: >-
+        not identifiable from stored columns (no instrument / lab-method variable); the test set
+        is a single cycle, so HbA1c distribution (mean, share >= 5.7, share >= 6.5) is compared
+        between validation and test as context only
+    bp_method:
+      report: BP distribution (sbp_mean, dbp_mean) by bp_method in TRAIN vs TEST, and test
+              performance by bp_method (subgroup table)
+    limitations_recheck: [mexican_american_gap, worst_calibration_bin, age_80_top_code,
+                          bp_method_shift, insufficient_data_share]
+    pima_sanity_check:
+      label: LIMITED SANITY CHECK - not an external validation
+      features: [RIDAGEYR, BMXBMI, dbp_mean]   # the only features shared with Pima
+      model: >-
+        logistic regression, same preprocessing and C grid as Module A's logistic regression
+        candidate, tuned with the Module A CV on TRAIN only, one model per NHANES label
+      nhanes_labels: [elevated_risk, undiagnosed_diabetes]
+      pima_label: Outcome   # diabetes by OGTT, all women of Pima heritage aged >= 21
+      evaluate_on: [nhanes_test, nhanes_test_women, pima]
+      pima_missing: complete cases on the three features (n reported)
+      metrics: [roc_auc, pr_auc]   # discrimination only; calibration is not comparable
+                                   # (different label, population and prevalence)
+
+# ---------------------------------------------------------------------------------------------
+# Module B - complications (NHANES 2017-2018 test cycle; neuropathy stratified 1999-2004 split)
+# ---------------------------------------------------------------------------------------------
+module_b:
+  primary:
+    - {classifier: kidney_reduced, label: kidney_disease, role: primary_kidney,
+       note: "without BUN and uric acid; the primary kidney result (pre-registered 2026-12-05)"}
+    - {classifier: kidney, label: kidney_disease, role: secondary_kidney,
+       note: "full model with BUN (a kidney-function marker) and uric acid"}
+    - {classifier: cardiovascular, label: cvd_any, role: primary}
+    - {classifier: eye, label: retinopathy, role: primary,
+       note: "weak signal on validation (ROC-AUC 0.637); described as such"}
+    - {classifier: neuropathy, label: peripheral_neuropathy, role: primary,
+       note: "1999-2004 data, stratified test split, not a later cycle"}
+  secondary_candidates: [lightgbm, xgboost]
+  subgroups: [RIAGENDR, age_group, race]   # race = RIDRETH3 (RIDRETH1 for neuropathy)
+  extras:
+    bp_method_shift:
+      why: 2011-2016 BP was auscultatory, the 2017-2018 test cycle is oscillometric
+      distributions: [sbp_mean, dbp_mean, hypertension]   # TRAIN vs TEST: mean, SD, quartiles
+      datasets: [kidney, cardiovascular, eye]
+      no_bp_variants:
+        classifiers: [kidney_reduced_no_bp, cardiovascular_no_bp]   # defined in configs/module_b.yaml
+        definition: >-
+          the parent's features minus sbp_mean, dbp_mean and hypertension (derived partly from
+          measured BP), plus told_high_bp and on_bp_meds (questionnaire only); same pre-registered
+          candidates, tuning, selection, calibration and threshold rules; trained on TRAIN,
+          thresholds on VALIDATION, saved before the test run
+        report: alongside the selected models; paired test difference (selected - no-BP) on
+                calibrated probabilities with 95% CI; reported only, never a switch
+    survival_exploratory:
+      model: models/module_b/cardiovascular_survival
+      status: EXPLORATORY - not used for any claim
+      metrics: [c_index]   # with 1,000-draw bootstrap CI; the event count is reported (13)
+      horizon_calibration: >-
+        not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the
+        60-month horizon
+
+# ---------------------------------------------------------------------------------------------
+# Module C - 30-day readmission (patient-grouped UCI test split)
+# ---------------------------------------------------------------------------------------------
+module_c:
+  test_split: datasets/readmission/processed/test.parquet
+  primary:
+    - {label: readmit_30d, model: models/module_c/readmit_30d, selected: random_forest,
+       operating_points: [primary, capacity], tiers: true}
+  operating_points:
+    primary: stored threshold (sensitivity >= 0.80 on validation)
+    capacity: stored threshold (top 20 % on validation); the share flagged on test is reported
+  tiers: n, share, readmitted, observed rate and PPV at or above, per tier, on test
+  secondary_candidates: [logistic_regression, lightgbm, xgboost, catboost]
+  subgroups: [age_band, gender, race, admission_type]
+
+# ---------------------------------------------------------------------------------------------
+# Outputs and the evaluation lock
+# ---------------------------------------------------------------------------------------------
+outputs:
+  report: reports/evaluation/final_evaluation_report.md
+  model_cards: reports/evaluation/model_cards/
+  dashboard: reports/evaluation/dashboard/          # JSON, schema in documentation/
+  figures: reports/evaluation/figures/              # Plotly HTML + PNG
+  lock: reports/evaluation/TEST_RUN.json
+lock:
+  records: [timestamp, git_commit, plan_sha256, test_split_sha256, model_sha256]
+  rerun: refused unless --rerun-reason is given; the reason is appended to TEST_RUN.json and
+         to the CLAUDE.md Decisions log

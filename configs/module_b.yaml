@@ -280,6 +280,28 @@ modelling:
                   LBXGH, diabetes_duration, LBXTC, LBDHDD]
         categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
       core_fields: [age_years, sex, hba1c, systolic_bp]
+    # Added 2026-12-05 before any test evaluation (configs/evaluation_plan.yaml): no-measured-BP
+    # variants for the bp_method shift check. Parent features minus sbp_mean, dbp_mean and
+    # hypertension (partly measured BP), plus told_high_bp / on_bp_meds (questionnaire only).
+    # Reported beside the selected models in Phase 07; never used to switch models.
+    kidney_reduced_no_bp:
+      dataset: kidney
+      label: kidney_disease
+      train_positives: 701                  # -> budget 70
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, told_high_bp, on_bp_meds,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      core_fields: [age_years, sex, hba1c]
+    cardiovascular_no_bp:
+      dataset: cardiovascular
+      label: cvd_any
+      train_positives: 502                  # -> budget 50
+      features:
+        numeric: [RIDAGEYR, INDFMPIR, BMXBMI, BMXWAIST, told_high_bp, on_bp_meds,
+                  LBXGH, diabetes_duration, LBXTC, LBDHDD]
+        categorical: [RIAGENDR, RIDRETH3, smoking_status, diabetes_treatment]
+      core_fields: [age_years, sex]
     cardiovascular:
       label: cvd_any
       train_positives: 502                  # -> budget 50

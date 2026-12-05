@@ -55,6 +55,8 @@ def synthetic_module_b(
             "sbp_mean": sbp,
             "dbp_mean": np.clip(sbp * 0.5 + rng.normal(8, 8, n), 40, 120),
             "hypertension": rng.choice([0.0, 1.0], n, p=[0.25, 0.75]),
+            "told_high_bp": rng.choice([0.0, 1.0], n, p=[0.35, 0.65]),
+            "on_bp_meds": rng.choice([0.0, 1.0], n, p=[0.45, 0.55]),
             "LBXGH": a1c,
             "diabetes_duration": duration,
             "LBXTC": rng.normal(185, 42, n),
