@@ -23,8 +23,29 @@ def _logistic_regression(params: dict[str, Any]) -> ClassifierMixin:
     return LogisticRegression(**params)
 
 
+def _random_forest(params: dict[str, Any]) -> ClassifierMixin:
+    from sklearn.ensemble import RandomForestClassifier
+
+    return RandomForestClassifier(**params)
+
+
+def _xgboost(params: dict[str, Any]) -> ClassifierMixin:
+    from xgboost import XGBClassifier
+
+    return XGBClassifier(**params)
+
+
+def _lightgbm(params: dict[str, Any]) -> ClassifierMixin:
+    from lightgbm import LGBMClassifier
+
+    return LGBMClassifier(**params)
+
+
 BUILDERS: dict[str, Callable[[dict[str, Any]], ClassifierMixin]] = {
     "logistic_regression": _logistic_regression,
+    "random_forest": _random_forest,
+    "xgboost": _xgboost,
+    "lightgbm": _lightgbm,
 }
 
 
