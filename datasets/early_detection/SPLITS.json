@@ -1,0 +1,98 @@
+{
+  "config": "configs/module_a.yaml",
+  "dropped_features": {},
+  "external": {
+    "pima_check": {
+      "file": "datasets/early_detection/processed/pima_check.parquet",
+      "positives": {
+        "Outcome": 268
+      },
+      "rows": 768,
+      "sha256": "14aaac335444fcd938e1e22399e5e4d2cb370bff2afae5e4e18aaae203fc728f"
+    }
+  },
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "DMDEDUC2",
+      "bmi_category",
+      "age_group",
+      "smoking_status"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "BMXHT",
+      "BMXWT",
+      "waist_height_ratio",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "told_high_bp",
+      "on_bp_meds",
+      "LBXTC",
+      "LBDHDD",
+      "non_hdl",
+      "told_high_chol",
+      "LBXSUA",
+      "LBXSCR",
+      "PAD680",
+      "alcohol_past_year",
+      "drinks_per_day"
+    ]
+  },
+  "labels": [
+    "elevated_risk",
+    "undiagnosed_diabetes"
+  ],
+  "module": "early_detection",
+  "primary_label": "elevated_risk",
+  "seed": 42,
+  "splits": {
+    "test": {
+      "cycles": [
+        "2021-2023"
+      ],
+      "file": "datasets/early_detection/processed/test.parquet",
+      "positives": {
+        "elevated_risk": 2227,
+        "undiagnosed_diabetes": 201
+      },
+      "rows": 4826,
+      "sha256": "18d8e53ee56c1c1488add1b47f5ee3c928683df6411e406e98ccf58d607dce03"
+    },
+    "train": {
+      "cycles": [
+        "2011-2012",
+        "2013-2014",
+        "2015-2016",
+        "2017-2018"
+      ],
+      "file": "datasets/early_detection/processed/train.parquet",
+      "positives": {
+        "elevated_risk": 6258,
+        "undiagnosed_diabetes": 683
+      },
+      "rows": 13827,
+      "sha256": "b05c08c5a257a32f9ea712ff49a75230106e3ac38fcae262f0e490b6395a6301"
+    },
+    "val": {
+      "cycles": [
+        "2011-2012",
+        "2013-2014",
+        "2015-2016",
+        "2017-2018"
+      ],
+      "file": "datasets/early_detection/processed/val.parquet",
+      "positives": {
+        "elevated_risk": 1565,
+        "undiagnosed_diabetes": 161
+      },
+      "rows": 3457,
+      "sha256": "548e145504bae6b9da4bcfdd904990b276830be83c53fb4675d85bfb0794b34f"
+    }
+  }
+}
