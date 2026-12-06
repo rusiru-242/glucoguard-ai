@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from sqlalchemy import event
 from sqlalchemy.pool import NullPool, QueuePool
 
 from backend.app import main
@@ -86,33 +87,38 @@ def test_postgres_engine_uses_psycopg3_small_pool_and_pre_ping() -> None:
         engine.dispose()
 
 
-def _connect_kwargs(url: str, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
-    """Keyword arguments SQLAlchemy hands to psycopg.connect (intercepted: no connection)."""
-    import psycopg
+class _Intercepted(Exception):
+    pass
 
+
+def _connect_kwargs(url: str) -> dict[str, Any]:
+    """Keyword arguments the engine would pass to psycopg.connect.
+
+    Captured with SQLAlchemy's ``do_connect`` event, which fires before the driver is
+    called, so the test touches no psycopg global (the session-wide PostgreSQL guard in
+    tests/conftest.py is left alone) and no connection is ever attempted.
+    """
     seen: dict[str, Any] = {}
-
-    def fake_connect(*_: Any, **kwargs: Any) -> Any:
-        seen.update(kwargs)
-        raise RuntimeError("intercepted")
-
-    monkeypatch.setattr(psycopg, "connect", fake_connect)
     engine = make_engine(url, null_pool=True)
+
+    @event.listens_for(engine, "do_connect")
+    def _capture(dialect: Any, conn_rec: Any, cargs: Any, cparams: dict[str, Any]) -> None:
+        seen.update(cparams)
+        raise _Intercepted
+
     try:
-        with pytest.raises(RuntimeError, match="intercepted"):
+        with pytest.raises(_Intercepted):
             engine.connect()
     finally:
         engine.dispose()
     return seen
 
 
-def test_pooled_host_disables_prepared_statements_direct_does_not(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    pooled = _connect_kwargs(FAKE, monkeypatch)
+def test_pooled_host_disables_prepared_statements_direct_does_not() -> None:
+    pooled = _connect_kwargs(FAKE)
     assert "prepare_threshold" in pooled and pooled["prepare_threshold"] is None
     assert pooled["sslmode"] == "require" and pooled["channel_binding"] == "require"
-    direct = _connect_kwargs(FAKE_DIRECT, monkeypatch)
+    direct = _connect_kwargs(FAKE_DIRECT)
     assert "prepare_threshold" not in direct
 
 
