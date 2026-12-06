@@ -48,6 +48,7 @@ def make_settings(tmp: Path, **overrides: Any) -> Settings:
         "project_root": ROOT,
         "api_key": None,
         "cors_origins": "http://localhost:5180",
+        "rate_limit_enabled": False,  # tests/backend/test_security.py enables it
     }
     values.update(overrides)
     return Settings(**values)

@@ -1,6 +1,12 @@
 /** RFC 4180 CSV parsing for the batch results table (in memory only). */
 export type Row = Record<string, string>;
 
+/** The API prefixes text cells starting with = + - @ tab CR with "'" (formula-injection guard,
+ * backend/app/services/export.py); undo it for display. */
+export function unescapeCell(cell: string): string {
+  return /^'[=+\-@\t\r]/.test(cell) ? cell.slice(1) : cell;
+}
+
 export function parseCsv(text: string): { columns: string[]; rows: Row[] } {
   const records: string[][] = [];
   let field = "";
@@ -36,7 +42,7 @@ export function parseCsv(text: string): { columns: string[]; rows: Row[] } {
   const columns = header ?? [];
   const rows = body
     .filter((r) => r.length > 1 || (r[0] ?? "") !== "")
-    .map((r) => Object.fromEntries(columns.map((c, j) => [c, r[j] ?? ""])));
+    .map((r) => Object.fromEntries(columns.map((c, j) => [c, unescapeCell(r[j] ?? "")])));
   return { columns, rows };
 }
 

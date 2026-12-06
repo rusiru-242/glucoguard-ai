@@ -28,6 +28,7 @@ from backend.app.jobs.worker import WorkerConfig
 from backend.app.log import get_api_logger, log_event, setup_api_logging
 from backend.app.middleware import RequestIdMiddleware
 from backend.app.routers import batch, combined, models, predict, system, templates
+from backend.app.security import RateLimitMiddleware, SecurityHeadersMiddleware
 from backend.app.services.registry import ModelRegistry, ModulePaths, RegistryError
 
 DESCRIPTION = """
@@ -140,13 +141,24 @@ def create_app(
     )
     app.state.settings = settings
     install_error_handlers(app)
+    # order: the last added runs first. RequestId (outermost) logs every response, including
+    # 429s; security headers apply to all of them; CORS wraps the limiter so a browser can
+    # read a 429.
+    if settings.rate_limit_enabled:
+        app.add_middleware(
+            RateLimitMiddleware,
+            per_minute=settings.rate_limit_per_minute,
+            batch_per_minute=settings.rate_limit_batch_per_minute,
+            trust_proxy_headers=settings.trust_proxy_headers,
+        )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "X-API-Key", "X-Request-ID"],
-        expose_headers=["X-Request-ID", "Content-Disposition"],
+        expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],
     )
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.hsts)
     app.add_middleware(RequestIdMiddleware)
 
     app.include_router(system.router, prefix=API_PREFIX)
