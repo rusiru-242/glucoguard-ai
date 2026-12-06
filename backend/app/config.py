@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     db_pool_recycle_seconds: int = 300  # Neon suspends idle computes
     auto_migrate: bool = True  # run Alembic migrations to head at startup
 
+    @field_validator("frontend_dist", mode="before")
+    @classmethod
+    def _empty_dist(cls, v: object) -> object:
+        return None if isinstance(v, str) and not v.strip() else v
+
     @field_validator("database_url")
     @classmethod
     def _normalize_url(cls, v: str) -> str:
@@ -54,7 +59,10 @@ class Settings(BaseSettings):
         return normalize_database_url(v)
 
     # HTTP
-    cors_origins: str = "http://localhost:5180"  # comma-separated
+    # comma-separated; empty = no CORS (same-origin deployment: the API serves the frontend)
+    cors_origins: str = "http://localhost:5180"
+    # the built React app (frontend/dist) to serve at / with SPA fallback; None = API only
+    frontend_dist: Path | None = None
     api_key: str | None = None  # if set, every /api/v1 request needs X-API-Key
     hsts: bool = False  # send Strict-Transport-Security (only when served over HTTPS)
 
@@ -63,6 +71,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 120  # every /api/v1 request except health / ready / docs
     rate_limit_batch_per_minute: int = 10  # POST /batch/{module} uploads (stricter)
     trust_proxy_headers: bool = False  # key clients by X-Forwarded-For (only behind a proxy)
+    trusted_proxy_hops: int = 1  # proxies in front of the app that append to X-Forwarded-For
 
     # Privacy
     store_inputs: bool = False  # persist prediction inputs (off: outputs + patient_id only)
@@ -78,7 +87,7 @@ class Settings(BaseSettings):
     explain_all_max_rows_c: int = 1_000  # explain=all cap for Module C rows (forest SHAP is slow)
     batch_chunk_rows: int = 1_000  # progress is updated after each chunk
     job_executor: Literal["process", "thread"] = "process"
-    job_workers: int = 2
+    job_workers: int = 2  # batch process-pool size (the container sets 1: memory)
     jobs_dir: Path = Path("./var/jobs")
 
     @property

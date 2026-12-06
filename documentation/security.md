@@ -100,8 +100,11 @@ object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:
 - No per-user authentication or authorisation; job results are readable by anyone with the job
   ID (and API key, if set) until they expire.
 - Rate limits are per API process and in memory; restarts reset them, and several processes
-  multiply the limit. Behind a proxy, set `TRUST_PROXY_HEADERS=true` **only** if that proxy
-  overwrites `X-Forwarded-For`; otherwise clients could spoof their key.
+  multiply the limit. Behind a proxy, set `TRUST_PROXY_HEADERS=true` and `TRUSTED_PROXY_HOPS` to
+  the number of proxies that append to `X-Forwarded-For` (default 1). The client key is the
+  entry the outermost trusted proxy appended, counted from the right, so entries a client
+  sends itself are ignored. Too small a hop count keys every client by a proxy address (one
+  shared bucket); too large lets a client choose its key. Never enable it without a proxy.
 - No TLS termination in the app; HSTS is off by default. Deploy behind HTTPS.
 - The API docs pages (`/api/v1/docs`, `/api/v1/redoc`) load Swagger UI / ReDoc from jsDelivr;
   disable or self-host them in a hardened deployment.

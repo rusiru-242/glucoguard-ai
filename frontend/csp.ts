@@ -10,14 +10,19 @@
  * no third-party code. Styles also allow 'unsafe-inline': the Radix dialog's scroll lock
  * (react-remove-scroll) injects a small <style> element at runtime, and a static site cannot
  * issue per-request nonces. Inline styles cannot run code; the script policy is what stops XSS.
- * The only connection target besides the app is the API origin.
+ * The only connection target besides the app is the API origin; a same-origin build
+ * (VITE_API_BASE_URL=/api/v1, the Docker image) connects to 'self' only. The API sends the
+ * header form of the same-origin policy (FRONTEND_CSP in backend/app/security.py).
  */
 import type { Plugin } from "vite";
 
 const DEFAULT_API = "http://127.0.0.1:8000/api/v1";
 
-export function apiOrigin(apiBase: string | undefined): string {
-  return new URL(apiBase || DEFAULT_API).origin;
+/** The API's origin, or null when the API is same-origin (a relative base such as "/api/v1"). */
+export function apiOrigin(apiBase: string | undefined): string | null {
+  const base = apiBase || DEFAULT_API;
+  if (base.startsWith("/")) return null;
+  return new URL(base).origin;
 }
 
 export function contentSecurityPolicy(apiBase: string | undefined, header = false): string {
@@ -27,7 +32,7 @@ export function contentSecurityPolicy(apiBase: string | undefined, header = fals
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self' ${apiOrigin(apiBase)}`,
+    ["connect-src 'self'", apiOrigin(apiBase)].filter(Boolean).join(" "),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

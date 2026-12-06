@@ -23,6 +23,7 @@ from backend.app.db.store import RecordStore
 from backend.app.db.url import migration_url
 from backend.app.deps import require_api_key
 from backend.app.errors import install_error_handlers
+from backend.app.frontend import mount_frontend
 from backend.app.jobs.runner import JobRunner, cleanup_expired, cleanup_loop, fail_interrupted
 from backend.app.jobs.worker import WorkerConfig
 from backend.app.log import get_api_logger, log_event, setup_api_logging
@@ -150,14 +151,16 @@ def create_app(
             per_minute=settings.rate_limit_per_minute,
             batch_per_minute=settings.rate_limit_batch_per_minute,
             trust_proxy_headers=settings.trust_proxy_headers,
+            trusted_proxy_hops=settings.trusted_proxy_hops,
         )
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origin_list,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "X-API-Key", "X-Request-ID"],
-        expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],
-    )
+    if settings.cors_origin_list:  # empty in a same-origin deployment: no CORS at all
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origin_list,
+            allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+            allow_headers=["Content-Type", "X-API-Key", "X-Request-ID"],
+            expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],
+        )
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.hsts)
     app.add_middleware(RequestIdMiddleware)
 
@@ -172,6 +175,8 @@ def create_app(
     ]
     for r in routers:
         app.include_router(r, prefix=API_PREFIX, dependencies=protected)
+    if settings.frontend_dist is not None:  # last: API routes always match first
+        mount_frontend(app, settings.frontend_dist)
     return app
 
 

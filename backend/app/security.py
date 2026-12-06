@@ -3,9 +3,11 @@
 Both are transport concerns only; they never look at request bodies or change a response body
 except to answer 429.
 
-Rate limiting uses in-memory token buckets keyed by client: the socket peer address, or the
-first ``X-Forwarded-For`` entry when ``TRUST_PROXY_HEADERS=true`` (only behind a proxy that sets
-it). Buckets are per process: with several API processes the effective limit is multiplied, so
+Rate limiting uses in-memory token buckets keyed by client: the socket peer address, or, when
+``TRUST_PROXY_HEADERS=true`` (only behind a proxy), the ``X-Forwarded-For`` entry written by the
+outermost of ``TRUSTED_PROXY_HOPS`` trusted proxies, counted from the right. Proxies append the
+address they saw, so the left-hand entries are whatever the client sent and are never used.
+Buckets are per process: with several API processes the effective limit is multiplied, so
 a shared deployment should also limit at the gateway (documentation/security.md).
 """
 
@@ -32,6 +34,14 @@ DOCS_CSP = (
     "base-uri 'none'; form-action 'none'"
 )
 DOCS_PATHS = (f"{API_PREFIX}/docs", f"{API_PREFIX}/redoc")
+# The built React app served from the same origin (backend/app/frontend.py): the header form of
+# frontend/csp.ts with a same-origin API (connect-src 'self'). tests/backend/test_frontend.py
+# checks the two stay in step.
+FRONTEND_CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'; worker-src 'self' blob:; frame-ancestors 'none'"
+)
 STATIC_HEADERS = [
     (b"x-content-type-options", b"nosniff"),
     (b"referrer-policy", b"no-referrer"),
@@ -59,7 +69,12 @@ class SecurityHeadersMiddleware:
             await self.app(scope, receive, send)
             return
         path = scope.get("path", "")
-        csp = DOCS_CSP if path.startswith(DOCS_PATHS) else API_CSP
+        if path.startswith(DOCS_PATHS):
+            csp = DOCS_CSP
+        elif path == API_PREFIX or path.startswith(API_PREFIX + "/"):
+            csp = API_CSP
+        else:  # the React app (only served when FRONTEND_DIST is set; else 404 problems)
+            csp = FRONTEND_CSP
 
         started = False
 
@@ -136,19 +151,21 @@ class RateLimitMiddleware:
         per_minute: int,
         batch_per_minute: int,
         trust_proxy_headers: bool = False,
+        trusted_proxy_hops: int = 1,
     ) -> None:
         self.app = app
         self.default = TokenBuckets(per_minute)
         self.batch = TokenBuckets(batch_per_minute)
         self.trust_proxy_headers = trust_proxy_headers
+        self.hops = max(1, trusted_proxy_hops)
 
     def client_key(self, scope: Scope) -> str:
         if self.trust_proxy_headers:
             for k, v in scope.get("headers") or []:
                 if k.lower() == b"x-forwarded-for":
-                    first = v.decode("latin-1").split(",")[0].strip()
-                    if first:
-                        return first
+                    entries = [e.strip() for e in v.decode("latin-1").split(",") if e.strip()]
+                    if entries:  # the entry our outermost trusted proxy appended
+                        return entries[-min(self.hops, len(entries))]
         client = scope.get("client")
         return client[0] if client else "unknown"
 
@@ -185,6 +202,7 @@ class RateLimitMiddleware:
 __all__ = [
     "API_CSP",
     "DOCS_CSP",
+    "FRONTEND_CSP",
     "RateLimitMiddleware",
     "SecurityHeadersMiddleware",
     "TokenBuckets",
