@@ -92,6 +92,7 @@ if want backend; then
   step backend "Ruff" . ruff check .
   step backend "Black" . black --check .
   step backend "Mypy" . mypy
+  step backend "Report numbers" . "$PY" scripts/check_report_numbers.py
   step backend "Pytest (fresh-clone tier) with coverage" . \
     pytest -m "not requires_models and not requires_data" --cov --cov-report=term --cov-report=xml
   [ -f .coverage ] && echo "Line coverage: $(coverage report --format=total)% (floor 85%, pyproject.toml)"

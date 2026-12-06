@@ -96,6 +96,7 @@ try {
         Invoke-Step backend "Ruff" "." { ruff check . }
         Invoke-Step backend "Black" "." { black --check . }
         Invoke-Step backend "Mypy" "." { mypy }
+        Invoke-Step backend "Report numbers" "." { & $py scripts/check_report_numbers.py }
         Invoke-Step backend "Pytest (fresh-clone tier) with coverage" "." {
             pytest -m "not requires_models and not requires_data" --cov --cov-report=term --cov-report=xml }
         if (Test-Path .coverage) {

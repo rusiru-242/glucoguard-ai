@@ -45,6 +45,8 @@ jobs:
         run: black --check .
       - name: Mypy
         run: mypy
+      - name: Report numbers match the committed result files
+        run: python scripts/check_report_numbers.py
       - name: Pytest (fresh-clone tier) with coverage
         run: >
           pytest -m "not requires_models and not requires_data"
