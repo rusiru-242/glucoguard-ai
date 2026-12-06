@@ -13,6 +13,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -47,7 +48,7 @@ def main() -> int:
             versions = client.get("/api/v1/models").json()
             for code, endpoint in ENDPOINTS.items():
                 pos, recs, path = inputs(code)
-                rows = []
+                rows: list[dict[str, Any]] = []
                 for p, rec in zip(pos, recs, strict=True):
                     r = client.post(f"/api/v1/predict/{endpoint}", json=rec)
                     r.raise_for_status()
@@ -66,7 +67,7 @@ def main() -> int:
                 }
                 out = GOLDEN_DIR / f"module_{code.lower()}.json"
                 out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-                statuses = {}
+                statuses: dict[str, int] = {}
                 for row in rows:
                     s = row["output"]["status"]
                     statuses[s] = statuses.get(s, 0) + 1

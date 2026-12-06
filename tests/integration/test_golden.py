@@ -72,7 +72,7 @@ def _model_probs(model_dir: str, rows: pd.DataFrame) -> np.ndarray:
     return np.asarray(model.predict_proba(rows[feats])[:, 1])
 
 
-CROSS = {  # module -> [(model dir, path into the projected output)]
+CROSS: dict[str, list[tuple[str, tuple[str, ...]]]] = {  # module -> [(model dir, output path)]
     "A": [("module_a/elevated_risk", ("probability",))],
     "B": [
         ("module_b/kidney_reduced", ("complications", "kidney", "probability")),
