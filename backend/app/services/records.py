@@ -17,3 +17,13 @@ def record_individual(
 
 
 __all__ = ["record_individual"]
+
+
+def record_combined(request: Request, output: dict[str, Any], inputs: dict[str, Any]) -> None:
+    """Store each module result of a combined report (no-op until persistence is configured)."""
+    store = getattr(request.app.state, "records", None)
+    if store is not None:
+        store.save_combined(request, output, inputs)
+
+
+__all__ += ["record_combined"]

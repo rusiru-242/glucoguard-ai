@@ -105,3 +105,85 @@ __all__ = [
     "module_b_record",
     "module_c_record",
 ]
+
+
+# ---------------------------------------------------------------------- individual combined
+def _field_section() -> dict[str, str]:
+    from backend.app.schemas.combined import SECTIONS
+
+    return {f: s for s, fields in SECTIONS.items() for f in fields}
+
+
+def _invalid(errors: list[dict[str, Any]], module: str, disclaimer: str) -> dict[str, Any]:
+    sections = _field_section()
+    mapped = []
+    for e in errors:
+        loc = list(e["loc"])
+        if module == "C":
+            loc = ["hospital_encounter", *loc]
+        elif loc and isinstance(loc[0], str) and loc[0] in sections:
+            loc = [sections[loc[0]], *loc]
+        mapped.append({**e, "loc": loc})
+    reasons = [f"{'.'.join(str(x) for x in e['loc']) or 'record'}: {e['msg']}" for e in mapped]
+    return {
+        "status": "invalid",
+        "reasons": reasons,
+        "field_errors": mapped,
+        "disclaimer": disclaimer,
+    }
+
+
+def run_combined(reg: Any, flat: dict[str, Any], explain: bool) -> dict[str, Any]:
+    """One patient through A, B and C. Each module reports its own status; one module's
+    invalid input never stops the others."""
+    from pydantic import ValidationError
+
+    from backend.app.errors import field_errors
+    from backend.app.services.disclaimer import DISCLAIMER
+    from backend.app.services.predict import input_error_fields
+    from modules.complication_intelligence.prediction.predictor import (
+        DISCLAIMER as B_DISCLAIMER,
+    )
+    from modules.early_detection.prediction.predictor import DISCLAIMER as A_DISCLAIMER
+    from modules.hospital_outcome.prediction.predictor import DISCLAIMER as C_DISCLAIMER
+    from modules.hospital_outcome.prediction.predictor import InputError
+
+    results: dict[str, Any] = {}
+    versions: dict[str, str] = {}
+    try:
+        a_rec = ModuleAInput.model_validate(module_a_record(flat))
+        results["early_detection"] = reg.a.predict_one(a_rec, explain=explain)
+    except ValidationError as exc:
+        results["early_detection"] = _invalid(field_errors(list(exc.errors())), "A", A_DISCLAIMER)
+    versions |= reg.versions("A")
+    try:
+        b_rec = ModuleBInput.model_validate(module_b_record(flat))
+        results["complications"] = reg.b.predict_one(b_rec, explain=explain)
+    except ValidationError as exc:
+        results["complications"] = _invalid(field_errors(list(exc.errors())), "B", B_DISCLAIMER)
+    versions |= reg.versions("B")
+    c_raw = module_c_record(flat)
+    if c_raw is None:
+        results["readmission"] = {
+            "status": "not_applicable",
+            "reasons": [NO_ENCOUNTER_REASON],
+            "disclaimer": C_DISCLAIMER,
+        }
+    else:
+        try:
+            c_rec = ModuleCInput.model_validate(c_raw)
+            results["readmission"] = reg.c.predict_one(c_rec, explain=explain)
+        except ValidationError as exc:
+            results["readmission"] = _invalid(field_errors(list(exc.errors())), "C", C_DISCLAIMER)
+        except InputError as exc:
+            results["readmission"] = _invalid(input_error_fields(exc.errors), "C", C_DISCLAIMER)
+        versions |= reg.versions("C")
+    return {
+        "patient_id": flat.get("patient_id"),
+        "disclaimer": DISCLAIMER,
+        "model_versions": versions,
+        "modules": results,
+    }
+
+
+__all__ += ["run_combined"]
