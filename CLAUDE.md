@@ -179,7 +179,7 @@ GlucoGuard-AI/
 - [x] Phase 06 – Module C: 30-Day Readmission
 - [x] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
 - [x] Phase 08 – Explainable AI (SHAP global + patient-level)
-- [ ] Phase 09 – Backend API (FastAPI individual + batch endpoints)
+- [x] Phase 09 – Backend API (FastAPI individual + batch endpoints)
 - [ ] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
 - [ ] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
 - [ ] Phase 12 – Deployment & Documentation (deploy, README, final report, demo)
@@ -485,3 +485,62 @@ GlucoGuard-AI/
     - **Batch cells.** `Name (value) [direction, share%]`.
   - **Latency.** Re-measured: 1,000 rows with explanations take 1.04 s (A), 1.36 s (B) and
     29.7 s (C).
+- **2026-12-06 – Phase 09 API is a thin wrapper.** No model logic in `backend/`: individual
+  responses are the predictor output plus `model_versions` (golden tests compare API JSON with
+  `predict_one` and batch files with `predict_batch`). numpy scalars are converted by type only.
+  The registry loads all 9 models at startup with the predictors' hash checks and requires each
+  explainer's `xai_background.json`; `FAIL_FAST=true` stops startup, `false` serves 503 and
+  `/ready` false. Deployments therefore need `models/` **and** the processed TRAIN splits
+  (explanation backgrounds are rebuilt from TRAIN rows by position).
+- **2026-12-06 – Phase 09 combined request.** Sections demographics, measurements, labs, diabetes,
+  **history** (added: BP / cholesterol / CVD history, smoking, alcohol, sedentary time) and
+  optional hospital_encounter, generated from the module schemas. A and B are always called and
+  their own eligibility decides (`not_applicable`); C only when an encounter is given. Range checks
+  stay per module, so one invalid module never blocks another. C defaults when the encounter omits
+  them: age from demographics, sex -> gender, race_ethnicity -> UCI race (nh_white Caucasian,
+  nh_black AfricanAmerican, mexican_american / other_hispanic Hispanic, nh_asian Asian,
+  other_multi Other). See documentation/api/combined.md.
+- **2026-12-06 – Phase 09 batch rules.** File type by extension and content (415), size 413, rows
+  and empty / unrecognised files 422. `explain=high_risk` (default) fills the top-3 columns only for
+  rows in the positive category read from metadata (A risk_category, plus the lab-test columns when
+  `recommend_lab_test`; B per complication; C the "High risk" tier), from the same top3 output as
+  `all`. The `all` cap (EXPLAIN_ALL_MAX_ROWS_C, 1,000) counts Module C rows (combined: rows with an
+  encounter). Extra columns are ignored (predictor behaviour). Jobs run in a process pool (thread
+  mode for tests), in chunks; chunk results are combined with dtypes inferred over the whole file
+  so they do not depend on chunk boundaries. Results stored as parquet + CSV; XLSX built on first
+  download. Failure reasons hold the error type only. Jobs left queued / running are failed at
+  startup.
+- **2026-12-06 – Phase 09 privacy.** `STORE_INPUTS=false` by default: records keep outputs, model
+  versions and the caller's pseudonymous patient_id; uploads are deleted after processing; results
+  files expire after RESULTS_TTL_HOURS (410 afterwards) while job counts and records stay.
+  `audit_log` holds route templates, request IDs, status codes and counts only; logs hold no
+  field values (tested). Explanation blocks in stored outputs quote feature values. See
+  documentation/api/privacy.md.
+- **2026-12-06 – Phase 09 response examples are generated.** OpenAPI response examples come from
+  `scripts/generate_api_examples.py` (real models, fictional inputs) into
+  backend/app/schemas/example_responses/; re-run after any model change.
+- **2026-12-06 – Phase 09 database: Neon PostgreSQL.** `DATABASE_URL` = Neon **pooled** URL (API and
+  job workers), `DATABASE_URL_DIRECT` = **direct** URL (Alembic CLI and `AUTO_MIGRATE`; falls back
+  to `DATABASE_URL`). Both live only in `.env` and are never printed, logged or committed.
+  `postgres(ql)://` is rewritten to `postgresql+psycopg://` keeping the query string; PostgreSQL
+  engines use `pool_pre_ping`, pool 2 + 3 overflow, 300 s recycle, and no server-side prepared
+  statements on `-pooler` hosts. `alembic upgrade head` was run against Neon on 2026-12-06
+  (revision `0001_initial`, server 18.7). Tests never touch Neon: tests/conftest.py forces SQLite
+  and blocks psycopg connections; scripts that build their own Settings set
+  `database_url_direct=None`. `scripts/check_db.py` checks the connection.
+- **2026-12-06 – Migration URL must name the app's database.** `migration_url()` (startup and Alembic
+  CLI) raises `DatabaseMismatchError` when `DATABASE_URL_DIRECT` reaches another database than
+  `DATABASE_URL` (driver, user, host without `-pooler`, database name), so overriding only
+  `DATABASE_URL` (e.g. SQLite for a local run) can never migrate Neon. Local demo and latency runs
+  use SQLite with both URLs overridden; nothing demo-related is written to Neon. Neon checked after
+  review: pooled and direct connections OK, revision `0001_initial` (no new upgrade needed).
+- **2026-12-06 – Phase 09 API latency (reports/api/latency.json, dev machine, SQLite, in-process).**
+  Startup 0.71 s. Individual median (explain on / off): A 66 / 38 ms, B 107 / 59 ms, C 226 / 44 ms,
+  combined 313 / 91 ms. Batch of 1,000 rows after a warm-up job (process pool): A 0.24 / 1.50 /
+  1.22 s (none / high_risk / all), B 0.46 / 1.33 / 1.27 s, C 0.29 / 0.29 / 34.5 s, combined
+  0.73 / 1.70 s (none / high_risk). The latency rows repeat one example per module, so C
+  `high_risk` explained no rows (all "Average risk"); C `all` (34.5 s) is the worst case and the
+  reason for the 1,000-row cap.
+- **2026-12-06 – Formatter of record is black.** pre-commit runs black (and ruff lint); the whole
+  codebase passes `black --check`. `ruff format` (0.17) disagrees with black on 9 older files and
+  produces a file black cannot parse (`# fmt: skip` inside a list), so it is not applied.

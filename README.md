@@ -96,21 +96,70 @@ and the data dictionary.
 ```bash
 ruff check .
 black --check .
-mypy shared
+mypy
 pytest
 ```
+
+## Running the API
+
+The FastAPI backend (Phase 09) wraps the three predictors; it adds no model logic. Settings come
+from environment variables or `.env` (see `.env.example`).
+
+```bash
+python scripts/run_api.py              # http://127.0.0.1:8000, auto-reload in development
+python scripts/run_api.py --no-reload  # as in deployment
+```
+
+- Interactive docs: <http://127.0.0.1:8000/api/v1/docs>
+- Readiness: `GET /api/v1/ready` returns 200 with model versions once every model is loaded and
+  its hash verified (startup fails if one is missing, unless `FAIL_FAST=false`).
+- Database: SQLite (`DATABASE_URL=sqlite:///./glucoguard.db`) by default; PostgreSQL (Neon)
+  as described in [Database (Neon)](#database-neon). Migrations run at startup
+  (`AUTO_MIGRATE=true`) or with `alembic -c backend/alembic.ini upgrade head`.
+- The trained models (`models/`) and the processed TRAIN splits (explanation backgrounds) must be
+  present.
+
+Endpoints, batch rules and errors: [documentation/api/](documentation/api/README.md). Privacy and
+retention: [documentation/api/privacy.md](documentation/api/privacy.md). Latency on the
+development machine: `python scripts/measure_api_latency.py` (writes `reports/api/latency.json`).
+
+## Database (Neon)
+
+The API can store predictions, batch jobs and the audit log in a
+[Neon](https://neon.tech) PostgreSQL database. Neon gives two connection strings for the same
+database. Put both in `.env` (never commit, print or log them):
+
+| Variable | Neon URL | Used by | Why |
+|---|---|---|---|
+| `DATABASE_URL` | **Pooled** (host contains `-pooler`) | API and batch job workers | Goes through Neon's PgBouncer, so many short-lived app connections share a few server connections. |
+| `DATABASE_URL_DIRECT` | **Direct** (no `-pooler`) | Alembic migrations (CLI and `AUTO_MIGRATE` at startup) | Schema changes need a real session: the pooler runs in transaction mode, which does not keep session state (locks, `SET`) between transactions. |
+
+If `DATABASE_URL_DIRECT` is empty, migrations use `DATABASE_URL`.
+
+- Paste the URLs as Neon shows them (`postgresql://...?sslmode=require&channel_binding=require`).
+  The scheme is switched to SQLAlchemy's psycopg 3 driver (`postgresql+psycopg://`); the query
+  parameters are kept.
+- Pooled (`-pooler`) connections turn off psycopg's server-side prepared statements
+  (`prepare_threshold=None`), as PgBouncer transaction mode requires.
+- Each process keeps a small pool (`DB_POOL_SIZE=2`, `DB_MAX_OVERFLOW=3`) with `pool_pre_ping`
+  and a 300 s recycle, because Neon suspends idle computes and closes their connections.
+- Check the connection: `python scripts/check_db.py` (pooled) or `--direct`. It prints the
+  dialect, server version, Alembic revision and `OK`, never the URL.
+- Apply migrations: `alembic -c backend/alembic.ini upgrade head`.
+- Tests never touch Neon: `tests/conftest.py` forces SQLite and blocks every PostgreSQL
+  connection.
 
 ## Roadmap
 
 - [x] Phase 01 – Project Foundation
 - [x] Phase 02 – Dataset Acquisition
-- [ ] Phase 03 – Data Engineering
-- [ ] Phase 04 – Module A: Early Detection & Risk Screening
-- [ ] Phase 05 – Module B: Complication Risk
-- [ ] Phase 06 – Module C: 30-Day Readmission
-- [ ] Phase 07 – Model Evaluation
-- [ ] Phase 08 – Explainable AI
-- [ ] Phase 09 – Backend API
+- [x] Phase 03 – Data Engineering
+- [x] Phase 04 – Module A: Early Detection & Risk Screening
+- [x] Phase 05 – Module B: Complication Risk
+- [x] Phase 06 – Module C: 30-Day Readmission
+- [x] Phase 07 – Model Evaluation
+- [x] Phase 08 – Explainable AI
+- [x] Phase 09 – Backend API
 - [ ] Phase 10 – Frontend Dashboard
 - [ ] Phase 11 – Integration & Testing
 - [ ] Phase 12 – Deployment & Documentation

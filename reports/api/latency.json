@@ -1,0 +1,523 @@
+{
+  "machine": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "cpus": 12
+  },
+  "settings": {
+    "job_executor": "process",
+    "job_workers": 2,
+    "batch_chunk_rows": 1000
+  },
+  "note": "In-process TestClient (no network). Numbers depend on the machine.",
+  "startup_s": 0.71,
+  "individual": {
+    "repeats": 20,
+    "results": {
+      "early-detection explain=true": {
+        "median_ms": 66.3,
+        "p95_ms": 71.2
+      },
+      "early-detection explain=false": {
+        "median_ms": 38.1,
+        "p95_ms": 41.3
+      },
+      "complications explain=true": {
+        "median_ms": 106.8,
+        "p95_ms": 117.8
+      },
+      "complications explain=false": {
+        "median_ms": 58.7,
+        "p95_ms": 63.5
+      },
+      "readmission explain=true": {
+        "median_ms": 226.1,
+        "p95_ms": 238.8
+      },
+      "readmission explain=false": {
+        "median_ms": 43.8,
+        "p95_ms": 46.0
+      },
+      "combined explain=true": {
+        "median_ms": 313.1,
+        "p95_ms": 330.5
+      },
+      "combined explain=false": {
+        "median_ms": 90.7,
+        "p95_ms": 99.7
+      }
+    }
+  },
+  "batch": {
+    "early-detection explain=none": {
+      "rows": 1000,
+      "wall_s": 0.24,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "early_detection": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Elevated risk": 1000
+            },
+            "recommend_lab_test": 934
+          }
+        }
+      }
+    },
+    "early-detection explain=high_risk": {
+      "rows": 1000,
+      "wall_s": 1.5,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "early_detection": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Elevated risk": 1000
+            },
+            "recommend_lab_test": 934
+          }
+        }
+      }
+    },
+    "early-detection explain=all": {
+      "rows": 1000,
+      "wall_s": 1.22,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "early_detection": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Elevated risk": 1000
+            },
+            "recommend_lab_test": 934
+          }
+        }
+      }
+    },
+    "complications explain=none": {
+      "rows": 1000,
+      "wall_s": 0.46,
+      "counts": {
+        "ok": 624,
+        "invalid": 376
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "complications": {
+            "status": {
+              "ok": 624,
+              "invalid": 376
+            },
+            "complications": {
+              "kidney": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 468,
+                  "Lower risk": 156
+                }
+              },
+              "cardiovascular": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Lower risk": 335,
+                  "Elevated risk": 289
+                }
+              },
+              "eye": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 624
+                }
+              },
+              "neuropathy": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 488,
+                  "Lower risk": 136
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "complications explain=high_risk": {
+      "rows": 1000,
+      "wall_s": 1.33,
+      "counts": {
+        "ok": 624,
+        "invalid": 376
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "complications": {
+            "status": {
+              "ok": 624,
+              "invalid": 376
+            },
+            "complications": {
+              "kidney": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 468,
+                  "Lower risk": 156
+                }
+              },
+              "cardiovascular": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Lower risk": 335,
+                  "Elevated risk": 289
+                }
+              },
+              "eye": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 624
+                }
+              },
+              "neuropathy": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 488,
+                  "Lower risk": 136
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "complications explain=all": {
+      "rows": 1000,
+      "wall_s": 1.27,
+      "counts": {
+        "ok": 624,
+        "invalid": 376
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "complications": {
+            "status": {
+              "ok": 624,
+              "invalid": 376
+            },
+            "complications": {
+              "kidney": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 468,
+                  "Lower risk": 156
+                }
+              },
+              "cardiovascular": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Lower risk": 335,
+                  "Elevated risk": 289
+                }
+              },
+              "eye": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 624
+                }
+              },
+              "neuropathy": {
+                "status": {
+                  "ok": 624
+                },
+                "risk_category": {
+                  "Elevated risk": 488,
+                  "Lower risk": 136
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "readmission explain=none": {
+      "rows": 1000,
+      "wall_s": 0.29,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "readmission": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Average risk": 1000
+            },
+            "in_top_20_percent": 0
+          }
+        }
+      }
+    },
+    "readmission explain=high_risk": {
+      "rows": 1000,
+      "wall_s": 0.29,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "readmission": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Average risk": 1000
+            },
+            "in_top_20_percent": 0
+          }
+        }
+      }
+    },
+    "readmission explain=all": {
+      "rows": 1000,
+      "wall_s": 34.54,
+      "counts": {
+        "ok": 1000
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "readmission": {
+            "status": {
+              "ok": 1000
+            },
+            "risk_category": {
+              "Average risk": 1000
+            },
+            "in_top_20_percent": 0
+          }
+        }
+      }
+    },
+    "combined explain=none": {
+      "rows": 1000,
+      "wall_s": 0.73,
+      "counts": {
+        "A": {
+          "not_applicable": 500,
+          "ok": 500
+        },
+        "B": {
+          "not_applicable": 500,
+          "ok": 258,
+          "invalid": 242
+        },
+        "C": {
+          "ok": 500,
+          "not_applicable": 500
+        }
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "early_detection": {
+            "status": {
+              "not_applicable": 500,
+              "ok": 500
+            },
+            "risk_category": {
+              "Elevated risk": 423,
+              "Lower risk": 77
+            },
+            "recommend_lab_test": 500
+          },
+          "complications": {
+            "status": {
+              "not_applicable": 500,
+              "ok": 258,
+              "invalid": 242
+            },
+            "complications": {
+              "kidney": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 258
+                }
+              },
+              "cardiovascular": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 217,
+                  "Lower risk": 41
+                }
+              },
+              "eye": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 258
+                }
+              },
+              "neuropathy": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 179,
+                  "Lower risk": 79
+                }
+              }
+            }
+          },
+          "readmission": {
+            "status": {
+              "ok": 500,
+              "not_applicable": 500
+            },
+            "risk_category": {
+              "Average risk": 500
+            },
+            "in_top_20_percent": 0
+          }
+        }
+      }
+    },
+    "combined explain=high_risk": {
+      "rows": 1000,
+      "wall_s": 1.7,
+      "counts": {
+        "A": {
+          "not_applicable": 500,
+          "ok": 500
+        },
+        "B": {
+          "not_applicable": 500,
+          "ok": 258,
+          "invalid": 242
+        },
+        "C": {
+          "ok": 500,
+          "not_applicable": 500
+        }
+      },
+      "summary": {
+        "rows": 1000,
+        "modules": {
+          "early_detection": {
+            "status": {
+              "not_applicable": 500,
+              "ok": 500
+            },
+            "risk_category": {
+              "Elevated risk": 423,
+              "Lower risk": 77
+            },
+            "recommend_lab_test": 500
+          },
+          "complications": {
+            "status": {
+              "not_applicable": 500,
+              "ok": 258,
+              "invalid": 242
+            },
+            "complications": {
+              "kidney": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 258
+                }
+              },
+              "cardiovascular": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 217,
+                  "Lower risk": 41
+                }
+              },
+              "eye": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 258
+                }
+              },
+              "neuropathy": {
+                "status": {
+                  "ok": 258
+                },
+                "risk_category": {
+                  "Elevated risk": 179,
+                  "Lower risk": 79
+                }
+              }
+            }
+          },
+          "readmission": {
+            "status": {
+              "ok": 500,
+              "not_applicable": 500
+            },
+            "risk_category": {
+              "Average risk": 500
+            },
+            "in_top_20_percent": 0
+          }
+        }
+      }
+    }
+  }
+}

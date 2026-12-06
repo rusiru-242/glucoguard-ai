@@ -1,0 +1,1008 @@
+{
+  "patient_id": "demo-a-001",
+  "status": "ok",
+  "probability": 0.6031,
+  "risk_category": "Elevated risk",
+  "threshold": 0.3045,
+  "model_version": "module_a-elevated_risk-logistic_regression-a0a207135d",
+  "recommend_lab_test": true,
+  "recommend_lab_test_text": "Consider an HbA1c or fasting glucose test",
+  "undiagnosed_diabetes_probability": 0.0714,
+  "undiagnosed_diabetes_threshold": 0.0325,
+  "secondary_model_version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
+  "reasons": [],
+  "missing_optional_fields": [],
+  "notes": [],
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. This screening estimate does not diagnose diabetes or prediabetes; an HbA1c or glucose test by a clinician is needed.",
+  "explanation": {
+    "schema_version": "1.1",
+    "model_id": "module_a.elevated_risk",
+    "model_version": "module_a-elevated_risk-logistic_regression-a0a207135d",
+    "method": "SHAP LinearExplainer",
+    "explained_output": "log_odds",
+    "background": {
+      "source": "TRAIN",
+      "rows": 500
+    },
+    "base_value": -0.268034,
+    "model_output": 1.15428,
+    "probability": 0.6031,
+    "top_increasing": [
+      {
+        "kind": "feature",
+        "feature": "RIDRETH3",
+        "name": "Race/ethnicity",
+        "value": "nh_black",
+        "value_display": "non-Hispanic Black race/ethnicity",
+        "unit": null,
+        "phrase": "non-Hispanic Black race/ethnicity",
+        "direction": "higher",
+        "share": 33.9,
+        "contribution": 0.627706,
+        "members": []
+      },
+      {
+        "kind": "feature",
+        "feature": "RIDAGEYR",
+        "name": "Age",
+        "value": 52.0,
+        "value_display": "52 years",
+        "unit": "years",
+        "phrase": "age of 52 years",
+        "direction": "higher",
+        "share": 13.5,
+        "contribution": 0.249505,
+        "members": []
+      },
+      {
+        "kind": "group",
+        "feature": "blood_pressure",
+        "name": "Blood pressure",
+        "value": null,
+        "value_display": "systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes",
+        "unit": null,
+        "phrase": "blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes)",
+        "direction": "higher",
+        "share": 12.1,
+        "contribution": 0.223853,
+        "members": [
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 134.0,
+            "value_display": "134 mmHg"
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 82.0,
+            "value_display": "82 mmHg"
+          },
+          {
+            "feature": "told_high_bp",
+            "name": "Told of high blood pressure",
+            "value": 1.0,
+            "value_display": "yes"
+          },
+          {
+            "feature": "on_bp_meds",
+            "name": "Blood pressure medication",
+            "value": 1.0,
+            "value_display": "yes"
+          },
+          {
+            "feature": "hypertension",
+            "name": "High blood pressure (measured or treated)",
+            "value": 1.0,
+            "value_display": "yes"
+          }
+        ]
+      }
+    ],
+    "top_decreasing": [
+      {
+        "kind": "feature",
+        "feature": "smoking_status",
+        "name": "Smoking",
+        "value": "former",
+        "value_display": "former smoking",
+        "unit": null,
+        "phrase": "former smoking",
+        "direction": "lower",
+        "share": 3.7,
+        "contribution": -0.068766,
+        "members": []
+      },
+      {
+        "kind": "feature",
+        "feature": "DMDEDUC2",
+        "name": "Education",
+        "value": "some_college",
+        "value_display": "some college education",
+        "unit": null,
+        "phrase": "some college education",
+        "direction": "lower",
+        "share": 3.1,
+        "contribution": -0.057388,
+        "members": []
+      },
+      {
+        "kind": "feature",
+        "feature": "told_high_chol",
+        "name": "Told of high cholesterol",
+        "value": 0.0,
+        "value_display": "no",
+        "unit": null,
+        "phrase": "never told of high cholesterol",
+        "direction": "lower",
+        "share": 2.7,
+        "contribution": -0.04949,
+        "members": []
+      }
+    ],
+    "not_provided": {
+      "features": [],
+      "direction": "none",
+      "share": 0.0,
+      "contribution": 0.0
+    },
+    "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, age of 52 years and blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Former smoking, some college education and never told of high cholesterol were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+    "waterfall": {
+      "base_value": -0.268034,
+      "steps": [
+        {
+          "feature": "RIDRETH3",
+          "name": "Race/ethnicity",
+          "value_display": "non-Hispanic Black race/ethnicity",
+          "direction": "higher",
+          "share": 33.9,
+          "contribution": 0.627706
+        },
+        {
+          "feature": "RIDAGEYR",
+          "name": "Age",
+          "value_display": "52 years",
+          "direction": "higher",
+          "share": 13.5,
+          "contribution": 0.249505
+        },
+        {
+          "feature": "blood_pressure",
+          "name": "Blood pressure",
+          "value_display": "systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes",
+          "direction": "higher",
+          "share": 12.1,
+          "contribution": 0.223853
+        },
+        {
+          "feature": "body_size",
+          "name": "Body size",
+          "value_display": "BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg",
+          "direction": "higher",
+          "share": 9.5,
+          "contribution": 0.177089
+        },
+        {
+          "feature": "age_group",
+          "name": "Age group",
+          "value_display": "age group 40-59",
+          "direction": "higher",
+          "share": 6.0,
+          "contribution": 0.110608
+        },
+        {
+          "feature": "LBDHDD",
+          "name": "HDL cholesterol",
+          "value_display": "48 mg/dL",
+          "direction": "higher",
+          "share": 4.1,
+          "contribution": 0.076348
+        },
+        {
+          "feature": "non_hdl",
+          "name": "Non-HDL cholesterol",
+          "value_display": "157 mg/dL",
+          "direction": "higher",
+          "share": 3.7,
+          "contribution": 0.069327
+        },
+        {
+          "feature": "smoking_status",
+          "name": "Smoking",
+          "value_display": "former smoking",
+          "direction": "lower",
+          "share": 3.7,
+          "contribution": -0.068766
+        },
+        {
+          "feature": "DMDEDUC2",
+          "name": "Education",
+          "value_display": "some college education",
+          "direction": "lower",
+          "share": 3.1,
+          "contribution": -0.057388
+        },
+        {
+          "feature": "told_high_chol",
+          "name": "Told of high cholesterol",
+          "value_display": "no",
+          "direction": "lower",
+          "share": 2.7,
+          "contribution": -0.04949
+        },
+        {
+          "feature": null,
+          "name": "8 other features",
+          "value_display": null,
+          "direction": "higher",
+          "share": 7.7,
+          "contribution": 0.063522
+        }
+      ],
+      "model_output": 1.15428,
+      "output_space": "log_odds"
+    },
+    "details": [
+      {
+        "feature": "RIDRETH3",
+        "name": "Race/ethnicity",
+        "value": "nh_black",
+        "value_display": "non-Hispanic Black race/ethnicity",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.627706
+      },
+      {
+        "feature": "on_bp_meds",
+        "name": "Blood pressure medication",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.308148
+      },
+      {
+        "feature": "RIDAGEYR",
+        "name": "Age",
+        "value": 52.0,
+        "value_display": "52 years",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.249505
+      },
+      {
+        "feature": "told_high_bp",
+        "name": "Told of high blood pressure",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": -0.157291
+      },
+      {
+        "feature": "age_group",
+        "name": "Age group",
+        "value": "40-59",
+        "value_display": "age group 40-59",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.110608
+      },
+      {
+        "feature": "waist_height_ratio",
+        "name": "Waist-to-height ratio",
+        "value": 0.6419753086419753,
+        "value_display": "0.64",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.10328
+      },
+      {
+        "feature": "LBDHDD",
+        "name": "HDL cholesterol",
+        "value": 48.0,
+        "value_display": "48 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.076348
+      },
+      {
+        "feature": "non_hdl",
+        "name": "Non-HDL cholesterol",
+        "value": 157.0,
+        "value_display": "157 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.069327
+      },
+      {
+        "feature": "smoking_status",
+        "name": "Smoking",
+        "value": "former",
+        "value_display": "former smoking",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.068766
+      },
+      {
+        "feature": "DMDEDUC2",
+        "name": "Education",
+        "value": "some_college",
+        "value_display": "some college education",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.057388
+      },
+      {
+        "feature": "BMXBMI",
+        "name": "BMI",
+        "value": 31.4,
+        "value_display": "31.4 kg/m²",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.05682
+      },
+      {
+        "feature": "told_high_chol",
+        "name": "Told of high cholesterol",
+        "value": 0.0,
+        "value_display": "no",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.04949
+      },
+      {
+        "feature": "BMXHT",
+        "name": "Height",
+        "value": 162.0,
+        "value_display": "162 cm",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.038726
+      },
+      {
+        "feature": "LBXSUA",
+        "name": "Uric acid",
+        "value": 5.9,
+        "value_display": "5.9 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.033258
+      },
+      {
+        "feature": "bmi_category",
+        "name": "BMI category",
+        "value": "obese",
+        "value_display": "BMI category obese",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.02844
+      },
+      {
+        "feature": "drinks_per_day",
+        "name": "Drinks per drinking day",
+        "value": 1.0,
+        "value_display": "1 drink/day",
+        "not_provided": false,
+        "group": "alcohol_use",
+        "contribution": 0.025849
+      },
+      {
+        "feature": "sbp_mean",
+        "name": "Systolic blood pressure",
+        "value": 134.0,
+        "value_display": "134 mmHg",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.025681
+      },
+      {
+        "feature": "hypertension",
+        "name": "High blood pressure (measured or treated)",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.024024
+      },
+      {
+        "feature": "BMXWAIST",
+        "name": "Waist circumference",
+        "value": 104.0,
+        "value_display": "104 cm",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": -0.023402
+      },
+      {
+        "feature": "dbp_mean",
+        "name": "Diastolic blood pressure",
+        "value": 82.0,
+        "value_display": "82 mmHg",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.023291
+      },
+      {
+        "feature": "RIAGENDR",
+        "name": "Sex",
+        "value": "female",
+        "value_display": "female sex",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.021678
+      },
+      {
+        "feature": "LBXTC",
+        "name": "Total cholesterol",
+        "value": 205.0,
+        "value_display": "205 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.018254
+      },
+      {
+        "feature": "PAD680",
+        "name": "Sedentary time",
+        "value": 420.0,
+        "value_display": "420 min/day",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.013795
+      },
+      {
+        "feature": "LBXSCR",
+        "name": "Serum creatinine",
+        "value": 0.82,
+        "value_display": "0.82 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.004896
+      },
+      {
+        "feature": "alcohol_past_year",
+        "name": "Alcohol in the past year",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "alcohol_use",
+        "contribution": -0.004562
+      },
+      {
+        "feature": "INDFMPIR",
+        "name": "Family income-to-poverty ratio",
+        "value": 2.1,
+        "value_display": "2.10",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.002652
+      },
+      {
+        "feature": "BMXWT",
+        "name": "Weight",
+        "value": 82.4,
+        "value_display": "82 kg",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.001665
+      }
+    ],
+    "notes": [
+      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+      "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+    ]
+  },
+  "lab_test_explanation": {
+    "schema_version": "1.1",
+    "model_id": "module_a.undiagnosed_diabetes",
+    "model_version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
+    "method": "SHAP LinearExplainer",
+    "explained_output": "log_odds",
+    "background": {
+      "source": "TRAIN",
+      "rows": 500
+    },
+    "base_value": -1.079958,
+    "model_output": 1.106596,
+    "probability": 0.0714,
+    "top_increasing": [
+      {
+        "kind": "feature",
+        "feature": "RIDRETH3",
+        "name": "Race/ethnicity",
+        "value": "nh_black",
+        "value_display": "non-Hispanic Black race/ethnicity",
+        "unit": null,
+        "phrase": "non-Hispanic Black race/ethnicity",
+        "direction": "higher",
+        "share": 23.6,
+        "contribution": 0.67766,
+        "members": []
+      },
+      {
+        "kind": "group",
+        "feature": "blood_pressure",
+        "name": "Blood pressure",
+        "value": null,
+        "value_display": "systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes",
+        "unit": null,
+        "phrase": "blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes)",
+        "direction": "higher",
+        "share": 12.4,
+        "contribution": 0.356975,
+        "members": [
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 134.0,
+            "value_display": "134 mmHg"
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 82.0,
+            "value_display": "82 mmHg"
+          },
+          {
+            "feature": "told_high_bp",
+            "name": "Told of high blood pressure",
+            "value": 1.0,
+            "value_display": "yes"
+          },
+          {
+            "feature": "on_bp_meds",
+            "name": "Blood pressure medication",
+            "value": 1.0,
+            "value_display": "yes"
+          },
+          {
+            "feature": "hypertension",
+            "name": "High blood pressure (measured or treated)",
+            "value": 1.0,
+            "value_display": "yes"
+          }
+        ]
+      },
+      {
+        "kind": "group",
+        "feature": "body_size",
+        "name": "Body size",
+        "value": null,
+        "value_display": "BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg",
+        "unit": null,
+        "phrase": "body size (BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg)",
+        "direction": "higher",
+        "share": 10.3,
+        "contribution": 0.29489,
+        "members": [
+          {
+            "feature": "BMXBMI",
+            "name": "BMI",
+            "value": 31.4,
+            "value_display": "31.4 kg/m²"
+          },
+          {
+            "feature": "BMXWAIST",
+            "name": "Waist circumference",
+            "value": 104.0,
+            "value_display": "104 cm"
+          },
+          {
+            "feature": "waist_height_ratio",
+            "name": "Waist-to-height ratio",
+            "value": 0.6419753086419753,
+            "value_display": "0.64"
+          },
+          {
+            "feature": "BMXHT",
+            "name": "Height",
+            "value": 162.0,
+            "value_display": "162 cm"
+          },
+          {
+            "feature": "BMXWT",
+            "name": "Weight",
+            "value": 82.4,
+            "value_display": "82 kg"
+          }
+        ]
+      }
+    ],
+    "top_decreasing": [
+      {
+        "kind": "feature",
+        "feature": "smoking_status",
+        "name": "Smoking",
+        "value": "former",
+        "value_display": "former smoking",
+        "unit": null,
+        "phrase": "former smoking",
+        "direction": "lower",
+        "share": 5.8,
+        "contribution": -0.167037,
+        "members": []
+      },
+      {
+        "kind": "feature",
+        "feature": "RIAGENDR",
+        "name": "Sex",
+        "value": "female",
+        "value_display": "female sex",
+        "unit": null,
+        "phrase": "female sex",
+        "direction": "lower",
+        "share": 4.6,
+        "contribution": -0.132844,
+        "members": []
+      },
+      {
+        "kind": "feature",
+        "feature": "PAD680",
+        "name": "Sedentary time",
+        "value": 420.0,
+        "value_display": "420 min/day",
+        "unit": "min/day",
+        "phrase": "sedentary time of 420 min/day",
+        "direction": "lower",
+        "share": 1.0,
+        "contribution": -0.029399,
+        "members": []
+      }
+    ],
+    "not_provided": {
+      "features": [],
+      "direction": "none",
+      "share": 0.0,
+      "contribution": 0.0
+    },
+    "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) and body size (BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg) were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Former smoking, female sex and sedentary time of 420 min/day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+    "waterfall": {
+      "base_value": -1.079958,
+      "steps": [
+        {
+          "feature": "RIDRETH3",
+          "name": "Race/ethnicity",
+          "value_display": "non-Hispanic Black race/ethnicity",
+          "direction": "higher",
+          "share": 23.6,
+          "contribution": 0.67766
+        },
+        {
+          "feature": "blood_pressure",
+          "name": "Blood pressure",
+          "value_display": "systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes",
+          "direction": "higher",
+          "share": 12.4,
+          "contribution": 0.356975
+        },
+        {
+          "feature": "body_size",
+          "name": "Body size",
+          "value_display": "BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg",
+          "direction": "higher",
+          "share": 10.3,
+          "contribution": 0.29489
+        },
+        {
+          "feature": "RIDAGEYR",
+          "name": "Age",
+          "value_display": "52 years",
+          "direction": "higher",
+          "share": 9.8,
+          "contribution": 0.280794
+        },
+        {
+          "feature": "age_group",
+          "name": "Age group",
+          "value_display": "age group 40-59",
+          "direction": "higher",
+          "share": 9.3,
+          "contribution": 0.26609
+        },
+        {
+          "feature": "smoking_status",
+          "name": "Smoking",
+          "value_display": "former smoking",
+          "direction": "lower",
+          "share": 5.8,
+          "contribution": -0.167037
+        },
+        {
+          "feature": "LBDHDD",
+          "name": "HDL cholesterol",
+          "value_display": "48 mg/dL",
+          "direction": "higher",
+          "share": 5.7,
+          "contribution": 0.163978
+        },
+        {
+          "feature": "bmi_category",
+          "name": "BMI category",
+          "value_display": "BMI category obese",
+          "direction": "higher",
+          "share": 5.0,
+          "contribution": 0.142459
+        },
+        {
+          "feature": "alcohol_use",
+          "name": "Alcohol use",
+          "value_display": "amount 1 drink/day, any in the past year: yes",
+          "direction": "higher",
+          "share": 4.7,
+          "contribution": 0.136392
+        },
+        {
+          "feature": "RIAGENDR",
+          "name": "Sex",
+          "value_display": "female sex",
+          "direction": "lower",
+          "share": 4.6,
+          "contribution": -0.132844
+        },
+        {
+          "feature": null,
+          "name": "8 other features",
+          "value_display": null,
+          "direction": "higher",
+          "share": 8.9,
+          "contribution": 0.167198
+        }
+      ],
+      "model_output": 1.106596,
+      "output_space": "log_odds"
+    },
+    "details": [
+      {
+        "feature": "RIDRETH3",
+        "name": "Race/ethnicity",
+        "value": "nh_black",
+        "value_display": "non-Hispanic Black race/ethnicity",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.67766
+      },
+      {
+        "feature": "RIDAGEYR",
+        "name": "Age",
+        "value": 52.0,
+        "value_display": "52 years",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.280794
+      },
+      {
+        "feature": "age_group",
+        "name": "Age group",
+        "value": "40-59",
+        "value_display": "age group 40-59",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.26609
+      },
+      {
+        "feature": "alcohol_past_year",
+        "name": "Alcohol in the past year",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "alcohol_use",
+        "contribution": 0.236914
+      },
+      {
+        "feature": "on_bp_meds",
+        "name": "Blood pressure medication",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.197957
+      },
+      {
+        "feature": "smoking_status",
+        "name": "Smoking",
+        "value": "former",
+        "value_display": "former smoking",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.167037
+      },
+      {
+        "feature": "LBDHDD",
+        "name": "HDL cholesterol",
+        "value": 48.0,
+        "value_display": "48 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.163978
+      },
+      {
+        "feature": "bmi_category",
+        "name": "BMI category",
+        "value": "obese",
+        "value_display": "BMI category obese",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.142459
+      },
+      {
+        "feature": "BMXWAIST",
+        "name": "Waist circumference",
+        "value": 104.0,
+        "value_display": "104 cm",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.142181
+      },
+      {
+        "feature": "RIAGENDR",
+        "name": "Sex",
+        "value": "female",
+        "value_display": "female sex",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.132844
+      },
+      {
+        "feature": "sbp_mean",
+        "name": "Systolic blood pressure",
+        "value": 134.0,
+        "value_display": "134 mmHg",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.116908
+      },
+      {
+        "feature": "waist_height_ratio",
+        "name": "Waist-to-height ratio",
+        "value": 0.6419753086419753,
+        "value_display": "0.64",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.110566
+      },
+      {
+        "feature": "non_hdl",
+        "name": "Non-HDL cholesterol",
+        "value": 157.0,
+        "value_display": "157 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.10493
+      },
+      {
+        "feature": "drinks_per_day",
+        "name": "Drinks per drinking day",
+        "value": 1.0,
+        "value_display": "1 drink/day",
+        "not_provided": false,
+        "group": "alcohol_use",
+        "contribution": -0.100522
+      },
+      {
+        "feature": "hypertension",
+        "name": "High blood pressure (measured or treated)",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.085808
+      },
+      {
+        "feature": "INDFMPIR",
+        "name": "Family income-to-poverty ratio",
+        "value": 2.1,
+        "value_display": "2.10",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.075211
+      },
+      {
+        "feature": "told_high_bp",
+        "name": "Told of high blood pressure",
+        "value": 1.0,
+        "value_display": "yes",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": -0.066255
+      },
+      {
+        "feature": "PAD680",
+        "name": "Sedentary time",
+        "value": 420.0,
+        "value_display": "420 min/day",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.029399
+      },
+      {
+        "feature": "BMXBMI",
+        "name": "BMI",
+        "value": 31.4,
+        "value_display": "31.4 kg/m²",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.023341
+      },
+      {
+        "feature": "dbp_mean",
+        "name": "Diastolic blood pressure",
+        "value": 82.0,
+        "value_display": "82 mmHg",
+        "not_provided": false,
+        "group": "blood_pressure",
+        "contribution": 0.022557
+      },
+      {
+        "feature": "BMXHT",
+        "name": "Height",
+        "value": 162.0,
+        "value_display": "162 cm",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.017577
+      },
+      {
+        "feature": "DMDEDUC2",
+        "name": "Education",
+        "value": "some_college",
+        "value_display": "some college education",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.017078
+      },
+      {
+        "feature": "LBXSUA",
+        "name": "Uric acid",
+        "value": 5.9,
+        "value_display": "5.9 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.008115
+      },
+      {
+        "feature": "LBXSCR",
+        "name": "Serum creatinine",
+        "value": 0.82,
+        "value_display": "0.82 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.007779
+      },
+      {
+        "feature": "told_high_chol",
+        "name": "Told of high cholesterol",
+        "value": 0.0,
+        "value_display": "no",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.007332
+      },
+      {
+        "feature": "LBXTC",
+        "name": "Total cholesterol",
+        "value": 205.0,
+        "value_display": "205 mg/dL",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.007046
+      },
+      {
+        "feature": "BMXWT",
+        "name": "Weight",
+        "value": 82.4,
+        "value_display": "82 kg",
+        "not_provided": false,
+        "group": "body_size",
+        "contribution": 0.001225
+      }
+    ],
+    "notes": [
+      "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+      "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+    ]
+  },
+  "model_versions": {
+    "module_a.elevated_risk": "module_a-elevated_risk-logistic_regression-a0a207135d",
+    "module_a.undiagnosed_diabetes": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d"
+  }
+}
