@@ -48,7 +48,9 @@ function Figure({
         <span className="block text-sm font-semibold">{title}</span>
         <span className="block text-xs text-muted">{caption}</span>
       </figcaption>
-      <div className="h-64" aria-hidden>
+      {/* charts are mouse-only visuals; the table below is the accessible version. `inert`
+          also removes the focusable Recharts surface from the tab order */}
+      <div className="h-64" aria-hidden inert>
         {children}
       </div>
       <details className="text-xs">

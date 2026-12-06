@@ -1,5 +1,7 @@
 /**
- * Playwright smoke tests against the real API and the Vite dev server.
+ * Playwright e2e tests (smoke, accessibility, CSP) against the real API and the BUILT frontend
+ * served by `vite preview`, so the production Content-Security-Policy applies. E2E_DEV=1 uses
+ * the dev server instead (faster to iterate; no CSP).
  *
  * The API runs on a throw-away SQLite file (DATABASE_URL and DATABASE_URL_DIRECT are overridden,
  * so an external database configured in .env is never used), with no API key and the thread job
@@ -60,9 +62,11 @@ export default defineConfig({
       },
     },
     {
-      command: `npm run dev -- --port ${WEB_PORT}`,
+      command: process.env.E2E_DEV
+        ? `npm run dev -- --port ${WEB_PORT}`
+        : `npm run build && npm run preview -- --port ${WEB_PORT} --strictPort`,
       url: WEB,
-      timeout: 60_000,
+      timeout: 180_000,
       reuseExistingServer: false,
       env: { VITE_API_BASE_URL: `http://127.0.0.1:${API_PORT}/api/v1` },
     },

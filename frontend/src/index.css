@@ -30,8 +30,8 @@
   --neutral-mark: #94a3b8;
 
   --tier-1: #84b9f3; /* lower */
-  --tier-2: #257de0; /* average / elevated */
-  --tier-3: #0f4a96; /* high */
+  --tier-2: #1f74d6; /* average / elevated */
+  --tier-3: #0c4088; /* high */
   --tier-fg-1: #0f172a;
   --tier-fg-2: #ffffff;
   --tier-fg-3: #ffffff;
@@ -163,8 +163,8 @@ body {
     --text: #0f172a;
     --text-muted: #475569;
     --tier-1: #84b9f3;
-    --tier-2: #257de0;
-    --tier-3: #0f4a96;
+    --tier-2: #1f74d6;
+    --tier-3: #0c4088;
     --tier-fg-1: #0f172a;
     --tier-fg-2: #ffffff;
     --tier-fg-3: #ffffff;

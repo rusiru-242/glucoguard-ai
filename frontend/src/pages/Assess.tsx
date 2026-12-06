@@ -169,7 +169,7 @@ export function AssessPage() {
                         )}
                       >
                         {i + 1}. {title}
-                        {count ? <span className="ml-1 opacity-80">({count})</span> : null}
+                        {count ? <span className="ml-1">({count})</span> : null}
                       </button>
                     </li>
                   );
