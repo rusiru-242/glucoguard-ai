@@ -1,7 +1,7 @@
 {
   "generated_by": "export_frontend_meta.py",
   "source": "configs/feature_display.yaml",
-  "source_sha256": "289ec7c4d887c6dd79cd44939a97ed2628ef6bbbadae6a83ac31ef9809d1b8f7",
+  "source_sha256": "551df31c69bcb66e6f66de8544dc775e7c5d776aaf7b2623a5ceb16121a75b6a",
   "missing_default": "{name} not provided",
   "missing_note_min_share": 0.05,
   "groups": {

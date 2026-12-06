@@ -7,7 +7,7 @@
  "train_file": "datasets/complications/processed/neuropathy/train.parquet",
  "train_sha256": "6216ac223536b2daf92ebc6b3bd520464f9d81cdf5e86fb30ebbfacec72d5cce",
  "model_sha256": "8e34c709dc8bd3b127d18b056bbebe22f3dbfcbb790197e63484f8e2e9ed6f80",
- "metadata_sha256": "04179befdf07ccd2d8cbfa34c0b15670d3ab348916e4e1358f47d82cccd38667",
+ "metadata_sha256": "089aa8eb2401fd25264790550a25e917594f9a6da7e869708457b8c0f0f2c5c1",
  "model_version": "module_b-neuropathy-logistic_regression-66aa3d9c6a",
  "features": [
   "RIDAGEYR",

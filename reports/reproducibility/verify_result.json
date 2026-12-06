@@ -1,0 +1,87 @@
+{
+  "started_at": "2026-12-06T11:32:02+00:00",
+  "git_commit": "3f2b81ef9d7d0f254781f07aa1cc9ba87b2b4200",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu_count": 12,
+  "workspace_seconds": 0.0,
+  "build": {
+    "seconds": 14.0,
+    "manifests": {
+      "early_detection": {
+        "identical": false,
+        "differences": [
+          "/external: only in committed"
+        ]
+      },
+      "complications": {
+        "identical": true,
+        "differences": []
+      },
+      "readmission": {
+        "identical": true,
+        "differences": []
+      }
+    },
+    "ok": false
+  },
+  "train": {
+    "models": {
+      "A": {
+        "model": "module_a/elevated_risk",
+        "seconds": 14.1,
+        "metadata_identical": true,
+        "metadata_differences": [],
+        "max_abs_coefficient_difference": null,
+        "max_abs_validation_probability_difference": 0.0,
+        "validation_rows": 3457,
+        "model_sha256_identical": true,
+        "ok": true
+      },
+      "B": {
+        "model": "module_b/cardiovascular",
+        "seconds": 12.4,
+        "metadata_identical": false,
+        "metadata_differences": [
+          "bootstrap_ci/candidate_lightgbm_uncalibrated: only in committed",
+          "bootstrap_ci/candidate_xgboost_uncalibrated: only in committed"
+        ],
+        "max_abs_coefficient_difference": null,
+        "max_abs_validation_probability_difference": 0.0,
+        "validation_rows": 451,
+        "model_sha256_identical": true,
+        "ok": false
+      },
+      "C": {
+        "model": "module_c/readmit_30d",
+        "seconds": 1686.3,
+        "metadata_identical": false,
+        "metadata_differences": [
+          "bootstrap_ci/candidate_catboost_uncalibrated: only in committed",
+          "bootstrap_ci/candidate_lightgbm_uncalibrated: only in committed",
+          "bootstrap_ci/candidate_logistic_regression_uncalibrated: only in committed",
+          "bootstrap_ci/candidate_xgboost_uncalibrated: only in committed"
+        ],
+        "max_abs_coefficient_difference": null,
+        "max_abs_validation_probability_difference": 0.0,
+        "validation_rows": 14911,
+        "model_sha256_identical": true,
+        "ok": false
+      }
+    },
+    "ok": false
+  },
+  "lock": {
+    "runs": 1,
+    "status": "completed",
+    "uncommitted_change": false,
+    "model_hashes_match": true,
+    "models_checked": 11,
+    "models_missing": [],
+    "rebuilt_test_split_hashes_match": true,
+    "test_splits_checked": 7,
+    "ok": true
+  },
+  "total_seconds": 1730.6,
+  "ok": false
+}

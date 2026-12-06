@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from shared.utilities.download import sha256_file
+from shared.utilities.download import sha256_file, sha256_text
 from tests.fixture_models import FIXTURE_ROOT, fixture_paths
 
 MAX_BYTES = 1024 * 1024  # fixtures must stay under 1 MiB in total
@@ -22,6 +22,15 @@ def test_fixture_model_files_match_their_metadata() -> None:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         model = meta_path.parent / "model.joblib"
         assert sha256_file(model) == meta["model_sha256"], model
+
+
+def test_fixture_backgrounds_match_their_metadata() -> None:
+    """Background records hash metadata.json as LF text, so they hold on CRLF and LF checkouts."""
+    records = list(FIXTURE_ROOT.rglob("xai_background.json"))
+    assert len(records) >= 8
+    for rec_path in records:
+        rec = json.loads(rec_path.read_text(encoding="utf-8"))
+        assert rec["metadata_sha256"] == sha256_text(rec_path.parent / "metadata.json"), rec_path
 
 
 def test_fixture_metadata_has_no_local_paths() -> None:

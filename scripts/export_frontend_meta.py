@@ -34,7 +34,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # allow `python scripts/<name>.py` without installing
     sys.path.insert(0, str(ROOT))
 
-import hashlib  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
 from typing import Any  # noqa: E402
@@ -47,6 +46,7 @@ from backend.app.schemas.models import ModelList  # noqa: E402
 from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
 from backend.app.services.registry import ModelRegistry, RegistryError  # noqa: E402
 from backend.app.services.templates import MODULES, dictionary  # noqa: E402
+from shared.utilities.download import sha256_text  # noqa: E402
 
 FRONTEND = ROOT / "frontend"
 GENERATED = FRONTEND / "src" / "generated"
@@ -62,10 +62,6 @@ def _clean(v: Any) -> Any:
 
 def _render(data: Any) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-
-
-def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _registry(required: bool) -> ModelRegistry | None:
@@ -100,7 +96,7 @@ def build(reg: ModelRegistry | None) -> dict[Path, Any]:
     out[GENERATED / "feature_display.json"] = {
         "generated_by": Path(__file__).name,
         "source": "configs/feature_display.yaml",
-        "source_sha256": _sha(DISPLAY),
+        "source_sha256": sha256_text(DISPLAY),  # LF-normalised: same on every OS
         **display,
     }
     cards = {p.stem: p.read_text(encoding="utf-8") for p in sorted(CARDS.glob("*.md"))}

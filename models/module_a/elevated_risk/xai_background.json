@@ -7,7 +7,7 @@
  "train_file": "datasets/early_detection/processed/train.parquet",
  "train_sha256": "c57e234a438e1a771930e379a12eedcc8c259662ca365338ae2af5ecb0555181",
  "model_sha256": "4131485d183bdf9331b41baf4669fb5db1eea450cc697e2f2eb51fb6a340ee08",
- "metadata_sha256": "f4b21d2645c0a6889517e5a14f31da175653da2128a0915e34e47eb8fc9cbe33",
+ "metadata_sha256": "2e8ff1dfd10c4c5ea930fc36518db401f7c4a74deba4fe3ab3748eaf0ded1eb8",
  "model_version": "module_a-elevated_risk-logistic_regression-a0a207135d",
  "features": [
   "RIDAGEYR",

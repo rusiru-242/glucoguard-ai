@@ -10,6 +10,7 @@ from shared.utilities.download import (
     download_file,
     looks_like_html,
     sha256_file,
+    sha256_text,
 )
 from tests.fakes import FakeResponse, FakeSession
 
@@ -182,3 +183,12 @@ def test_looks_like_html(tmp_path: Path, content: bytes, expected: bool) -> None
     p = tmp_path / "x"
     p.write_bytes(content)
     assert looks_like_html(p) is expected
+
+
+def test_sha256_text_ignores_line_endings(tmp_path: Path) -> None:
+    """A CRLF (Windows checkout) and an LF (Linux CI) copy of a text file hash the same."""
+    lf, crlf = tmp_path / "lf.json", tmp_path / "crlf.json"
+    lf.write_bytes(b'{\n "a": 1\n}\n')
+    crlf.write_bytes(b'{\r\n "a": 1\r\n}\r\n')
+    assert sha256_file(lf) != sha256_file(crlf)
+    assert sha256_text(lf) == sha256_text(crlf) == hashlib.sha256(lf.read_bytes()).hexdigest()
