@@ -1,4 +1,4 @@
-"""Rebuild reports/evaluation/final_evaluation_report.md from the saved test_results.json.
+"""Rebuild final_evaluation_report.md and dashboard/*.json from the saved test_results.json.
 
 Opens no test split and runs no model: the report is regenerated from the numbers the one
 evaluation run wrote. TEST_RUN.json is read only, and the script checks that its bytes are
@@ -13,9 +13,11 @@ if str(ROOT) not in sys.path:  # allow `python scripts/<name>.py` without instal
     sys.path.insert(0, str(ROOT))
 
 import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
 from typing import Any  # noqa: E402
 
-from shared.evaluation.dashboard import iter_models  # noqa: E402
+from shared.evaluation.dashboard import iter_models, write_dashboard  # noqa: E402
 from shared.evaluation.errors import CELLS  # noqa: E402
 from shared.evaluation.evaluate import load_plan  # noqa: E402
 from shared.evaluation.report import build_report  # noqa: E402
@@ -83,11 +85,35 @@ def main() -> int:
     results = restore_order(json.loads((OUT / "test_results.json").read_text(encoding="utf-8")))
     report = build_report(results, figures_on_disk(results, OUT / "figures"), root=ROOT)
     (OUT / "final_evaluation_report.md").write_text(report, encoding="utf-8")
+    runs = json.loads(lock.read_text(encoding="utf-8"))["runs"]
+    # the dashboard JSON is derived from the same results (its run record included); the run
+    # record keeps the lock's key order, since test_results.json is saved with sorted keys
+    results["run"] = _ordered(results["run"], list(runs[-1]))
+    changed = update_dashboard(results, OUT / "dashboard")
     if sha256_file(lock) != before:
         raise RuntimeError("TEST_RUN.json changed while regenerating the report")
-    runs = json.loads(lock.read_text(encoding="utf-8"))["runs"]
-    print(f"report regenerated from test_results.json; TEST_RUN.json unchanged ({len(runs)} run)")
+    print(
+        f"report regenerated; dashboard files changed: {changed or 'none'}; "
+        f"TEST_RUN.json unchanged ({len(runs)} run)"
+    )
     return 0
+
+
+def update_dashboard(results: dict[str, Any], out_dir: Path) -> list[str]:
+    """Rewrite only the dashboard files whose content (parsed JSON) differs.
+
+    Files that differ only in key order are left as they are, so a regeneration changes
+    nothing but real differences.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        changed = []
+        for name in write_dashboard(results, Path(tmp)):
+            new, old = Path(tmp) / name, out_dir / name
+            current = json.loads(old.read_text(encoding="utf-8")) if old.exists() else None
+            if current != json.loads(new.read_text(encoding="utf-8")):
+                shutil.copyfile(new, old)
+                changed.append(name)
+    return changed
 
 
 if __name__ == "__main__":

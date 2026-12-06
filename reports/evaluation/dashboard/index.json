@@ -2,37 +2,100 @@
   "schema_version": "1.0",
   "disclaimer": "Research prototype - not for clinical diagnosis.",
   "run": {
-    "run": 1,
-    "started_at": "2026-12-05T18:56:50+00:00",
-    "status": "started",
-    "plan_sha256": "631724c2578b420ed8c0c8bf8446e0887bcbcfb92ead131b52c77b985c38422e",
+    "completed_at": "2026-12-05T19:08:45+00:00",
+    "external_files": {
+      "datasets/early_detection/processed/pima_check.parquet": "14aaac335444fcd938e1e22399e5e4d2cb370bff2afae5e4e18aaae203fc728f"
+    },
     "git_commit": "02f758aec9f84c7d63d187e7cde7da0e99357ce7",
     "git_dirty": false,
-    "rerun_reason": null,
-    "test_splits": {
-      "datasets/early_detection/processed/test.parquet": "c02a16e51b3a702d4fa13201ff20394e64dee7710e4dc2b1d76b7ae2959e1a64",
-      "datasets/complications/processed/kidney/test.parquet": "e357ef8f45f7478afdfa96a3bdb311830d1082d24521b80417e0518e39463925",
-      "datasets/complications/processed/cardiovascular/test.parquet": "fc5896b42d5dad2c57c7c61898823588194b703428641f5e70046bc94f896963",
-      "datasets/complications/processed/eye/test.parquet": "3df330c997e26bd568f77de2999a3968ba12626251ca44ff25cdd9a367e7e4e3",
-      "datasets/complications/processed/neuropathy/test.parquet": "66f9ffab0eebe2d58c9d1d1d48007b9952ecfa016cedb4b114839a1ff9b6f350",
-      "datasets/complications/processed/cardiovascular_survival/test.parquet": "db7dd87fd04786cef61dceef7272b88eafca5168fb57295978369f70316830b4",
-      "datasets/readmission/processed/test.parquet": "592ae884fe6de5963539084aeb5c3951e150f3cd4064d99403aa87764b8db52a"
-    },
     "models": {
       "models/module_a/elevated_risk/model.joblib": "4131485d183bdf9331b41baf4669fb5db1eea450cc697e2f2eb51fb6a340ee08",
       "models/module_a/undiagnosed_diabetes/model.joblib": "48b5ed22b433a08d4c7edf5801c37e9bd100d24301359c54470c857dd6346762",
-      "models/module_b/kidney_reduced/model.joblib": "d77d7fd0f68431a9dd596f89a0534375324c67f82d78345b76a143ebf2422814",
-      "models/module_b/kidney/model.joblib": "8c8fb96b8036ee82aa82d4247c8fe63fcca4b54529575356a3f2732853d54ef5",
       "models/module_b/cardiovascular/model.joblib": "a29dd3d1d2f4b99bab50f4077829a4c9000343eade16b846103bc8a37f133e90",
-      "models/module_b/eye/model.joblib": "cd42ea1ffa73a514770898381b5e340c1a1056bdb2950b9f34daa4fd7d1721ae",
-      "models/module_b/neuropathy/model.joblib": "82267dd3426f583dd4de990c8fd6a29a52e080b3a95ec2ecd53a928728cbe805",
-      "models/module_b/kidney_reduced_no_bp/model.joblib": "aaec3452d11319995101c52998b403b83eb4fe99c5f98184b1987998c7b4b37b",
       "models/module_b/cardiovascular_no_bp/model.joblib": "33e19bafd6c475a3302aac4f7ab76a4a39f0f0ecb3b37847fd05540cc2fc1bdb",
       "models/module_b/cardiovascular_survival/model.joblib": "2c67ad3c4521960438751bf09b7c257d0ba28582f4d18f1ef790cb726da6b6e1",
+      "models/module_b/eye/model.joblib": "cd42ea1ffa73a514770898381b5e340c1a1056bdb2950b9f34daa4fd7d1721ae",
+      "models/module_b/kidney/model.joblib": "8c8fb96b8036ee82aa82d4247c8fe63fcca4b54529575356a3f2732853d54ef5",
+      "models/module_b/kidney_reduced/model.joblib": "d77d7fd0f68431a9dd596f89a0534375324c67f82d78345b76a143ebf2422814",
+      "models/module_b/kidney_reduced_no_bp/model.joblib": "aaec3452d11319995101c52998b403b83eb4fe99c5f98184b1987998c7b4b37b",
+      "models/module_b/neuropathy/model.joblib": "82267dd3426f583dd4de990c8fd6a29a52e080b3a95ec2ecd53a928728cbe805",
       "models/module_c/readmit_30d/model.joblib": "067bc18ab489fe5088b36fa622024edd1e5efc6054971db25bcdcfc45132f7a7"
     },
-    "external_files": {
-      "datasets/early_detection/processed/pima_check.parquet": "14aaac335444fcd938e1e22399e5e4d2cb370bff2afae5e4e18aaae203fc728f"
+    "plan_sha256": "631724c2578b420ed8c0c8bf8446e0887bcbcfb92ead131b52c77b985c38422e",
+    "rerun_reason": null,
+    "run": 1,
+    "started_at": "2026-12-05T18:56:50+00:00",
+    "status": "completed",
+    "summary": {
+      "module_a.elevated_risk": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 2,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.770213331800533
+      },
+      "module_a.undiagnosed_diabetes": {
+        "calibration_flags": 0,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.8260238731907195
+      },
+      "module_b.cardiovascular": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.7123745819397993
+      },
+      "module_b.cardiovascular_no_bp": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.7227523116269919
+      },
+      "module_b.eye": {
+        "calibration_flags": 0,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.6657225433526011
+      },
+      "module_b.kidney": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.8006397537647538
+      },
+      "module_b.kidney_reduced": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 2,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.7459745115995116
+      },
+      "module_b.kidney_reduced_no_bp": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 2,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.7369060337810338
+      },
+      "module_b.neuropathy": {
+        "calibration_flags": 0,
+        "flagged_subgroups": 0,
+        "roc_auc_drop_flagged": true,
+        "test_roc_auc": 0.663768115942029
+      },
+      "module_c.readmit_30d": {
+        "calibration_flags": 1,
+        "flagged_subgroups": 1,
+        "roc_auc_drop_flagged": false,
+        "test_roc_auc": 0.6690293714414162
+      }
+    },
+    "test_splits": {
+      "datasets/complications/processed/cardiovascular/test.parquet": "fc5896b42d5dad2c57c7c61898823588194b703428641f5e70046bc94f896963",
+      "datasets/complications/processed/cardiovascular_survival/test.parquet": "db7dd87fd04786cef61dceef7272b88eafca5168fb57295978369f70316830b4",
+      "datasets/complications/processed/eye/test.parquet": "3df330c997e26bd568f77de2999a3968ba12626251ca44ff25cdd9a367e7e4e3",
+      "datasets/complications/processed/kidney/test.parquet": "e357ef8f45f7478afdfa96a3bdb311830d1082d24521b80417e0518e39463925",
+      "datasets/complications/processed/neuropathy/test.parquet": "66f9ffab0eebe2d58c9d1d1d48007b9952ecfa016cedb4b114839a1ff9b6f350",
+      "datasets/early_detection/processed/test.parquet": "c02a16e51b3a702d4fa13201ff20394e64dee7710e4dc2b1d76b7ae2959e1a64",
+      "datasets/readmission/processed/test.parquet": "592ae884fe6de5963539084aeb5c3951e150f3cd4064d99403aa87764b8db52a"
     },
     "plan": "configs/evaluation_plan.yaml"
   },
@@ -285,112 +348,109 @@
   ],
   "extras": {
     "survival_exploratory": {
-      "id": "module_b.cardiovascular_survival",
-      "status": "EXPLORATORY - not used for any claim",
-      "n": 830,
+      "c_index": {
+        "estimate": 0.8530512191975229,
+        "high": 0.9344511501995587,
+        "low": 0.7512483966650633,
+        "n": 1000
+      },
       "events": 12,
       "followup_months": {
-        "n": 830,
-        "missing_share": 0.0,
         "mean": 23.23855421686747,
-        "sd": 7.575018164935821,
-        "q25": 17.0,
         "median": 24.0,
-        "q75": 30.0
+        "missing_share": 0.0,
+        "n": 830,
+        "q25": 17.0,
+        "q75": 30.0,
+        "sd": 7.575018164935821
       },
+      "horizon_calibration": "not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the 60-month horizon",
+      "id": "module_b.cardiovascular_survival",
+      "n": 830,
+      "status": "EXPLORATORY - not used for any claim",
       "validation_c_index_stored": {
         "estimate": 0.7908706244390307,
         "high": 0.8666087964846958,
         "low": 0.7136184797416234,
         "n": 1000
-      },
-      "horizon_calibration": "not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the 60-month horizon",
-      "c_index": {
-        "estimate": 0.8530512191975229,
-        "low": 0.7512483966650633,
-        "high": 0.9344511501995587,
-        "n": 1000
       }
     },
     "pima_check": {
-      "label": "LIMITED SANITY CHECK - not an external validation",
       "features": [
         "RIDAGEYR",
         "BMXBMI",
         "dbp_mean"
       ],
-      "pima_rows": 768,
-      "pima_complete_cases": 729,
-      "pima_positives": 251,
+      "label": "LIMITED SANITY CHECK - not an external validation",
       "models": {
         "elevated_risk": {
           "best_params": {
             "C": 3.4702669886504163
           },
           "cv_train": {
-            "roc_auc": {
-              "mean": 0.7459892483637518,
-              "std": 0.00861507553510962
+            "brier": {
+              "mean": 0.20558713568804107,
+              "std": 0.0037603326037067633
             },
             "pr_auc": {
               "mean": 0.5474472954679813,
               "std": 0.009056657394353691
             },
-            "brier": {
-              "mean": 0.20558713568804107,
-              "std": 0.0037603326037067633
+            "roc_auc": {
+              "mean": 0.7459892483637518,
+              "std": 0.00861507553510962
             }
           },
           "nhanes_test": {
+            "brier": 0.240803374317503,
             "n": 4826,
             "positives": 1474,
-            "roc_auc": {
-              "estimate": 0.7206811462323877,
-              "low": 0.7055779831091892,
-              "high": 0.7360361625716696,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.4824024895547262,
-              "low": 0.45735594882266073,
               "high": 0.5101213974286355,
+              "low": 0.45735594882266073,
               "n": 1000
             },
-            "brier": 0.240803374317503
+            "roc_auc": {
+              "estimate": 0.7206811462323877,
+              "high": 0.7360361625716696,
+              "low": 0.7055779831091892,
+              "n": 1000
+            }
           },
           "nhanes_test_women": {
+            "brier": 0.2382925270868739,
             "n": 2679,
             "positives": 798,
-            "roc_auc": {
-              "estimate": 0.7380136279028247,
-              "low": 0.7200712141146943,
-              "high": 0.7580743904332471,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.4854826185818643,
-              "low": 0.45638144308645073,
               "high": 0.524801621813462,
+              "low": 0.45638144308645073,
               "n": 1000
             },
-            "brier": 0.2382925270868739
+            "roc_auc": {
+              "estimate": 0.7380136279028247,
+              "high": 0.7580743904332471,
+              "low": 0.7200712141146943,
+              "n": 1000
+            }
           },
           "pima": {
+            "brier": 0.19558999164644975,
             "n": 729,
             "positives": 251,
-            "roc_auc": {
-              "estimate": 0.7357932287586058,
-              "low": 0.7000811529930746,
-              "high": 0.771615525715154,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.5364959154851319,
-              "low": 0.4787777349421613,
               "high": 0.6061845438154799,
+              "low": 0.4787777349421613,
               "n": 1000
             },
-            "brier": 0.19558999164644975
+            "roc_auc": {
+              "estimate": 0.7357932287586058,
+              "high": 0.771615525715154,
+              "low": 0.7000811529930746,
+              "n": 1000
+            }
           }
         },
         "undiagnosed_diabetes": {
@@ -398,72 +458,75 @@
             "C": 0.001267425589893723
           },
           "cv_train": {
-            "roc_auc": {
-              "mean": 0.7504163455101378,
-              "std": 0.022410339027407314
+            "brier": {
+              "mean": 0.2070190636769044,
+              "std": 0.003556611574139474
             },
             "pr_auc": {
               "mean": 0.0842294256866433,
               "std": 0.021809217155623607
             },
-            "brier": {
-              "mean": 0.2070190636769044,
-              "std": 0.003556611574139474
+            "roc_auc": {
+              "mean": 0.7504163455101378,
+              "std": 0.022410339027407314
             }
           },
           "nhanes_test": {
+            "brier": 0.2537329018489568,
             "n": 4826,
             "positives": 128,
-            "roc_auc": {
-              "estimate": 0.7536160666773095,
-              "low": 0.7196411272540623,
-              "high": 0.7897012358129338,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.06209496753049511,
-              "low": 0.048600008537038844,
               "high": 0.08433989467183622,
+              "low": 0.048600008537038844,
               "n": 1000
             },
-            "brier": 0.2537329018489568
+            "roc_auc": {
+              "estimate": 0.7536160666773095,
+              "high": 0.7897012358129338,
+              "low": 0.7196411272540623,
+              "n": 1000
+            }
           },
           "nhanes_test_women": {
+            "brier": 0.2586271658462015,
             "n": 2679,
             "positives": 61,
-            "roc_auc": {
-              "estimate": 0.744163984520783,
-              "low": 0.692040959265157,
-              "high": 0.7949296064807033,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.05063303449811541,
-              "low": 0.035632551729504976,
               "high": 0.07405188269861,
+              "low": 0.035632551729504976,
               "n": 1000
             },
-            "brier": 0.2586271658462015
+            "roc_auc": {
+              "estimate": 0.744163984520783,
+              "high": 0.7949296064807033,
+              "low": 0.692040959265157,
+              "n": 1000
+            }
           },
           "pima": {
+            "brier": 0.19639823564128886,
             "n": 729,
             "positives": 251,
-            "roc_auc": {
-              "estimate": 0.7286085782393439,
-              "low": 0.6920875197599334,
-              "high": 0.7638308998840392,
-              "n": 1000
-            },
             "pr_auc": {
               "estimate": 0.5439067994873158,
-              "low": 0.48207353645038614,
               "high": 0.6116006748509547,
+              "low": 0.48207353645038614,
               "n": 1000
             },
-            "brier": 0.19639823564128886
+            "roc_auc": {
+              "estimate": 0.7286085782393439,
+              "high": 0.7638308998840392,
+              "low": 0.6920875197599334,
+              "n": 1000
+            }
           }
         }
-      }
+      },
+      "pima_complete_cases": 729,
+      "pima_positives": 251,
+      "pima_rows": 768
     }
   }
 }
