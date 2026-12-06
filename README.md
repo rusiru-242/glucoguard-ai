@@ -123,6 +123,28 @@ Endpoints, batch rules and errors: [documentation/api/](documentation/api/README
 retention: [documentation/api/privacy.md](documentation/api/privacy.md). Latency on the
 development machine: `python scripts/measure_api_latency.py` (writes `reports/api/latency.json`).
 
+## Running the frontend
+
+The React + TypeScript dashboard (Phase 10) calls the API above; it has no model logic. With the
+API running:
+
+```bash
+cd frontend
+npm install
+npm run dev            # http://localhost:5173
+```
+
+- `VITE_API_BASE_URL` (default `http://127.0.0.1:8000/api/v1`) points it at the API; copy
+  `frontend/.env.example` to `frontend/.env.local` to change it. `VITE_*` values are public: never
+  put a secret there, and leave the API's `API_KEY` unset for browser use.
+- `npm run gen:api` regenerates the TypeScript API types from `frontend/openapi.json`;
+  `npm run gen:meta` re-exports that file and the form metadata from the backend.
+- Patient data stays in browser memory only (no localStorage / sessionStorage / cookies).
+- Tests: `npm test` (Vitest), `npm run e2e` (Playwright against the real API on SQLite).
+
+Details: [frontend/README.md](frontend/README.md). Screenshots:
+[documentation/screenshots/](documentation/screenshots/).
+
 ## Database (Neon)
 
 The API can store predictions, batch jobs and the audit log in a
@@ -160,7 +182,7 @@ If `DATABASE_URL_DIRECT` is empty, migrations use `DATABASE_URL`.
 - [x] Phase 07 – Model Evaluation
 - [x] Phase 08 – Explainable AI
 - [x] Phase 09 – Backend API
-- [ ] Phase 10 – Frontend Dashboard
+- [x] Phase 10 – Frontend Dashboard
 - [ ] Phase 11 – Integration & Testing
 - [ ] Phase 12 – Deployment & Documentation
 
