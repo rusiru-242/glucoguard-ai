@@ -1,7 +1,37 @@
+# Line endings: text files are LF in the repository AND in every working tree, on every OS.
+# Stored hashes of committed text files (metadata.json, YAML configs) are LF-normalised
+# (shared/utilities/download.py sha256_text), and CI runs on Linux; a CRLF checkout once made
+# them differ (CI failure on main, 2026-12-06). Keep the two in step.
+* text=auto eol=lf
+
+*.py     text eol=lf
+*.json   text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.md     text eol=lf
+*.ts     text eol=lf
+*.tsx    text eol=lf
+*.js     text eol=lf
+*.css    text eol=lf
+*.html   text eol=lf
+*.sh     text eol=lf
+*.ps1    text eol=lf
+*.csv    text eol=lf
+*.toml   text eol=lf
+*.cfg    text eol=lf
+*.ini    text eol=lf
+*.txt    text eol=lf
+*.svg    text eol=lf
+*.mako   text eol=lf
+*.R      text eol=lf
+*.dat    text eol=lf
+*.example text eol=lf
+
 # Binary artefacts are hash-checked at load time: Git must never rewrite their bytes.
-*.joblib binary
+*.joblib  binary
 *.parquet binary
-*.xpt binary
-*.xlsx binary
-*.png binary
-*.db binary
+*.xpt     binary
+*.zip     binary
+*.png     binary
+*.xlsx    binary
+*.db      binary
