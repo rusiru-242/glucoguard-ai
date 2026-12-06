@@ -1,0 +1,63 @@
+/**
+ * Patient data lives only in this React state (memory). It is never written to localStorage,
+ * sessionStorage, IndexedDB, cookies or the URL; a page reload clears it. See
+ * frontend/README.md ("Privacy").
+ */
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import type { CombinedInput, CombinedResult } from "@/api/types";
+import { emptyValues, type FormValues } from "@/lib/payload";
+
+export interface Assessment {
+  values: FormValues;
+  setValues: (v: FormValues) => void;
+  request: CombinedInput | null;
+  result: CombinedResult | null;
+  receivedAt: Date | null;
+  setReport: (request: CombinedInput, result: CombinedResult) => void;
+  clear: () => void;
+}
+
+const Ctx = createContext<Assessment | null>(null);
+
+export function AssessmentProvider({
+  children,
+  initial,
+}: {
+  children: ReactNode;
+  /** Starting state (tests); still memory only. */
+  initial?: { request: CombinedInput; result: CombinedResult };
+}) {
+  const [values, setValues] = useState<FormValues>(emptyValues);
+  const [request, setRequest] = useState<CombinedInput | null>(initial?.request ?? null);
+  const [result, setResult] = useState<CombinedResult | null>(initial?.result ?? null);
+  const [receivedAt, setReceivedAt] = useState<Date | null>(initial ? new Date() : null);
+  const value = useMemo<Assessment>(
+    () => ({
+      values,
+      setValues,
+      request,
+      result,
+      receivedAt,
+      setReport: (req, res) => {
+        setRequest(req);
+        setResult(res);
+        setReceivedAt(new Date());
+      },
+      clear: () => {
+        setValues(emptyValues());
+        setRequest(null);
+        setResult(null);
+        setReceivedAt(null);
+      },
+    }),
+    [values, request, result, receivedAt],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useAssessment(): Assessment {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useAssessment outside AssessmentProvider");
+  return v;
+}
