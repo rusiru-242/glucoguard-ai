@@ -180,7 +180,7 @@ GlucoGuard-AI/
 - [x] Phase 07 – Model Evaluation (independent test, metrics, calibration, comparison)
 - [x] Phase 08 – Explainable AI (SHAP global + patient-level)
 - [x] Phase 09 – Backend API (FastAPI individual + batch endpoints)
-- [ ] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
+- [x] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
 - [ ] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
 - [ ] Phase 12 – Deployment & Documentation (deploy, README, final report, demo)
 
@@ -544,3 +544,36 @@ GlucoGuard-AI/
 - **2026-12-06 – Formatter of record is black.** pre-commit runs black (and ruff lint); the whole
   codebase passes `black --check`. `ruff format` (0.17) disagrees with black on 9 older files and
   produces a file black cannot parse (`# fmt: skip` inside a list), so it is not applied.
+- **2026-12-06 – Phase 10 frontend is API-only.** `frontend/` (Vite, React 19, TypeScript strict,
+  React Router, TanStack Query, react-hook-form + zod, Tailwind v4 + shadcn-style primitives,
+  Recharts) holds no model logic: every probability, tier, threshold, explanation and metric comes
+  from an API response or a backend-generated file. TypeScript is pinned to 5.9 (TS 7 breaks
+  typescript-eslint and openapi-typescript).
+- **2026-12-06 – Phase 10 build-time metadata.** `scripts/export_frontend_meta.py` writes
+  `frontend/openapi.json` (-> `npm run gen:api` types), the template data dictionary (labels, units,
+  ranges, "Needed for" core fields, which OpenAPI does not carry), feature_display.json and the
+  Phase 07 model cards (the API does not serve them). `scripts/export_frontend_fixtures.py` runs the
+  API in-process on SQLite to produce the MSW test fixtures. Nothing in either is hand-written;
+  re-run after any backend or model change.
+- **2026-12-06 – Phase 10 form and report choices.** The form has a sixth step, History (the
+  combined request's `history` section). The routing preview mirrors the predictors (A unless
+  diagnosed / on medication / under 20 / pregnant; B if diagnosed; C if an encounter is entered;
+  B duration = age at diagnosis or duration years; C age may come from demographics); the API's
+  response is what the report shows. Research view (off by default) makes one extra
+  `POST /predict/complications` call with `include_research_models` and `include_exploratory`;
+  the combined endpoint has no such flags.
+- **2026-12-06 – Phase 10 presentation rules.** Explanations show direction + share only, never
+  raw SHAP. Global importance on /models is shown as % of the total mean |SHAP| (relative), with
+  the permutation rank. Palette validated (dataviz validator, light and dark): tiers = one ordinal
+  blue ramp, directions = orange / blue with arrows and words, series = 3 CVD-safe slots with
+  legends and table views; statuses always carry icon + label.
+- **2026-12-06 – Phase 10 privacy.** Patient data lives in React state / the query cache only; no
+  localStorage, sessionStorage, cookies, IndexedDB or URL parameters (ESLint rule + a test that
+  runs both flows). No API key in the bundle: a shared deployment needs a gateway, not `API_KEY`.
+- **2026-12-06 – Phase 10 e2e isolation.** Playwright starts its own API on SQLite under
+  `var/e2e/` (DATABASE_URL and DATABASE_URL_DIRECT overridden, API_KEY empty, thread executor) on
+  dedicated ports (API 8765, web 5190) with `reuseExistingServer: false`, so it can never reach an
+  API already running against Neon. `E2E_CHANNEL=msedge` uses the installed Edge (the Playwright
+  Chromium download stalled on the dev machine). Screenshots: `SCREENSHOTS=1` ->
+  documentation/screenshots/.
+
