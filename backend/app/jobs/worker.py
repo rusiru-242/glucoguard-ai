@@ -151,7 +151,7 @@ def process_job(job_id: str) -> str:
             inputs = _row_dicts(chunk) if cfg.store_inputs else None
             store.save_batch_rows(job_id, module, _row_dicts(res.results), versions, inputs)
             done = start + len(chunk)
-            so_far = pd.concat(parts, ignore_index=True)
+            so_far = _concat(parts)
             _update(
                 sessions,
                 job_id,
@@ -159,7 +159,7 @@ def process_job(job_id: str) -> str:
                 progress=round(100.0 * done / total, 1) if total else 100.0,
                 counts=batch.status_counts(module, so_far),
             )
-        results = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+        results = _concat(parts) if parts else pd.DataFrame()
         out_dir = job_dir(cfg.jobs_dir, job_id)
         results.to_parquet(out_dir / RESULTS_PARQUET, index=False)
         results.to_csv(out_dir / RESULTS_CSV, index=False)
@@ -205,6 +205,12 @@ def process_job(job_id: str) -> str:
         store.audit("JOB failed", None, module, None, None, {}, job_id)
         log_event(log, "job failed", job_id=job_id, module=module, error_type=type(exc).__name__)
         return "failed"
+
+
+def _concat(parts: list[pd.DataFrame]) -> pd.DataFrame:
+    """Chunks -> one frame whose dtypes do not depend on where the chunk boundaries fall
+    (a column that is all-missing in one chunk must not change the result's dtype)."""
+    return pd.concat([p.astype(object) for p in parts], ignore_index=True).infer_objects()
 
 
 def _flat_counts(counts: dict[str, Any]) -> dict[str, int]:
