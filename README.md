@@ -31,9 +31,30 @@ module, or required fields are missing, that module returns `not_applicable` or
 
 ## Results
 
-No results yet. Model performance will be reported here only from files produced by the
-evaluation pipeline (Phase 07). NHANES is cross-sectional survey data and cannot validate future
-risk; reported metrics must not be interpreted as diagnostic accuracy.
+Headline results on the held-out test data (Phase 07, evaluated once after every model, threshold
+and analysis plan was fixed). ROC-AUC with 95% bootstrap confidence intervals, copied from
+[reports/evaluation/dashboard/index.json](reports/evaluation/dashboard/index.json):
+
+| Module | Model (primary) | Test set | Test ROC-AUC (95% CI) |
+|---|---|---|---|
+| A – Early detection | `elevated_risk` (HbA1c ≥ 5.7 %), logistic regression | NHANES 2021–2023 | 0.770 (0.756–0.784) |
+| B – Kidney | `kidney_reduced` (no BUN / uric acid), logistic regression | NHANES 2017–2018 | 0.746 (0.711–0.781) |
+| B – Cardiovascular | `cardiovascular`, logistic regression | NHANES 2017–2018 | 0.712 (0.677–0.750) |
+| B – Eye | `eye` (retinopathy), logistic regression | NHANES 2017–2018 | 0.666 (0.617–0.710) |
+| B – Neuropathy | `neuropathy`, logistic regression | NHANES 1999–2004, random 20 % | 0.664 (0.584–0.743) |
+| C – Readmission | `readmit_30d` (< 30 days), random forest | UCI, patient-grouped 15 % | 0.669 (0.653–0.686) |
+
+- The reduced kidney model is the kidney headline: the full model (0.801) uses BUN, itself a
+  kidney-function marker, and is research-only.
+- Neuropathy is the only model flagged for a validation-to-test drop (validation 0.759, which was
+  already well above its cross-validation mean).
+- Subgroup gaps, calibration, operating points, the Module A lab-test prompt model and every
+  pre-registered candidate are in the
+  [final evaluation report](reports/evaluation/final_evaluation_report.md) and on the frontend's
+  Model performance page.
+
+NHANES is cross-sectional survey data: Module A and B results describe associations at the survey
+visit and cannot validate future risk. None of these figures is diagnostic accuracy.
 
 ## Repository layout
 
