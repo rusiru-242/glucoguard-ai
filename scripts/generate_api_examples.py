@@ -40,6 +40,7 @@ def main() -> None:
             database_url=f"sqlite:///{Path(tmp, 'examples.db').as_posix()}",
             database_url_direct=None,  # never migrate a .env (e.g. Neon) database
             jobs_dir=Path(tmp, "jobs"),
+            auto_migrate=True,
             project_root=ROOT,
             job_executor="thread",
             api_key=None,

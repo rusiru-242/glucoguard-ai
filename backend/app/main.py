@@ -20,6 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.config import API_PREFIX, Settings, get_settings
 from backend.app.db.session import make_engine, session_factory, upgrade, upgrade_url
 from backend.app.db.store import RecordStore
+from backend.app.db.url import migration_url
 from backend.app.deps import require_api_key
 from backend.app.errors import install_error_handlers
 from backend.app.jobs.runner import JobRunner, cleanup_expired, cleanup_loop, fail_interrupted
@@ -68,8 +69,9 @@ def create_app(
             pool_recycle=settings.db_pool_recycle_seconds,
         )
         if settings.auto_migrate:
+            target = migration_url(settings)  # refuses a direct URL for another database
             if settings.database_url_direct:
-                upgrade_url(settings.database_url_direct)  # Neon: migrate over the direct URL
+                upgrade_url(target)  # Neon: migrate over the direct URL
             else:
                 upgrade(engine)
         app.state.engine = engine

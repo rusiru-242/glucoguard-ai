@@ -15,7 +15,13 @@ from sqlalchemy.pool import NullPool, QueuePool
 from backend.app import main
 from backend.app.config import Settings
 from backend.app.db.session import make_engine, upgrade
-from backend.app.db.url import is_postgres, migration_url, normalize_database_url
+from backend.app.db.url import (
+    DatabaseMismatchError,
+    is_postgres,
+    migration_url,
+    normalize_database_url,
+    same_database,
+)
 from backend.app.services.registry import ModulePaths
 from tests.backend.conftest import make_client
 from tests.backend.helpers import API
@@ -174,3 +180,32 @@ def test_auto_migrate_uses_direct_url_when_set(
     with make_client(tmp_path, module_paths, auto_migrate=True, database_url_direct=direct):
         pass
     assert calls == [f"direct:{direct}"]
+
+
+def test_direct_url_for_another_database_is_refused() -> None:
+    """Overriding only DATABASE_URL (e.g. SQLite) must not migrate the .env direct database."""
+    s = Settings(database_url="sqlite:///./local.db", database_url_direct=FAKE_DIRECT)
+    with pytest.raises(DatabaseMismatchError) as exc:
+        migration_url(s)
+    assert "s3cr" not in str(exc.value) and "invalid" not in str(exc.value)  # no URL parts
+    other_db = FAKE_DIRECT.replace("/neondb", "/otherdb")
+    with pytest.raises(DatabaseMismatchError):
+        migration_url(Settings(database_url=FAKE, database_url_direct=other_db))
+
+
+def test_neon_pooled_and_direct_hosts_are_the_same_database() -> None:
+    assert same_database(FAKE, FAKE_DIRECT)
+    assert same_database("sqlite:///./a.db", "sqlite:///./a.db")
+    assert not same_database("sqlite:///./a.db", "sqlite:///./b.db")
+
+
+def test_startup_refuses_mismatched_direct_url(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, module_paths: dict[str, ModulePaths]
+) -> None:
+    calls = _spy_migrations(monkeypatch)
+    with (
+        pytest.raises(DatabaseMismatchError),
+        make_client(tmp_path, module_paths, auto_migrate=True, database_url_direct=FAKE_DIRECT),
+    ):
+        pass
+    assert calls == []
