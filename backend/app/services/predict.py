@@ -65,8 +65,9 @@ def readmission(reg: ModelRegistry, rec: ModuleCInput, explain: bool) -> dict[st
             input_error_fields(exc.errors),
         ) from exc
     except ValidationError as exc:  # pragma: no cover - the body is validated before this
-        raise APIError(422, "Invalid input", None, "validation-error",
-                       field_errors(list(exc.errors()))) from exc  # fmt: skip
+        raise APIError(
+            422, "Invalid input", None, "validation-error", field_errors(list(exc.errors()))
+        ) from exc
     return {**out, "model_versions": reg.versions("C")}
 
 

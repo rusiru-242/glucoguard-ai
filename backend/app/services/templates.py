@@ -82,8 +82,14 @@ def _prop_info(prop: dict[str, Any]) -> dict[str, Any]:
     for alt in prop.get("anyOf", [prop]):
         t = alt.get("type")
         if t and t != "null":
-            types.append({"number": "number", "integer": "integer", "string": "text",
-                          "boolean": "true/false"}.get(t, t))  # fmt: skip
+            types.append(
+                {
+                    "number": "number",
+                    "integer": "integer",
+                    "string": "text",
+                    "boolean": "true/false",
+                }.get(t, t)
+            )
         allowed += alt.get("enum", [])
         lo = alt.get("minimum", lo)
         hi = alt.get("maximum", hi)
@@ -163,17 +169,19 @@ def dictionary(module: str, reg: ModelRegistry) -> pd.DataFrame:
         )
         allowed = info["allowed"] or (_c_allowed(reg, field) if schema_code == "C" else [])
         used = "; ".join(f"{m}: {core[m].get(field, 'optional')}" for m in modules)
-        rows.append({
-            "column": col,
-            "section": section,
-            "type": info["type"],
-            "unit": props.get("unit", ""),
-            "allowed_values": ", ".join(map(str, allowed)),
-            "min": info["min"],
-            "max": info["max"],
-            "used_for": used,
-            "description": props.get("description", ""),
-        })  # fmt: skip
+        rows.append(
+            {
+                "column": col,
+                "section": section,
+                "type": info["type"],
+                "unit": props.get("unit", ""),
+                "allowed_values": ", ".join(map(str, allowed)),
+                "min": info["min"],
+                "max": info["max"],
+                "used_for": used,
+                "description": props.get("description", ""),
+            }
+        )
     return pd.DataFrame(rows)
 
 
@@ -195,9 +203,7 @@ def xlsx_bytes(module: str, reg: ModelRegistry) -> bytes:
                     "other sheets are ignored.",
                 ]
             }
-        ).to_excel(  # fmt: skip
-            xw, sheet_name="about", index=False
-        )
+        ).to_excel(xw, sheet_name="about", index=False)
     return buf.getvalue()
 
 

@@ -25,8 +25,9 @@ def get_settings(request: Request) -> Settings:
 def get_registry(request: Request) -> ModelRegistry:
     reg: ModelRegistry | None = getattr(request.app.state, "registry", None)
     if reg is None:
-        raise APIError(503, "Models not loaded", "The models are not loaded; see GET /ready.",
-                       "not-ready")  # fmt: skip
+        raise APIError(
+            503, "Models not loaded", "The models are not loaded; see GET /ready.", "not-ready"
+        )
     return reg
 
 
@@ -38,8 +39,13 @@ def require_api_key(
     if not expected:
         return
     if key is None or not hmac.compare_digest(key.encode(), expected.encode()):
-        raise APIError(401, "Unauthorized", "A valid X-API-Key header is required.",
-                       "unauthorized", headers={"WWW-Authenticate": "ApiKey"})  # fmt: skip
+        raise APIError(
+            401,
+            "Unauthorized",
+            "A valid X-API-Key header is required.",
+            "unauthorized",
+            headers={"WWW-Authenticate": "ApiKey"},
+        )
 
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]

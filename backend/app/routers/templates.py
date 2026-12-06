@@ -15,8 +15,9 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 def _download(content: bytes, media: str, name: str) -> Response:
-    return Response(content, media_type=media,
-                    headers={"Content-Disposition": f'attachment; filename="{name}"'})  # fmt: skip
+    return Response(
+        content, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'}
+    )
 
 
 @router.get(
@@ -26,8 +27,9 @@ def _download(content: bytes, media: str, name: str) -> Response:
     responses={200: {"content": {"text/csv": {}}}},
 )
 def template_csv(module: Module) -> Response:
-    return _download(tpl.csv_bytes(module), "text/csv; charset=utf-8",
-                     f"glucoguard_{module}_template.csv")  # fmt: skip
+    return _download(
+        tpl.csv_bytes(module), "text/csv; charset=utf-8", f"glucoguard_{module}_template.csv"
+    )
 
 
 @router.get(

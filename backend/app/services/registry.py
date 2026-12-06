@@ -214,30 +214,55 @@ class ModelRegistry:
         """Every served model, in module order (headline metrics only)."""
         a, b, c = self.a, self.b, self.c
         out = [
-            self._entry(f"module_a.{PRIMARY}", "A", a.primary.metadata, "primary", True,
-                        {"primary": a.primary.threshold}),
-            self._entry(f"module_a.{SECONDARY}", "A", a.secondary.metadata, "secondary", True,
-                        {"recommend_lab_test": a.secondary.threshold}),
-        ]  # fmt: skip
+            self._entry(
+                f"module_a.{PRIMARY}",
+                "A",
+                a.primary.metadata,
+                "primary",
+                True,
+                {"primary": a.primary.threshold},
+            ),
+            self._entry(
+                f"module_a.{SECONDARY}",
+                "A",
+                a.secondary.metadata,
+                "secondary",
+                True,
+                {"recommend_lab_test": a.secondary.threshold},
+            ),
+        ]
         for n in COMPLICATIONS:
             m = b.models[n]
             out.append(
-                self._entry(f"module_b.{MODEL_DIRS[n]}", "B", m.metadata, "primary", True,
-                            {"primary": m.threshold})
-            )  # fmt: skip
+                self._entry(
+                    f"module_b.{MODEL_DIRS[n]}",
+                    "B",
+                    m.metadata,
+                    "primary",
+                    True,
+                    {"primary": m.threshold},
+                )
+            )
         for _key, d in RESEARCH_MODELS.items():
             m = b.research_models[_key]
             out.append(
-                self._entry(f"module_b.{d}", "B", m.metadata, "research", False,
-                            {"primary": m.threshold})
-            )  # fmt: skip
+                self._entry(
+                    f"module_b.{d}", "B", m.metadata, "research", False, {"primary": m.threshold}
+                )
+            )
         out.append(
             self._entry(f"module_b.{SURVIVAL}", "B", b.survival.metadata, "exploratory", False, {})
         )
         out.append(
-            self._entry(f"module_c.{LABEL}", "C", c.m.metadata, "primary", True,
-                        {"primary": c.m.primary_threshold, "capacity": c.m.capacity_threshold})
-        )  # fmt: skip
+            self._entry(
+                f"module_c.{LABEL}",
+                "C",
+                c.m.metadata,
+                "primary",
+                True,
+                {"primary": c.m.primary_threshold, "capacity": c.m.capacity_threshold},
+            )
+        )
         return out
 
     def evaluation_path(self, model_id: str) -> Path:

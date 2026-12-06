@@ -58,7 +58,7 @@ def early_detection(
                 "adult": {"summary": "Adult, no diagnosis", "value": ex.EARLY_DETECTION}
             }
         ),
-    ],  # fmt: skip
+    ],
     explain: Explain = True,
 ) -> JSONResponse:
     """Returns `ok` (estimate, risk category, lab-test prompt), `not_applicable` (under 20,
@@ -86,7 +86,7 @@ def complications(
                 "diagnosed": {"summary": "Adult with diagnosed diabetes", "value": ex.COMPLICATIONS}
             }
         ),
-    ],  # fmt: skip
+    ],
     explain: Explain = True,
     include_exploratory: Annotated[
         bool, Query(description="Add the EXPLORATORY cardiovascular-mortality model")
@@ -97,7 +97,7 @@ def complications(
             description="Add the research full kidney model (`kidney_full`, uses BUN and "
             "uric acid); the default kidney result is the reduced model"
         ),
-    ] = False,  # fmt: skip
+    ] = False,
 ) -> JSONResponse:
     """Kidney (reduced model), cardiovascular, eye and neuropathy, each with its own status.
     Cross-sectional associations, not forecasts of future complications."""
@@ -123,7 +123,7 @@ def readmission(
                 "encounter": {"summary": "Encounter at discharge", "value": ex.READMISSION}
             }
         ),
-    ],  # fmt: skip
+    ],
     explain: Explain = True,
 ) -> JSONResponse:
     """Risk tier (Lower / Average / High), probability and both operating points. Admission

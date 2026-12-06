@@ -21,8 +21,11 @@ ModelId = Path(
 )
 
 
-@router.get("", summary="List served models with versions, thresholds and headline metrics",
-            response_model=ModelList)  # fmt: skip
+@router.get(
+    "",
+    summary="List served models with versions, thresholds and headline metrics",
+    response_model=ModelList,
+)
 def list_models(reg: RegistryDep) -> dict[str, Any]:
     """Validation metrics come from each model's metadata.json; test metrics from the Phase 07
     evaluation dashboard (`reports/evaluation/dashboard/index.json`). Nothing is recomputed."""

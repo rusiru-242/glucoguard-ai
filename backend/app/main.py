@@ -10,6 +10,7 @@ not ready.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -21,9 +22,11 @@ from backend.app.db.session import make_engine, session_factory, upgrade
 from backend.app.db.store import RecordStore
 from backend.app.deps import require_api_key
 from backend.app.errors import install_error_handlers
+from backend.app.jobs.runner import JobRunner, cleanup_expired, cleanup_loop, fail_interrupted
+from backend.app.jobs.worker import WorkerConfig
 from backend.app.log import get_api_logger, log_event, setup_api_logging
 from backend.app.middleware import RequestIdMiddleware
-from backend.app.routers import combined, models, predict, system, templates
+from backend.app.routers import batch, combined, models, predict, system, templates
 from backend.app.services.registry import ModelRegistry, ModulePaths, RegistryError
 
 DESCRIPTION = """
@@ -74,10 +77,42 @@ def create_app(
                     raise
                 app.state.registry_error = str(exc)
                 log_event(log, "models not loaded", error_type=type(exc).__name__)
+        jobs_dir = settings.jobs_dir
+        if not jobs_dir.is_absolute():
+            jobs_dir = settings.project_root / jobs_dir
+        jobs_dir.mkdir(parents=True, exist_ok=True)
+        app.state.jobs_dir = jobs_dir
+        fail_interrupted(app.state.sessions)
+        cleanup_expired(app.state.sessions, jobs_dir)
+        app.state.runner = None
+        cleanup_task = None
         if app.state.registry is not None:
             app.state.registry.warm()
             log_event(log, "models loaded", models=len(app.state.registry.all_versions()))
+            config = WorkerConfig(
+                database_url=settings.database_url,
+                project_root=settings.project_root,
+                module_paths=module_paths,
+                jobs_dir=jobs_dir,
+                chunk_rows=settings.batch_chunk_rows,
+                results_ttl_hours=settings.results_ttl_hours,
+                store_inputs=settings.store_inputs,
+            )
+            app.state.runner = JobRunner(
+                config,
+                app.state.sessions,
+                app.state.registry,
+                settings.job_executor,
+                settings.job_workers,
+            )
+            cleanup_task = asyncio.create_task(
+                cleanup_loop(app.state.sessions, jobs_dir, settings.cleanup_interval_minutes)
+            )
         yield
+        if cleanup_task is not None:
+            cleanup_task.cancel()
+        if app.state.runner is not None:
+            app.state.runner.shutdown()
         engine.dispose()
 
     app = FastAPI(
@@ -108,6 +143,7 @@ def create_app(
         predict.router,
         combined.router,
         templates.router,
+        batch.router,
     ]
     for r in routers:
         app.include_router(r, prefix=API_PREFIX, dependencies=protected)
