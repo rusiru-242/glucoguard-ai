@@ -297,6 +297,10 @@ def test_unhandled_error_is_generic(
     assert r.status_code == 500
     _assert_no_leak(r.text)
     assert r.json()["detail"] == "An unexpected error occurred."
+    assert r.headers["content-type"].startswith("application/problem+json")
+    assert "frame-ancestors 'none'" in r.headers["content-security-policy"]
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["x-request-id"]
 
 
 def test_validation_errors_do_not_echo_values(client: TestClient) -> None:

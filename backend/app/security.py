@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from backend.app.config import API_PREFIX
+from backend.app.errors import log as error_log
 from backend.app.errors import problem
 
 # The API answers JSON / files only: nothing may be framed, scripted or embedded.
@@ -42,7 +43,12 @@ HSTS = (b"strict-transport-security", b"max-age=31536000; includeSubDomains")
 
 
 class SecurityHeadersMiddleware:
-    """Adds security headers to every response; ``Cache-Control: no-store`` unless set."""
+    """Adds security headers to every response; ``Cache-Control: no-store`` unless set.
+
+    An exception that escapes the app before the response starts is answered here with the
+    same generic 500 problem as the app's handler, so error responses carry the headers too
+    (Starlette's own error middleware sits outside this one).
+    """
 
     def __init__(self, app: ASGIApp, hsts: bool = False) -> None:
         self.app = app
@@ -55,8 +61,12 @@ class SecurityHeadersMiddleware:
         path = scope.get("path", "")
         csp = DOCS_CSP if path.startswith(DOCS_PATHS) else API_CSP
 
+        started = False
+
         async def send_with_headers(message: Message) -> None:
+            nonlocal started
             if message["type"] == "http.response.start":
+                started = True
                 headers = message.setdefault("headers", [])
                 present = {k.lower() for k, _ in headers}
                 extra = [*STATIC_HEADERS, (b"content-security-policy", csp.encode())]
@@ -67,7 +77,14 @@ class SecurityHeadersMiddleware:
                 headers.extend((k, v) for k, v in extra if k not in present)
             await send(message)
 
-        await self.app(scope, receive, send_with_headers)
+        try:
+            await self.app(scope, receive, send_with_headers)
+        except Exception as exc:
+            if started:
+                raise
+            error_log.error("unhandled error", extra={"fields": {"error_type": type(exc).__name__}})
+            response = problem(500, "Internal server error", "An unexpected error occurred.")
+            await response(scope, receive, send_with_headers)
 
 
 @dataclass
