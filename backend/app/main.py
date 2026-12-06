@@ -23,7 +23,7 @@ from backend.app.deps import require_api_key
 from backend.app.errors import install_error_handlers
 from backend.app.log import get_api_logger, log_event, setup_api_logging
 from backend.app.middleware import RequestIdMiddleware
-from backend.app.routers import combined, models, predict, system
+from backend.app.routers import combined, models, predict, system, templates
 from backend.app.services.registry import ModelRegistry, ModulePaths, RegistryError
 
 DESCRIPTION = """
@@ -103,7 +103,12 @@ def create_app(
 
     app.include_router(system.router, prefix=API_PREFIX)
     protected = [Depends(require_api_key)]
-    routers: list[APIRouter] = [models.router, predict.router, combined.router]
+    routers: list[APIRouter] = [
+        models.router,
+        predict.router,
+        combined.router,
+        templates.router,
+    ]
     for r in routers:
         app.include_router(r, prefix=API_PREFIX, dependencies=protected)
     return app
