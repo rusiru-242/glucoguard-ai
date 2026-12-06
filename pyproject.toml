@@ -55,6 +55,11 @@ minversion = "7.0"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers"
+markers = [
+    "requires_models: needs the real trained models in models/ (git-ignored); skipped when absent",
+    "requires_data: needs processed datasets in datasets/**/processed/ (git-ignored); skipped when absent",
+    "slow: long-running (minutes), e.g. the 10,000-row batch or retraining",
+]
 filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]

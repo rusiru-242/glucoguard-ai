@@ -1,0 +1,229 @@
+{
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.15131244488494688,
+        "std": 0.005823792931432096
+      },
+      "none": {
+        "mean": 0.1835939197764674,
+        "std": 0.0024988427051894535
+      },
+      "sigmoid": {
+        "mean": 0.1473149105700758,
+        "std": 0.0019902327932680253
+      }
+    },
+    "method": "sigmoid"
+  },
+  "config": "configs/module_a_training.yaml",
+  "created_at": "2026-12-06T08:44:51+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.17957540211168466,
+      "std": 0.00983366617144821
+    },
+    "pr_auc": {
+      "mean": 0.5546332767711313,
+      "std": 0.03290378983855061
+    },
+    "roc_auc": {
+      "mean": 0.7794540229885057,
+      "std": 0.009852276396242627
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates a screening category from survey data; it does not diagnose diabetes or prediabetes.",
+  "estimator": "RandomForestClassifier",
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "DMDEDUC2",
+      "bmi_category",
+      "age_group",
+      "smoking_status"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "BMXHT",
+      "BMXWT",
+      "waist_height_ratio",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "told_high_bp",
+      "on_bp_meds",
+      "LBXTC",
+      "LBDHDD",
+      "non_hdl",
+      "told_high_chol",
+      "LBXSUA",
+      "LBXSCR",
+      "PAD680",
+      "alcohol_past_year",
+      "drinks_per_day"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced_subsample",
+    "n_estimators": 25,
+    "n_jobs": 1
+  },
+  "flag": null,
+  "forbidden": {
+    "columns": [
+      "LBXGH",
+      "LBXGLU",
+      "LBDGLUSI",
+      "LBXSGL",
+      "LBDSGLSI",
+      "LBXIN",
+      "LBDINSI",
+      "WTPH2YR",
+      "elevated_risk",
+      "undiagnosed_diabetes",
+      "elevated_risk_fpg",
+      "undiagnosed_diabetes_fpg",
+      "SEQN",
+      "cycle"
+    ],
+    "patterns": [
+      "^DIQ",
+      "^DID",
+      "^diabetes_",
+      "(?i)hba1c|glyco|glucose|fpg|insulin",
+      "_criterion$",
+      "^WT|^SDMV",
+      "^LBXTLG$|^LBDLDL",
+      "^egfr"
+    ]
+  },
+  "hyperparameters": {
+    "max_depth": 8,
+    "max_features": "sqrt",
+    "min_samples_leaf": 25
+  },
+  "label": "elevated_risk",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_a/elevated_risk/model.joblib",
+  "model_sha256": "01a5a70e12e7fcbaf8958ac95d35c20f6fd604705f22460f7ca3ca989817e7c8",
+  "model_type": "random_forest",
+  "module": "early_detection",
+  "role": "primary",
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "within 0.005 of the best CV mean roc_auc (lightgbm: 0.7797 vs 0.7795) and simpler by the configured order"
+  },
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "RIDRETH3",
+      "bp_method"
+    ],
+    "flagged": [
+      "age_group=20-39",
+      "age_group=60+",
+      "RIDRETH3=other_multi"
+    ],
+    "max_auc_drop": 0.05,
+    "min_positives": 5
+  },
+  "survey_weighting": {
+    "kept": "weighted",
+    "reason": "survey-weighted validation roc_auc: weighted model 0.8186 vs unweighted 0.7972 (difference +0.0214; the weighted model is kept only if the gain is >= 0.005)"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.16975711120485704
+  },
+  "training_data": {
+    "splits_manifest": "datasets/early_detection/SPLITS.json",
+    "test": "not used in Phase 04 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/early_detection/processed/train.parquet",
+      "positives": 204,
+      "rows": 900,
+      "sha256": "d5f722f6e27a3ae0befca500b263c21939789701b399de447fcb3770b7c08dbc"
+    },
+    "val": {
+      "file": "datasets/early_detection/processed/val.parquet",
+      "positives": 84,
+      "rows": 300,
+      "sha256": "a33cf9d0a6220785316e74f7a89373f3470698cc7e9b2206b429cb607dfa228b"
+    }
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.6366666666666667,
+      "confusion_matrix": {
+        "fn": 16,
+        "fp": 93,
+        "tn": 123,
+        "tp": 68
+      },
+      "f1": 0.5551020408163265,
+      "npv": 0.8848920863309353,
+      "positive_rate": 0.5366666666666666,
+      "precision": 0.422360248447205,
+      "recall": 0.8095238095238095,
+      "specificity": 0.5694444444444444,
+      "threshold": 0.16975711120485704
+    },
+    "at_threshold_weighted": {
+      "accuracy": 0.6373304571984836,
+      "confusion_matrix": {
+        "fn": 16,
+        "fp": 93,
+        "tn": 123,
+        "tp": 68
+      },
+      "f1": 0.5666432390602003,
+      "npv": 0.8935751016336354,
+      "positive_rate": 0.5521104008747093,
+      "precision": 0.42945661368415455,
+      "recall": 0.8326160616849863,
+      "specificity": 0.5595756197695341,
+      "threshold": 0.16975711120485704
+    },
+    "threshold": 0.16975711120485704,
+    "threshold_rule": {
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.1491901756844355,
+      "pr_auc": 0.6539747926549065,
+      "prevalence": 0.28,
+      "roc_auc": 0.8048390652557319
+    },
+    "val_weighted": {
+      "brier": 0.14430889043251646,
+      "pr_auc": 0.6886098776908901,
+      "prevalence": 0.28477406820571466,
+      "roc_auc": 0.8186404556020423
+    }
+  },
+  "version": "module_a-elevated_risk-random_forest-0c1957306c"
+}

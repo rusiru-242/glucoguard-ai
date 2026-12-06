@@ -15,6 +15,7 @@ from shared.utilities.config import load_config
 from shared.utilities.paths import get_project_root
 
 ROOT = get_project_root()
+pytestmark = [pytest.mark.requires_models, pytest.mark.requires_data]
 CFG = load_config("xai.yaml")
 
 

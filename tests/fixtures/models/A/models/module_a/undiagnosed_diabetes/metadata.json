@@ -1,0 +1,247 @@
+{
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.023888245342390146,
+        "std": 0.007018968475714335
+      },
+      "none": {
+        "mean": 0.05019863515514133,
+        "std": 0.005324530123088001
+      },
+      "sigmoid": {
+        "mean": 0.022976415069754938,
+        "std": 0.006410382724329926
+      }
+    },
+    "method": "sigmoid"
+  },
+  "config": "configs/module_a_training.yaml",
+  "created_at": "2026-12-06T08:44:53+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.053166091796296694,
+      "std": 0.006159638185971356
+    },
+    "pr_auc": {
+      "mean": 0.21439174566432326,
+      "std": 0.16267503758771526
+    },
+    "roc_auc": {
+      "mean": 0.844141069397042,
+      "std": 0.06086651748103155
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates a screening category from survey data; it does not diagnose diabetes or prediabetes.",
+  "estimator": "RandomForestClassifier",
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH3",
+      "DMDEDUC2",
+      "bmi_category",
+      "age_group",
+      "smoking_status"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "BMXHT",
+      "BMXWT",
+      "waist_height_ratio",
+      "sbp_mean",
+      "dbp_mean",
+      "hypertension",
+      "told_high_bp",
+      "on_bp_meds",
+      "LBXTC",
+      "LBDHDD",
+      "non_hdl",
+      "told_high_chol",
+      "LBXSUA",
+      "LBXSCR",
+      "PAD680",
+      "alcohol_past_year",
+      "drinks_per_day"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced_subsample",
+    "n_estimators": 25,
+    "n_jobs": 1
+  },
+  "flag": {
+    "display": "Consider an HbA1c or fasting glucose test",
+    "name": "recommend_lab_test",
+    "threshold": 0.014039017974102777,
+    "validation": {
+      "flag_rate": 0.45666666666666667,
+      "npv": 0.9938650306748467,
+      "ppv": 0.058394160583941604,
+      "sensitivity": 0.8888888888888888,
+      "specificity": 0.5567010309278351
+    },
+    "validation_weighted": {
+      "flag_rate": 0.471527339700206,
+      "npv": 0.9950942147561567,
+      "ppv": 0.04935389271593182,
+      "sensitivity": 0.8997624110763287,
+      "specificity": 0.539842732183826
+    }
+  },
+  "forbidden": {
+    "columns": [
+      "LBXGH",
+      "LBXGLU",
+      "LBDGLUSI",
+      "LBXSGL",
+      "LBDSGLSI",
+      "LBXIN",
+      "LBDINSI",
+      "WTPH2YR",
+      "elevated_risk",
+      "undiagnosed_diabetes",
+      "elevated_risk_fpg",
+      "undiagnosed_diabetes_fpg",
+      "SEQN",
+      "cycle"
+    ],
+    "patterns": [
+      "^DIQ",
+      "^DID",
+      "^diabetes_",
+      "(?i)hba1c|glyco|glucose|fpg|insulin",
+      "_criterion$",
+      "^WT|^SDMV",
+      "^LBXTLG$|^LBDLDL",
+      "^egfr"
+    ]
+  },
+  "hyperparameters": {
+    "max_depth": 12,
+    "max_features": "sqrt",
+    "min_samples_leaf": 19
+  },
+  "label": "undiagnosed_diabetes",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_a/undiagnosed_diabetes/model.joblib",
+  "model_sha256": "b7fe408cf0469a4ecc4168e205eea65f06af850eeaee116b9bda342b6b014f9d",
+  "model_type": "random_forest",
+  "module": "early_detection",
+  "role": "secondary",
+  "seed": 42,
+  "selection": {
+    "primary_metric": "pr_auc",
+    "reason": "highest CV mean pr_auc on TRAIN (0.2144); tied within 0.005 with lightgbm"
+  },
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "RIDRETH3",
+      "bp_method"
+    ],
+    "flagged": [
+      "age_group=60+",
+      "RIDRETH3=nh_black",
+      "RIDRETH3=other_hispanic"
+    ],
+    "max_auc_drop": 0.05,
+    "min_positives": 5
+  },
+  "survey_weighting": {
+    "kept": "weighted",
+    "reason": "survey-weighted validation pr_auc: weighted model 0.1430 vs unweighted 0.0700 (difference +0.0730; the weighted model is kept only if the gain is >= 0.005)"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.014039017974102777
+  },
+  "training_data": {
+    "splits_manifest": "datasets/early_detection/SPLITS.json",
+    "test": "not used in Phase 04 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/early_detection/processed/train.parquet",
+      "positives": 21,
+      "rows": 900,
+      "sha256": "d5f722f6e27a3ae0befca500b263c21939789701b399de447fcb3770b7c08dbc"
+    },
+    "val": {
+      "file": "datasets/early_detection/processed/val.parquet",
+      "positives": 9,
+      "rows": 300,
+      "sha256": "a33cf9d0a6220785316e74f7a89373f3470698cc7e9b2206b429cb607dfa228b"
+    }
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.5666666666666667,
+      "confusion_matrix": {
+        "fn": 1,
+        "fp": 129,
+        "tn": 162,
+        "tp": 8
+      },
+      "f1": 0.1095890410958904,
+      "npv": 0.9938650306748467,
+      "positive_rate": 0.45666666666666667,
+      "precision": 0.058394160583941604,
+      "recall": 0.8888888888888888,
+      "specificity": 0.5567010309278351,
+      "threshold": 0.014039017974102777
+    },
+    "at_threshold_weighted": {
+      "accuracy": 0.5491517966573134,
+      "confusion_matrix": {
+        "fn": 1,
+        "fp": 129,
+        "tn": 162,
+        "tp": 8
+      },
+      "f1": 0.09357499671780768,
+      "npv": 0.9950942147561567,
+      "positive_rate": 0.471527339700206,
+      "precision": 0.04935389271593182,
+      "recall": 0.8997624110763287,
+      "specificity": 0.539842732183826,
+      "threshold": 0.014039017974102777
+    },
+    "threshold": 0.014039017974102777,
+    "threshold_rule": {
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.027922738750161782,
+      "pr_auc": 0.12980148296205643,
+      "prevalence": 0.03,
+      "roc_auc": 0.8132875143184422
+    },
+    "val_weighted": {
+      "brier": 0.024095829849924463,
+      "pr_auc": 0.14300930304442688,
+      "prevalence": 0.0258642831148661,
+      "roc_auc": 0.8356672059622526
+    }
+  },
+  "version": "module_a-undiagnosed_diabetes-random_forest-0c1957306c"
+}
