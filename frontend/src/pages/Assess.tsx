@@ -7,6 +7,8 @@ import { usePredictCombined } from "@/api/hooks";
 import { FieldInput } from "@/components/FieldInput";
 import { ModulePreview } from "@/components/ModulePreview";
 import { ProblemAlert } from "@/components/ProblemAlert";
+import { DEMO_TEXT } from "@/components/ResearchBanner";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
@@ -149,6 +151,9 @@ export function AssessPage() {
       <FormProvider {...methods}>
         <form onSubmit={onSubmit} noValidate className="grid gap-6 lg:grid-cols-[1fr_20rem]">
           <div className="space-y-4">
+            <Alert tone="warning" title={DEMO_TEXT}>
+              Use the fictional examples above or made-up values. This site is public.
+            </Alert>
             <nav aria-label="Form steps">
               <ol className="flex flex-wrap gap-2">
                 {STEPS.map((s, i) => {

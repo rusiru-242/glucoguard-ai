@@ -72,6 +72,7 @@ ENV GLUCOGUARD_ENV=production \
     CORS_ORIGINS="" \
     AUTO_MIGRATE=false \
     STORE_INPUTS=false \
+    PUBLIC_DEMO=true \
     RESULTS_TTL_HOURS=24 \
     RATE_LIMIT_ENABLED=true \
     FAIL_FAST=true

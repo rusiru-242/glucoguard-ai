@@ -109,6 +109,7 @@ def create_app(
                 chunk_rows=settings.batch_chunk_rows,
                 results_ttl_hours=settings.results_ttl_hours,
                 store_inputs=settings.store_inputs,
+                public_demo=settings.public_demo,
                 db_pool_size=settings.db_pool_size,
                 db_max_overflow=settings.db_max_overflow,
                 db_pool_recycle_seconds=settings.db_pool_recycle_seconds,

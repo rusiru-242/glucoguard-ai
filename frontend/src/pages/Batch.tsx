@@ -23,6 +23,7 @@ import {
 import type { Status } from "@/api/types";
 import { CountBars, type CountDatum } from "@/components/charts/CountBars";
 import { ProblemAlert } from "@/components/ProblemAlert";
+import { DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Alert } from "@/components/ui/alert";
@@ -571,6 +572,10 @@ export function BatchPage() {
             <CardTitle as="h2">2. Upload the file</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            <Alert tone="warning" title={DEMO_TEXT}>
+              Upload only fictional or synthetic rows, such as the template&apos;s example. Result
+              files repeat this notice.
+            </Alert>
             <Dropzone onFile={choose} file={file} />
             <div className="space-y-1">
               <Label htmlFor="explain">Explanations (top-3 factor columns)</Label>

@@ -59,6 +59,7 @@ services:
       PORT: "7860"
       CORS_ORIGINS: ""
       AUTO_MIGRATE: "false"
+      PUBLIC_DEMO: "true"
       # image defaults restated: values in .env (e.g. FRONTEND_DIST=, JOB_WORKERS=2) would win
       FRONTEND_DIST: /home/user/app/frontend/dist
       JOB_EXECUTOR: process

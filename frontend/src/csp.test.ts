@@ -10,7 +10,7 @@ function backendFrontendCsp(): string {
   );
   const block = /FRONTEND_CSP = \(([\s\S]*?)\n\)/.exec(source);
   if (!block) throw new Error("FRONTEND_CSP not found in backend/app/security.py");
-  return [...block[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("");
+  return [...(block[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("");
 }
 
 describe("content security policy", () => {

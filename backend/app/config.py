@@ -74,6 +74,8 @@ class Settings(BaseSettings):
     trusted_proxy_hops: int = 1  # proxies in front of the app that append to X-Forwarded-For
 
     # Privacy
+    # public deployment: batch downloads carry the "do not enter real patient information" notice
+    public_demo: bool = False
     store_inputs: bool = False  # persist prediction inputs (off: outputs + patient_id only)
     results_ttl_hours: float = 24.0  # batch results files are deleted after this
     cleanup_interval_minutes: float = 15.0
