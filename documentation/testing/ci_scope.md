@@ -49,3 +49,17 @@ backend schemas or the templates, and commit them together with that change.
 
 **Future work:** a metadata-only registry mode (no joblib load, no hash check, never used to
 serve predictions) would let CI check both files from the committed metadata.
+
+## Container job (GitHub Actions only)
+
+The `container` job builds the Docker image, starts PostgreSQL, runs the Alembic migration as a
+one-off step, starts the app and runs `scripts/smoke_test_deploy.py` against it. Runners have no
+real models, so `deploy/ci/prepare_fixture_bundle.py` packages the synthetic fixture models into
+a bundle with its own pinned SHA-256 (`deploy/ci/compose.ci.yml` mounts it over
+`configs/release.yaml` and the fixture metadata over `models/`). The download, checksum and
+per-model hash checks are the production ones. Prediction values mean nothing, and the image
+size, cold start and memory it reports (job notices and step summary) are for the fixture
+models: the real models' figures were measured locally (documentation/deployment.md).
+
+`scripts/ci_local.*` do not run this job (it needs Docker); the default job list is
+`backend, frontend, contract, security`.

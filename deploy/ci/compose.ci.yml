@@ -1,0 +1,14 @@
+# CI override (GitHub Actions "container" job): the image runs with the synthetic fixture models
+# prepared by deploy/ci/prepare_fixture_bundle.py, fetched and verified like a release bundle.
+#
+#   python deploy/ci/prepare_fixture_bundle.py
+#   docker compose -f docker-compose.yml -f deploy/ci/compose.ci.yml up -d app
+#
+# Paths are relative to the repository root (the project directory of docker-compose.yml).
+services:
+  app:
+    environment:
+      MODELS_RELEASE_URL: file:///bundle/glucoguard-models-ci.zip
+    volumes:
+      - ./ci-build/models:/home/user/app/models
+      - ./ci-build/release.yaml:/home/user/app/configs/release.yaml:ro
