@@ -9,12 +9,17 @@ stages 2 and 3, the trained models.
 
 1. Rebuild every processed dataset from the raw files (scripts/build_datasets.py) and compare
    the three SPLITS.json manifests with the committed ones (they hold every split's SHA-256).
-2. Retrain ONE selected model per module with its pre-registered config, restricted to the
-   selected model type (each candidate's search is seeded independently, so the others do not
-   affect it): Module A elevated_risk (logistic regression), Module B cardiovascular (logistic
-   regression), Module C readmit_30d (random forest). Compare the metadata (hyperparameters, CV
-   and validation metrics, calibration, threshold, training-data hashes), the logistic
-   regression coefficients, and the predicted probabilities on every VALIDATION row.
+2. Retrain ONE model per module with its pre-registered config: Module A elevated_risk
+   (logistic regression only), Module B cardiovascular (every candidate: logistic regression,
+   LightGBM, XGBoost) and Module C readmit_30d (random forest only; the other four candidates
+   take hours and are not retrained). Each candidate's search is seeded independently, so
+   restricting the candidate list does not change the selected model.
+   The SELECTED model is compared strictly: metadata (hyperparameters, CV and validation
+   metrics, calibration, threshold, its own bootstrap CI, training-data hashes) within 1e-12,
+   logistic regression coefficients and the predicted probability of every VALIDATION row
+   within 1e-9. Retrained NON-selected candidates' bootstrap CIs are compared within
+   CANDIDATE_CI_TOL (1e-6) and their largest difference is reported. Candidates that were not
+   retrained are listed under ``candidates_not_retrained``, never counted as differences.
 3. Confirm the Phase 07 test-evaluation lock is untouched: reports/evaluation/TEST_RUN.json has
    exactly one completed run and no uncommitted change, every model file still has the hash the
    lock recorded, and the rebuilt test splits have the recorded hashes. Test splits are hashed as
@@ -53,13 +58,15 @@ RETRAIN: dict[str, dict[str, Any]] = {
     "A": {
         "dir": "module_a/elevated_risk",
         "config": "module_a_training.yaml",
+        "selected": "logistic_regression",
         "restrict": ("models", "logistic_regression"),
         "cmd": ["scripts/train_module_a.py", "--labels", "elevated_risk", "--no-png"],
     },
     "B": {
         "dir": "module_b/cardiovascular",
+        "selected": "logistic_regression",
         "config": "module_b.yaml",
-        "restrict": ("modelling.candidates", "logistic_regression"),
+        "restrict": None,  # all candidates: their CIs are checked too
         "cmd": [
             "scripts/train_module_b.py",
             "--complications",
@@ -71,6 +78,7 @@ RETRAIN: dict[str, dict[str, Any]] = {
     "C": {
         "dir": "module_c/readmit_30d",
         "config": "module_c_training.yaml",
+        "selected": "random_forest",
         "restrict": ("candidates", "random_forest"),
         "cmd": ["scripts/train_module_c.py", "--no-png"],
     },
@@ -90,6 +98,8 @@ COMPARED_KEYS = (
     "training_data",
 )
 PROB_TOL = 1e-9
+META_TOL = 1e-12
+CANDIDATE_CI_TOL = 1e-6  # non-selected candidates' bootstrap CIs (reporting only in training)
 
 
 def sha256(path: Path) -> str:
@@ -121,6 +131,63 @@ def diff(a: Any, b: Any, path: str = "", tol: float = 0.0) -> list[str]:
     if isinstance(a, float) and isinstance(b, float | int) and not isinstance(b, bool):
         return [] if abs(a - float(b)) <= tol else [f"{path}: {a!r} != {b!r}"]
     return [] if a == b else [f"{path}: {a!r} != {b!r}"]
+
+
+def max_abs_difference(a: Any, b: Any) -> float:
+    """Largest absolute difference between the numbers of two same-shaped JSON values."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return max((max_abs_difference(a[k], b[k]) for k in set(a) & set(b)), default=0.0)
+    if isinstance(a, list) and isinstance(b, list):
+        return max((max_abs_difference(x, y) for x, y in zip(a, b, strict=False)), default=0.0)
+    num = (int, float)
+    if isinstance(a, num) and isinstance(b, num) and not isinstance(a, bool | str):
+        return abs(float(a) - float(b))
+    return 0.0
+
+
+def _candidate(key: str) -> str | None:
+    """``candidate_<name>_uncalibrated`` -> ``<name>``; None for other bootstrap_ci keys."""
+    if key.startswith("candidate_") and key.endswith("_uncalibrated"):
+        return key.removeprefix("candidate_").removesuffix("_uncalibrated")
+    return None
+
+
+def compare_metadata(
+    old: dict[str, Any], new: dict[str, Any], selected: str, retrained: set[str] | None
+) -> tuple[list[str], dict[str, Any]]:
+    """Strict differences, plus the non-selected candidate CI check (see the module doc).
+
+    ``retrained`` is the set of candidates trained in the scratch run (None: all of them).
+    """
+    out: list[str] = []
+    cand: dict[str, Any] = {
+        "compared": [],
+        "max_abs_difference": 0.0,
+        "tolerance": CANDIDATE_CI_TOL,
+        "differences": [],
+        "candidates_not_retrained": [],
+    }
+    for key in COMPARED_KEYS:
+        if key not in old and key not in new:
+            continue
+        a, b = old.get(key), new.get(key)
+        if key == "bootstrap_ci" and isinstance(a, dict) and isinstance(b, dict):
+            a, b = dict(a), dict(b)
+            for k in sorted(set(a) | set(b)):
+                name = _candidate(k)
+                if name is None or name == selected:
+                    continue  # the selected model's own CIs stay in the strict comparison
+                ca, cb = a.pop(k, None), b.pop(k, None)
+                if retrained is not None and name not in retrained:
+                    cand["candidates_not_retrained"].append(name)
+                    continue
+                cand["compared"].append(name)
+                cand["differences"] += diff(ca, cb, f"{key}/{k}", tol=CANDIDATE_CI_TOL)
+                cand["max_abs_difference"] = max(
+                    cand["max_abs_difference"], max_abs_difference(ca, cb)
+                )
+        out += diff(a, b, key, tol=META_TOL)
+    return out, cand
 
 
 def _link_or_copy(src: Path, dst: Path) -> None:
@@ -233,15 +300,14 @@ def stage_train(work: Path, logs: Path, modules: list[str]) -> dict[str, Any]:
     results: dict[str, Any] = {}
     for code in modules:
         spec = RETRAIN[code]
-        _restrict(work / "configs" / spec["config"], *spec["restrict"])
+        if spec["restrict"] is not None:
+            _restrict(work / "configs" / spec["config"], *spec["restrict"])
         seconds = run(spec["cmd"], work, logs / f"train_{code}.log")
         committed_dir, new_dir = ROOT / "models" / spec["dir"], work / "models" / spec["dir"]
         old = json.loads((committed_dir / "metadata.json").read_text("utf-8"))
         new = json.loads((new_dir / "metadata.json").read_text("utf-8"))
-        d = []
-        for key in COMPARED_KEYS:
-            if key in old or key in new:
-                d += diff(old.get(key), new.get(key), key, tol=1e-12)
+        retrained = None if spec["restrict"] is None else {spec["selected"]}
+        d, cand = compare_metadata(old, new, spec["selected"], retrained)
         import joblib
 
         c_old = _coefficients(joblib.load(committed_dir / "model.joblib"))
@@ -255,13 +321,18 @@ def stage_train(work: Path, logs: Path, modules: list[str]) -> dict[str, Any]:
         results[code] = {
             "model": spec["dir"],
             "seconds": seconds,
+            "selected": spec["selected"],
             "metadata_identical": not d,
             "metadata_differences": d[:20],
+            "candidate_ci": cand,
             "max_abs_coefficient_difference": coef_diff,
             "max_abs_validation_probability_difference": prob_diff,
             "validation_rows": int(len(p_new)),
             "model_sha256_identical": old.get("model_sha256") == new.get("model_sha256"),
-            "ok": not d and prob_diff <= PROB_TOL and (coef_diff is None or coef_diff <= PROB_TOL),
+            "ok": not d
+            and not cand["differences"]
+            and prob_diff <= PROB_TOL
+            and (coef_diff is None or coef_diff <= PROB_TOL),
         }
     return {"models": results, "ok": all(r["ok"] for r in results.values())}
 
