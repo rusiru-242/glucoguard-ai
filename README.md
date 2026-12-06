@@ -153,13 +153,13 @@ If `DATABASE_URL_DIRECT` is empty, migrations use `DATABASE_URL`.
 
 - [x] Phase 01 – Project Foundation
 - [x] Phase 02 – Dataset Acquisition
-- [ ] Phase 03 – Data Engineering
-- [ ] Phase 04 – Module A: Early Detection & Risk Screening
-- [ ] Phase 05 – Module B: Complication Risk
-- [ ] Phase 06 – Module C: 30-Day Readmission
-- [ ] Phase 07 – Model Evaluation
-- [ ] Phase 08 – Explainable AI
-- [ ] Phase 09 – Backend API
+- [x] Phase 03 – Data Engineering
+- [x] Phase 04 – Module A: Early Detection & Risk Screening
+- [x] Phase 05 – Module B: Complication Risk
+- [x] Phase 06 – Module C: 30-Day Readmission
+- [x] Phase 07 – Model Evaluation
+- [x] Phase 08 – Explainable AI
+- [x] Phase 09 – Backend API
 - [ ] Phase 10 – Frontend Dashboard
 - [ ] Phase 11 – Integration & Testing
 - [ ] Phase 12 – Deployment & Documentation
