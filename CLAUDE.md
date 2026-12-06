@@ -181,8 +181,8 @@ GlucoGuard-AI/
 - [x] Phase 08 – Explainable AI (SHAP global + patient-level)
 - [x] Phase 09 – Backend API (FastAPI individual + batch endpoints)
 - [x] Phase 10 – Frontend Dashboard (React forms, CSV/Excel upload, results)
-- [ ] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
-- [ ] Phase 12 – Deployment & Documentation (deploy, README, final report, demo)
+- [x] Phase 11 – Integration & Testing (A+B+C report, integration tests, security, validation)
+- [x] Phase 12 – Deployment & Documentation (deploy, README, final report, demo)
 
 ## Decisions log
 (Append dated decisions here, e.g. dataset chosen for Module B, label definitions, thresholds.)
@@ -630,3 +630,72 @@ GlucoGuard-AI/
   models and SHAP unchanged). Binary artefacts (joblib, parquet, xpt) keep raw-byte
   `sha256_file`. The evaluation lock's `plan_sha256` already equals the LF hash and is left
   untouched. `scripts/ci_local.{sh,ps1}` run the CI jobs in a fresh LF clone; run before pushing.
+- **2026-12-06 – Phase 12 reproducibility.** `scripts/verify_reproducibility.py` compares selected
+  models strictly (metadata within 1e-12, model bytes) and retrained non-selected candidates'
+  bootstrap CIs within 1e-6; candidates it does not retrain are listed. The run from commit
+  6adac5b passed (reports/reproducibility/verify_result.json, 28.5 min). The scratch copy
+  hard-links only raw data files, and every rebuild script reads and writes under
+  `GLUCOGUARD_ROOT` (tested): `train_module_b_variants.py`, `risk_tiers_module_c.py` and
+  `explain_models.py` used to write into the checkout. One run did rewrite the no-BP variants
+  there; the files were byte-identical except `created_at` and line endings, and were restored.
+- **2026-12-06 – Phase 12 container.** One image serves the API (`/api/v1`) and the built
+  frontend (`/`, SPA fallback, CSP matching frontend/csp.ts) from one origin, so CORS is off.
+  - **Runtime.** Gunicorn with one uvicorn worker, uid 1000, port 7860.
+  - **Dependencies.** `requirements-runtime.txt` installed with the lock as constraints.
+  - **Models.** Never copied from the working tree. `scripts/fetch_models.py` downloads the
+    release bundle and installs it only after checking the zip SHA-256 pinned in
+    configs/release.yaml (the URL can be overridden by `MODELS_RELEASE_URL`, the hash cannot),
+    the manifest, the committed JSON files and every model hash. It refuses to start
+    otherwise.
+  - **Bundle.** Deterministic (`ZIP_STORED`, fixed timestamps), 38 files, sha256
+    7acdf4d6....
+  - **Process settings.** Batch pool `spawn`; `JOB_WORKERS=1`; `EXPLAIN_WORKERS=1`.
+- **2026-12-06 – EXPLAIN_WORKERS.** Module C batch explanations used min(8, CPUs - 1) loky
+  workers of about 240 MiB each, which stayed alive after the job. `os.cpu_count()` in a
+  container is the host's count. The worker count is now an env setting (image and compose:
+  1). Explanations are identical (existing serial vs parallel test).
+  - **Measured with the real models** (reports/deploy/runtime_local.json, Windows RSS):
+    ready in 4.47 s, idle 366 MiB, peak 792 MiB, 750 MiB after a batch.
+  - **Before the change**, the slowest job peaked at 3.1 GB.
+- **2026-12-06 – Rate limiting behind a proxy.** `TRUST_PROXY_HEADERS=true` with
+  `TRUSTED_PROXY_HOPS` (default 1) keys clients by the X-Forwarded-For entry that many hops from
+  the right. The hop count of each platform is undocumented; documentation/deployment.md gives
+  a two-network check after deploying.
+- **2026-12-06 – Public demo notice.** "Public research demo — do not enter real patient
+  information." shows in the banner on every page, on the assessment form, on the batch upload
+  card and in the printed report. With `PUBLIC_DEMO=true` (image and compose; default false)
+  batch CSV / XLSX downloads add a `notice` column and an about-sheet line. The stored parquet
+  and the prediction columns are unchanged (tested).
+- **2026-12-06 – Deployment target: Hugging Face Spaces, with two constraints found in the HF
+  docs.**
+  - **Plan.** Docker Spaces need a paid plan (PRO) on personal accounts.
+  - **Network.** Outbound traffic is limited to ports 80, 443 and 8080, so Neon (5432) is
+    unreachable from a Space.
+  - **Consequence.** The Space therefore uses SQLite inside the container with
+    `AUTO_MIGRATE=true`: its disk is non-persistent, so the file is new on every start. This is
+    the only exception to the one-off migration rule.
+  - **Alternatives.** Render and Railway can use Neon with `AUTO_MIGRATE=false` and a one-off
+    `alembic upgrade head`. Their free tiers (512 MB / 0.5 GB) are below the measured footprint.
+  - **Code to the Space.** `deploy/hf-space/make_snapshot.sh` pushes a history-free snapshot of
+    the Docker build context only, because the Hub refuses binary files without Xet / LFS.
+- **2026-12-06 – CI container job.** It builds the image, runs PostgreSQL and a one-off migration,
+  then starts the app with a bundle of the synthetic fixture models
+  (`deploy/ci/prepare_fixture_bundle.py`, mounted over configs/release.yaml and models/). Then
+  `scripts/smoke_test_deploy.py --expect-demo-notice` runs. The job reports image size, time to
+  ready and docker stats memory as notices; these are for fixture models. Docker is not
+  installed on the dev machine, so the image was verified another way: a local copy of the
+  build context with the real models (smoke test 8/8) and a frontend build from the Space
+  snapshot.
+- **2026-12-06 – Report numbers are checked.** `scripts/check_report_numbers.py` (CI backend job,
+  ci_local) requires every number in `<!-- numbers: files -->` regions of the README, the final
+  report and the guides to appear in the named committed files at the shown precision. A number
+  with 3+ decimals outside a region fails.
+- **2026-12-06 – Version 1.0.0.** Set for the API, the Python package and the frontend. The
+  licences: MIT for code and documentation; datasets keep their publishers' terms
+  (DATA_LICENSES.md).
+  - **NHANES / LMF.** NCHS data use restrictions; no public-domain statement found.
+  - **UCI 296.** CC BY 4.0.
+  - **Pima.** The download source (plotly/datasets) states no terms for the file; OpenML could
+    not be checked.
+  - **Bundle.** The release bundle includes TRAIN rows (SHAP backgrounds), so the dataset
+    terms apply to it.
