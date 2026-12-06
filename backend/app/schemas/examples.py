@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-EXAMPLES_DIR = Path(__file__).parent / "examples"
+EXAMPLES_DIR = Path(__file__).parent / "example_responses"
 
 EARLY_DETECTION: dict[str, Any] = {
     "patient_id": "demo-a-001",

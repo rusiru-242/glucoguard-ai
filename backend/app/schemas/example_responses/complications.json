@@ -1,0 +1,1424 @@
+{
+  "patient_id": "demo-b-001",
+  "status": "ok",
+  "complications": {
+    "kidney": {
+      "status": "ok",
+      "label": "kidney_disease",
+      "probability": 0.3874,
+      "risk_category": "Elevated risk",
+      "threshold": 0.3168,
+      "validation_sensitivity": 0.8011363636363636,
+      "validation_ppv": 0.5529411764705883,
+      "model_version": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+      "reasons": [],
+      "notes": [
+        "reduced kidney model without BUN or uric acid (the primary kidney result)"
+      ],
+      "explanation": {
+        "schema_version": "1.1",
+        "model_id": "module_b.kidney_reduced",
+        "model_version": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+        "method": "SHAP LinearExplainer",
+        "explained_output": "log_odds",
+        "background": {
+          "source": "TRAIN",
+          "rows": 500
+        },
+        "base_value": -0.097131,
+        "model_output": -0.151487,
+        "probability": 0.3874,
+        "top_increasing": [
+          {
+            "kind": "group",
+            "feature": "blood_pressure",
+            "name": "Blood pressure",
+            "value": null,
+            "value_display": "systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes",
+            "unit": null,
+            "phrase": "blood pressure (systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes)",
+            "direction": "higher",
+            "share": 19.3,
+            "contribution": 0.151102,
+            "members": [
+              {
+                "feature": "sbp_mean",
+                "name": "Systolic blood pressure",
+                "value": 138.0,
+                "value_display": "138 mmHg"
+              },
+              {
+                "feature": "dbp_mean",
+                "name": "Diastolic blood pressure",
+                "value": 76.0,
+                "value_display": "76 mmHg"
+              },
+              {
+                "feature": "hypertension",
+                "name": "High blood pressure (measured or treated)",
+                "value": 1.0,
+                "value_display": "yes"
+              }
+            ]
+          },
+          {
+            "kind": "feature",
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "unit": null,
+            "phrase": "family income-to-poverty ratio of 1.80",
+            "direction": "higher",
+            "share": 8.0,
+            "contribution": 0.062294,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "unit": null,
+            "phrase": "former smoking",
+            "direction": "higher",
+            "share": 7.5,
+            "contribution": 0.05899,
+            "members": []
+          }
+        ],
+        "top_decreasing": [
+          {
+            "kind": "feature",
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "unit": null,
+            "phrase": "Mexican American race/ethnicity",
+            "direction": "lower",
+            "share": 24.4,
+            "contribution": -0.190691,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "unit": null,
+            "phrase": "treatment with diabetes pills only",
+            "direction": "lower",
+            "share": 17.5,
+            "contribution": -0.136954,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "LBXTC",
+            "name": "Total cholesterol",
+            "value": 182.0,
+            "value_display": "182 mg/dL",
+            "unit": "mg/dL",
+            "phrase": "total cholesterol of 182 mg/dL",
+            "direction": "lower",
+            "share": 5.5,
+            "contribution": -0.043117,
+            "members": []
+          }
+        ],
+        "not_provided": {
+          "features": [],
+          "direction": "none",
+          "share": 0.0,
+          "contribution": 0.0
+        },
+        "text": "Compared with the average profile in the model's training data, blood pressure (systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes), family income-to-poverty ratio of 1.80 and former smoking were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Mexican American race/ethnicity, treatment with diabetes pills only and total cholesterol of 182 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "waterfall": {
+          "base_value": -0.097131,
+          "steps": [
+            {
+              "feature": "RIDRETH3",
+              "name": "Race/ethnicity",
+              "value_display": "Mexican American race/ethnicity",
+              "direction": "lower",
+              "share": 24.4,
+              "contribution": -0.190691
+            },
+            {
+              "feature": "blood_pressure",
+              "name": "Blood pressure",
+              "value_display": "systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes",
+              "direction": "higher",
+              "share": 19.3,
+              "contribution": 0.151102
+            },
+            {
+              "feature": "diabetes_treatment",
+              "name": "Diabetes treatment",
+              "value_display": "treatment with diabetes pills only",
+              "direction": "lower",
+              "share": 17.5,
+              "contribution": -0.136954
+            },
+            {
+              "feature": "INDFMPIR",
+              "name": "Family income-to-poverty ratio",
+              "value_display": "1.80",
+              "direction": "higher",
+              "share": 8.0,
+              "contribution": 0.062294
+            },
+            {
+              "feature": "smoking_status",
+              "name": "Smoking",
+              "value_display": "former smoking",
+              "direction": "higher",
+              "share": 7.5,
+              "contribution": 0.05899
+            },
+            {
+              "feature": "RIDAGEYR",
+              "name": "Age",
+              "value_display": "62 years",
+              "direction": "higher",
+              "share": 6.5,
+              "contribution": 0.051065
+            },
+            {
+              "feature": "LBXTC",
+              "name": "Total cholesterol",
+              "value_display": "182 mg/dL",
+              "direction": "lower",
+              "share": 5.5,
+              "contribution": -0.043117
+            },
+            {
+              "feature": "LBXGH",
+              "name": "HbA1c",
+              "value_display": "7.8%",
+              "direction": "higher",
+              "share": 4.9,
+              "contribution": 0.03856
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 31.2 kg/m², waist 108 cm",
+              "direction": "lower",
+              "share": 4.0,
+              "contribution": -0.031377
+            },
+            {
+              "feature": "diabetes_duration",
+              "name": "Years since diabetes diagnosis",
+              "value_display": "12 years",
+              "direction": "lower",
+              "share": 1.6,
+              "contribution": -0.012612
+            },
+            {
+              "feature": null,
+              "name": "2 other features",
+              "value_display": null,
+              "direction": "lower",
+              "share": 0.8,
+              "contribution": -0.001614
+            }
+          ],
+          "model_output": -0.151487,
+          "output_space": "log_odds"
+        },
+        "details": [
+          {
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.190691
+          },
+          {
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.136954
+          },
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 138.0,
+            "value_display": "138 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.105076
+          },
+          {
+            "feature": "hypertension",
+            "name": "High blood pressure (measured or treated)",
+            "value": 1.0,
+            "value_display": "yes",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.091477
+          },
+          {
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.062294
+          },
+          {
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.05899
+          },
+          {
+            "feature": "RIDAGEYR",
+            "name": "Age",
+            "value": 62.0,
+            "value_display": "62 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.051065
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 76.0,
+            "value_display": "76 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": -0.045451
+          },
+          {
+            "feature": "LBXTC",
+            "name": "Total cholesterol",
+            "value": 182.0,
+            "value_display": "182 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.043117
+          },
+          {
+            "feature": "LBXGH",
+            "name": "HbA1c",
+            "value": 7.8,
+            "value_display": "7.8%",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.03856
+          },
+          {
+            "feature": "BMXWAIST",
+            "name": "Waist circumference",
+            "value": 108.0,
+            "value_display": "108 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.027241
+          },
+          {
+            "feature": "diabetes_duration",
+            "name": "Years since diabetes diagnosis",
+            "value": 12.0,
+            "value_display": "12 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.012612
+          },
+          {
+            "feature": "BMXBMI",
+            "name": "BMI",
+            "value": 31.2,
+            "value_display": "31.2 kg/m²",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.004136
+          },
+          {
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.003605
+          },
+          {
+            "feature": "LBDHDD",
+            "name": "HDL cholesterol",
+            "value": 41.0,
+            "value_display": "41 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.001991
+          }
+        ],
+        "notes": [
+          "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+          "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+        ]
+      }
+    },
+    "cardiovascular": {
+      "status": "ok",
+      "label": "cvd_any",
+      "probability": 0.1841,
+      "risk_category": "Lower risk",
+      "threshold": 0.2194,
+      "validation_sensitivity": 0.8015873015873016,
+      "validation_ppv": 0.42436974789915966,
+      "model_version": "module_b-cardiovascular-logistic_regression-4846af79f4",
+      "reasons": [],
+      "notes": [],
+      "explanation": {
+        "schema_version": "1.1",
+        "model_id": "module_b.cardiovascular",
+        "model_version": "module_b-cardiovascular-logistic_regression-4846af79f4",
+        "method": "SHAP LinearExplainer",
+        "explained_output": "log_odds",
+        "background": {
+          "source": "TRAIN",
+          "rows": 500
+        },
+        "base_value": -0.182132,
+        "model_output": -0.549045,
+        "probability": 0.1841,
+        "top_increasing": [
+          {
+            "kind": "feature",
+            "feature": "LBDHDD",
+            "name": "HDL cholesterol",
+            "value": 41.0,
+            "value_display": "41 mg/dL",
+            "unit": "mg/dL",
+            "phrase": "HDL cholesterol of 41 mg/dL",
+            "direction": "higher",
+            "share": 10.1,
+            "contribution": 0.089661,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "unit": null,
+            "phrase": "family income-to-poverty ratio of 1.80",
+            "direction": "higher",
+            "share": 7.4,
+            "contribution": 0.06562,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "unit": null,
+            "phrase": "former smoking",
+            "direction": "higher",
+            "share": 4.8,
+            "contribution": 0.043066,
+            "members": []
+          }
+        ],
+        "top_decreasing": [
+          {
+            "kind": "feature",
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "unit": null,
+            "phrase": "Mexican American race/ethnicity",
+            "direction": "lower",
+            "share": 34.4,
+            "contribution": -0.305722,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "unit": null,
+            "phrase": "treatment with diabetes pills only",
+            "direction": "lower",
+            "share": 20.8,
+            "contribution": -0.184927,
+            "members": []
+          },
+          {
+            "kind": "group",
+            "feature": "body_size",
+            "name": "Body size",
+            "value": null,
+            "value_display": "BMI 31.2 kg/m², waist 108 cm",
+            "unit": null,
+            "phrase": "body size (BMI 31.2 kg/m², waist 108 cm)",
+            "direction": "lower",
+            "share": 9.3,
+            "contribution": -0.082906,
+            "members": [
+              {
+                "feature": "BMXBMI",
+                "name": "BMI",
+                "value": 31.2,
+                "value_display": "31.2 kg/m²"
+              },
+              {
+                "feature": "BMXWAIST",
+                "name": "Waist circumference",
+                "value": 108.0,
+                "value_display": "108 cm"
+              }
+            ]
+          }
+        ],
+        "not_provided": {
+          "features": [],
+          "direction": "none",
+          "share": 0.0,
+          "contribution": 0.0
+        },
+        "text": "Compared with the average profile in the model's training data, HDL cholesterol of 41 mg/dL, family income-to-poverty ratio of 1.80 and former smoking were most associated with a higher estimated risk of reported cardiovascular disease. Mexican American race/ethnicity, treatment with diabetes pills only and body size (BMI 31.2 kg/m², waist 108 cm) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "waterfall": {
+          "base_value": -0.182132,
+          "steps": [
+            {
+              "feature": "RIDRETH3",
+              "name": "Race/ethnicity",
+              "value_display": "Mexican American race/ethnicity",
+              "direction": "lower",
+              "share": 34.4,
+              "contribution": -0.305722
+            },
+            {
+              "feature": "diabetes_treatment",
+              "name": "Diabetes treatment",
+              "value_display": "treatment with diabetes pills only",
+              "direction": "lower",
+              "share": 20.8,
+              "contribution": -0.184927
+            },
+            {
+              "feature": "LBDHDD",
+              "name": "HDL cholesterol",
+              "value_display": "41 mg/dL",
+              "direction": "higher",
+              "share": 10.1,
+              "contribution": 0.089661
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 31.2 kg/m², waist 108 cm",
+              "direction": "lower",
+              "share": 9.3,
+              "contribution": -0.082906
+            },
+            {
+              "feature": "INDFMPIR",
+              "name": "Family income-to-poverty ratio",
+              "value_display": "1.80",
+              "direction": "higher",
+              "share": 7.4,
+              "contribution": 0.06562
+            },
+            {
+              "feature": "smoking_status",
+              "name": "Smoking",
+              "value_display": "former smoking",
+              "direction": "higher",
+              "share": 4.8,
+              "contribution": 0.043066
+            },
+            {
+              "feature": "RIDAGEYR",
+              "name": "Age",
+              "value_display": "62 years",
+              "direction": "higher",
+              "share": 3.6,
+              "contribution": 0.032152
+            },
+            {
+              "feature": "blood_pressure",
+              "name": "Blood pressure",
+              "value_display": "systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes",
+              "direction": "lower",
+              "share": 3.5,
+              "contribution": -0.03136
+            },
+            {
+              "feature": "RIAGENDR",
+              "name": "Sex",
+              "value_display": "male sex",
+              "direction": "higher",
+              "share": 2.5,
+              "contribution": 0.022137
+            },
+            {
+              "feature": "LBXTC",
+              "name": "Total cholesterol",
+              "value_display": "182 mg/dL",
+              "direction": "lower",
+              "share": 1.5,
+              "contribution": -0.013187
+            },
+            {
+              "feature": null,
+              "name": "2 other features",
+              "value_display": null,
+              "direction": "lower",
+              "share": 2.1,
+              "contribution": -0.001447
+            }
+          ],
+          "model_output": -0.549045,
+          "output_space": "log_odds"
+        },
+        "details": [
+          {
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.305722
+          },
+          {
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.184927
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 76.0,
+            "value_display": "76 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": -0.124892
+          },
+          {
+            "feature": "hypertension",
+            "name": "High blood pressure (measured or treated)",
+            "value": 1.0,
+            "value_display": "yes",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.089717
+          },
+          {
+            "feature": "LBDHDD",
+            "name": "HDL cholesterol",
+            "value": 41.0,
+            "value_display": "41 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.089661
+          },
+          {
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.06562
+          },
+          {
+            "feature": "BMXWAIST",
+            "name": "Waist circumference",
+            "value": 108.0,
+            "value_display": "108 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.044587
+          },
+          {
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.043066
+          },
+          {
+            "feature": "BMXBMI",
+            "name": "BMI",
+            "value": 31.2,
+            "value_display": "31.2 kg/m²",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.038319
+          },
+          {
+            "feature": "RIDAGEYR",
+            "name": "Age",
+            "value": 62.0,
+            "value_display": "62 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.032152
+          },
+          {
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.022137
+          },
+          {
+            "feature": "LBXTC",
+            "name": "Total cholesterol",
+            "value": 182.0,
+            "value_display": "182 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.013187
+          },
+          {
+            "feature": "diabetes_duration",
+            "name": "Years since diabetes diagnosis",
+            "value": 12.0,
+            "value_display": "12 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.010052
+          },
+          {
+            "feature": "LBXGH",
+            "name": "HbA1c",
+            "value": 7.8,
+            "value_display": "7.8%",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.008605
+          },
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 138.0,
+            "value_display": "138 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.003815
+          }
+        ],
+        "notes": [
+          "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+          "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+        ]
+      }
+    },
+    "eye": {
+      "status": "ok",
+      "label": "retinopathy",
+      "probability": 0.2133,
+      "risk_category": "Elevated risk",
+      "threshold": 0.1445,
+      "validation_sensitivity": 0.8061224489795918,
+      "validation_ppv": 0.2507936507936508,
+      "model_version": "module_b-eye-logistic_regression-81e7af96f4",
+      "reasons": [],
+      "notes": [],
+      "explanation": {
+        "schema_version": "1.1",
+        "model_id": "module_b.eye",
+        "model_version": "module_b-eye-logistic_regression-81e7af96f4",
+        "method": "SHAP LinearExplainer",
+        "explained_output": "log_odds",
+        "background": {
+          "source": "TRAIN",
+          "rows": 500
+        },
+        "base_value": -0.196816,
+        "model_output": -0.062109,
+        "probability": 0.2133,
+        "top_increasing": [
+          {
+            "kind": "feature",
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "unit": null,
+            "phrase": "former smoking",
+            "direction": "higher",
+            "share": 24.7,
+            "contribution": 0.196181,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "unit": null,
+            "phrase": "male sex",
+            "direction": "higher",
+            "share": 23.5,
+            "contribution": 0.18646,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "LBDHDD",
+            "name": "HDL cholesterol",
+            "value": 41.0,
+            "value_display": "41 mg/dL",
+            "unit": "mg/dL",
+            "phrase": "HDL cholesterol of 41 mg/dL",
+            "direction": "higher",
+            "share": 4.8,
+            "contribution": 0.038299,
+            "members": []
+          }
+        ],
+        "top_decreasing": [
+          {
+            "kind": "feature",
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "unit": null,
+            "phrase": "treatment with diabetes pills only",
+            "direction": "lower",
+            "share": 36.0,
+            "contribution": -0.285694,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "LBXGH",
+            "name": "HbA1c",
+            "value": 7.8,
+            "value_display": "7.8%",
+            "unit": "%",
+            "phrase": "HbA1c of 7.8%",
+            "direction": "lower",
+            "share": 1.6,
+            "contribution": -0.012663,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "unit": null,
+            "phrase": "Mexican American race/ethnicity",
+            "direction": "lower",
+            "share": 1.5,
+            "contribution": -0.011811,
+            "members": []
+          }
+        ],
+        "not_provided": {
+          "features": [],
+          "direction": "none",
+          "share": 0.0,
+          "contribution": 0.0
+        },
+        "text": "Compared with the average profile in the model's training data, former smoking, male sex and HDL cholesterol of 41 mg/dL were most associated with a higher estimated risk of reported retinopathy. Treatment with diabetes pills only, HbA1c of 7.8% and Mexican American race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "waterfall": {
+          "base_value": -0.196816,
+          "steps": [
+            {
+              "feature": "diabetes_treatment",
+              "name": "Diabetes treatment",
+              "value_display": "treatment with diabetes pills only",
+              "direction": "lower",
+              "share": 36.0,
+              "contribution": -0.285694
+            },
+            {
+              "feature": "smoking_status",
+              "name": "Smoking",
+              "value_display": "former smoking",
+              "direction": "higher",
+              "share": 24.7,
+              "contribution": 0.196181
+            },
+            {
+              "feature": "RIAGENDR",
+              "name": "Sex",
+              "value_display": "male sex",
+              "direction": "higher",
+              "share": 23.5,
+              "contribution": 0.18646
+            },
+            {
+              "feature": "LBDHDD",
+              "name": "HDL cholesterol",
+              "value_display": "41 mg/dL",
+              "direction": "higher",
+              "share": 4.8,
+              "contribution": 0.038299
+            },
+            {
+              "feature": "LBXTC",
+              "name": "Total cholesterol",
+              "value_display": "182 mg/dL",
+              "direction": "higher",
+              "share": 4.0,
+              "contribution": 0.032019
+            },
+            {
+              "feature": "LBXGH",
+              "name": "HbA1c",
+              "value_display": "7.8%",
+              "direction": "lower",
+              "share": 1.6,
+              "contribution": -0.012663
+            },
+            {
+              "feature": "RIDRETH3",
+              "name": "Race/ethnicity",
+              "value_display": "Mexican American race/ethnicity",
+              "direction": "lower",
+              "share": 1.5,
+              "contribution": -0.011811
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 31.2 kg/m², waist 108 cm",
+              "direction": "lower",
+              "share": 1.3,
+              "contribution": -0.009943
+            },
+            {
+              "feature": "INDFMPIR",
+              "name": "Family income-to-poverty ratio",
+              "value_display": "1.80",
+              "direction": "lower",
+              "share": 1.1,
+              "contribution": -0.009051
+            },
+            {
+              "feature": "blood_pressure",
+              "name": "Blood pressure",
+              "value_display": "systolic 138 mmHg, diastolic 76 mmHg, high blood pressure, measured or treated: yes",
+              "direction": "higher",
+              "share": 1.0,
+              "contribution": 0.007806
+            },
+            {
+              "feature": null,
+              "name": "2 other features",
+              "value_display": null,
+              "direction": "higher",
+              "share": 0.4,
+              "contribution": 0.003103
+            }
+          ],
+          "model_output": -0.062109,
+          "output_space": "log_odds"
+        },
+        "details": [
+          {
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.285694
+          },
+          {
+            "feature": "smoking_status",
+            "name": "Smoking",
+            "value": "former",
+            "value_display": "former smoking",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.196181
+          },
+          {
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.18646
+          },
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 138.0,
+            "value_display": "138 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": -0.140485
+          },
+          {
+            "feature": "hypertension",
+            "name": "High blood pressure (measured or treated)",
+            "value": 1.0,
+            "value_display": "yes",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.111393
+          },
+          {
+            "feature": "LBDHDD",
+            "name": "HDL cholesterol",
+            "value": 41.0,
+            "value_display": "41 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.038299
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 76.0,
+            "value_display": "76 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.036898
+          },
+          {
+            "feature": "LBXTC",
+            "name": "Total cholesterol",
+            "value": 182.0,
+            "value_display": "182 mg/dL",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.032019
+          },
+          {
+            "feature": "BMXBMI",
+            "name": "BMI",
+            "value": 31.2,
+            "value_display": "31.2 kg/m²",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.025906
+          },
+          {
+            "feature": "BMXWAIST",
+            "name": "Waist circumference",
+            "value": 108.0,
+            "value_display": "108 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": 0.015963
+          },
+          {
+            "feature": "LBXGH",
+            "name": "HbA1c",
+            "value": 7.8,
+            "value_display": "7.8%",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.012663
+          },
+          {
+            "feature": "RIDRETH3",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.011811
+          },
+          {
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.009051
+          },
+          {
+            "feature": "diabetes_duration",
+            "name": "Years since diabetes diagnosis",
+            "value": 12.0,
+            "value_display": "12 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.003317
+          },
+          {
+            "feature": "RIDAGEYR",
+            "name": "Age",
+            "value": 62.0,
+            "value_display": "62 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.000214
+          }
+        ],
+        "notes": [
+          "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+          "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+        ]
+      }
+    },
+    "neuropathy": {
+      "status": "ok",
+      "label": "peripheral_neuropathy",
+      "probability": 0.342,
+      "risk_category": "Elevated risk",
+      "threshold": 0.2905,
+      "validation_sensitivity": 0.8,
+      "validation_ppv": 0.4888888888888889,
+      "model_version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+      "reasons": [],
+      "notes": [
+        "trained on NHANES 1999-2004 (monofilament exam); fewer inputs, older data"
+      ],
+      "explanation": {
+        "schema_version": "1.1",
+        "model_id": "module_b.neuropathy",
+        "model_version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+        "method": "SHAP LinearExplainer",
+        "explained_output": "log_odds",
+        "background": {
+          "source": "TRAIN",
+          "rows": 500
+        },
+        "base_value": -0.113553,
+        "model_output": 0.160128,
+        "probability": 0.342,
+        "top_increasing": [
+          {
+            "kind": "feature",
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "unit": null,
+            "phrase": "male sex",
+            "direction": "higher",
+            "share": 28.8,
+            "contribution": 0.252691,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "RIDRETH1",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "unit": null,
+            "phrase": "Mexican American race/ethnicity",
+            "direction": "higher",
+            "share": 23.3,
+            "contribution": 0.20446,
+            "members": []
+          },
+          {
+            "kind": "group",
+            "feature": "blood_pressure",
+            "name": "Blood pressure",
+            "value": null,
+            "value_display": "systolic 138 mmHg, diastolic 76 mmHg",
+            "unit": null,
+            "phrase": "blood pressure (systolic 138 mmHg, diastolic 76 mmHg)",
+            "direction": "higher",
+            "share": 5.9,
+            "contribution": 0.052102,
+            "members": [
+              {
+                "feature": "sbp_mean",
+                "name": "Systolic blood pressure",
+                "value": 138.0,
+                "value_display": "138 mmHg"
+              },
+              {
+                "feature": "dbp_mean",
+                "name": "Diastolic blood pressure",
+                "value": 76.0,
+                "value_display": "76 mmHg"
+              }
+            ]
+          }
+        ],
+        "top_decreasing": [
+          {
+            "kind": "feature",
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "unit": null,
+            "phrase": "treatment with diabetes pills only",
+            "direction": "lower",
+            "share": 20.7,
+            "contribution": -0.182003,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "RIDAGEYR",
+            "name": "Age",
+            "value": 62.0,
+            "value_display": "62 years",
+            "unit": "years",
+            "phrase": "age of 62 years",
+            "direction": "lower",
+            "share": 9.5,
+            "contribution": -0.083735,
+            "members": []
+          },
+          {
+            "kind": "feature",
+            "feature": "diabetes_duration",
+            "name": "Years since diabetes diagnosis",
+            "value": 12.0,
+            "value_display": "12 years",
+            "unit": "years",
+            "phrase": "diabetes diagnosed 12 years ago",
+            "direction": "lower",
+            "share": 4.1,
+            "contribution": -0.036097,
+            "members": []
+          }
+        ],
+        "not_provided": {
+          "features": [],
+          "direction": "none",
+          "share": 0.0,
+          "contribution": 0.0
+        },
+        "text": "Compared with the average profile in the model's training data, male sex, Mexican American race/ethnicity and blood pressure (systolic 138 mmHg, diastolic 76 mmHg) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Treatment with diabetes pills only, age of 62 years and diabetes diagnosed 12 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "waterfall": {
+          "base_value": -0.113553,
+          "steps": [
+            {
+              "feature": "RIAGENDR",
+              "name": "Sex",
+              "value_display": "male sex",
+              "direction": "higher",
+              "share": 28.8,
+              "contribution": 0.252691
+            },
+            {
+              "feature": "RIDRETH1",
+              "name": "Race/ethnicity",
+              "value_display": "Mexican American race/ethnicity",
+              "direction": "higher",
+              "share": 23.3,
+              "contribution": 0.20446
+            },
+            {
+              "feature": "diabetes_treatment",
+              "name": "Diabetes treatment",
+              "value_display": "treatment with diabetes pills only",
+              "direction": "lower",
+              "share": 20.7,
+              "contribution": -0.182003
+            },
+            {
+              "feature": "RIDAGEYR",
+              "name": "Age",
+              "value_display": "62 years",
+              "direction": "lower",
+              "share": 9.5,
+              "contribution": -0.083735
+            },
+            {
+              "feature": "blood_pressure",
+              "name": "Blood pressure",
+              "value_display": "systolic 138 mmHg, diastolic 76 mmHg",
+              "direction": "higher",
+              "share": 5.9,
+              "contribution": 0.052102
+            },
+            {
+              "feature": "diabetes_duration",
+              "name": "Years since diabetes diagnosis",
+              "value_display": "12 years",
+              "direction": "lower",
+              "share": 4.1,
+              "contribution": -0.036097
+            },
+            {
+              "feature": "INDFMPIR",
+              "name": "Family income-to-poverty ratio",
+              "value_display": "1.80",
+              "direction": "higher",
+              "share": 3.6,
+              "contribution": 0.031417
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 31.2 kg/m², waist 108 cm",
+              "direction": "higher",
+              "share": 2.6,
+              "contribution": 0.022502
+            },
+            {
+              "feature": "LBXGH",
+              "name": "HbA1c",
+              "value_display": "7.8%",
+              "direction": "higher",
+              "share": 1.4,
+              "contribution": 0.012344
+            }
+          ],
+          "model_output": 0.160128,
+          "output_space": "log_odds"
+        },
+        "details": [
+          {
+            "feature": "RIAGENDR",
+            "name": "Sex",
+            "value": "male",
+            "value_display": "male sex",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.252691
+          },
+          {
+            "feature": "RIDRETH1",
+            "name": "Race/ethnicity",
+            "value": "mexican_american",
+            "value_display": "Mexican American race/ethnicity",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.20446
+          },
+          {
+            "feature": "diabetes_treatment",
+            "name": "Diabetes treatment",
+            "value": "pills_only",
+            "value_display": "treatment with diabetes pills only",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.182003
+          },
+          {
+            "feature": "RIDAGEYR",
+            "name": "Age",
+            "value": 62.0,
+            "value_display": "62 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.083735
+          },
+          {
+            "feature": "dbp_mean",
+            "name": "Diastolic blood pressure",
+            "value": 76.0,
+            "value_display": "76 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": 0.073489
+          },
+          {
+            "feature": "BMXWAIST",
+            "name": "Waist circumference",
+            "value": 108.0,
+            "value_display": "108 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": 0.0377
+          },
+          {
+            "feature": "diabetes_duration",
+            "name": "Years since diabetes diagnosis",
+            "value": 12.0,
+            "value_display": "12 years",
+            "not_provided": false,
+            "group": null,
+            "contribution": -0.036097
+          },
+          {
+            "feature": "INDFMPIR",
+            "name": "Family income-to-poverty ratio",
+            "value": 1.8,
+            "value_display": "1.80",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.031417
+          },
+          {
+            "feature": "sbp_mean",
+            "name": "Systolic blood pressure",
+            "value": 138.0,
+            "value_display": "138 mmHg",
+            "not_provided": false,
+            "group": "blood_pressure",
+            "contribution": -0.021387
+          },
+          {
+            "feature": "BMXBMI",
+            "name": "BMI",
+            "value": 31.2,
+            "value_display": "31.2 kg/m²",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.015198
+          },
+          {
+            "feature": "LBXGH",
+            "name": "HbA1c",
+            "value": 7.8,
+            "value_display": "7.8%",
+            "not_provided": false,
+            "group": null,
+            "contribution": 0.012344
+          }
+        ],
+        "notes": [
+          "Contributions explain the model before calibration (log-odds); calibration is monotonic, so the order and direction of contributions also hold for the calibrated probability.",
+          "This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis."
+        ]
+      }
+    }
+  },
+  "reasons": [],
+  "missing_optional_fields": [
+    "diabetes_duration_years",
+    "height_cm",
+    "weight_kg",
+    "uric_acid",
+    "bun",
+    "history_of_cvd"
+  ],
+  "notes": [],
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. These estimates describe how a profile is associated with existing complications in cross-sectional NHANES survey data. They do not diagnose a complication or predict whether one will develop; clinical assessment and tests are needed.",
+  "model_versions": {
+    "module_b.kidney_reduced": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+    "module_b.cardiovascular": "module_b-cardiovascular-logistic_regression-4846af79f4",
+    "module_b.eye": "module_b-eye-logistic_regression-81e7af96f4",
+    "module_b.neuropathy": "module_b-neuropathy-logistic_regression-6d1f81cbde"
+  }
+}
