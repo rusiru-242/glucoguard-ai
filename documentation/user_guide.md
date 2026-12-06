@@ -1,0 +1,147 @@
+# User guide
+
+How to use GlucoGuard AI: the web app (assessment, report, batch, model performance) and the API.
+
+> **Research prototype — not a clinical diagnosis tool.** Estimates come from models trained on
+> public research data. They do not diagnose any condition and must not be used for diagnosis,
+> treatment or discharge decisions. On the public demo, enter **fictional data only**.
+
+## 1. What each module answers
+
+| Module | Who it applies to | What you get |
+|---|---|---|
+| A – Early detection | Adults 20+ without diagnosed diabetes, not pregnant, not on diabetes medication | Probability that a single HbA1c would be ≥ 5.7 %, a risk category, and possibly the prompt "Consider an HbA1c or fasting glucose test" |
+| B – Complication associations | Adults 20+ with diagnosed diabetes | For kidney, cardiovascular, eye and neuropathy: how strongly the profile is associated with that complication being present (not a forecast) |
+| C – 30-day readmission | A hospital encounter at discharge (not to death or hospice) | Probability of readmission within 30 days and a tier: Lower, Average or High risk |
+
+Each module also returns a **status**:
+
+| Status | Meaning |
+|---|---|
+| `ok` | Scored. |
+| `not_applicable` | The person is outside the module's population. Examples: Module A for someone with diagnosed diabetes; Module C without a hospital encounter, or after a discharge to hospice. |
+| `insufficient_data` | A required field is missing. The response lists which one. Each module needs its own core fields; for Module A these are age, sex, BMI or waist, and systolic blood pressure. |
+| `invalid` (batch only) | The row fails a range or type check. The reason is given. |
+
+A module never guesses: if it cannot score, it says why.
+
+## 2. Individual assessment (Assessment page)
+
+1. **Start.** Open **Assessment**. To try it, click **Load an example**: *Undiagnosed adult*,
+   *Diagnosed patient* or *Hospital discharge*. These examples are fictional.
+2. **Fill the steps.** Demographics, Measurements, Labs, Diabetes, History and, for Module C,
+   the hospital encounter. Leave a field empty if the value is unknown. Units are shown next to
+   each field, and values outside plausible ranges are rejected with a message.
+3. **Review.** The routing preview shows which modules will run. The API's answer is what the
+   report shows.
+4. **Submit.** The report opens.
+
+Your entries stay in this browser tab's memory only. They are lost when you close or reload the
+tab, and are never written to browser storage.
+
+## 3. Reading the report (Report page)
+
+Each module card shows:
+
+- **Probability.** The calibrated estimate.
+- **Category or tier.** It comes from thresholds fixed on validation data. For Modules A and B,
+  the threshold was chosen so that about 80 % of people with the condition in the validation
+  data were above it. That means many flagged people do not have the condition: read the PPV on
+  the Model performance page.
+- **Top factors.** Up to three inputs that pushed the estimate up and three that pushed it down,
+  with their share of the total effect. They are associations inside the model, not causes.
+  "Values not provided" groups the effect of missing inputs; when it is large, the estimate is
+  less certain.
+- **Model version.** The exact model that produced the estimate.
+
+Other features:
+
+- **Research view** (off by default) adds:
+  - the full kidney model (with BUN and uric acid);
+  - the exploratory cardiovascular-mortality model.
+
+  Neither supports any claim.
+- **Print / Save as PDF** prints the report with the research and public-demo notices.
+
+## 4. Batch predictions (Batch page)
+
+1. **Choose a module** (A, B, C or combined) and download its **CSV or Excel template**. The
+   Excel template has a data-dictionary sheet. Keep the column names; extra columns are
+   ignored.
+2. **Fill one row per patient.** Use `patient_id` for your own pseudonymous identifier. Never
+   enter names or record numbers.
+3. **Upload the file and choose explanations:**
+   - `none`: fastest;
+   - `high_risk` (default): top factors only for rows in the positive category;
+   - `all`: every scored row. For Module C this is capped at 1,000 rows per file, because forest
+     explanations are slow.
+4. **Wait for the job.** Progress updates as chunks finish. Each row has its own status.
+5. **Open a row** to see its details, then download **CSV** or **Excel**.
+   - Text cells that start with `=`, `+`, `-` or `@` are prefixed with `'`, so that
+     spreadsheets do not run them as formulas.
+   - On the public demo every row also carries the notice "Public research demo — do not enter
+     real patient information."
+
+Limits (defaults):
+
+| Limit | Value |
+|---|---|
+| File size | 10 MB |
+| Rows | 50,000 |
+| Columns | 300 |
+| Uploads | 10 per minute per client |
+
+Result files are deleted 24 hours after the job finishes. The job's counts are kept.
+
+## 5. Model performance and Methods pages
+
+- **Model performance** shows, for every model:
+  - the test-set results with 95 % confidence intervals;
+  - the operating point (sensitivity, specificity, PPV, share flagged);
+  - calibration;
+  - decision curves;
+  - subgroup results (gaps are flagged);
+  - all pre-registered candidates;
+  - global explanation (relative importance).
+- **Methods & limitations** lists the data, methods, limitations and references.
+
+## 6. Using the API
+
+Interactive documentation: `/api/v1/docs` (OpenAPI at `/api/v1/openapi.json`). Main endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/v1/predict/early-detection`, `/complications`, `/readmission` | One module, one patient |
+| `POST /api/v1/predict/combined` | A + B + C report for one patient |
+| `POST /api/v1/batch/{module}?explain=high_risk` | Upload a CSV / XLSX file (module: `early-detection`, `complications`, `readmission`, `combined`) |
+| `GET /api/v1/batch/jobs/{job_id}` | Job status and counts |
+| `GET /api/v1/batch/jobs/{job_id}/results?format=csv` | Download results (`csv` or `xlsx`) |
+| `GET /api/v1/templates/{module}.csv` | Template with one fictional example row |
+| `GET /api/v1/models` | Models, versions and test results |
+| `GET /api/v1/health`, `/ready` | Liveness; readiness (all models loaded and verified) |
+
+Example, using the fictional example request from the OpenAPI document:
+
+```bash
+curl -s https://<host>/api/v1/openapi.json \
+  | python -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d['paths']['/api/v1/predict/combined']['post']['requestBody']['content']['application/json']['examples']['diagnosed_with_encounter']['value']))" \
+  > patient.json
+curl -s -X POST https://<host>/api/v1/predict/combined \
+  -H "Content-Type: application/json" -d @patient.json
+```
+
+Every response carries a `disclaimer` and the `model_versions` it used. Field-by-field details:
+[documentation/api/](api/README.md). Privacy: [documentation/api/privacy.md](api/privacy.md).
+
+## 7. Troubleshooting
+
+| Message or code | Cause | What to do |
+|---|---|---|
+| A module shows `insufficient_data` | A required field is missing | Add the listed field(s) |
+| A module shows `not_applicable` | Outside the module's population | Expected; see section 1 |
+| 422 on a prediction | A value is out of range or has the wrong type | Read the field error in the response |
+| 413 / 415 / 422 on upload | File too large / wrong type / empty, unreadable or too many rows | Use the template; check the limits in section 4 |
+| 429 | Too many requests from your address | Wait the number of seconds in `Retry-After` |
+| 410 on a download | The result files expired (24 h) | Upload the file again |
+| 503 or "not ready" | Models are loading, or failed verification | Wait; if it persists, the operator checks the container log |
+| The page is slow to open | The hosting platform woke the app from sleep | Wait for the cold start; it continues normally |
