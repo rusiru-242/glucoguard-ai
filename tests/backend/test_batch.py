@@ -383,3 +383,9 @@ def test_process_pool_mode(
         res = _download(c, job["job_id"])
         assert list(res["status"]) == ["ok", "invalid", "not_applicable", "insufficient_data", "ok"]
         assert np.isfinite(res.loc[0, "probability"])
+
+
+def test_job_times_carry_a_utc_offset(client: TestClient) -> None:
+    job = run_job(client, "early-detection", csv_bytes(_frame(A_ROWS[:1])), explain="none")
+    for k in ("created_at", "started_at", "finished_at", "expires_at"):
+        assert job[k].endswith(("Z", "+00:00")), (k, job[k])

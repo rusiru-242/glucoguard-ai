@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 JobStatus = Literal["queued", "running", "done", "failed"]
 
@@ -45,6 +45,13 @@ class Job(BaseModel):
     results_available: bool
     model_versions: dict[str, Any]
     links: JobLinks
+
+    @field_validator("created_at", "started_at", "finished_at", "expires_at")
+    @classmethod
+    def _utc(cls, v: datetime | None) -> datetime | None:
+        """Times are stored in UTC; SQLite returns them without a zone, so mark them UTC
+        (a client must not read them as local time)."""
+        return v.replace(tzinfo=UTC) if v is not None and v.tzinfo is None else v
 
 
 class JobSummary(BaseModel):
