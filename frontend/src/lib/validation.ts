@@ -3,6 +3,10 @@ import { z } from "zod";
 import { ALL_FIELDS, type FieldDef } from "./fields";
 import { PATIENT_ID } from "./payload";
 
+// No runtime code generation: zod 4's JIT probes `new Function`, which the production CSP
+// (script-src 'self', no 'unsafe-eval') blocks and reports as a violation.
+z.config({ jitless: true });
+
 function fieldSchema(f: FieldDef) {
   return z.string().superRefine((raw, ctx) => {
     const v = raw.trim();
