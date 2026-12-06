@@ -93,7 +93,7 @@ def make_settings(tmp: Path, **overrides: Any) -> Settings:
         "batch_chunk_rows": 2,
         "project_root": ROOT,
         "api_key": None,
-        "cors_origins": "http://localhost:5173",
+        "cors_origins": "http://localhost:5180",
     }
     values.update(overrides)
     return Settings(**values)

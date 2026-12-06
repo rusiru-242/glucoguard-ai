@@ -1,0 +1,134 @@
+/**
+ * Patient-level explanation: top factors as horizontal bars sized by `share` and placed by
+ * `direction` only. Raw SHAP values (`contribution`, `base_value`, `model_output`) are never
+ * read here: their scales differ between models (documentation/api/explanation_schema.md,
+ * "UI-safe fields").
+ */
+import { ArrowDown, ArrowUp, CircleHelp } from "lucide-react";
+import type { Explanation, ExplanationItem } from "@/api/types";
+import { cn } from "@/lib/utils";
+
+export const LESS_CERTAIN = "Some values were not provided, so this estimate is less certain.";
+
+function Bar({ item }: { item: ExplanationItem }) {
+  const up = item.direction === "higher";
+  const Icon = up ? ArrowUp : ArrowDown;
+  const verb = up ? "raised the estimate" : "lowered the estimate";
+  const width = `${Math.max(2, Math.min(100, item.share))}%`;
+  return (
+    <li className="grid grid-cols-[minmax(0,14rem)_1fr] items-center gap-3 py-1.5 max-md:grid-cols-1">
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium" title={item.name}>
+          {item.name}
+        </p>
+        <p className="truncate text-xs text-muted" title={item.value_display}>
+          {item.value_display}
+        </p>
+      </div>
+      <div>
+        <div className="grid grid-cols-2 items-center" aria-hidden>
+          <div className="flex justify-end border-r-2 border-neutral/60 pr-px">
+            {!up ? (
+              <div
+                className="h-4 rounded-l-sm"
+                style={{ width, background: "var(--dir-lower)" }}
+                data-share={item.share}
+              />
+            ) : null}
+          </div>
+          <div className="flex pl-px">
+            {up ? (
+              <div
+                className="h-4 rounded-r-sm"
+                style={{ width, background: "var(--dir-higher)" }}
+                data-share={item.share}
+              />
+            ) : null}
+          </div>
+        </div>
+        <p
+          className={cn(
+            "mt-1 flex items-center gap-1 text-xs font-medium",
+            up ? "text-higher" : "text-lower",
+          )}
+        >
+          <Icon className="size-3.5" aria-hidden />
+          <span>
+            {verb} — {item.share.toFixed(1)}% of this explanation
+          </span>
+        </p>
+        {item.kind === "group" && item.members.length ? (
+          <details className="mt-1 text-xs text-muted">
+            <summary className="cursor-pointer">What is included</summary>
+            <ul className="mt-1 list-disc pl-5">
+              {item.members.map((m) => (
+                <li key={m.feature}>
+                  {m.name}: {m.value_display}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+      </div>
+    </li>
+  );
+}
+
+export function ExplanationPanel({
+  explanation,
+  title = "What the estimate was associated with",
+}: {
+  explanation: Explanation;
+  title?: string;
+}) {
+  const items = [...explanation.top_increasing, ...explanation.top_decreasing];
+  const np = explanation.not_provided;
+  const lessCertain =
+    explanation.notes.includes(LESS_CERTAIN) || explanation.text.includes(LESS_CERTAIN);
+  return (
+    <section aria-label={title} className="space-y-3 print-avoid-break">
+      <h4 className="text-sm font-semibold">{title}</h4>
+      <div className="flex flex-wrap gap-4 text-xs text-muted" aria-hidden>
+        <span className="flex items-center gap-1">
+          <span
+            className="inline-block h-3 w-5 rounded-sm"
+            style={{ background: "var(--dir-higher)" }}
+          />
+          <ArrowUp className="size-3" /> raised the estimate
+        </span>
+        <span className="flex items-center gap-1">
+          <span
+            className="inline-block h-3 w-5 rounded-sm"
+            style={{ background: "var(--dir-lower)" }}
+          />
+          <ArrowDown className="size-3" /> lowered the estimate
+        </span>
+        <span>Bar length = share of this explanation (not a change in risk)</span>
+      </div>
+      {items.length ? (
+        <ul className="divide-y divide-border">
+          {items.map((it) => (
+            <Bar key={`${it.direction}-${it.feature}`} item={it} />
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted">No single factor stood out.</p>
+      )}
+      {np.features.length ? (
+        <p className="flex items-start gap-2 text-xs text-muted">
+          <CircleHelp className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+          <span>
+            Values not provided ({np.features.join(", ")}): {np.share.toFixed(1)}% of this
+            explanation. The model filled these in from its training data.
+          </span>
+        </p>
+      ) : null}
+      {lessCertain ? (
+        <p className="rounded-md border border-warning/60 bg-surface p-2 text-sm" role="note">
+          <strong>Less certain:</strong> {LESS_CERTAIN}
+        </p>
+      ) : null}
+      <p className="text-sm leading-relaxed">{explanation.text}</p>
+    </section>
+  );
+}

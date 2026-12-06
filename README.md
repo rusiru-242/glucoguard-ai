@@ -31,9 +31,30 @@ module, or required fields are missing, that module returns `not_applicable` or
 
 ## Results
 
-No results yet. Model performance will be reported here only from files produced by the
-evaluation pipeline (Phase 07). NHANES is cross-sectional survey data and cannot validate future
-risk; reported metrics must not be interpreted as diagnostic accuracy.
+Headline results on the held-out test data (Phase 07, evaluated once after every model, threshold
+and analysis plan was fixed). ROC-AUC with 95% bootstrap confidence intervals, copied from
+[reports/evaluation/dashboard/index.json](reports/evaluation/dashboard/index.json):
+
+| Module | Model (primary) | Test set | Test ROC-AUC (95% CI) |
+|---|---|---|---|
+| A – Early detection | `elevated_risk` (HbA1c ≥ 5.7 %), logistic regression | NHANES 2021–2023 | 0.770 (0.756–0.784) |
+| B – Kidney | `kidney_reduced` (no BUN / uric acid), logistic regression | NHANES 2017–2018 | 0.746 (0.711–0.781) |
+| B – Cardiovascular | `cardiovascular`, logistic regression | NHANES 2017–2018 | 0.712 (0.677–0.750) |
+| B – Eye | `eye` (retinopathy), logistic regression | NHANES 2017–2018 | 0.666 (0.617–0.710) |
+| B – Neuropathy | `neuropathy`, logistic regression | NHANES 1999–2004, random 20 % | 0.664 (0.584–0.743) |
+| C – Readmission | `readmit_30d` (< 30 days), random forest | UCI, patient-grouped 15 % | 0.669 (0.653–0.686) |
+
+- The reduced kidney model is the kidney headline: the full model (0.801) uses BUN, itself a
+  kidney-function marker, and is research-only.
+- Neuropathy is the only model flagged for a validation-to-test drop (validation 0.759, which was
+  already well above its cross-validation mean).
+- Subgroup gaps, calibration, operating points, the Module A lab-test prompt model and every
+  pre-registered candidate are in the
+  [final evaluation report](reports/evaluation/final_evaluation_report.md) and on the frontend's
+  Model performance page.
+
+NHANES is cross-sectional survey data: Module A and B results describe associations at the survey
+visit and cannot validate future risk. None of these figures is diagnostic accuracy.
 
 ## Repository layout
 
@@ -123,6 +144,28 @@ Endpoints, batch rules and errors: [documentation/api/](documentation/api/README
 retention: [documentation/api/privacy.md](documentation/api/privacy.md). Latency on the
 development machine: `python scripts/measure_api_latency.py` (writes `reports/api/latency.json`).
 
+## Running the frontend
+
+The React + TypeScript dashboard (Phase 10) calls the API above; it has no model logic. With the
+API running:
+
+```bash
+cd frontend
+npm install
+npm run dev            # http://localhost:5180
+```
+
+- `VITE_API_BASE_URL` (default `http://127.0.0.1:8000/api/v1`) points it at the API; copy
+  `frontend/.env.example` to `frontend/.env.local` to change it. `VITE_*` values are public: never
+  put a secret there, and leave the API's `API_KEY` unset for browser use.
+- `npm run gen:api` regenerates the TypeScript API types from `frontend/openapi.json`;
+  `npm run gen:meta` re-exports that file and the form metadata from the backend.
+- Patient data stays in browser memory only (no localStorage / sessionStorage / cookies).
+- Tests: `npm test` (Vitest), `npm run e2e` (Playwright against the real API on SQLite).
+
+Details: [frontend/README.md](frontend/README.md). Screenshots:
+[documentation/screenshots/](documentation/screenshots/).
+
 ## Database (Neon)
 
 The API can store predictions, batch jobs and the audit log in a
@@ -160,7 +203,7 @@ If `DATABASE_URL_DIRECT` is empty, migrations use `DATABASE_URL`.
 - [x] Phase 07 – Model Evaluation
 - [x] Phase 08 – Explainable AI
 - [x] Phase 09 – Backend API
-- [ ] Phase 10 – Frontend Dashboard
+- [x] Phase 10 – Frontend Dashboard
 - [ ] Phase 11 – Integration & Testing
 - [ ] Phase 12 – Deployment & Documentation
 

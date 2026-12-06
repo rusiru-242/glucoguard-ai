@@ -54,7 +54,7 @@ class Settings(BaseSettings):
         return normalize_database_url(v)
 
     # HTTP
-    cors_origins: str = "http://localhost:5173"  # comma-separated
+    cors_origins: str = "http://localhost:5180"  # comma-separated
     api_key: str | None = None  # if set, every /api/v1 request needs X-API-Key
 
     # Privacy

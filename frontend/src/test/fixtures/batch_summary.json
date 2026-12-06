@@ -1,0 +1,84 @@
+{
+  "job_id": "00000000000040008000000000000001",
+  "module": "combined",
+  "status": "done",
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. These estimates come from models trained on survey and historical hospital data; they do not diagnose any condition and do not replace clinical judgement.",
+  "explain": "all",
+  "model_versions": {
+    "module_a.elevated_risk": "module_a-elevated_risk-logistic_regression-a0a207135d",
+    "module_a.undiagnosed_diabetes": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
+    "module_b.kidney_reduced": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+    "module_b.cardiovascular": "module_b-cardiovascular-logistic_regression-4846af79f4",
+    "module_b.eye": "module_b-eye-logistic_regression-81e7af96f4",
+    "module_b.neuropathy": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+    "module_c.readmit_30d": "module_c-readmit_30d-c48b492a58"
+  },
+  "summary": {
+    "rows": 5,
+    "modules": {
+      "early_detection": {
+        "status": {
+          "not_applicable": 2,
+          "ok": 1,
+          "invalid": 1,
+          "insufficient_data": 1
+        },
+        "risk_category": {
+          "Elevated risk": 1
+        },
+        "recommend_lab_test": 1
+      },
+      "complications": {
+        "status": {
+          "ok": 2,
+          "not_applicable": 2,
+          "invalid": 1
+        },
+        "complications": {
+          "kidney": {
+            "status": {
+              "ok": 2
+            },
+            "risk_category": {
+              "Elevated risk": 2
+            }
+          },
+          "cardiovascular": {
+            "status": {
+              "ok": 2
+            },
+            "risk_category": {
+              "Elevated risk": 2
+            }
+          },
+          "eye": {
+            "status": {
+              "ok": 2
+            },
+            "risk_category": {
+              "Elevated risk": 2
+            }
+          },
+          "neuropathy": {
+            "status": {
+              "ok": 2
+            },
+            "risk_category": {
+              "Elevated risk": 2
+            }
+          }
+        }
+      },
+      "readmission": {
+        "status": {
+          "not_applicable": 4,
+          "ok": 1
+        },
+        "risk_category": {
+          "Average risk": 1
+        },
+        "in_top_20_percent": 0
+      }
+    }
+  }
+}

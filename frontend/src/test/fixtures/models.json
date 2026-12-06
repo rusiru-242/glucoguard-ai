@@ -1,0 +1,440 @@
+{
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. These estimates come from models trained on survey and historical hospital data; they do not diagnose any condition and do not replace clinical judgement.",
+  "models": [
+    {
+      "id": "module_a.elevated_risk",
+      "module": "A",
+      "label": "elevated_risk",
+      "model_type": "logistic_regression",
+      "version": "module_a-elevated_risk-logistic_regression-a0a207135d",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.3045
+      },
+      "validation": {
+        "roc_auc": 0.7744262351014466,
+        "pr_auc": 0.5833468923571066,
+        "brier": 0.176812433342475,
+        "prevalence": 0.3288978883424935
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.770213331800533,
+          "low": 0.7564687577643887,
+          "high": 0.7843655473072101
+        },
+        "pr_auc": {
+          "estimate": 0.5489364586658457,
+          "low": 0.523687634264826,
+          "high": 0.5762516483545677
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": ["max bin error 0.096 > 0.05 (bins with n >= 50)"],
+        "flagged_subgroups": ["age_group=60+", "RIDRETH3=nh_black"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_a.undiagnosed_diabetes",
+      "module": "A",
+      "label": "undiagnosed_diabetes",
+      "model_type": "logistic_regression",
+      "version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
+      "role": "secondary",
+      "selected": true,
+      "primary": false,
+      "served_by_default": true,
+      "thresholds": {
+        "recommend_lab_test": 0.0325
+      },
+      "validation": {
+        "roc_auc": 0.7964163222231994,
+        "pr_auc": 0.11177882182291173,
+        "brier": 0.03639351424167904,
+        "prevalence": 0.03962973676598207
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.8260238731907195,
+          "low": 0.7973057637857875,
+          "high": 0.8524028210695224
+        },
+        "pr_auc": {
+          "estimate": 0.0915970345478271,
+          "low": 0.07215009716047782,
+          "high": 0.1197753956910862
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": [],
+        "flagged_subgroups": ["age_group=60+"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.kidney_reduced",
+      "module": "B",
+      "label": "kidney_disease",
+      "model_type": "logistic_regression",
+      "version": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.3168
+      },
+      "validation": {
+        "roc_auc": 0.7528528960490987,
+        "pr_auc": 0.7163891184253657,
+        "brier": 0.19719425555287903,
+        "prevalence": 0.4261501210653753,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.7163891184253657,
+            "high": 0.7790424654199368,
+            "low": 0.64854967428237,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.7528528960490987,
+            "high": 0.8008172711559047,
+            "low": 0.7046890709394189,
+            "n": 1000
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.7459745115995116,
+          "low": 0.7110955311222301,
+          "high": 0.7810568048719351
+        },
+        "pr_auc": {
+          "estimate": 0.7168064598784541,
+          "low": 0.6698831809573979,
+          "high": 0.7641577249475117
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": ["max bin error 0.129 > 0.05 (bins with n >= 50)"],
+        "flagged_subgroups": ["age_group=40-59", "race=mexican_american"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.cardiovascular",
+      "module": "B",
+      "label": "cvd_any",
+      "model_type": "logistic_regression",
+      "version": "module_b-cardiovascular-logistic_regression-4846af79f4",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.2194
+      },
+      "validation": {
+        "roc_auc": 0.738998778998779,
+        "pr_auc": 0.48646833152314506,
+        "brier": 0.17413254883133306,
+        "prevalence": 0.2793791574279379,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.48646833152314506,
+            "high": 0.590774788175085,
+            "low": 0.42040101780314054,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.738998778998779,
+            "high": 0.7883399528038524,
+            "low": 0.692242828165749,
+            "n": 1000
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.7123745819397993,
+          "low": 0.6772992758467024,
+          "high": 0.7502222435340896
+        },
+        "pr_auc": {
+          "estimate": 0.5058183288423532,
+          "low": 0.4511620522719325,
+          "high": 0.5710310884295358
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": ["max bin error 0.079 > 0.05 (bins with n >= 50)"],
+        "flagged_subgroups": ["age_group=60+"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.eye",
+      "module": "B",
+      "label": "retinopathy",
+      "model_type": "logistic_regression",
+      "version": "module_b-eye-logistic_regression-81e7af96f4",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.1445
+      },
+      "validation": {
+        "roc_auc": 0.6371463358070502,
+        "pr_auc": 0.3101884927236352,
+        "brier": 0.16584390888758635,
+        "prevalence": 0.21777777777777776,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.3101884927236352,
+            "high": 0.39823590477562143,
+            "low": 0.2462793287384842,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.6371463358070502,
+            "high": 0.6970994542222698,
+            "low": 0.5714314379174766,
+            "n": 1000
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.6657225433526011,
+          "low": 0.6165197276541181,
+          "high": 0.7100583050410018
+        },
+        "pr_auc": {
+          "estimate": 0.3565381601301796,
+          "low": 0.2924471300458459,
+          "high": 0.4273840830019888
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": [],
+        "flagged_subgroups": ["race=nh_black"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.neuropathy",
+      "module": "B",
+      "label": "peripheral_neuropathy",
+      "model_type": "logistic_regression",
+      "version": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.2905
+      },
+      "validation": {
+        "roc_auc": 0.7594290007513147,
+        "pr_auc": 0.5346752632198758,
+        "brier": 0.18507256800957458,
+        "prevalence": 0.3125,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.5346752632198758,
+            "high": 0.6759764626229501,
+            "low": 0.41902777899257587,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.7594290007513147,
+            "high": 0.8291156271656054,
+            "low": 0.6829501545635479,
+            "n": 1000
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.663768115942029,
+          "low": 0.5844853673013423,
+          "high": 0.742578685249027
+        },
+        "pr_auc": {
+          "estimate": 0.5028497067826733,
+          "low": 0.39777672108459616,
+          "high": 0.6313869023540103
+        },
+        "roc_auc_drop_flagged": true,
+        "calibration_flags": [],
+        "flagged_subgroups": []
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.kidney",
+      "module": "B",
+      "label": "kidney_disease",
+      "model_type": "logistic_regression",
+      "version": "module_b-kidney-logistic_regression-aa3ae4c232",
+      "role": "research",
+      "selected": true,
+      "primary": false,
+      "served_by_default": false,
+      "thresholds": {
+        "primary": 0.3147
+      },
+      "validation": {
+        "roc_auc": 0.8005130418105102,
+        "pr_auc": 0.7875806783446714,
+        "brier": 0.17404419683253475,
+        "prevalence": 0.4261501210653753,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.7875806783446714,
+            "high": 0.83669331972924,
+            "low": 0.7336245276959521,
+            "n": 1000
+          },
+          "roc_auc": {
+            "estimate": 0.8005130418105102,
+            "high": 0.8406187002711919,
+            "low": 0.7575902726335908,
+            "n": 1000
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.8006397537647538,
+          "low": 0.7692506770730959,
+          "high": 0.831335555031634
+        },
+        "pr_auc": {
+          "estimate": 0.7952119355975064,
+          "low": 0.7560294960357435,
+          "high": 0.8318619670079216
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": ["max bin error 0.104 > 0.05 (bins with n >= 50)"],
+        "flagged_subgroups": ["race=mexican_american"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    },
+    {
+      "id": "module_b.cardiovascular_survival",
+      "module": "B",
+      "label": "cv_death",
+      "model_type": "cox_ph_ridge",
+      "version": "module_b-cardiovascular_survival-coxph-cd30c1718b",
+      "role": "exploratory",
+      "selected": true,
+      "primary": false,
+      "served_by_default": false,
+      "thresholds": {},
+      "validation": {
+        "c_index": {
+          "estimate": 0.7908706244390307,
+          "high": 0.8666087964846958,
+          "low": 0.7136184797416234,
+          "n": 1000
+        }
+      },
+      "test": {
+        "exploratory": {
+          "id": "module_b.cardiovascular_survival",
+          "status": "EXPLORATORY - not used for any claim",
+          "n": 830,
+          "events": 12,
+          "followup_months": {
+            "n": 830,
+            "missing_share": 0.0,
+            "mean": 23.23855421686747,
+            "sd": 7.575018164935821,
+            "q25": 17.0,
+            "median": 24.0,
+            "q75": 30.0
+          },
+          "validation_c_index_stored": {
+            "estimate": 0.7908706244390307,
+            "high": 0.8666087964846958,
+            "low": 0.7136184797416234,
+            "n": 1000
+          },
+          "horizon_calibration": "not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the 60-month horizon",
+          "c_index": {
+            "estimate": 0.8530512191975229,
+            "low": 0.7512483966650633,
+            "high": 0.9344511501995587,
+            "n": 1000
+          }
+        }
+      },
+      "evaluation_available": false,
+      "global_explanation_available": false
+    },
+    {
+      "id": "module_c.readmit_30d",
+      "module": "C",
+      "label": "readmit_30d",
+      "model_type": "random_forest",
+      "version": "module_c-readmit_30d-c48b492a58",
+      "role": "primary",
+      "selected": true,
+      "primary": true,
+      "served_by_default": true,
+      "thresholds": {
+        "primary": 0.0806,
+        "capacity": 0.1604
+      },
+      "validation": {
+        "roc_auc": 0.670525457793463,
+        "pr_auc": 0.22838845648365969,
+        "brier": 0.09827606630821205,
+        "prevalence": 0.11669237475689088,
+        "ci": {
+          "pr_auc": {
+            "estimate": 0.22838845648365969,
+            "high": 0.25296646176995147,
+            "low": 0.20515546375648092,
+            "n": 1000,
+            "resample": "group"
+          },
+          "roc_auc": {
+            "estimate": 0.670525457793463,
+            "high": 0.6849814567348851,
+            "low": 0.6547753491976265,
+            "n": 1000,
+            "resample": "group"
+          }
+        }
+      },
+      "test": {
+        "roc_auc": {
+          "estimate": 0.6690293714414162,
+          "low": 0.6533989208103924,
+          "high": 0.6860383681806488
+        },
+        "pr_auc": {
+          "estimate": 0.21825419088628853,
+          "low": 0.19261689304972415,
+          "high": 0.2464457801072356
+        },
+        "roc_auc_drop_flagged": false,
+        "calibration_flags": ["max bin error 0.075 > 0.05 (bins with n >= 50)"],
+        "flagged_subgroups": ["age_band=[90-100)"]
+      },
+      "evaluation_available": true,
+      "global_explanation_available": true
+    }
+  ]
+}

@@ -1,0 +1,701 @@
+import { useMutation } from "@tanstack/react-query";
+import {
+  ArrowDownUp,
+  Download,
+  FileSpreadsheet,
+  Loader2,
+  RotateCcw,
+  Upload,
+  UploadCloud,
+} from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import {
+  BATCH_MODULES,
+  resultsUrl,
+  templateUrl,
+  uploadBatch,
+  useJob,
+  useJobResults,
+  useJobSummary,
+  type BatchModule,
+  type ExplainMode,
+} from "@/api/hooks";
+import type { Status } from "@/api/types";
+import { CountBars, type CountDatum } from "@/components/charts/CountBars";
+import { ProblemAlert } from "@/components/ProblemAlert";
+import { RiskBadge } from "@/components/RiskBadge";
+import { StatusBadge } from "@/components/StatusBadge";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input, Label, Select } from "@/components/ui/input";
+import { Sheet } from "@/components/ui/sheet";
+import { Table, Td, Th } from "@/components/ui/table";
+import {
+  distinct,
+  filterRows,
+  moduleColumns,
+  sortRows,
+  type Filters,
+  type ModuleColumns,
+  type SortKey,
+} from "@/lib/batchResults";
+import { parseCsv, parseExplanationCell, type Row } from "@/lib/csv";
+import { humanize, pct } from "@/lib/format";
+import { STATUS_LABEL } from "@/lib/status";
+import { checkFile, MAX_UPLOAD_MB } from "@/lib/upload";
+import { cn } from "@/lib/utils";
+
+const PAGE_SIZE = 25;
+
+const MODULE_LABEL: Record<BatchModule, string> = {
+  combined: "Combined A+B+C",
+  "early-detection": "Module A · Early detection",
+  complications: "Module B · Complications",
+  readmission: "Module C · Readmission",
+};
+const EXPLAIN_LABEL: Record<ExplainMode, string> = {
+  high_risk: "High-risk rows only (default)",
+  none: "None (fastest)",
+  all: "All rows (Module C: at most 1,000 rows)",
+};
+
+function Dropzone({ onFile, file }: { onFile: (f: File) => void; file: File | null }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+  return (
+    <div
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        const f = e.dataTransfer.files[0];
+        if (f) onFile(f);
+      }}
+      className={cn(
+        "flex flex-col items-center gap-2 rounded-lg border-2 border-dashed p-8 text-center",
+        over ? "border-primary bg-surface-muted" : "border-border",
+      )}
+      data-testid="dropzone"
+    >
+      <UploadCloud className="size-8 text-muted" aria-hidden />
+      <p className="text-sm">
+        Drag and drop a CSV or Excel file here, or{" "}
+        <button
+          type="button"
+          className="font-medium text-primary underline"
+          onClick={() => input.current?.click()}
+        >
+          choose a file
+        </button>
+        .
+      </p>
+      <p className="text-xs text-muted">
+        .csv or .xlsx · up to {MAX_UPLOAD_MB} MB · one row per person
+      </p>
+      {file ? (
+        <p className="flex items-center gap-2 text-sm font-medium">
+          <FileSpreadsheet className="size-4" aria-hidden /> {file.name} (
+          {(file.size / 1024).toFixed(1)} KB)
+        </p>
+      ) : null}
+      <input
+        ref={input}
+        type="file"
+        accept=".csv,.xlsx"
+        className="sr-only"
+        aria-label="Upload file"
+        data-testid="file-input"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) onFile(f);
+          e.target.value = "";
+        }}
+      />
+    </div>
+  );
+}
+
+function Progress({ value }: { value: number }) {
+  return (
+    <div
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(value)}
+      aria-label="Job progress"
+      className="h-3 w-full overflow-hidden rounded-full bg-surface-muted"
+    >
+      <div className="h-full bg-primary transition-[width]" style={{ width: `${value}%` }} />
+    </div>
+  );
+}
+
+const toData = (counts: Record<string, number> | undefined): CountDatum[] =>
+  Object.entries(counts ?? {}).map(([label, count]) => ({
+    label: STATUS_LABEL[label as Status] ?? humanize(label),
+    count,
+  }));
+const toTierData = (counts: Record<string, number> | undefined): CountDatum[] => {
+  const order = ["Lower risk", "Average risk", "Elevated risk", "High risk"];
+  return Object.entries(counts ?? {})
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
+};
+
+type SummaryModule = {
+  status?: Record<string, number>;
+  risk_category?: Record<string, number>;
+  recommend_lab_test?: number;
+  in_top_20_percent?: number;
+  complications?: Record<
+    string,
+    { status: Record<string, number>; risk_category: Record<string, number> }
+  >;
+};
+const SUMMARY_TITLES: Record<string, string> = {
+  early_detection: "Module A · Early detection",
+  complications: "Module B · Complications",
+  readmission: "Module C · Readmission",
+};
+
+function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
+  const modules = (summary.modules ?? {}) as Record<string, SummaryModule>;
+  return (
+    <div className="grid gap-6 lg:grid-cols-3">
+      {Object.entries(modules).map(([key, m]) => (
+        <Card key={key}>
+          <CardHeader>
+            <CardTitle as="h3" className="text-base">
+              {SUMMARY_TITLES[key] ?? key}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <CountBars title="Rows by status" data={toData(m.status)} />
+            {m.risk_category && Object.keys(m.risk_category).length ? (
+              <CountBars title="Rows by risk tier" data={toTierData(m.risk_category)} tiers />
+            ) : null}
+            {m.complications
+              ? Object.entries(m.complications).map(([c, v]) => (
+                  <CountBars
+                    key={c}
+                    title={`${humanize(c)}: risk tier`}
+                    data={toTierData(v.risk_category)}
+                    tiers
+                  />
+                ))
+              : null}
+            {typeof m.recommend_lab_test === "number" ? (
+              <p className="text-sm">
+                “Consider an HbA1c or fasting glucose test”: <strong>{m.recommend_lab_test}</strong>{" "}
+                rows
+              </p>
+            ) : null}
+            {typeof m.in_top_20_percent === "number" ? (
+              <p className="text-sm">
+                Top 20% flag: <strong>{m.in_top_20_percent}</strong> rows
+              </p>
+            ) : null}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function ExplanationCell({ cell }: { cell: string }) {
+  const items = parseExplanationCell(cell);
+  if (!items.length) return <p className="text-sm">{cell}</p>;
+  return (
+    <ul className="space-y-1">
+      {items.map((it) => (
+        <li key={it.name} className="text-sm">
+          <span className="font-medium">{it.name}</span>{" "}
+          <span className="text-muted">({it.value})</span>{" "}
+          <span className={it.direction === "higher" ? "text-higher" : "text-lower"}>
+            {it.direction === "higher" ? "↑ raised" : "↓ lowered"} the estimate — {it.share}% of
+            this explanation
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
+  const entries = Object.entries(row).filter(([, v]) => v !== "");
+  const isExplanation = (k: string) => k.endsWith("top_increasing") || k.endsWith("top_decreasing");
+  return (
+    <div className="space-y-5">
+      {mods.map((m) => (
+        <div key={m.code} className="flex flex-wrap items-center gap-2">
+          <span className="text-sm font-semibold">
+            Module {m.code} · {m.title}
+          </span>
+          <StatusBadge status={(row[m.status] || "invalid") as Status} />
+          {m.tiers
+            .filter((t) => row[t])
+            .map((t) => (
+              <RiskBadge key={t} category={row[t]!} />
+            ))}
+        </div>
+      ))}
+      {entries.some(([k]) => isExplanation(k)) ? (
+        <section className="space-y-3">
+          <h3 className="text-sm font-semibold">Explanations (top factors)</h3>
+          {entries
+            .filter(([k]) => isExplanation(k))
+            .map(([k, v]) => (
+              <div key={k}>
+                <p className="text-xs text-muted">{humanize(k)}</p>
+                <ExplanationCell cell={v} />
+              </div>
+            ))}
+        </section>
+      ) : (
+        <p className="text-sm text-muted">
+          No explanation columns for this row (only “ok” high-risk rows are explained by default).
+        </p>
+      )}
+      <section>
+        <h3 className="mb-2 text-sm font-semibold">All values</h3>
+        <dl className="grid grid-cols-[minmax(0,12rem)_1fr] gap-x-3 gap-y-1 text-sm">
+          {entries
+            .filter(([k]) => !isExplanation(k))
+            .map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="break-all text-muted">{k}</dt>
+                <dd className="break-words">{v}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
+
+function probabilityLabel(mods: ModuleColumns[]): string {
+  const m = mods[0];
+  const col = m?.probabilities[0];
+  if (!m || !col) return "Probability";
+  const what = col.replace(/^[abc]_/, "").replace(/_?probability$/, "");
+  return `Probability (Module ${m.code}${what ? ` ${humanize(what).toLowerCase()}` : ""})`;
+}
+
+function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
+  const { columns, rows } = useMemo(() => parseCsv(csv), [csv]);
+  const mods = useMemo(() => moduleColumns(module, columns), [module, columns]);
+  const [filters, setFilters] = useState<Filters>({
+    module: "all",
+    status: "",
+    tier: "",
+    search: "",
+  });
+  const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({
+    key: "row",
+    dir: "asc",
+  });
+  const [page, setPage] = useState(0);
+  const [open, setOpen] = useState<Row | null>(null);
+
+  const scope = filters.module === "all" ? mods : mods.filter((m) => m.code === filters.module);
+  const statuses = distinct(
+    rows,
+    scope.map((m) => m.status),
+  );
+  const tiers = distinct(
+    rows,
+    scope.flatMap((m) => m.tiers),
+  );
+  const filtered = useMemo(
+    () => sortRows(filterRows(rows, mods, filters), mods, sort.key, sort.dir),
+    [rows, mods, filters, sort],
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const current = Math.min(page, pages - 1);
+  const shown = filtered.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE);
+  const update = (patch: Partial<Filters>) => {
+    setFilters((f) => ({ ...f, ...patch }));
+    setPage(0);
+  };
+  const sortBy = (key: SortKey) =>
+    setSort((s) => ({ key, dir: s.key === key && s.dir === "asc" ? "desc" : "asc" }));
+  const sortHeader = (key: SortKey, label: string) => (
+    <Th aria-sort={sort.key === key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
+      <button type="button" onClick={() => sortBy(key)} className="inline-flex items-center gap-1">
+        {label} <ArrowDownUp className="size-3.5" aria-hidden />
+      </button>
+    </Th>
+  );
+
+  return (
+    <section aria-labelledby="results-h" className="space-y-4">
+      <h2 id="results-h" className="text-lg font-semibold">
+        Results
+      </h2>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search">
+        {mods.length > 1 ? (
+          <div className="space-y-1">
+            <Label htmlFor="f-module">Module</Label>
+            <Select
+              id="f-module"
+              value={filters.module}
+              onChange={(e) =>
+                update({ module: e.target.value as Filters["module"], status: "", tier: "" })
+              }
+            >
+              <option value="all">All modules</option>
+              {mods.map((m) => (
+                <option key={m.code} value={m.code}>
+                  Module {m.code} · {m.title}
+                </option>
+              ))}
+            </Select>
+          </div>
+        ) : null}
+        <div className="space-y-1">
+          <Label htmlFor="f-status">Status</Label>
+          <Select
+            id="f-status"
+            value={filters.status}
+            onChange={(e) => update({ status: e.target.value })}
+          >
+            <option value="">Any status</option>
+            {statuses.map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABEL[s as Status] ?? humanize(s)}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="f-tier">Risk tier</Label>
+          <Select
+            id="f-tier"
+            value={filters.tier}
+            onChange={(e) => update({ tier: e.target.value })}
+          >
+            <option value="">Any tier</option>
+            {tiers.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="f-search">Search patient ID</Label>
+          <Input
+            id="f-search"
+            value={filters.search}
+            onChange={(e) => update({ search: e.target.value })}
+            placeholder="e.g. demo-001"
+          />
+        </div>
+      </div>
+      <p className="text-sm text-muted" aria-live="polite" data-testid="results-count">
+        {filtered.length} of {rows.length} rows
+      </p>
+      <Table>
+        <caption className="sr-only">Batch results, {filtered.length} rows</caption>
+        <thead>
+          <tr>
+            {sortHeader("row", "Row")}
+            {sortHeader("patient_id", "Patient ID")}
+            {mods.map((m) => (
+              <Th key={m.code}>Module {m.code}</Th>
+            ))}
+            {sortHeader("probability", probabilityLabel(mods))}
+            <Th>
+              <span className="sr-only">Details</span>
+            </Th>
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr key={r.row} data-testid="result-row">
+              <Td className="tabular-nums">{r.row}</Td>
+              <Td className="font-mono text-xs">{r.patient_id || "—"}</Td>
+              {mods.map((m) => (
+                <Td key={m.code}>
+                  <div className="flex flex-wrap gap-1">
+                    <StatusBadge status={(r[m.status] || "invalid") as Status} />
+                    {m.tiers.length === 1 && r[m.tiers[0]!] ? (
+                      <RiskBadge category={r[m.tiers[0]!]!} />
+                    ) : null}
+                  </div>
+                </Td>
+              ))}
+              <Td className="tabular-nums">
+                {(() => {
+                  const col = mods[0]?.probabilities[0];
+                  const v = col ? Number.parseFloat(r[col] ?? "") : Number.NaN;
+                  return Number.isNaN(v) ? "—" : pct(v);
+                })()}
+              </Td>
+              <Td>
+                <Button
+                  variant="link"
+                  size="sm"
+                  onClick={() => setOpen(r)}
+                  aria-label={`Details for row ${r.row}`}
+                >
+                  Details
+                </Button>
+              </Td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+      <div className="flex items-center justify-between gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={current === 0}
+          onClick={() => setPage(current - 1)}
+        >
+          Previous
+        </Button>
+        <span className="text-sm text-muted">
+          Page {current + 1} of {pages}
+        </span>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={current >= pages - 1}
+          onClick={() => setPage(current + 1)}
+        >
+          Next
+        </Button>
+      </div>
+      <Sheet
+        open={open !== null}
+        onOpenChange={(o) => !o && setOpen(null)}
+        title={open ? `Row ${open.row}${open.patient_id ? ` · ${open.patient_id}` : ""}` : "Row"}
+        description="Results and top factors for this row"
+      >
+        {open ? <RowDetail row={open} mods={mods} /> : null}
+      </Sheet>
+    </section>
+  );
+}
+
+export function BatchPage() {
+  const [module, setModule] = useState<BatchModule>("combined");
+  const [explain, setExplain] = useState<ExplainMode>("high_risk");
+  const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [jobId, setJobId] = useState<string | null>(null);
+  const [jobModule, setJobModule] = useState<BatchModule>("combined");
+  const upload = useMutation({
+    mutationFn: () => uploadBatch(module, file!, explain),
+    onSuccess: (r) => {
+      setJobId(r.job_id);
+      setJobModule(module);
+    },
+  });
+  const job = useJob(jobId);
+  const done = job.data?.status === "done";
+  const summary = useJobSummary(jobId, done);
+  const results = useJobResults(jobId, done);
+
+  const choose = (f: File) => {
+    setFileError(checkFile(f));
+    setFile(f);
+    upload.reset();
+  };
+  const reset = () => {
+    setFile(null);
+    setFileError(null);
+    setJobId(null);
+    upload.reset();
+  };
+
+  return (
+    <div className="space-y-8">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-bold">Batch analysis</h1>
+        <p className="max-w-3xl text-muted">
+          Score a file of people at once. Each row is scored independently: a row with a problem is
+          marked “invalid” and the rest still run. Results files are deleted from the server after
+          the retention period.
+        </p>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle as="h2">1. Choose a module and get the template</CardTitle>
+            <CardDescription>
+              Templates list every column; the Excel version has a data dictionary sheet.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">Module</legend>
+              {BATCH_MODULES.map((m) => (
+                <label key={m} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="module"
+                    value={m}
+                    checked={module === m}
+                    onChange={() => setModule(m)}
+                    className="size-4 accent-[var(--primary)]"
+                  />
+                  {MODULE_LABEL[m]}
+                </label>
+              ))}
+            </fieldset>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm">
+                <a href={templateUrl(module, "csv")} download>
+                  <Download aria-hidden /> CSV template
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <a href={templateUrl(module, "xlsx")} download>
+                  <Download aria-hidden /> Excel template
+                </a>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle as="h2">2. Upload the file</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Dropzone onFile={choose} file={file} />
+            <div className="space-y-1">
+              <Label htmlFor="explain">Explanations (top-3 factor columns)</Label>
+              <Select
+                id="explain"
+                value={explain}
+                onChange={(e) => setExplain(e.target.value as ExplainMode)}
+              >
+                {(Object.keys(EXPLAIN_LABEL) as ExplainMode[]).map((k) => (
+                  <option key={k} value={k}>
+                    {EXPLAIN_LABEL[k]}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            {fileError ? (
+              <Alert tone="error" title="This file cannot be uploaded">
+                {fileError}
+              </Alert>
+            ) : null}
+            {upload.isError ? <ProblemAlert error={upload.error} /> : null}
+            <div className="flex gap-2">
+              <Button
+                onClick={() => upload.mutate()}
+                disabled={!file || Boolean(fileError) || upload.isPending}
+              >
+                {upload.isPending ? (
+                  <Loader2 className="animate-spin" aria-hidden />
+                ) : (
+                  <Upload aria-hidden />
+                )}
+                Upload and run
+              </Button>
+              {jobId || file ? (
+                <Button variant="ghost" onClick={reset}>
+                  <RotateCcw aria-hidden /> Start over
+                </Button>
+              ) : null}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {jobId ? (
+        <Card>
+          <CardHeader>
+            <CardTitle as="h2">3. Job progress</CardTitle>
+            <CardDescription>
+              {MODULE_LABEL[jobModule]} · job {jobId.slice(0, 8)}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {job.data ? (
+              <>
+                <p className="text-sm font-medium" role="status" data-testid="job-status">
+                  Status: {humanize(job.data.status)} · {job.data.rows_done} of{" "}
+                  {job.data.rows_total} rows ({job.data.progress.toFixed(0)}%)
+                </p>
+                <Progress value={job.data.progress} />
+                {job.data.status === "failed" ? (
+                  <Alert tone="error" title="The job failed">
+                    {job.data.failure_reason}
+                  </Alert>
+                ) : null}
+                {done ? (
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild size="sm">
+                      <a href={resultsUrl(jobId, "csv")} download data-testid="download-csv">
+                        <Download aria-hidden /> Download CSV
+                      </a>
+                    </Button>
+                    <Button asChild size="sm" variant="outline">
+                      <a href={resultsUrl(jobId, "xlsx")} download>
+                        <Download aria-hidden /> Download Excel
+                      </a>
+                    </Button>
+                  </div>
+                ) : null}
+                {done &&
+                job.data.errors_summary &&
+                (job.data.errors_summary as { invalid_rows?: number }).invalid_rows ? (
+                  <InvalidRows summary={job.data.errors_summary as ErrorsSummary} />
+                ) : null}
+              </>
+            ) : job.isError ? (
+              <ProblemAlert error={job.error} />
+            ) : (
+              <p className="text-sm text-muted">Waiting for the job…</p>
+            )}
+          </CardContent>
+        </Card>
+      ) : null}
+
+      {done && summary.data ? (
+        <section aria-labelledby="summary-h" className="space-y-4">
+          <h2 id="summary-h" className="text-lg font-semibold">
+            Summary
+          </h2>
+          <SummaryCharts summary={summary.data.summary as Record<string, unknown>} />
+        </section>
+      ) : null}
+      {done && results.data ? <ResultsTable module={jobModule} csv={results.data} /> : null}
+      {results.isError ? <ProblemAlert error={results.error} /> : null}
+    </div>
+  );
+}
+
+type ErrorsSummary = {
+  invalid_rows: number;
+  first: { row: number; errors: string[]; module?: string }[];
+  truncated: boolean;
+};
+
+function InvalidRows({ summary }: { summary: ErrorsSummary }) {
+  return (
+    <Alert tone="warning" title={`${summary.invalid_rows} row(s) had invalid values`}>
+      <ul className="list-disc pl-5">
+        {summary.first.map((e, i) => (
+          <li key={`${e.row}-${e.module ?? ""}-${i}`}>
+            Row {e.row}
+            {e.module ? ` (Module ${e.module})` : ""}: {e.errors.join("; ")}
+          </li>
+        ))}
+      </ul>
+      {summary.truncated ? <p>Only the first rows are listed.</p> : null}
+    </Alert>
+  );
+}

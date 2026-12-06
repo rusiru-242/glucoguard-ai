@@ -87,15 +87,15 @@ def test_cors_headers(client: TestClient) -> None:
     pre = client.options(
         f"{API}/predict/combined",
         headers={
-            "Origin": "http://localhost:5173",
+            "Origin": "http://localhost:5180",
             "Access-Control-Request-Method": "POST",
             "Access-Control-Request-Headers": "content-type,x-api-key",
         },
     )
     assert pre.status_code == 200
-    assert pre.headers["access-control-allow-origin"] == "http://localhost:5173"
-    r = client.get(f"{API}/health", headers={"Origin": "http://localhost:5173"})
-    assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert pre.headers["access-control-allow-origin"] == "http://localhost:5180"
+    r = client.get(f"{API}/health", headers={"Origin": "http://localhost:5180"})
+    assert r.headers["access-control-allow-origin"] == "http://localhost:5180"
     assert "x-request-id" in r.headers["access-control-expose-headers"].lower()
     other = client.get(f"{API}/health", headers={"Origin": "http://evil.example"})
     assert "access-control-allow-origin" not in other.headers

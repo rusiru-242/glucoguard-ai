@@ -12,7 +12,7 @@ describes what is stored, for how long, and what never leaves the request.
 | `RESULTS_TTL_HOURS` | `24` | Batch results files are deleted this long after the job finishes |
 | `CLEANUP_INTERVAL_MINUTES` | `15` | How often the clean-up task looks for expired results |
 | `API_KEY` | empty | If set, every `/api/v1` request except `/health` and `/ready` needs `X-API-Key` |
-| `CORS_ORIGINS` | `http://localhost:5173` | Browser origins allowed to call the API |
+| `CORS_ORIGINS` | `http://localhost:5180` | Browser origins allowed to call the API |
 
 ## What is stored
 
