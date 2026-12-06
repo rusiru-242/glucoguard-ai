@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from shared.explainability.data import load_split
-from shared.utilities.download import sha256_file
+from shared.utilities.download import sha256_file, sha256_text
 
 JSON_NAME = "xai_background.json"
 PARQUET_NAME = "xai_background.parquet"
@@ -61,7 +61,7 @@ def build_background(
         "train_file": meta["training_data"]["train"]["file"],
         "train_sha256": meta["training_data"]["train"].get("sha256"),
         "model_sha256": meta["model_sha256"],
-        "metadata_sha256": sha256_file(meta_path),
+        "metadata_sha256": sha256_text(meta_path),  # LF-normalised: same on every OS
         "model_version": meta["version"],
         "features": model_features(meta),
         "row_positions": [int(p) for p in pos],
@@ -88,7 +88,7 @@ def load_background(model_dir: Path, root: Path | None = None) -> pd.DataFrame:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if rec["model_sha256"] != meta["model_sha256"]:
         raise BackgroundError(f"{path}: built for another model file (model_sha256 differs)")
-    if rec["metadata_sha256"] != sha256_file(meta_path):
+    if rec["metadata_sha256"] != sha256_text(meta_path):
         raise BackgroundError(f"{path}: built for another metadata.json (sha256 differs)")
     if rec["features"] != model_features(meta):
         raise BackgroundError(f"{path}: feature list differs from the model metadata")

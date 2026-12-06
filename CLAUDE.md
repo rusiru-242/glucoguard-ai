@@ -622,3 +622,11 @@ GlucoGuard-AI/
   (decided 2026-12-05) stays unchanged as the one explicit, documented allowlisted exception
   (`ALLOWED` in the test, pinned by `test_lab_test_prompt_is_pinned`; explained in the wording
   section of documentation/testing/manual_checklist.md).
+- **2026-12-06 – Stored hashes of committed text files are LF-normalised.** CI failed on main
+  (0e4cf6c) because `xai_background.json` `metadata_sha256` and `feature_display.json`
+  `source_sha256` hashed raw bytes: the Windows checkout (core.autocrlf=true) has CRLF, Linux CI
+  has LF. Both now use `sha256_text` (shared/utilities/download.py: text read with universal
+  newlines, encoded UTF-8); the 16 committed background records were updated to it (positions,
+  models and SHAP unchanged). Binary artefacts (joblib, parquet, xpt) keep raw-byte
+  `sha256_file`. The evaluation lock's `plan_sha256` already equals the LF hash and is left
+  untouched. `scripts/ci_local.{sh,ps1}` run the CI jobs in a fresh LF clone; run before pushing.

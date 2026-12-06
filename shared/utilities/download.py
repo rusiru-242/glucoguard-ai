@@ -86,6 +86,17 @@ def sha256_file(path: Path | str, chunk_size: int = DEFAULT_CHUNK) -> str:
     return digest.hexdigest()
 
 
+def sha256_text(path: Path | str) -> str:
+    """SHA-256 of a UTF-8 text file with its line endings normalised to LF.
+
+    Use for committed text files (metadata.json, YAML configs) whose hash is stored in the repo:
+    a Windows checkout (core.autocrlf=true) has CRLF and Linux has LF, so a raw-byte hash would
+    differ between machines. Binary artefacts keep :func:`sha256_file`.
+    """
+    text = Path(path).read_text(encoding="utf-8")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def looks_like_html(path: Path | str, probe_bytes: int = 1024) -> bool:
     """True if the start of the file looks like an HTML page (e.g. a CDC error page)."""
     with Path(path).open("rb") as fh:

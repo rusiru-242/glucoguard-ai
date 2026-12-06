@@ -7,7 +7,7 @@
  "train_file": "datasets/readmission/processed/train.parquet",
  "train_sha256": "2882739ad84d195ed8df9eec5ffd222e56ea98f0b7d62d3034362f4da6ad849d",
  "model_sha256": "067bc18ab489fe5088b36fa622024edd1e5efc6054971db25bcdcfc45132f7a7",
- "metadata_sha256": "ef7d66d09091c1c55969ecf86676069b9c97fff5d1a01e51a6540db17b693cb9",
+ "metadata_sha256": "f7da477e15aafa76f477fafbc77ca8ec3f4bfdc20bdba1f8092c91bc210efc30",
  "model_version": "module_c-readmit_30d-c48b492a58",
  "features": [
   "age_ordinal",

@@ -7,7 +7,7 @@
  "train_file": "datasets/early_detection/processed/train.parquet",
  "train_sha256": "c57e234a438e1a771930e379a12eedcc8c259662ca365338ae2af5ecb0555181",
  "model_sha256": "48b5ed22b433a08d4c7edf5801c37e9bd100d24301359c54470c857dd6346762",
- "metadata_sha256": "bc68c8c21cf396249cdd779fc5667f4d94c28916fa023bdf7f07bbf23c19cbc5",
+ "metadata_sha256": "65321fa3c3e9e6dc708eb1245a6b24ef8d6f3988897e209ede174a49497e84f4",
  "model_version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
  "features": [
   "RIDAGEYR",

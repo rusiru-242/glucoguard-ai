@@ -7,7 +7,7 @@
  "train_file": "datasets/complications/processed/cardiovascular/train.parquet",
  "train_sha256": "a082a8633eddf9d92b1f3a824cd4f5174510a7157ace476bda1dc6dc30dd3582",
  "model_sha256": "a29dd3d1d2f4b99bab50f4077829a4c9000343eade16b846103bc8a37f133e90",
- "metadata_sha256": "3d446314e74b8f857f367ed52531c80c4ed586499be34f3538346459a274034b",
+ "metadata_sha256": "2f16ec5e12b85af3fe2ff19dd455fe95a5ae04674134caa7d3a0fd2df9da5fc8",
  "model_version": "module_b-cardiovascular-logistic_regression-4846af79f4",
  "features": [
   "RIDAGEYR",

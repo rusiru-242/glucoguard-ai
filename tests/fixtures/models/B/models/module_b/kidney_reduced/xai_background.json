@@ -7,7 +7,7 @@
  "train_file": "datasets/complications/processed/kidney/train.parquet",
  "train_sha256": "958eb2d510c2d81d495eff654807486f7ca8a95c0c683a80ca0bfa8938d12968",
  "model_sha256": "b106833d06a87ebdaa72ecf3b7d190ee33238b8b432962bd40d1137b988486fb",
- "metadata_sha256": "3e664ffc59068177ac43db63f18b0fe0e8a0f38a8b716ad9e7be1052ccca4f49",
+ "metadata_sha256": "261d38c994ec2d191a582aea3f5e0349a127e837bd622b50f9ce788dda7735dd",
  "model_version": "module_b-kidney_reduced-logistic_regression-182e1732dc",
  "features": [
   "RIDAGEYR",

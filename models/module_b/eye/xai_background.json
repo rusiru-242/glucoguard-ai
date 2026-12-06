@@ -7,7 +7,7 @@
  "train_file": "datasets/complications/processed/eye/train.parquet",
  "train_sha256": "a4e29f4a3b77fab6820b6b82ac4db3f6647c1b22d6d2b5f250d129c39f4c4ea2",
  "model_sha256": "cd42ea1ffa73a514770898381b5e340c1a1056bdb2950b9f34daa4fd7d1721ae",
- "metadata_sha256": "a2fe6003b2366e5c7d47f58b7a376c0262af21e06667f4af87c8a76d29866839",
+ "metadata_sha256": "36ed8b7c5356d380572d663dad18f044f750040b0534273d594736faf45f62f5",
  "model_version": "module_b-eye-logistic_regression-81e7af96f4",
  "features": [
   "RIDAGEYR",
