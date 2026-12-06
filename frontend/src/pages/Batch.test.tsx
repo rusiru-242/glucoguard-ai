@@ -1,0 +1,124 @@
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http } from "msw";
+import { describe, expect, it } from "vitest";
+import { checkFile } from "@/lib/upload";
+import { renderAt } from "@/test/render";
+import { problem, server, url } from "@/test/server";
+
+const csv = (name = "people.csv", body = "patient_id,age_years\ndemo,50\n") =>
+  new File([body], name, { type: "text/csv" });
+
+async function setup() {
+  const user = userEvent.setup({ applyAccept: false });
+  const utils = renderAt("/batch");
+  await screen.findByRole("heading", { name: "Batch analysis" });
+  return { user, ...utils };
+}
+const upload = async (user: ReturnType<typeof userEvent.setup>, file: File) => {
+  await user.upload(screen.getByTestId("file-input"), file);
+  await user.click(screen.getByRole("button", { name: /Upload and run/ }));
+};
+
+describe("client-side file checks", () => {
+  it("accepts CSV and XLSX only, non-empty and within the size limit", () => {
+    expect(checkFile(csv())).toBeNull();
+    expect(checkFile(csv("people.xlsx"))).toBeNull();
+    expect(checkFile(csv("people.txt"))).toMatch(/not a CSV or Excel/);
+    expect(checkFile(csv("empty.csv", ""))).toMatch(/empty/);
+    expect(checkFile(csv("big.csv", "x".repeat(2 * 1024 * 1024)), 1)).toMatch(/limit is 1 MB/);
+  });
+});
+
+describe("batch page", () => {
+  it("links the CSV and Excel templates for the chosen module", async () => {
+    const { user } = await setup();
+    await user.click(screen.getByRole("radio", { name: /Module C/ }));
+    expect(screen.getByRole("link", { name: /CSV template/ })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/\/templates\/readmission\.csv$/),
+    );
+    expect(screen.getByRole("link", { name: /Excel template/ })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/\/templates\/readmission\.xlsx$/),
+    );
+  });
+
+  it("refuses a wrong file type before uploading", async () => {
+    const { user } = await setup();
+    await user.upload(screen.getByTestId("file-input"), csv("notes.txt"));
+    expect(screen.getByText("This file cannot be uploaded")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Upload and run/ })).toBeDisabled();
+  });
+
+  it.each([
+    [413, "Payload too large", "The file is larger than 10 MB.", "File too large"],
+    [415, "Unsupported media type", "The content is not CSV or XLSX.", "File type not accepted"],
+    [
+      422,
+      "Too many rows to explain",
+      "explain=all is limited to 1000 Module C rows; use explain=high_risk or none.",
+      "Too many rows to explain",
+    ],
+  ])("explains a %i response", async (status, title, detail, shown) => {
+    server.use(http.post(url("/batch/:module"), () => problem(status, title, detail)));
+    const { user } = await setup();
+    await upload(user, csv());
+    expect(await screen.findByText(shown)).toBeInTheDocument();
+    expect(screen.getByText(detail)).toBeInTheDocument();
+  });
+
+  it("polls the job, shows summary charts and a filterable results table", async () => {
+    const { user } = await setup();
+    await upload(user, csv());
+    expect(await screen.findByTestId("job-status")).toHaveTextContent(/Done · 5 of 5 rows/);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    expect(screen.getByTestId("download-csv")).toHaveAttribute(
+      "href",
+      expect.stringMatching(/results\?format=csv$/),
+    );
+    await waitFor(() => expect(screen.getAllByTestId("count-chart").length).toBeGreaterThan(2));
+    expect(screen.getByText(/2 row\(s\) had invalid values/)).toBeInTheDocument();
+
+    const count = await screen.findByTestId("results-count");
+    expect(count).toHaveTextContent("5 of 5 rows");
+
+    await user.selectOptions(screen.getByLabelText("Module"), "A");
+    await user.selectOptions(screen.getByLabelText("Status"), "invalid");
+    expect(count).toHaveTextContent("1 of 5 rows");
+
+    await user.selectOptions(screen.getByLabelText("Status"), "");
+    await user.selectOptions(screen.getByLabelText("Module"), "all");
+    await user.type(screen.getByLabelText("Search patient ID"), "demo-003");
+    expect(count).toHaveTextContent("1 of 5 rows");
+    expect(screen.getAllByTestId("result-row")).toHaveLength(1);
+  });
+
+  it("filters by risk tier and opens a row drawer with its explanations", async () => {
+    const { user } = await setup();
+    await upload(user, csv());
+    const count = await screen.findByTestId("results-count");
+    await user.selectOptions(screen.getByLabelText("Risk tier"), "Average risk");
+    expect(count).toHaveTextContent("1 of 5 rows");
+
+    await user.click(screen.getByRole("button", { name: /Details for row 1/ }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText(/Explanations \(top factors\)/)).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/raised the estimate/).length).toBeGreaterThan(0);
+    expect(within(dialog).getAllByText(/% of this explanation/).length).toBeGreaterThan(0);
+  });
+
+  it("sorts by patient ID", async () => {
+    const { user } = await setup();
+    await upload(user, csv());
+    await screen.findByTestId("results-count");
+    const ids = () =>
+      screen
+        .getAllByTestId("result-row")
+        .map((r) => within(r).getAllByRole("cell")[1]!.textContent);
+    await user.click(screen.getByRole("button", { name: /Patient ID/ }));
+    expect(ids()[0]).toBe("demo-001");
+    await user.click(screen.getByRole("button", { name: /Patient ID/ }));
+    expect(ids()[0]).toBe("demo-005");
+  });
+});
