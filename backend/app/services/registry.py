@@ -104,6 +104,11 @@ class ModelRegistry:
                 )
         return reg
 
+    def warm(self) -> None:
+        """Build every explainer now (backgrounds loaded once, before requests run in threads)."""
+        for e in self.explainers():
+            _ = e.explainer
+
     def explainers(self) -> list[ModelExplanations]:
         return [*self.a.explanations.values(), *self.b.explanations.values(), self.c.explanations]
 
