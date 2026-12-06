@@ -1,8 +1,10 @@
 """Patient-facing wording (Phase 11 review), checked on every commit.
 
 - No causal or advice language in UI strings, display config or API messages. Allowed
-  exceptions are listed with their reason (negations, and the pre-registered Module A lab-test
-  prompt, configs/module_a_training.yaml, decided 2026-12-05).
+  exceptions are listed in ``ALLOWED`` with their reason. The one advice-like exception is the
+  Module A screening recommendation "Consider an HbA1c or fasting glucose test"
+  (configs/module_a_training.yaml, decided 2026-12-05): it is kept unchanged on purpose and
+  pinned by ``test_lab_test_prompt_is_pinned``.
 - Explanation text says "associated with" (shared/explainability/text.py enforces its own
   banned list; its tests cover the generator).
 - The research-prototype disclaimer is on the report, in its print view and in batch downloads.
@@ -29,11 +31,19 @@ FORBIDDEN = [
     r"\bprevents?\b",
     r"\bcures?\b",
     r"\bwe recommend\b",
+    r"\brecommend(s|ed|ation)?\b",  # identifiers such as recommend_lab_test do not match
+    r"\bconsider\b",
 ]
+LAB_TEST_PROMPT = "Consider an HbA1c or fasting glucose test"
 ALLOWED = [  # (substring that makes a hit acceptable, why)
     ("not the cause", "negation in the disclaimer"),
     ("predict whether one will develop", "negation in the Module B disclaimer"),
     ("preventDefault", "DOM API, not text"),
+    (
+        "an HbA1c or fasting glucose test",
+        "EXCEPTION: Module A screening recommendation (recommend_lab_test), pre-registered and "
+        "decided 2026-12-05; a prompt to get a lab test, not a diagnosis. Kept unchanged.",
+    ),
 ]
 
 
@@ -66,12 +76,14 @@ def test_no_causal_or_advice_wording() -> None:
     assert not hits, "\n".join(hits)
 
 
-def test_lab_test_prompt_is_the_only_suggestion() -> None:
-    """'Consider ...' appears only as the pre-registered Module A lab-test prompt."""
-    for path in _sources():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if re.search(r"\bconsider\b", line, re.IGNORECASE):
-                assert "HbA1c or fasting glucose test" in line, (path, line)
+def test_lab_test_prompt_is_pinned() -> None:
+    """The allowlisted screening recommendation exists, verbatim, where the API reads it."""
+    cfg = (ROOT / "configs" / "module_a_training.yaml").read_text(encoding="utf-8")
+    assert f'display: "{LAB_TEST_PROMPT}"' in cfg
+    meta = ROOT / "models" / "module_a" / "undiagnosed_diabetes" / "metadata.json"
+    if meta.exists():  # git-ignored; present where the real models are
+        flag = json.loads(meta.read_text(encoding="utf-8")).get("flag") or {}
+        assert LAB_TEST_PROMPT in json.dumps(flag)
 
 
 def _texts(node: object) -> list[str]:

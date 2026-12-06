@@ -94,8 +94,19 @@ real tablet if available.
 - [ ] Every result screen, the printed report and both batch downloads (CSV: `*_disclaimer`
       columns; XLSX: "about" sheet) carry the research-prototype disclaimer.
 - [ ] Explanations say "associated with", never "causes"; no advice is addressed to the
-      reader. The only suggestion is Module A's pre-registered prompt "Consider an HbA1c or
-      fasting glucose test".
+      reader.
+- [ ] The one allowed exception appears only where expected and word for word: Module A's
+      screening recommendation **"Consider an HbA1c or fasting glucose test"** (the
+      `recommend_lab_test` flag) on the report card, in the batch results and in the batch
+      downloads.
+
+**Allowlisted exception (screening recommendation).** "Consider an HbA1c or fasting glucose
+test" is advice-like wording kept on purpose. It is Module A's pre-registered screening
+recommendation, decided 2026-12-05 (configs/module_a_training.yaml, decisions log in
+CLAUDE.md). It prompts a lab test and is not a diabetes prediction or diagnosis. It is part of
+the API output, so changing it would change prediction output. `tests/test_wording.py` lists it
+in `ALLOWED` with this reason, and `test_lab_test_prompt_is_pinned` fails if the text changes.
+Any other "consider", "recommend" or causal wording fails the test.
 
 ## Log
 
