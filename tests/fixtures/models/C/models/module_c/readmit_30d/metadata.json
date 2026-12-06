@@ -1,0 +1,931 @@
+{
+  "bootstrap_ci": {
+    "candidate_catboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.18767413446084039,
+        "high": 0.27880863832143854,
+        "low": 0.14374729541138503,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.5643873156727129,
+        "high": 0.6394116990709856,
+        "low": 0.5226867426800407,
+        "n": 30,
+        "resample": "group"
+      }
+    },
+    "candidate_lightgbm_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.21907656624031918,
+        "high": 0.3205163764381308,
+        "low": 0.20066379123079878,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.6062638653268955,
+        "high": 0.6658543127173717,
+        "low": 0.5709482197380614,
+        "n": 30,
+        "resample": "group"
+      }
+    },
+    "candidate_logistic_regression_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.21262629201508718,
+        "high": 0.3086949558892745,
+        "low": 0.17353602186047695,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.6025316455696202,
+        "high": 0.6599835210054301,
+        "low": 0.5682465481599038,
+        "n": 30,
+        "resample": "group"
+      }
+    },
+    "candidate_random_forest_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.22038108473189943,
+        "high": 0.2976596200568613,
+        "low": 0.19144814509215188,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.610152681717343,
+        "high": 0.6778087101745001,
+        "low": 0.5707051674890156,
+        "n": 30,
+        "resample": "group"
+      }
+    },
+    "candidate_xgboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.15085179588972555,
+        "high": 0.18748474123546438,
+        "low": 0.1270550959327871,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.5361477228239593,
+        "high": 0.5729349623716445,
+        "low": 0.4877470242660648,
+        "n": 30,
+        "resample": "group"
+      }
+    },
+    "resample": "patient",
+    "selected_calibrated": {
+      "pr_auc": {
+        "estimate": 0.22038108473189943,
+        "high": 0.2976596200568613,
+        "low": 0.19144814509215188,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.610152681717343,
+        "high": 0.6778087101745001,
+        "low": 0.5707051674890156,
+        "n": 30,
+        "resample": "group"
+      }
+    }
+  },
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.12152779284307674,
+        "std": 0.0022236246620598874
+      },
+      "none": {
+        "mean": 0.2190809944202747,
+        "std": 0.00039738072193867694
+      },
+      "sigmoid": {
+        "mean": 0.11873318048523261,
+        "std": 0.0005436237134633549
+      }
+    },
+    "method": "sigmoid",
+    "rule": "CV Brier on TRAIN (patient-grouped): sigmoid 0.11873, isotonic 0.12153 (difference 0.00279); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid"
+  },
+  "concerns": [
+    "overfitting: in-sample TRAIN roc_auc 0.8307 vs CV mean 0.5306 (gap > 0.05)",
+    "CV vs validation gap in roc_auc: CV mean 0.5306, validation 0.6102 (> 0.03)"
+  ],
+  "config": "configs/module_c_training.yaml",
+  "created_at": "2026-12-06T08:45:19+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.21908654103311187,
+      "se": 0.0021557667534106953,
+      "std": 0.003733897546175131
+    },
+    "pr_auc": {
+      "mean": 0.16818216538945996,
+      "se": 0.009864990547265385,
+      "std": 0.01708666484405035
+    },
+    "roc_auc": {
+      "mean": 0.5306059397975819,
+      "se": 0.013380336581318531,
+      "std": 0.023175422781216152
+    }
+  },
+  "disclaimer": "Research prototype - not a clinical decision tool. Estimates 30-day readmission risk from 1999-2008 US hospital encounter data (ICD-9 era); it does not replace clinical judgement or discharge planning.",
+  "estimator": "RandomForestClassifier",
+  "feature_importance_preview": [
+    {
+      "feature": "number_diagnoses",
+      "importance": 0.08862826340269091,
+      "share": 0.08862826340269091
+    },
+    {
+      "feature": "num_medications",
+      "importance": 0.06963553488277424,
+      "share": 0.06963553488277424
+    },
+    {
+      "feature": "num_lab_procedures",
+      "importance": 0.06677608791976737,
+      "share": 0.06677608791976737
+    },
+    {
+      "feature": "time_in_hospital",
+      "importance": 0.06311564955439318,
+      "share": 0.06311564955439318
+    },
+    {
+      "feature": "diag_1_group",
+      "importance": 0.05533016670977893,
+      "share": 0.05533016670977893
+    },
+    {
+      "feature": "age_ordinal",
+      "importance": 0.05256789381724902,
+      "share": 0.05256789381724902
+    },
+    {
+      "feature": "medical_specialty",
+      "importance": 0.05176659237273081,
+      "share": 0.05176659237273081
+    },
+    {
+      "feature": "diag_2_group",
+      "importance": 0.05053877597559173,
+      "share": 0.05053877597559173
+    },
+    {
+      "feature": "payer_code",
+      "importance": 0.046490788796851826,
+      "share": 0.046490788796851826
+    },
+    {
+      "feature": "change",
+      "importance": 0.04425321725153586,
+      "share": 0.04425321725153586
+    },
+    {
+      "feature": "insulin",
+      "importance": 0.03963546901590345,
+      "share": 0.03963546901590345
+    },
+    {
+      "feature": "total_prior_visits",
+      "importance": 0.03814000397688362,
+      "share": 0.03814000397688362
+    },
+    {
+      "feature": "number_inpatient",
+      "importance": 0.037590997439041964,
+      "share": 0.037590997439041964
+    },
+    {
+      "feature": "diag_3_group",
+      "importance": 0.03625177265694692,
+      "share": 0.03625177265694692
+    },
+    {
+      "feature": "race",
+      "importance": 0.03107984080951903,
+      "share": 0.03107984080951903
+    }
+  ],
+  "features": {
+    "categorical": [
+      "race",
+      "gender",
+      "admission_type",
+      "discharge_disposition",
+      "admission_source",
+      "payer_code",
+      "medical_specialty",
+      "diag_1_group",
+      "diag_2_group",
+      "diag_3_group",
+      "max_glu_serum",
+      "A1Cresult",
+      "insulin",
+      "metformin",
+      "change",
+      "diabetesMed"
+    ],
+    "numeric": [
+      "age_ordinal",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "total_prior_visits",
+      "number_diagnoses",
+      "n_meds_used",
+      "n_meds_changed",
+      "n_meds_up",
+      "n_meds_down"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced_subsample",
+    "n_estimators": 30,
+    "n_jobs": 1
+  },
+  "forbidden": {
+    "columns": [
+      "readmitted",
+      "readmit_30d",
+      "encounter_id",
+      "patient_nbr",
+      "weight"
+    ],
+    "patterns": [
+      "_criterion$"
+    ]
+  },
+  "group_column": "patient_nbr",
+  "hyperparameters": {
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "min_samples_leaf": 34
+  },
+  "input_reference": {
+    "categories": {
+      "A1Cresult": [
+        ">7",
+        ">8",
+        "None",
+        "Norm"
+      ],
+      "admission_source": [
+        "Emergency Room",
+        "Physician Referral",
+        "Transfer from a hospital"
+      ],
+      "admission_type": [
+        "Elective",
+        "Emergency",
+        "NULL",
+        "Urgent"
+      ],
+      "change": [
+        "Ch",
+        "No"
+      ],
+      "diabetesMed": [
+        "No",
+        "Yes"
+      ],
+      "diag_1_group": [
+        "circulatory",
+        "diabetes",
+        "digestive",
+        "genitourinary",
+        "injury",
+        "musculoskeletal",
+        "neoplasms",
+        "other",
+        "respiratory"
+      ],
+      "diag_2_group": [
+        "circulatory",
+        "diabetes",
+        "digestive",
+        "genitourinary",
+        "injury",
+        "musculoskeletal",
+        "neoplasms",
+        "other",
+        "respiratory"
+      ],
+      "diag_3_group": [
+        "circulatory",
+        "diabetes",
+        "digestive",
+        "genitourinary",
+        "injury",
+        "musculoskeletal",
+        "neoplasms",
+        "other",
+        "respiratory"
+      ],
+      "discharge_disposition": [
+        "Discharged to home",
+        "Discharged/transferred to SNF",
+        "Discharged/transferred to home with home health service",
+        "Left AMA"
+      ],
+      "gender": [
+        "Female",
+        "Male"
+      ],
+      "insulin": [
+        "Down",
+        "No",
+        "Steady",
+        "Up"
+      ],
+      "max_glu_serum": [
+        ">200",
+        ">300",
+        "None",
+        "Norm"
+      ],
+      "medical_specialty": [
+        "Cardiology",
+        "InternalMedicine",
+        "Missing"
+      ],
+      "metformin": [
+        "Down",
+        "No",
+        "Steady",
+        "Up"
+      ],
+      "payer_code": [
+        "HM",
+        "MC",
+        "Missing"
+      ],
+      "race": [
+        "AfricanAmerican",
+        "Caucasian",
+        "Hispanic",
+        "Missing"
+      ]
+    },
+    "excluded_discharge": {
+      "descriptions": [
+        "Expired",
+        "Hospice / home",
+        "Hospice / medical facility",
+        "Expired at home. Medicaid only, hospice.",
+        "Expired in a medical facility. Medicaid only, hospice.",
+        "Expired, place unknown. Medicaid only, hospice."
+      ],
+      "ids": [
+        11,
+        13,
+        14,
+        19,
+        20,
+        21
+      ],
+      "keywords": [
+        "Expired",
+        "Hospice"
+      ]
+    },
+    "icd9_groups": {
+      "circulatory": {
+        "ranges": [
+          [
+            390,
+            459
+          ],
+          [
+            785,
+            785
+          ]
+        ]
+      },
+      "diabetes": {
+        "prefixes": [
+          "250"
+        ]
+      },
+      "digestive": {
+        "ranges": [
+          [
+            520,
+            579
+          ],
+          [
+            787,
+            787
+          ]
+        ]
+      },
+      "genitourinary": {
+        "ranges": [
+          [
+            580,
+            629
+          ],
+          [
+            788,
+            788
+          ]
+        ]
+      },
+      "injury": {
+        "ranges": [
+          [
+            800,
+            999
+          ]
+        ]
+      },
+      "musculoskeletal": {
+        "ranges": [
+          [
+            710,
+            739
+          ]
+        ]
+      },
+      "neoplasms": {
+        "ranges": [
+          [
+            140,
+            239
+          ]
+        ]
+      },
+      "respiratory": {
+        "ranges": [
+          [
+            460,
+            519
+          ],
+          [
+            786,
+            786
+          ]
+        ]
+      }
+    },
+    "icd9_other": "other",
+    "id_mappings": {
+      "admission_source": {
+        "1": "Physician Referral",
+        "4": "Transfer from a hospital",
+        "7": "Emergency Room"
+      },
+      "admission_type": {
+        "1": "Emergency",
+        "2": "Urgent",
+        "3": "Elective",
+        "6": "NULL"
+      },
+      "discharge_disposition": {
+        "1": "Discharged to home",
+        "11": "Expired",
+        "13": "Hospice / home",
+        "14": "Hospice / medical facility",
+        "19": "Expired at home. Medicaid only, hospice.",
+        "20": "Expired in a medical facility. Medicaid only, hospice.",
+        "21": "Expired, place unknown. Medicaid only, hospice.",
+        "3": "Discharged/transferred to SNF",
+        "6": "Discharged/transferred to home with home health service",
+        "7": "Left AMA"
+      }
+    },
+    "numeric_ranges_train": {
+      "age_ordinal": {
+        "max": 9.0,
+        "min": 2.0
+      },
+      "n_meds_changed": {
+        "max": 2.0,
+        "min": 0.0
+      },
+      "n_meds_down": {
+        "max": 2.0,
+        "min": 0.0
+      },
+      "n_meds_up": {
+        "max": 2.0,
+        "min": 0.0
+      },
+      "n_meds_used": {
+        "max": 3.0,
+        "min": 0.0
+      },
+      "num_lab_procedures": {
+        "max": 99.0,
+        "min": 1.0
+      },
+      "num_medications": {
+        "max": 49.0,
+        "min": 1.0
+      },
+      "num_procedures": {
+        "max": 6.0,
+        "min": 0.0
+      },
+      "number_diagnoses": {
+        "max": 16.0,
+        "min": 1.0
+      },
+      "number_emergency": {
+        "max": 3.0,
+        "min": 0.0
+      },
+      "number_inpatient": {
+        "max": 5.0,
+        "min": 0.0
+      },
+      "number_outpatient": {
+        "max": 4.0,
+        "min": 0.0
+      },
+      "time_in_hospital": {
+        "max": 14.0,
+        "min": 1.0
+      },
+      "total_prior_visits": {
+        "max": 6.0,
+        "min": 0.0
+      }
+    }
+  },
+  "label": "readmit_30d",
+  "label_definition": "readmitted == \"<30\" (30-day readmission); \">30\" and \"NO\" -> 0",
+  "libraries": {
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_c/readmit_30d/model.joblib",
+  "model_sha256": "88b22ad79c4ac77ef8d5ed2fd3a09f888b76a9a07c669b7d9e02c749b5567d5d",
+  "model_type": "random_forest",
+  "module": "hospital_outcome",
+  "operating_points": {
+    "capacity": {
+      "chosen_on": "validation",
+      "rule": {
+        "fraction": 0.2,
+        "rule": "top_fraction"
+      },
+      "threshold": 0.15037357358701278,
+      "validation": {
+        "flagged_share": 0.20035460992907803,
+        "lift": 1.705836227175983,
+        "npv": 0.88470066518847,
+        "ppv": 0.23893805309734514,
+        "sensitivity": 0.34177215189873417,
+        "specificity": 0.822680412371134
+      }
+    },
+    "primary": {
+      "chosen_on": "validation",
+      "rule": {
+        "rule": "min_sensitivity",
+        "target": 0.8
+      },
+      "threshold": 0.12457542494975765,
+      "validation": {
+        "flagged_share": 0.7695035460992907,
+        "lift": 1.0527912267397772,
+        "npv": 0.8846153846153846,
+        "ppv": 0.14746543778801843,
+        "sensitivity": 0.810126582278481,
+        "specificity": 0.23711340206185566
+      }
+    }
+  },
+  "preprocessing": "shared",
+  "preregistered_rules": {
+    "bootstrap": {
+      "ci": 0.95,
+      "method": "percentile",
+      "n": 30,
+      "resample": "patient"
+    },
+    "calibration": {
+      "curve_bins": 10,
+      "methods": [
+        "sigmoid",
+        "isotonic"
+      ],
+      "n_splits": 3,
+      "prefer_sigmoid_below": 0.001
+    },
+    "candidates": [
+      "logistic_regression",
+      "random_forest",
+      "lightgbm",
+      "xgboost",
+      "catboost"
+    ],
+    "cv": {
+      "method": "stratified_group_kfold",
+      "n_splits": 3,
+      "shuffle": true
+    },
+    "operating_points": {
+      "capacity": {
+        "fraction": 0.2,
+        "rule": "top_fraction"
+      },
+      "primary": {
+        "rule": "min_sensitivity",
+        "target": 0.8
+      }
+    },
+    "primary_metric": "roc_auc",
+    "risk_categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "search": {
+      "n_iter": 1,
+      "n_jobs": 1
+    },
+    "sensitivity_analyses": {
+      "first_encounter_only": {
+        "description": "train on each patient's first encounter only (lowest encounter_id)",
+        "train_filter": "first_encounter"
+      },
+      "without_payer_and_specialty": {
+        "description": "drop payer_code and medical_specialty (40% / 49% Missing)",
+        "drop": [
+          "payer_code",
+          "medical_specialty"
+        ]
+      }
+    },
+    "subgroups": {
+      "columns": [
+        "age_band",
+        "gender",
+        "race",
+        "admission_type"
+      ],
+      "flag_auc_gap": 0.05,
+      "min_positives_to_flag": 30
+    },
+    "tie_rule": {
+      "simplicity_order": [
+        "logistic_regression",
+        "random_forest",
+        "lightgbm",
+        "xgboost",
+        "catboost"
+      ],
+      "within_se": 1.0
+    }
+  },
+  "risk_tiers": {
+    "bounds": {
+      "capacity": 0.15037357358701278,
+      "primary": 0.12457542494975765
+    },
+    "config": "configs/module_c_risk_tiers.yaml",
+    "decided": "2026-12-05, after validation results, before any test evaluation; presentation only",
+    "names": {
+      "average": "Average risk",
+      "high": "High risk",
+      "lower": "Lower risk"
+    },
+    "presentation_only": true,
+    "prevalence_val": 0.1400709219858156,
+    "rule": "p < primary -> lower; primary <= p < capacity -> average; p >= capacity -> high",
+    "validation": [
+      {
+        "below": 0.12457542494975765,
+        "from": null,
+        "n": 130,
+        "name": "Lower risk",
+        "observed_rate": 0.11538461538461539,
+        "positives": 15,
+        "ppv_at_or_above": 0.1400709219858156,
+        "share": 0.23049645390070922,
+        "tier": "lower"
+      },
+      {
+        "below": 0.15037357358701278,
+        "from": 0.12457542494975765,
+        "n": 321,
+        "name": "Average risk",
+        "observed_rate": 0.11526479750778816,
+        "positives": 37,
+        "ppv_at_or_above": 0.14746543778801843,
+        "share": 0.5691489361702128,
+        "tier": "average"
+      },
+      {
+        "below": null,
+        "from": 0.15037357358701278,
+        "n": 113,
+        "name": "High risk",
+        "observed_rate": 0.23893805309734514,
+        "positives": 27,
+        "ppv_at_or_above": 0.23893805309734514,
+        "share": 0.20035460992907803,
+        "tier": "high"
+      }
+    ]
+  },
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "pre-registered rule: best CV mean roc_auc random_forest 0.5306; tied (within 1.0 SE = 0.0134): random_forest; simplest tied = random_forest [random_forest 0.5306, lightgbm 0.5141, logistic_regression 0.5090, xgboost 0.5085, catboost 0.4899]"
+  },
+  "sensitivity_analyses": {
+    "first_encounter_only": {
+      "description": "train on each patient's first encounter only (lowest encounter_id)",
+      "val_diff": {
+        "pr_auc": {
+          "estimate": 0.06177230950352908,
+          "high": 0.1094299088313409,
+          "low": 0.03848695104109835,
+          "n": 30,
+          "resample": "group"
+        },
+        "roc_auc": {
+          "estimate": 0.05942842228892076,
+          "high": 0.09606832510990641,
+          "low": 0.0036572811786476575,
+          "n": 30,
+          "resample": "group"
+        }
+      },
+      "val_variant": {
+        "brier": 0.21431290734382366,
+        "pr_auc": 0.15860877522837036,
+        "prevalence": 0.1400709219858156,
+        "roc_auc": 0.5507242594284223
+      }
+    },
+    "without_payer_and_specialty": {
+      "description": "drop payer_code and medical_specialty (40% / 49% Missing)",
+      "val_diff": {
+        "pr_auc": {
+          "estimate": 0.018503703407019012,
+          "high": 0.08370118115898464,
+          "low": -0.01980276449234486,
+          "n": 30,
+          "resample": "group"
+        },
+        "roc_auc": {
+          "estimate": 0.02500326242985762,
+          "high": 0.06422784825220883,
+          "low": -0.035953235704188034,
+          "n": 30,
+          "resample": "group"
+        }
+      },
+      "val_variant": {
+        "brier": 0.21799539787668434,
+        "pr_auc": 0.20187738132488042,
+        "prevalence": 0.1400709219858156,
+        "roc_auc": 0.5851494192874854
+      }
+    }
+  },
+  "subgroup_check": {
+    "columns": [
+      "age_band",
+      "gender",
+      "race",
+      "admission_type"
+    ],
+    "flag_auc_gap": 0.05,
+    "flagged": [],
+    "max_auc_drop": 0.05,
+    "min_positives_to_flag": 30
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.12457542494975765
+  },
+  "training_data": {
+    "first_encounter_only": false,
+    "splits_manifest": "datasets/readmission/SPLITS.json",
+    "test": "not used in Phase 06 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/readmission/processed/train.parquet",
+      "patients": 900,
+      "positives": 198,
+      "rows": 1436,
+      "sha256": "3aa4f01b99828ebe599bf210b60ba9b523d61f7e9b4e816ea4259ae8bb344a1f"
+    },
+    "val": {
+      "file": "datasets/readmission/processed/val.parquet",
+      "patients": 350,
+      "positives": 79,
+      "rows": 564,
+      "sha256": "423e74e671aebbf5416268f3c5e5772531ffe924b215a951fc815673a5f02152"
+    }
+  },
+  "validation_metrics": {
+    "operating_points": {
+      "capacity": {
+        "metrics": {
+          "accuracy": 0.7553191489361702,
+          "confusion_matrix": {
+            "fn": 52,
+            "fp": 86,
+            "tn": 399,
+            "tp": 27
+          },
+          "f1": 0.28125,
+          "lift": 1.705836227175983,
+          "npv": 0.88470066518847,
+          "positive_rate": 0.20035460992907803,
+          "precision": 0.23893805309734514,
+          "recall": 0.34177215189873417,
+          "specificity": 0.822680412371134,
+          "threshold": 0.15037357358701278
+        },
+        "rule": {
+          "fraction": 0.2,
+          "rule": "top_fraction"
+        },
+        "threshold": 0.15037357358701278
+      },
+      "primary": {
+        "metrics": {
+          "accuracy": 0.3173758865248227,
+          "confusion_matrix": {
+            "fn": 15,
+            "fp": 370,
+            "tn": 115,
+            "tp": 64
+          },
+          "f1": 0.24951267056530216,
+          "lift": 1.0527912267397772,
+          "npv": 0.8846153846153846,
+          "positive_rate": 0.7695035460992907,
+          "precision": 0.14746543778801843,
+          "recall": 0.810126582278481,
+          "specificity": 0.23711340206185566,
+          "threshold": 0.12457542494975765
+        },
+        "rule": {
+          "rule": "min_sensitivity",
+          "target": 0.8
+        },
+        "threshold": 0.12457542494975765
+      }
+    },
+    "threshold": 0.12457542494975765,
+    "val": {
+      "brier": 0.11918366422946237,
+      "pr_auc": 0.22038108473189943,
+      "prevalence": 0.1400709219858156,
+      "roc_auc": 0.610152681717343
+    },
+    "val_ci": {
+      "pr_auc": {
+        "estimate": 0.22038108473189943,
+        "high": 0.2976596200568613,
+        "low": 0.19144814509215188,
+        "n": 30,
+        "resample": "group"
+      },
+      "roc_auc": {
+        "estimate": 0.610152681717343,
+        "high": 0.6778087101745001,
+        "low": 0.5707051674890156,
+        "n": 30,
+        "resample": "group"
+      }
+    }
+  },
+  "version": "module_c-readmit_30d-b7ec376f47"
+}

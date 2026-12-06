@@ -23,7 +23,7 @@ export function Layout() {
       <ResearchBanner />
       <header className="no-print border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <NavLink to="/" className="flex items-center gap-2" aria-label="GlucoGuard AI home">
+          <NavLink to="/" className="flex items-center gap-2">
             <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-fg">
               <Activity className="size-5" aria-hidden />
             </span>

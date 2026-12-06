@@ -56,6 +56,13 @@ class Settings(BaseSettings):
     # HTTP
     cors_origins: str = "http://localhost:5180"  # comma-separated
     api_key: str | None = None  # if set, every /api/v1 request needs X-API-Key
+    hsts: bool = False  # send Strict-Transport-Security (only when served over HTTPS)
+
+    # Rate limiting (per client, in-process token buckets; see backend/app/security.py)
+    rate_limit_enabled: bool = True
+    rate_limit_per_minute: int = 120  # every /api/v1 request except health / ready / docs
+    rate_limit_batch_per_minute: int = 10  # POST /batch/{module} uploads (stricter)
+    trust_proxy_headers: bool = False  # key clients by X-Forwarded-For (only behind a proxy)
 
     # Privacy
     store_inputs: bool = False  # persist prediction inputs (off: outputs + patient_id only)
@@ -65,6 +72,9 @@ class Settings(BaseSettings):
     # Batch jobs
     max_upload_mb: float = 10.0
     max_batch_rows: int = 50_000
+    max_upload_columns: int = 300  # templates have far fewer; protects against very wide files
+    max_xlsx_unpacked_mb: float = 100.0  # zip-bomb guard: total uncompressed workbook size
+    max_xlsx_cells: int = 5_000_000  # cells in the first sheet, counted before pandas reads it
     explain_all_max_rows_c: int = 1_000  # explain=all cap for Module C rows (forest SHAP is slow)
     batch_chunk_rows: int = 1_000  # progress is updated after each chunk
     job_executor: Literal["process", "thread"] = "process"

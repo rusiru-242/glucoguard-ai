@@ -3,7 +3,13 @@ import { cn } from "@/lib/utils";
 
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border">
+    // focusable so keyboard users can scroll a wide table (WCAG 2.1.1, axe scrollable-region)
+    <div
+      className="w-full overflow-x-auto rounded-lg border border-border"
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable table"
+    >
       <table className={cn("w-full border-collapse text-sm", className)} {...props} />
     </div>
   );

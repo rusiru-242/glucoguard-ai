@@ -20,7 +20,15 @@ from backend.app.schemas.jobs import Job, JobAccepted, JobSummary
 from backend.app.services import templates as tpl
 from backend.app.services.batch import MODULE_CODES, combined_flats
 from backend.app.services.disclaimer import DISCLAIMER
-from backend.app.services.uploads import check_content, file_type, read_upload, save_limited
+from backend.app.services.export import escape_formulas
+from backend.app.services.uploads import (
+    check_columns,
+    check_content,
+    check_xlsx_safety,
+    file_type,
+    read_upload,
+    save_limited,
+)
 
 router = APIRouter(prefix="/batch", tags=["batch"])
 Module = Literal["early-detection", "complications", "readmission", "combined"]
@@ -91,7 +99,15 @@ async def upload(
     try:
         await save_limited(file, path, settings.max_upload_bytes)
         check_content(path, kind)
+        if kind == "xlsx":
+            check_xlsx_safety(
+                path,
+                int(settings.max_xlsx_unpacked_mb * 1024 * 1024),
+                settings.max_xlsx_cells,
+                settings.max_upload_columns,
+            )
         df = read_upload(path)
+        check_columns(df, settings.max_upload_columns)
         known = set(tpl.columns(module))
         if len(df) == 0:
             raise APIError(422, "No rows", "The file has a header but no data rows.", "empty-file")
@@ -232,7 +248,7 @@ def _write_xlsx(d: Any, job: BatchJob) -> None:
     res = pd.read_parquet(d / worker.RESULTS_PARQUET)
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
-        res.to_excel(xw, sheet_name="results", index=False)
+        escape_formulas(res).to_excel(xw, sheet_name="results", index=False)
         pd.DataFrame(
             {"note": [DISCLAIMER, f"module: {job.module}", f"explain: {job.explain}"]}
         ).to_excel(xw, sheet_name="about", index=False)

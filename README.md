@@ -1,5 +1,7 @@
 # GlucoGuard AI
 
+[![CI](https://github.com/rusiru-242/glucoguard-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rusiru-242/glucoguard-ai/actions/workflows/ci.yml)
+
 > **⚠️ Research prototype — not a medical device.**
 > GlucoGuard AI is an academic research prototype for AI/ML decision support in diabetes care.
 > It is **not** a clinical diagnosis tool, has not been clinically validated, and must not be used
@@ -118,8 +120,18 @@ and the data dictionary.
 ruff check .
 black --check .
 mypy
-pytest
+pytest                                              # all tiers available on this machine
+pytest -m "not requires_models and not requires_data" --cov   # what CI runs (fresh clone)
+scripts/test_all.sh        # or scripts/test_all.ps1 (PowerShell): everything, incl. Vitest and Playwright
 ```
+
+Test tiers: tests marked `requires_models` / `requires_data` need the git-ignored trained models
+or processed datasets and skip without them; everything else runs on a fresh clone using the
+committed synthetic fixture models in `tests/fixtures/models/` (their numbers mean nothing).
+`slow` marks the 10,000-row batch test. CI (`.github/workflows/ci.yml`) runs lint, types, the
+fresh-clone tier with a coverage floor of 85 %, the frontend checks and build, gitleaks,
+pip-audit, `npm audit` and the generated-contract checks. Security notes:
+[documentation/security.md](documentation/security.md).
 
 ## Running the API
 

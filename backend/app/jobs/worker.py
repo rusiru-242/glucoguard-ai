@@ -23,6 +23,7 @@ from backend.app.db.session import make_engine, session_factory
 from backend.app.db.store import RecordStore
 from backend.app.log import get_api_logger, log_event
 from backend.app.services import batch
+from backend.app.services.export import escape_formulas
 from backend.app.services.registry import ModelRegistry, ModulePaths
 from shared.utilities.io import read_table
 
@@ -162,7 +163,7 @@ def process_job(job_id: str) -> str:
         results = _concat(parts) if parts else pd.DataFrame()
         out_dir = job_dir(cfg.jobs_dir, job_id)
         results.to_parquet(out_dir / RESULTS_PARQUET, index=False)
-        results.to_csv(out_dir / RESULTS_CSV, index=False)
+        escape_formulas(results).to_csv(out_dir / RESULTS_CSV, index=False)
         if not cfg.store_inputs:
             src.unlink(missing_ok=True)
         now = utcnow()

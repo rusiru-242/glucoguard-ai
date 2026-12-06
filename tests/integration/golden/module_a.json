@@ -1,0 +1,3891 @@
+{
+ "module": "A",
+ "endpoint": "/api/v1/predict/early-detection",
+ "split": "datasets/early_detection/processed/val.parquet",
+ "split_sha256": "def15d4bd47c21b7ba13fc0e0271171f2e4dba10adf94e13af1639adeda54add",
+ "model_versions": {
+  "module_a.elevated_risk": "module_a-elevated_risk-logistic_regression-a0a207135d",
+  "module_a.undiagnosed_diabetes": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d"
+ },
+ "rows": [
+  {
+   "position": 219,
+   "output": {
+    "status": "insufficient_data",
+    "probability": null,
+    "risk_category": null,
+    "recommend_lab_test": null,
+    "undiagnosed_diabetes_probability": null
+   }
+  },
+  {
+   "position": 234,
+   "output": {
+    "status": "ok",
+    "probability": 0.1971,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       27.3
+      ],
+      [
+       "smoking_status",
+       "higher",
+       10.8
+      ],
+      [
+       "PAD680",
+       "higher",
+       3.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       25.6
+      ],
+      [
+       "non_hdl",
+       "lower",
+       7.8
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       3.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       22.1
+      ],
+      [
+       "RIAGENDR",
+       "higher",
+       4.6
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       21.6
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       11.7
+      ],
+      [
+       "non_hdl",
+       "lower",
+       8.6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 293,
+   "output": {
+    "status": "ok",
+    "probability": 0.0512,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "PAD680",
+       "higher",
+       4.0
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       2.7
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       2.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       50.6
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       24.3
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIAGENDR",
+       "higher",
+       4.9
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.9
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       4.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       38.6
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       24.6
+      ],
+      [
+       "bmi_category",
+       "lower",
+       3.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 304,
+   "output": {
+    "status": "ok",
+    "probability": 0.387,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0135,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       46.1
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       4.6
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       1.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       15.7
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.5
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       8.3
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       37.9
+      ],
+      [
+       "RIAGENDR",
+       "higher",
+       3.4
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       2.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       17.1
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       14.7
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       6.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 316,
+   "output": {
+    "status": "ok",
+    "probability": 0.1805,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "smoking_status",
+       "higher",
+       12.4
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       7.6
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       4.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       24.9
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       24.6
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       7.6
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       9.6
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       7.0
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       4.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       34.6
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       16.3
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       3.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 321,
+   "output": {
+    "status": "ok",
+    "probability": 0.6542,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1091,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       39.5
+      ],
+      [
+       "body_size",
+       "higher",
+       18.1
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       4.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       14.0
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       3.4
+      ],
+      [
+       "smoking_status",
+       "lower",
+       2.0
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       25.4
+      ],
+      [
+       "body_size",
+       "higher",
+       23.6
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       6.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       11.9
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       6.4
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       2.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 438,
+   "output": {
+    "status": "ok",
+    "probability": 0.2918,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0256,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       23.3
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       8.7
+      ],
+      [
+       "age_group",
+       "higher",
+       5.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       17.8
+      ],
+      [
+       "body_size",
+       "lower",
+       16.8
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       4.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       25.4
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       9.2
+      ],
+      [
+       "age_group",
+       "higher",
+       6.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       19.1
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       10.0
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       8.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 569,
+   "output": {
+    "status": "ok",
+    "probability": 0.0197,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0,
+    "explanation": {
+     "top_increasing": [
+      [
+       "PAD680",
+       "higher",
+       3.9
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       3.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       24.5
+      ],
+      [
+       "body_size",
+       "lower",
+       19.2
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       18.1
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "blood_pressure",
+       "higher",
+       7.4
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.2
+      ],
+      [
+       "LBXSUA",
+       "higher",
+       3.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       24.6
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       16.6
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       16.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 626,
+   "output": {
+    "status": "ok",
+    "probability": 0.6523,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1091,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       35.9
+      ],
+      [
+       "body_size",
+       "higher",
+       28.9
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       7.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "smoking_status",
+       "lower",
+       2.6
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       2.3
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       2.3
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       28.0
+      ],
+      [
+       "RIDAGEYR",
+       "higher",
+       26.2
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       11.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "age_group",
+       "lower",
+       4.4
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       3.5
+      ],
+      [
+       "non_hdl",
+       "lower",
+       1.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 688,
+   "output": {
+    "status": "ok",
+    "probability": 0.4032,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0256,
+    "explanation": {
+     "top_increasing": [
+      [
+       "non_hdl",
+       "higher",
+       17.4
+      ],
+      [
+       "RIDAGEYR",
+       "higher",
+       11.7
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       8.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       18.1
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.8
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       3.0
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "non_hdl",
+       "higher",
+       16.9
+      ],
+      [
+       "age_group",
+       "higher",
+       10.1
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       10.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       21.5
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       5.0
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 781,
+   "output": {
+    "status": "ok",
+    "probability": 0.0969,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       16.2
+      ],
+      [
+       "age_group",
+       "higher",
+       4.0
+      ],
+      [
+       "PAD680",
+       "higher",
+       2.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       25.7
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.2
+      ],
+      [
+       "non_hdl",
+       "lower",
+       7.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       11.5
+      ],
+      [
+       "age_group",
+       "higher",
+       3.1
+      ],
+      [
+       "PAD680",
+       "higher",
+       1.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       15.1
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       6.4
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       3.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 953,
+   "output": {
+    "status": "ok",
+    "probability": 0.5152,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.042,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       26.9
+      ],
+      [
+       "non_hdl",
+       "higher",
+       13.8
+      ],
+      [
+       "body_size",
+       "higher",
+       11.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       17.1
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       4.4
+      ],
+      [
+       "smoking_status",
+       "lower",
+       2.5
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       19.1
+      ],
+      [
+       "body_size",
+       "higher",
+       18.3
+      ],
+      [
+       "non_hdl",
+       "higher",
+       13.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       16.1
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       5.0
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       4.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1223,
+   "output": {
+    "status": "ok",
+    "probability": 0.0843,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0,
+    "explanation": {
+     "top_increasing": [
+      [
+       "DMDEDUC2",
+       "higher",
+       10.0
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       5.7
+      ],
+      [
+       "PAD680",
+       "higher",
+       3.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       28.6
+      ],
+      [
+       "body_size",
+       "lower",
+       13.3
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "DMDEDUC2",
+       "higher",
+       6.7
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       6.0
+      ],
+      [
+       "RIAGENDR",
+       "higher",
+       3.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       19.6
+      ],
+      [
+       "body_size",
+       "lower",
+       18.2
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       12.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1271,
+   "output": {
+    "status": "ok",
+    "probability": 0.387,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0513,
+    "explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       16.9
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       15.7
+      ],
+      [
+       "non_hdl",
+       "higher",
+       11.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       31.1
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       2.7
+      ],
+      [
+       "smoking_status",
+       "lower",
+       2.3
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       20.5
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       19.5
+      ],
+      [
+       "non_hdl",
+       "higher",
+       9.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       19.8
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       4.3
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       3.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1381,
+   "output": {
+    "status": "insufficient_data",
+    "probability": null,
+    "risk_category": null,
+    "recommend_lab_test": null,
+    "undiagnosed_diabetes_probability": null
+   }
+  },
+  {
+   "position": 1477,
+   "output": {
+    "status": "ok",
+    "probability": 0.1805,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "non_hdl",
+       "higher",
+       13.4
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       5.6
+      ],
+      [
+       "LBXTC",
+       "higher",
+       5.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       45.7
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       4.8
+      ],
+      [
+       "body_size",
+       "lower",
+       3.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "non_hdl",
+       "higher",
+       13.4
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       5.6
+      ],
+      [
+       "LBXSCR",
+       "higher",
+       3.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       34.4
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       12.0
+      ],
+      [
+       "body_size",
+       "lower",
+       8.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1497,
+   "output": {
+    "status": "ok",
+    "probability": 0.0512,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0,
+    "explanation": {
+     "top_increasing": [
+      [
+       "told_high_chol",
+       "higher",
+       5.5
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       5.4
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       27.4
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       24.0
+      ],
+      [
+       "body_size",
+       "lower",
+       11.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       6.9
+      ],
+      [
+       "RIAGENDR",
+       "higher",
+       4.3
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       21.3
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       18.3
+      ],
+      [
+       "body_size",
+       "lower",
+       14.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1524,
+   "output": {
+    "status": "ok",
+    "probability": 0.4437,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0513,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       38.5
+      ],
+      [
+       "told_high_chol",
+       "higher",
+       6.1
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       5.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBDHDD",
+       "lower",
+       15.0
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.7
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       2.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       26.4
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       11.6
+      ],
+      [
+       "PAD680",
+       "higher",
+       6.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBDHDD",
+       "lower",
+       19.4
+      ],
+      [
+       "age_group",
+       "lower",
+       5.7
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       4.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1539,
+   "output": {
+    "status": "ok",
+    "probability": 0.5492,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0531,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       27.9
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       12.7
+      ],
+      [
+       "non_hdl",
+       "higher",
+       9.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       8.6
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       5.3
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.1
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       17.7
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       16.0
+      ],
+      [
+       "non_hdl",
+       "higher",
+       7.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       5.7
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       5.7
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       5.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1543,
+   "output": {
+    "status": "ok",
+    "probability": 0.3045,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0513,
+    "explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       17.2
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       13.1
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       6.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       21.5
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       8.7
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       6.6
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       24.2
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       16.5
+      ],
+      [
+       "age_group",
+       "higher",
+       7.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       19.0
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       4.9
+      ],
+      [
+       "smoking_status",
+       "lower",
+       4.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1548,
+   "output": {
+    "status": "ok",
+    "probability": 0.6993,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1091,
+    "explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       29.3
+      ],
+      [
+       "non_hdl",
+       "higher",
+       9.8
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       9.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "PAD680",
+       "lower",
+       6.8
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       2.6
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       1.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       35.6
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       13.1
+      ],
+      [
+       "non_hdl",
+       "higher",
+       9.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "PAD680",
+       "lower",
+       8.3
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       3.1
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       2.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1715,
+   "output": {
+    "status": "ok",
+    "probability": 0.6542,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0531,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       44.5
+      ],
+      [
+       "body_size",
+       "higher",
+       16.1
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       3.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       12.9
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       6.1
+      ],
+      [
+       "non_hdl",
+       "lower",
+       2.1
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       37.2
+      ],
+      [
+       "body_size",
+       "higher",
+       16.0
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       3.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       14.3
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.7
+      ],
+      [
+       "age_group",
+       "lower",
+       3.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1757,
+   "output": {
+    "status": "ok",
+    "probability": 0.387,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0151,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       29.4
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       9.1
+      ],
+      [
+       "age_group",
+       "higher",
+       7.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       15.5
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       4.9
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       4.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       19.4
+      ],
+      [
+       "age_group",
+       "higher",
+       10.3
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       7.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       20.4
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       9.2
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       6.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1799,
+   "output": {
+    "status": "ok",
+    "probability": 0.387,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0135,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       15.9
+      ],
+      [
+       "smoking_status",
+       "higher",
+       9.9
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       7.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       18.9
+      ],
+      [
+       "body_size",
+       "lower",
+       13.7
+      ],
+      [
+       "PAD680",
+       "lower",
+       5.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       11.9
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       10.3
+      ],
+      [
+       "age_group",
+       "higher",
+       7.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       18.7
+      ],
+      [
+       "body_size",
+       "lower",
+       14.7
+      ],
+      [
+       "PAD680",
+       "lower",
+       6.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1874,
+   "output": {
+    "status": "ok",
+    "probability": 0.3045,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0256,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       36.4
+      ],
+      [
+       "body_size",
+       "higher",
+       10.4
+      ],
+      [
+       "age_group",
+       "higher",
+       6.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBXSUA",
+       "lower",
+       8.7
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       8.4
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       6.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       25.8
+      ],
+      [
+       "age_group",
+       "higher",
+       10.1
+      ],
+      [
+       "body_size",
+       "higher",
+       6.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "blood_pressure",
+       "lower",
+       13.9
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.6
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       6.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1908,
+   "output": {
+    "status": "ok",
+    "probability": 0.6542,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0531,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       47.0
+      ],
+      [
+       "smoking_status",
+       "higher",
+       10.7
+      ],
+      [
+       "non_hdl",
+       "higher",
+       8.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "DMDEDUC2",
+       "lower",
+       3.3
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       2.2
+      ],
+      [
+       "age_group",
+       "lower",
+       1.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       45.7
+      ],
+      [
+       "non_hdl",
+       "higher",
+       10.5
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       4.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "age_group",
+       "lower",
+       6.3
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       5.0
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2177,
+   "output": {
+    "status": "ok",
+    "probability": 0.5492,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.042,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       27.4
+      ],
+      [
+       "smoking_status",
+       "higher",
+       8.0
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       6.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       15.3
+      ],
+      [
+       "body_size",
+       "lower",
+       10.0
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       2.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       23.8
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       11.4
+      ],
+      [
+       "non_hdl",
+       "higher",
+       7.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       17.7
+      ],
+      [
+       "body_size",
+       "lower",
+       6.7
+      ],
+      [
+       "age_group",
+       "lower",
+       4.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2210,
+   "output": {
+    "status": "ok",
+    "probability": 0.2918,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0151,
+    "explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       31.8
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       5.7
+      ],
+      [
+       "age_group",
+       "higher",
+       5.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       22.2
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       11.4
+      ],
+      [
+       "PAD680",
+       "lower",
+       6.0
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       18.1
+      ],
+      [
+       "age_group",
+       "higher",
+       8.5
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       8.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       22.6
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       8.8
+      ],
+      [
+       "PAD680",
+       "lower",
+       7.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2232,
+   "output": {
+    "status": "ok",
+    "probability": 0.4432,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0714,
+    "explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       28.0
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       26.4
+      ],
+      [
+       "age_group",
+       "higher",
+       6.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "PAD680",
+       "lower",
+       7.6
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.5
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       27.3
+      ],
+      [
+       "body_size",
+       "higher",
+       25.7
+      ],
+      [
+       "age_group",
+       "higher",
+       7.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "PAD680",
+       "lower",
+       6.7
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       5.2
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       3.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2342,
+   "output": {
+    "status": "ok",
+    "probability": 0.5152,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0256,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       39.0
+      ],
+      [
+       "smoking_status",
+       "higher",
+       9.3
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       8.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       17.7
+      ],
+      [
+       "body_size",
+       "lower",
+       6.8
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       2.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       32.0
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       9.1
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       4.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       19.3
+      ],
+      [
+       "age_group",
+       "lower",
+       4.6
+      ],
+      [
+       "body_size",
+       "lower",
+       4.6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2381,
+   "output": {
+    "status": "ok",
+    "probability": 0.6074,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1091,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       50.7
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       16.4
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       5.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "non_hdl",
+       "lower",
+       3.3
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       2.8
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       2.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       37.2
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       23.3
+      ],
+      [
+       "PAD680",
+       "higher",
+       4.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "INDFMPIR",
+       "lower",
+       4.4
+      ],
+      [
+       "age_group",
+       "lower",
+       4.0
+      ],
+      [
+       "non_hdl",
+       "lower",
+       3.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2416,
+   "output": {
+    "status": "ok",
+    "probability": 0.0,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0,
+    "explanation": {
+     "top_increasing": [
+      [
+       "PAD680",
+       "higher",
+       1.0
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       0.7
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       0.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       37.8
+      ],
+      [
+       "body_size",
+       "lower",
+       24.2
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       15.1
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "alcohol_use",
+       "higher",
+       2.7
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       2.4
+      ],
+      [
+       "LBXSUA",
+       "higher",
+       1.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       29.7
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       26.3
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       13.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2455,
+   "output": {
+    "status": "ok",
+    "probability": 0.2918,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0048,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       12.8
+      ],
+      [
+       "body_size",
+       "higher",
+       8.7
+      ],
+      [
+       "age_group",
+       "higher",
+       7.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       30.2
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.9
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       4.7
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "age_group",
+       "higher",
+       10.4
+      ],
+      [
+       "RIDAGEYR",
+       "higher",
+       8.8
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       6.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       27.4
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       7.2
+      ],
+      [
+       "smoking_status",
+       "lower",
+       6.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2516,
+   "output": {
+    "status": "ok",
+    "probability": 0.4032,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0135,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       44.8
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       6.5
+      ],
+      [
+       "told_high_chol",
+       "higher",
+       3.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       13.0
+      ],
+      [
+       "body_size",
+       "lower",
+       10.5
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       9.5
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       32.2
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       8.3
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       2.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       15.7
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       12.9
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       12.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2603,
+   "output": {
+    "status": "ok",
+    "probability": 0.164,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       24.7
+      ],
+      [
+       "PAD680",
+       "higher",
+       3.1
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       3.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       30.9
+      ],
+      [
+       "body_size",
+       "lower",
+       16.4
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       3.6
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       17.3
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       4.2
+      ],
+      [
+       "RIAGENDR",
+       "higher",
+       3.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       22.5
+      ],
+      [
+       "body_size",
+       "lower",
+       20.8
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       9.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2614,
+   "output": {
+    "status": "ok",
+    "probability": 0.0197,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0,
+    "explanation": {
+     "top_increasing": [
+      [
+       "PAD680",
+       "higher",
+       2.9
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       2.2
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       1.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       46.9
+      ],
+      [
+       "body_size",
+       "lower",
+       19.0
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       4.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "INDFMPIR",
+       "higher",
+       5.1
+      ],
+      [
+       "PAD680",
+       "higher",
+       3.2
+      ],
+      [
+       "LBXSUA",
+       "higher",
+       3.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       33.1
+      ],
+      [
+       "body_size",
+       "lower",
+       27.5
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       10.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2638,
+   "output": {
+    "status": "ok",
+    "probability": 0.3045,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0151,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       23.5
+      ],
+      [
+       "smoking_status",
+       "higher",
+       8.4
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       8.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       16.1
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       16.0
+      ],
+      [
+       "non_hdl",
+       "lower",
+       4.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       18.9
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       11.5
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       9.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       17.0
+      ],
+      [
+       "body_size",
+       "lower",
+       13.9
+      ],
+      [
+       "non_hdl",
+       "lower",
+       4.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2682,
+   "output": {
+    "status": "ok",
+    "probability": 0.3045,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0151,
+    "explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       20.3
+      ],
+      [
+       "non_hdl",
+       "higher",
+       8.8
+      ],
+      [
+       "age_group",
+       "higher",
+       8.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       14.5
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       5.5
+      ],
+      [
+       "smoking_status",
+       "lower",
+       5.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       21.2
+      ],
+      [
+       "age_group",
+       "higher",
+       9.7
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       6.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "blood_pressure",
+       "lower",
+       11.3
+      ],
+      [
+       "body_size",
+       "lower",
+       8.1
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       8.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2690,
+   "output": {
+    "status": "ok",
+    "probability": 0.8073,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1964,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       40.8
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       11.2
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       8.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       4.5
+      ],
+      [
+       "smoking_status",
+       "lower",
+       1.6
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       1.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       30.1
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       16.1
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       13.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       5.9
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       4.1
+      ],
+      [
+       "LBXSUA",
+       "lower",
+       3.6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2826,
+   "output": {
+    "status": "ok",
+    "probability": 0.0512,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       19.7
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       2.4
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       1.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       39.2
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       15.0
+      ],
+      [
+       "non_hdl",
+       "lower",
+       5.3
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "body_size",
+       "higher",
+       24.2
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       3.2
+      ],
+      [
+       "bmi_category",
+       "higher",
+       2.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       27.4
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       14.0
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       6.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2851,
+   "output": {
+    "status": "ok",
+    "probability": 0.4364,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0513,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       24.6
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       12.5
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       7.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       13.4
+      ],
+      [
+       "PAD680",
+       "lower",
+       4.5
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.6
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       28.2
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       14.0
+      ],
+      [
+       "age_group",
+       "higher",
+       7.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "blood_pressure",
+       "lower",
+       8.4
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       7.9
+      ],
+      [
+       "body_size",
+       "lower",
+       5.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2876,
+   "output": {
+    "status": "ok",
+    "probability": 0.1971,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       25.6
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       5.5
+      ],
+      [
+       "told_high_chol",
+       "higher",
+       4.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       18.8
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       16.7
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       9.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       18.2
+      ],
+      [
+       "INDFMPIR",
+       "higher",
+       4.5
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       2.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBDHDD",
+       "lower",
+       22.5
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       17.7
+      ],
+      [
+       "body_size",
+       "lower",
+       9.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2930,
+   "output": {
+    "status": "ok",
+    "probability": 0.2918,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0151,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       17.0
+      ],
+      [
+       "non_hdl",
+       "higher",
+       14.6
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       5.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       26.1
+      ],
+      [
+       "body_size",
+       "lower",
+       9.5
+      ],
+      [
+       "PAD680",
+       "lower",
+       4.0
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       24.1
+      ],
+      [
+       "non_hdl",
+       "higher",
+       14.1
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       4.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDAGEYR",
+       "lower",
+       19.1
+      ],
+      [
+       "body_size",
+       "lower",
+       6.2
+      ],
+      [
+       "PAD680",
+       "lower",
+       4.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2955,
+   "output": {
+    "status": "ok",
+    "probability": 0.6542,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0531,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       40.5
+      ],
+      [
+       "DMDEDUC2",
+       "higher",
+       9.4
+      ],
+      [
+       "non_hdl",
+       "higher",
+       8.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       3.5
+      ],
+      [
+       "smoking_status",
+       "lower",
+       2.6
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       2.0
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       30.5
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       8.5
+      ],
+      [
+       "non_hdl",
+       "higher",
+       8.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       8.0
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       5.4
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       4.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3056,
+   "output": {
+    "status": "ok",
+    "probability": 0.6993,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.1091,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       33.1
+      ],
+      [
+       "body_size",
+       "higher",
+       18.5
+      ],
+      [
+       "non_hdl",
+       "higher",
+       11.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "DMDEDUC2",
+       "lower",
+       2.9
+      ],
+      [
+       "smoking_status",
+       "lower",
+       2.4
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       1.9
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       25.6
+      ],
+      [
+       "body_size",
+       "higher",
+       15.5
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       12.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "age_group",
+       "lower",
+       4.3
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       3.4
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       3.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3085,
+   "output": {
+    "status": "ok",
+    "probability": 0.1971,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       28.6
+      ],
+      [
+       "age_group",
+       "higher",
+       7.1
+      ],
+      [
+       "LBXSUA",
+       "higher",
+       1.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       21.0
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.9
+      ],
+      [
+       "alcohol_use",
+       "lower",
+       4.7
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       28.4
+      ],
+      [
+       "age_group",
+       "higher",
+       7.7
+      ],
+      [
+       "LBXSCR",
+       "higher",
+       4.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       22.7
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       8.0
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       5.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3179,
+   "output": {
+    "status": "ok",
+    "probability": 0.1971,
+    "risk_category": "Lower risk",
+    "recommend_lab_test": false,
+    "undiagnosed_diabetes_probability": 0.0038,
+    "explanation": {
+     "top_increasing": [
+      [
+       "non_hdl",
+       "higher",
+       12.7
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       10.9
+      ],
+      [
+       "smoking_status",
+       "higher",
+       7.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       14.9
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       14.2
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       11.8
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "LBDHDD",
+       "higher",
+       14.8
+      ],
+      [
+       "non_hdl",
+       "higher",
+       12.2
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       5.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       22.4
+      ],
+      [
+       "RIDRETH3",
+       "lower",
+       13.5
+      ],
+      [
+       "RIDAGEYR",
+       "lower",
+       8.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3335,
+   "output": {
+    "status": "ok",
+    "probability": 0.6993,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0714,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       40.5
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       17.7
+      ],
+      [
+       "body_size",
+       "higher",
+       6.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBDHDD",
+       "lower",
+       6.8
+      ],
+      [
+       "smoking_status",
+       "lower",
+       1.9
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       1.6
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       20.1
+      ],
+      [
+       "RIDRETH3",
+       "higher",
+       8.4
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       5.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "LBDHDD",
+       "lower",
+       6.3
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       2.3
+      ],
+      [
+       "age_group",
+       "lower",
+       2.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3351,
+   "output": {
+    "status": "ok",
+    "probability": 0.4032,
+    "risk_category": "Elevated risk",
+    "recommend_lab_test": true,
+    "undiagnosed_diabetes_probability": 0.0513,
+    "explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       28.2
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       15.3
+      ],
+      [
+       "non_hdl",
+       "higher",
+       7.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "body_size",
+       "lower",
+       8.6
+      ],
+      [
+       "PAD680",
+       "lower",
+       7.3
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       4.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDAGEYR",
+       "higher",
+       20.1
+      ],
+      [
+       "blood_pressure",
+       "higher",
+       18.1
+      ],
+      [
+       "age_group",
+       "higher",
+       9.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "PAD680",
+       "lower",
+       8.7
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       6.7
+      ],
+      [
+       "body_size",
+       "lower",
+       6.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3456,
+   "output": {
+    "status": "insufficient_data",
+    "probability": null,
+    "risk_category": null,
+    "recommend_lab_test": null,
+    "undiagnosed_diabetes_probability": null
+   }
+  }
+ ]
+}

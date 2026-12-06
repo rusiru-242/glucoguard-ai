@@ -1,0 +1,334 @@
+{
+  "age_top_code": 85.0,
+  "bootstrap_ci": {
+    "candidate_lightgbm_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.5672304012412724,
+        "high": 0.6402984320465798,
+        "low": 0.4943579759941568,
+        "n": 50
+      },
+      "roc_auc": {
+        "estimate": 0.6929310526871503,
+        "high": 0.7327546906197813,
+        "low": 0.6441420601159596,
+        "n": 50
+      }
+    },
+    "candidate_logistic_regression_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.6284756111275379,
+        "high": 0.6832060706808198,
+        "low": 0.5510493389637757,
+        "n": 50
+      },
+      "roc_auc": {
+        "estimate": 0.7241315594974131,
+        "high": 0.7595996422796871,
+        "low": 0.6703363809523809,
+        "n": 50
+      }
+    },
+    "candidate_xgboost_uncalibrated": {
+      "pr_auc": {
+        "estimate": 0.5764385610565598,
+        "high": 0.6448458419273256,
+        "low": 0.5053599692455127,
+        "n": 50
+      },
+      "roc_auc": {
+        "estimate": 0.7004012247914687,
+        "high": 0.7367019223046005,
+        "low": 0.65040825,
+        "n": 50
+      }
+    },
+    "selected_calibrated": {
+      "pr_auc": {
+        "estimate": 0.6284756111275379,
+        "high": 0.6832060706808198,
+        "low": 0.5510493389637757,
+        "n": 50
+      },
+      "roc_auc": {
+        "estimate": 0.7241315594974131,
+        "high": 0.7595996422796871,
+        "low": 0.6703363809523809,
+        "n": 50
+      }
+    }
+  },
+  "calibration": {
+    "cv_brier_train": {
+      "isotonic": {
+        "mean": 0.19982265165279922,
+        "std": 0.006870086103796015
+      },
+      "none": {
+        "mean": 0.20236800150437517,
+        "std": 0.006529680215909226
+      },
+      "sigmoid": {
+        "mean": 0.19566981709800227,
+        "std": 0.004792658145838412
+      }
+    },
+    "method": "sigmoid",
+    "rule": "CV Brier on TRAIN: sigmoid 0.19567, isotonic 0.19982 (difference 0.00415); sigmoid if the difference < 0.001, otherwise the lower -> sigmoid"
+  },
+  "complication": "neuropathy",
+  "concerns": [
+    "calibration: max |observed - predicted| on validation 0.153 in a bin with n >= 50 (> 0.05)",
+    "subgroup age_group=40-59: ROC-AUC 0.604 is more than 0.05 below overall (n=117, positives=43)",
+    "subgroup race=other_multi: ROC-AUC 0.658 is more than 0.05 below overall (n=131, positives=52)"
+  ],
+  "config": "configs/module_b.yaml",
+  "core_fields": [
+    "age_years",
+    "sex",
+    "hba1c",
+    "diabetes_duration"
+  ],
+  "created_at": "2026-12-06T08:45:05+00:00",
+  "cv_metrics_train": {
+    "brier": {
+      "mean": 0.20238405980662358,
+      "std": 0.010048412372802408
+    },
+    "pr_auc": {
+      "mean": 0.6694793061239682,
+      "std": 0.04264322956663166
+    },
+    "roc_auc": {
+      "mean": 0.7529182482381608,
+      "std": 0.03367391235495237
+    }
+  },
+  "dataset": "neuropathy",
+  "disclaimer": "Research prototype - not a clinical diagnosis tool. Estimates how strongly a patient's profile is associated with a complication in cross-sectional NHANES survey data; it does not diagnose the complication or predict whether it will develop.",
+  "estimator": "LogisticRegression",
+  "exploratory": false,
+  "feature_budget": {
+    "budget": 40,
+    "counted": "before one-hot expansion",
+    "events_per_variable": 10,
+    "n_features": 11,
+    "train_positives": 401,
+    "train_positives_config": 219
+  },
+  "features": {
+    "categorical": [
+      "RIAGENDR",
+      "RIDRETH1",
+      "diabetes_treatment"
+    ],
+    "numeric": [
+      "RIDAGEYR",
+      "INDFMPIR",
+      "BMXBMI",
+      "BMXWAIST",
+      "sbp_mean",
+      "dbp_mean",
+      "LBXGH",
+      "diabetes_duration"
+    ]
+  },
+  "fixed_parameters": {
+    "class_weight": "balanced",
+    "l1_ratio": 0,
+    "max_iter": 5000,
+    "solver": "lbfgs"
+  },
+  "forbidden": {
+    "columns": [
+      "SEQN",
+      "cycle",
+      "WTINT2YR",
+      "WTMEC2YR",
+      "SDMVPSU",
+      "SDMVSTRA",
+      "DIQ010"
+    ],
+    "patterns": [
+      "^LEA|^LEX|^LED",
+      "^peripheral_neuropathy",
+      "_criterion$"
+    ]
+  },
+  "hyperparameters": {
+    "C": 0.03148911647956861
+  },
+  "label": "peripheral_neuropathy",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_b/neuropathy/model.joblib",
+  "model_sha256": "8e34c709dc8bd3b127d18b056bbebe22f3dbfcbb790197e63484f8e2e9ed6f80",
+  "model_type": "logistic_regression",
+  "module": "complication_intelligence",
+  "preregistered_rules": {
+    "bootstrap": {
+      "ci": 0.95,
+      "method": "percentile",
+      "n": 50
+    },
+    "calibration": {
+      "curve_bins": 10,
+      "methods": [
+        "sigmoid",
+        "isotonic"
+      ],
+      "n_splits": 3,
+      "prefer_sigmoid_below": 0.001
+    },
+    "candidates": [
+      "logistic_regression",
+      "lightgbm",
+      "xgboost"
+    ],
+    "cv": {
+      "n_repeats": 1,
+      "n_splits": 3
+    },
+    "feature_budget": {
+      "events_per_variable": 10
+    },
+    "primary_metric": "roc_auc",
+    "search": {
+      "n_iter": 2,
+      "n_jobs": 1
+    },
+    "subgroups": {
+      "columns": [
+        "RIAGENDR",
+        "age_group",
+        "race"
+      ],
+      "flag_auc_gap": 0.05,
+      "min_positives_to_flag": 30
+    },
+    "threshold": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "tie_rule": {
+      "simplicity_order": [
+        "logistic_regression",
+        "lightgbm",
+        "xgboost"
+      ],
+      "within_sd": 1.0
+    },
+    "wide_ci_warning_below_positives": 100
+  },
+  "seed": 42,
+  "selection": {
+    "primary_metric": "roc_auc",
+    "reason": "pre-registered rule: best CV mean roc_auc xgboost 0.7638; tied (within 1.0 SD = 0.0357): logistic_regression, lightgbm, xgboost; simplest tied = logistic_regression [xgboost 0.7638, lightgbm 0.7584, logistic_regression 0.7529]"
+  },
+  "sensitivity_analyses": {},
+  "subgroup_check": {
+    "columns": [
+      "RIAGENDR",
+      "age_group",
+      "race"
+    ],
+    "flag_auc_gap": 0.05,
+    "flagged": [
+      "age_group=40-59",
+      "race=other_multi"
+    ],
+    "max_auc_drop": 0.05,
+    "min_positives_to_flag": 30,
+    "race_column": "RIDRETH1"
+  },
+  "threshold": {
+    "categories": {
+      "negative": "Lower risk",
+      "positive": "Elevated risk"
+    },
+    "chosen_on": "validation",
+    "rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "value": 0.31632970561194795
+  },
+  "training_data": {
+    "splits_manifest": "datasets/complications/SPLITS.json",
+    "test": "not used in Phase 05 (evaluated in Phase 07)",
+    "train": {
+      "file": "datasets/complications/processed/neuropathy/train.parquet",
+      "positives": 401,
+      "rows": 1000,
+      "sha256": "6216ac223536b2daf92ebc6b3bd520464f9d81cdf5e86fb30ebbfacec72d5cce"
+    },
+    "val": {
+      "file": "datasets/complications/processed/neuropathy/val.parquet",
+      "positives": 154,
+      "rows": 400,
+      "sha256": "c786ac128482675980e4a7e29c3612145bd7c81956427a6206023b5a1b52827b"
+    }
+  },
+  "validation_at_threshold": {
+    "npv": 0.8013245033112583,
+    "positive_rate": 0.6225,
+    "ppv": 0.4979919678714859,
+    "sensitivity": 0.8051948051948052,
+    "specificity": 0.491869918699187
+  },
+  "validation_metrics": {
+    "at_threshold": {
+      "accuracy": 0.6125,
+      "confusion_matrix": {
+        "fn": 30,
+        "fp": 125,
+        "tn": 121,
+        "tp": 124
+      },
+      "f1": 0.6153846153846154,
+      "npv": 0.8013245033112583,
+      "positive_rate": 0.6225,
+      "precision": 0.4979919678714859,
+      "recall": 0.8051948051948052,
+      "specificity": 0.491869918699187,
+      "threshold": 0.31632970561194795
+    },
+    "threshold": 0.31632970561194795,
+    "threshold_rule": {
+      "chosen_on": "validation",
+      "rule": "min_sensitivity",
+      "target": 0.8
+    },
+    "val": {
+      "brier": 0.20556321874004013,
+      "pr_auc": 0.6284756111275379,
+      "prevalence": 0.385,
+      "roc_auc": 0.7241315594974131
+    },
+    "val_ci": {
+      "pr_auc": {
+        "estimate": 0.6284756111275379,
+        "high": 0.6832060706808198,
+        "low": 0.5510493389637757,
+        "n": 50
+      },
+      "roc_auc": {
+        "estimate": 0.7241315594974131,
+        "high": 0.7595996422796871,
+        "low": 0.6703363809523809,
+        "n": 50
+      }
+    }
+  },
+  "version": "module_b-neuropathy-logistic_regression-66aa3d9c6a"
+}

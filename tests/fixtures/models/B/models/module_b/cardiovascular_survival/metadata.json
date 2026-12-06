@@ -1,0 +1,260 @@
+{
+  "age_top_code": 80.0,
+  "coefficients": [
+    {
+      "coef": 0.6416564774648083,
+      "hazard_ratio_per_sd": 1.8996249604748374,
+      "p": 3.7902584741372447e-22,
+      "predictor": "RIDAGEYR"
+    },
+    {
+      "coef": -0.03604437926774037,
+      "hazard_ratio_per_sd": 0.9645974844031903,
+      "p": 0.5546988681895616,
+      "predictor": "male"
+    },
+    {
+      "coef": 0.13685431018059285,
+      "hazard_ratio_per_sd": 1.146661079504972,
+      "p": 0.021467531759349387,
+      "predictor": "cvd_history"
+    },
+    {
+      "coef": -0.021459748967814017,
+      "hazard_ratio_per_sd": 0.9787688731336993,
+      "p": 0.7230075661511479,
+      "predictor": "LBXGH"
+    },
+    {
+      "coef": -0.041991076225876944,
+      "hazard_ratio_per_sd": 0.9588783373479991,
+      "p": 0.4847032437227473,
+      "predictor": "diabetes_duration"
+    },
+    {
+      "coef": 0.022484376825325954,
+      "hazard_ratio_per_sd": 1.0227390556087166,
+      "p": 0.7175866909161291,
+      "predictor": "sbp_mean"
+    },
+    {
+      "coef": -0.00037838784197642185,
+      "hazard_ratio_per_sd": 0.9996216837376745,
+      "p": 0.9950979119088025,
+      "predictor": "LBXTC"
+    },
+    {
+      "coef": 0.04263649306646573,
+      "hazard_ratio_per_sd": 1.0435584851508612,
+      "p": 0.4807700716137111,
+      "predictor": "LBDHDD"
+    },
+    {
+      "coef": -0.0041730188663417645,
+      "hazard_ratio_per_sd": 0.9958356760779606,
+      "p": 0.9453176657337857,
+      "predictor": "current_smoker"
+    },
+    {
+      "coef": -0.02636348917641306,
+      "hazard_ratio_per_sd": 0.9739809937083894,
+      "p": 0.6659739022381841,
+      "predictor": "insulin_treated"
+    }
+  ],
+  "complication": "cardiovascular_survival",
+  "concerns": [
+    "exploratory: 170 train / 60 validation cardiovascular deaths (17.0 train events per predictor)"
+  ],
+  "config": "configs/module_b.yaml",
+  "core_fields": [
+    "age_years",
+    "sex"
+  ],
+  "created_at": "2026-12-06T08:45:05+00:00",
+  "disclaimer": "EXPLORATORY research output - not a clinical tool. Few cardiovascular deaths in the training data; not used for model selection or performance claims.",
+  "estimator": "lifelines.CoxPHFitter",
+  "events": {
+    "train": 170,
+    "val": 60
+  },
+  "exploratory": true,
+  "hyperparameters": {
+    "l1_ratio": 0.0,
+    "penalizer": 0.1
+  },
+  "label": "cv_death",
+  "libraries": {
+    "joblib": "1.6.0",
+    "lifelines": "0.30.3",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "xgboost": "3.2.0"
+  },
+  "model_file": "models/module_b/cardiovascular_survival/model.joblib",
+  "model_sha256": "2b4e7102999d17f4831056e5cd529cae60388343c3dfaebb6405dd7a78065260",
+  "model_type": "cox_ph_ridge",
+  "module": "complication_intelligence",
+  "predictors": [
+    "RIDAGEYR",
+    "male",
+    "cvd_history",
+    "LBXGH",
+    "diabetes_duration",
+    "sbp_mean",
+    "LBXTC",
+    "LBDHDD",
+    "current_smoker",
+    "insulin_treated"
+  ],
+  "preregistered_rules": {
+    "calibration_groups": 3,
+    "cv_folds": 3,
+    "horizon_months": 60,
+    "max_predictors": 10,
+    "penalizer_grid": [
+      0.1
+    ],
+    "ph_test": {
+      "alpha": 0.05,
+      "method": "schoenfeld",
+      "time_transform": "rank"
+    }
+  },
+  "proportional_hazards": [
+    {
+      "p": 0.8754230059042526,
+      "predictor": "LBDHDD",
+      "test_statistic": 0.02457807057704065,
+      "violation": false
+    },
+    {
+      "p": 0.8747644828723387,
+      "predictor": "LBXGH",
+      "test_statistic": 0.0248407682322504,
+      "violation": false
+    },
+    {
+      "p": 0.9992028272161478,
+      "predictor": "LBXTC",
+      "test_statistic": 9.982169677227438e-07,
+      "violation": false
+    },
+    {
+      "p": 0.7291554412031955,
+      "predictor": "RIDAGEYR",
+      "test_statistic": 0.11988850970622345,
+      "violation": false
+    },
+    {
+      "p": 0.855957197250128,
+      "predictor": "current_smoker",
+      "test_statistic": 0.03295054604931783,
+      "violation": false
+    },
+    {
+      "p": 0.3459556648012434,
+      "predictor": "cvd_history",
+      "test_statistic": 0.8882364361120162,
+      "violation": false
+    },
+    {
+      "p": 0.532918752604048,
+      "predictor": "diabetes_duration",
+      "test_statistic": 0.38882296189790305,
+      "violation": false
+    },
+    {
+      "p": 0.43747194128018474,
+      "predictor": "insulin_treated",
+      "test_statistic": 0.6029045721680619,
+      "violation": false
+    },
+    {
+      "p": 0.6691096670798653,
+      "predictor": "male",
+      "test_statistic": 0.1826453371213509,
+      "violation": false
+    },
+    {
+      "p": 0.5785070776721646,
+      "predictor": "sbp_mean",
+      "test_statistic": 0.30865439627108093,
+      "violation": false
+    }
+  ],
+  "seed": 42,
+  "selection": {
+    "chosen": 0.1,
+    "penalizer_cv_c_index_train": {
+      "0.1": {
+        "mean": 0.7757282089904441,
+        "std": 0.04607983944041409
+      }
+    }
+  },
+  "status_note": "Exploratory only. Few cardiovascular deaths, especially in the 2017-2018 test cycle (shortest follow-up), so survival estimates and metrics are unstable. Do not use for model selection or performance claims.",
+  "training_data": {
+    "splits_manifest": "datasets/complications/SPLITS.json",
+    "test": "not used in Phase 05 (evaluated in Phase 07)",
+    "train": {
+      "events": 170,
+      "file": "datasets/complications/processed/cardiovascular_survival/train.parquet",
+      "rows": 1000,
+      "sha256": "5e920a2fb74589ec32df144f5930ee27ea5e8f170b3e42b67481fae8eabe50a2"
+    },
+    "val": {
+      "events": 60,
+      "file": "datasets/complications/processed/cardiovascular_survival/val.parquet",
+      "rows": 400,
+      "sha256": "61cbae1b56e35604cfd77b07f04519ca3f41e1f2a0ef1ada441c4e6696f4d433"
+    }
+  },
+  "validation_metrics": {
+    "c_index": {
+      "estimate": 0.7395565552699229,
+      "high": 0.7857840662460758,
+      "low": 0.6756076749668182,
+      "n": 50
+    },
+    "c_index_train_apparent": 0.7888540798004613,
+    "horizon_calibration": {
+      "all_groups_have_events": true,
+      "groups": [
+        {
+          "events_by_horizon": 4,
+          "events_total": 5,
+          "followed_to_horizon": 65,
+          "group": 1,
+          "mean_predicted": 0.06894875118623654,
+          "n": 133,
+          "observed_km": 0.03366370471633684
+        },
+        {
+          "events_by_horizon": 12,
+          "events_total": 14,
+          "followed_to_horizon": 68,
+          "group": 2,
+          "mean_predicted": 0.1405986538126594,
+          "n": 133,
+          "observed_km": 0.10162059203846596
+        },
+        {
+          "events_by_horizon": 36,
+          "events_total": 41,
+          "followed_to_horizon": 61,
+          "group": 3,
+          "mean_predicted": 0.2761616641199769,
+          "n": 134,
+          "observed_km": 0.2971059228064068
+        }
+      ],
+      "horizon_months": 60.0
+    }
+  },
+  "version": "module_b-cardiovascular_survival-coxph-b0d8f8b714"
+}

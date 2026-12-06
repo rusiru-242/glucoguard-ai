@@ -1,0 +1,2261 @@
+{
+ "module": "C",
+ "endpoint": "/api/v1/predict/readmission",
+ "split": "datasets/readmission/processed/val.parquet",
+ "split_sha256": "88ae59cbcc0a1d4fb89f12bc4216ab0acceea1163b3e1775e1cc3162e81a8410",
+ "model_versions": {
+  "module_c.readmit_30d": "module_c-readmit_30d-c48b492a58"
+ },
+ "rows": [
+  {
+   "position": 950,
+   "output": {
+    "status": "ok",
+    "probability": 0.1386,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       31.2
+      ],
+      [
+       "discharge_disposition",
+       "higher",
+       23.0
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       2.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "medical_specialty",
+       "lower",
+       7.1
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       5.1
+      ],
+      [
+       "num_medications",
+       "lower",
+       5.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1012,
+   "output": {
+    "status": "ok",
+    "probability": 0.1258,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       32.7
+      ],
+      [
+       "diag_2_group",
+       "higher",
+       8.1
+      ],
+      [
+       "num_medications",
+       "higher",
+       4.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       19.2
+      ],
+      [
+       "admission_type",
+       "lower",
+       7.3
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       3.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1277,
+   "output": {
+    "status": "ok",
+    "probability": 0.0184,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_2_group",
+       "higher",
+       1.0
+      ],
+      [
+       "metformin",
+       "higher",
+       0.6
+      ],
+      [
+       "num_medications",
+       "higher",
+       0.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       17.8
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       11.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1326,
+   "output": {
+    "status": "ok",
+    "probability": 0.1219,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       25.7
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       10.3
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       5.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       16.6
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       4.2
+      ],
+      [
+       "diag_1_group",
+       "lower",
+       3.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1372,
+   "output": {
+    "status": "ok",
+    "probability": 0.0853,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_1_group",
+       "higher",
+       7.7
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       4.4
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       4.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       25.0
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       21.5
+      ],
+      [
+       "admission_source",
+       "lower",
+       7.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1400,
+   "output": {
+    "status": "ok",
+    "probability": 0.0586,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "num_lab_procedures",
+       "higher",
+       4.1
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.4
+      ],
+      [
+       "n_meds_used",
+       "higher",
+       2.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       26.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       20.2
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       14.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 1906,
+   "output": {
+    "status": "ok",
+    "probability": 0.4042,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       84.1
+      ],
+      [
+       "n_meds_used",
+       "higher",
+       1.0
+      ],
+      [
+       "metformin",
+       "higher",
+       0.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       3.3
+      ],
+      [
+       "num_medications",
+       "lower",
+       1.3
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       1.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2462,
+   "output": {
+    "status": "ok",
+    "probability": 0.0736,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "insulin",
+       "higher",
+       5.8
+      ],
+      [
+       "n_meds_changed",
+       "higher",
+       4.3
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       3.7
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       22.5
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       16.2
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       12.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2717,
+   "output": {
+    "status": "ok",
+    "probability": 0.0499,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "insulin",
+       "higher",
+       3.5
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.6
+      ],
+      [
+       "n_meds_down",
+       "higher",
+       2.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       22.6
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       22.2
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       12.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 2995,
+   "output": {
+    "status": "ok",
+    "probability": 0.0441,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "number_diagnoses",
+       "higher",
+       5.3
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       4.6
+      ],
+      [
+       "admission_source",
+       "higher",
+       1.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       23.1
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       18.9
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       8.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 3384,
+   "output": {
+    "status": "ok",
+    "probability": 0.1822,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       36.5
+      ],
+      [
+       "prior_hospital_use",
+       "higher",
+       22.3
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       4.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "diabetesMed",
+       "lower",
+       3.6
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       2.8
+      ],
+      [
+       "insulin",
+       "lower",
+       2.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 4123,
+   "output": {
+    "status": "ok",
+    "probability": 0.1828,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       67.0
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       3.1
+      ],
+      [
+       "num_medications",
+       "higher",
+       1.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       9.2
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       2.7
+      ],
+      [
+       "payer_code",
+       "lower",
+       2.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 5284,
+   "output": {
+    "status": "ok",
+    "probability": 0.1917,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       34.8
+      ],
+      [
+       "discharge_disposition",
+       "higher",
+       26.6
+      ],
+      [
+       "admission_type",
+       "higher",
+       3.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "metformin",
+       "lower",
+       7.4
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       4.3
+      ],
+      [
+       "n_meds_used",
+       "lower",
+       2.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 5518,
+   "output": {
+    "status": "ok",
+    "probability": 0.1659,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       31.3
+      ],
+      [
+       "prior_hospital_use",
+       "higher",
+       20.0
+      ],
+      [
+       "insulin",
+       "higher",
+       4.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "A1Cresult",
+       "lower",
+       9.2
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       4.2
+      ],
+      [
+       "num_medications",
+       "lower",
+       2.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 5991,
+   "output": {
+    "status": "ok",
+    "probability": 0.0985,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "num_lab_procedures",
+       "higher",
+       9.6
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       6.6
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       6.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       19.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       14.6
+      ],
+      [
+       "metformin",
+       "lower",
+       6.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6437,
+   "output": {
+    "status": "ok",
+    "probability": 0.0431,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_2_group",
+       "higher",
+       2.7
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.0
+      ],
+      [
+       "num_procedures",
+       "higher",
+       1.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       22.2
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       18.9
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       9.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6523,
+   "output": {
+    "status": "ok",
+    "probability": 0.1125,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       28.2
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       6.5
+      ],
+      [
+       "num_medications",
+       "higher",
+       2.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.4
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       8.8
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       7.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6602,
+   "output": {
+    "status": "ok",
+    "probability": 0.0783,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "age_ordinal",
+       "higher",
+       9.9
+      ],
+      [
+       "insulin",
+       "higher",
+       4.4
+      ],
+      [
+       "n_meds_changed",
+       "higher",
+       4.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       24.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       20.0
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       4.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6644,
+   "output": {
+    "status": "ok",
+    "probability": 0.094,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       23.2
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       5.6
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       5.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.8
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       10.8
+      ],
+      [
+       "num_medications",
+       "lower",
+       7.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6702,
+   "output": {
+    "status": "ok",
+    "probability": 0.0502,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_2_group",
+       "higher",
+       5.9
+      ],
+      [
+       "race",
+       "higher",
+       4.5
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       3.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       24.4
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       14.6
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       9.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 6708,
+   "output": {
+    "status": "ok",
+    "probability": 0.0845,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "time_in_hospital",
+       "higher",
+       11.1
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       6.4
+      ],
+      [
+       "diag_1_group",
+       "higher",
+       6.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       19.9
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       14.9
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       7.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 7446,
+   "output": {
+    "status": "ok",
+    "probability": 0.191,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       27.0
+      ],
+      [
+       "discharge_disposition",
+       "higher",
+       16.4
+      ],
+      [
+       "insulin",
+       "higher",
+       6.2
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "payer_code",
+       "lower",
+       2.1
+      ],
+      [
+       "num_medications",
+       "lower",
+       1.2
+      ],
+      [
+       "diag_2_group",
+       "lower",
+       0.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 7635,
+   "output": {
+    "status": "ok",
+    "probability": 0.0946,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "age_ordinal",
+       "higher",
+       12.4
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       7.2
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       5.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       22.1
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       18.0
+      ],
+      [
+       "payer_code",
+       "lower",
+       5.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 7829,
+   "output": {
+    "status": "ok",
+    "probability": 0.1027,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "time_in_hospital",
+       "higher",
+       9.3
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       9.3
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       8.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       22.6
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       14.7
+      ],
+      [
+       "insulin",
+       "lower",
+       3.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 8121,
+   "output": {
+    "status": "ok",
+    "probability": 0.04,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_2_group",
+       "higher",
+       2.6
+      ],
+      [
+       "diag_3_group",
+       "higher",
+       1.6
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       1.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       29.2
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       17.6
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       9.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 8260,
+   "output": {
+    "status": "ok",
+    "probability": 0.1926,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       73.3
+      ],
+      [
+       "metformin",
+       "higher",
+       2.1
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       1.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       6.3
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       4.5
+      ],
+      [
+       "diag_1_group",
+       "lower",
+       3.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 9412,
+   "output": {
+    "status": "ok",
+    "probability": 0.0423,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "age_ordinal",
+       "higher",
+       2.5
+      ],
+      [
+       "gender",
+       "higher",
+       2.3
+      ],
+      [
+       "num_procedures",
+       "higher",
+       1.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       27.9
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       18.9
+      ],
+      [
+       "num_medications",
+       "lower",
+       13.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 9585,
+   "output": {
+    "status": "ok",
+    "probability": 0.2166,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       69.3
+      ],
+      [
+       "num_medications",
+       "higher",
+       3.7
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       3.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       5.1
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       3.9
+      ],
+      [
+       "n_meds_used",
+       "lower",
+       2.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 9729,
+   "output": {
+    "status": "ok",
+    "probability": 0.2091,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       48.5
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       5.6
+      ],
+      [
+       "insulin",
+       "higher",
+       4.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       4.9
+      ],
+      [
+       "diag_3_group",
+       "lower",
+       0.8
+      ],
+      [
+       "n_meds_down",
+       "lower",
+       0.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 10107,
+   "output": {
+    "status": "ok",
+    "probability": 0.1004,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       27.0
+      ],
+      [
+       "insulin",
+       "higher",
+       5.4
+      ],
+      [
+       "n_meds_down",
+       "higher",
+       2.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       17.1
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       14.2
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       4.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 10369,
+   "output": {
+    "status": "ok",
+    "probability": 0.0711,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       19.6
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       7.7
+      ],
+      [
+       "num_medications",
+       "higher",
+       2.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.9
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       10.1
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       7.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 10440,
+   "output": {
+    "status": "ok",
+    "probability": 0.0462,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "num_medications",
+       "higher",
+       3.0
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.5
+      ],
+      [
+       "insulin",
+       "higher",
+       1.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       20.8
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       20.7
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       11.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 10673,
+   "output": {
+    "status": "ok",
+    "probability": 0.11,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       33.1
+      ],
+      [
+       "prior_hospital_use",
+       "higher",
+       11.6
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       3.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "A1Cresult",
+       "lower",
+       12.7
+      ],
+      [
+       "payer_code",
+       "lower",
+       10.7
+      ],
+      [
+       "time_in_hospital",
+       "lower",
+       4.8
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 10943,
+   "output": {
+    "status": "ok",
+    "probability": 0.0984,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "time_in_hospital",
+       "higher",
+       15.9
+      ],
+      [
+       "diag_1_group",
+       "higher",
+       9.8
+      ],
+      [
+       "num_medications",
+       "higher",
+       6.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       13.8
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       4.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11297,
+   "output": {
+    "status": "ok",
+    "probability": 0.133,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       34.8
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       6.8
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       5.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       15.8
+      ],
+      [
+       "payer_code",
+       "lower",
+       1.9
+      ],
+      [
+       "time_in_hospital",
+       "lower",
+       1.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11321,
+   "output": {
+    "status": "ok",
+    "probability": 0.1903,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       65.7
+      ],
+      [
+       "diag_2_group",
+       "higher",
+       2.9
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       2.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       8.0
+      ],
+      [
+       "n_meds_used",
+       "lower",
+       2.0
+      ],
+      [
+       "diag_1_group",
+       "lower",
+       1.9
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11503,
+   "output": {
+    "status": "ok",
+    "probability": 0.0808,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_1_group",
+       "higher",
+       7.4
+      ],
+      [
+       "num_medications",
+       "higher",
+       5.7
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       5.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       27.0
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       17.5
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       13.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11606,
+   "output": {
+    "status": "ok",
+    "probability": 0.2018,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       68.7
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       2.8
+      ],
+      [
+       "diag_1_group",
+       "higher",
+       2.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       5.7
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       5.3
+      ],
+      [
+       "n_meds_used",
+       "lower",
+       2.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11634,
+   "output": {
+    "status": "ok",
+    "probability": 0.0466,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diabetesMed",
+       "higher",
+       2.7
+      ],
+      [
+       "n_meds_used",
+       "higher",
+       1.9
+      ],
+      [
+       "metformin",
+       "higher",
+       1.6
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       23.6
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       20.8
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       9.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 11694,
+   "output": {
+    "status": "ok",
+    "probability": 0.0818,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "time_in_hospital",
+       "higher",
+       8.2
+      ],
+      [
+       "diag_1_group",
+       "higher",
+       7.2
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       5.5
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       22.1
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       12.8
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       9.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 12250,
+   "output": {
+    "status": "ok",
+    "probability": 0.0702,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       8.3
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       5.8
+      ],
+      [
+       "metformin",
+       "higher",
+       2.4
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       24.8
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       14.0
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       11.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 12330,
+   "output": {
+    "status": "ok",
+    "probability": 0.0722,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_1_group",
+       "higher",
+       10.2
+      ],
+      [
+       "insulin",
+       "higher",
+       4.5
+      ],
+      [
+       "n_meds_down",
+       "higher",
+       3.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       21.2
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       14.6
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       10.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 12495,
+   "output": {
+    "status": "ok",
+    "probability": 0.1708,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "discharge_disposition",
+       "higher",
+       27.3
+      ],
+      [
+       "prior_hospital_use",
+       "higher",
+       25.6
+      ],
+      [
+       "diag_3_group",
+       "higher",
+       5.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "payer_code",
+       "lower",
+       6.2
+      ],
+      [
+       "time_in_hospital",
+       "lower",
+       1.5
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       1.3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 12764,
+   "output": {
+    "status": "ok",
+    "probability": 0.3254,
+    "risk_category": "High risk",
+    "in_top_20_percent": true,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       83.8
+      ],
+      [
+       "metformin",
+       "higher",
+       0.8
+      ],
+      [
+       "num_lab_procedures",
+       "higher",
+       0.8
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       3.2
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       2.3
+      ],
+      [
+       "num_medications",
+       "lower",
+       2.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 12786,
+   "output": {
+    "status": "ok",
+    "probability": 0.1431,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       37.8
+      ],
+      [
+       "time_in_hospital",
+       "higher",
+       5.1
+      ],
+      [
+       "insulin",
+       "higher",
+       5.1
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       9.5
+      ],
+      [
+       "payer_code",
+       "lower",
+       4.9
+      ],
+      [
+       "gender",
+       "lower",
+       1.2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 13226,
+   "output": {
+    "status": "ok",
+    "probability": 0.0558,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "n_meds_used",
+       "higher",
+       2.4
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.4
+      ],
+      [
+       "diag_2_group",
+       "higher",
+       2.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       27.5
+      ],
+      [
+       "number_diagnoses",
+       "lower",
+       11.9
+      ],
+      [
+       "age_ordinal",
+       "lower",
+       10.6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 13315,
+   "output": {
+    "status": "ok",
+    "probability": 0.0806,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "number_diagnoses",
+       "higher",
+       8.7
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       6.3
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       3.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       28.6
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       26.1
+      ],
+      [
+       "time_in_hospital",
+       "lower",
+       3.1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 13794,
+   "output": {
+    "status": "ok",
+    "probability": 0.0996,
+    "risk_category": "Average risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "prior_hospital_use",
+       "higher",
+       21.4
+      ],
+      [
+       "diag_1_group",
+       "higher",
+       7.8
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       5.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "discharge_disposition",
+       "lower",
+       17.2
+      ],
+      [
+       "A1Cresult",
+       "lower",
+       7.8
+      ],
+      [
+       "time_in_hospital",
+       "lower",
+       7.5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 14470,
+   "output": {
+    "status": "ok",
+    "probability": 0.0568,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_1_group",
+       "higher",
+       9.5
+      ],
+      [
+       "age_ordinal",
+       "higher",
+       8.1
+      ],
+      [
+       "admission_type",
+       "higher",
+       1.3
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       25.0
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       13.1
+      ],
+      [
+       "diabetesMed",
+       "lower",
+       10.4
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "position": 14510,
+   "output": {
+    "status": "ok",
+    "probability": 0.0578,
+    "risk_category": "Lower risk",
+    "in_top_20_percent": false,
+    "explanation": {
+     "top_increasing": [
+      [
+       "diag_1_group",
+       "higher",
+       7.3
+      ],
+      [
+       "number_diagnoses",
+       "higher",
+       5.8
+      ],
+      [
+       "diabetesMed",
+       "higher",
+       2.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "prior_hospital_use",
+       "lower",
+       23.7
+      ],
+      [
+       "discharge_disposition",
+       "lower",
+       20.7
+      ],
+      [
+       "num_lab_procedures",
+       "lower",
+       9.7
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

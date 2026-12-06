@@ -30,7 +30,12 @@ function ApiStatus() {
           : `API not ready${ready.data?.detail ? `: ${ready.data.detail}` : ready.error ? ": not reachable" : ""}.`}
       </p>
       {models.data ? (
-        <div className="overflow-x-auto">
+        <div
+          className="overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Models served by the API"
+        >
           <table className="w-full text-sm">
             <caption className="sr-only">Models served by the API</caption>
             <thead>

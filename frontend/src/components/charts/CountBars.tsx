@@ -39,7 +39,7 @@ export function CountBars({
     <figure className="space-y-2" aria-label={title} data-testid="count-chart">
       <figcaption className="text-sm font-semibold">{title}</figcaption>
       {data.length ? (
-        <div style={{ height }} aria-hidden>
+        <div style={{ height }} aria-hidden inert>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={data}

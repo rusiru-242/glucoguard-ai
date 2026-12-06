@@ -1,0 +1,7 @@
+# Binary artefacts are hash-checked at load time: Git must never rewrite their bytes.
+*.joblib binary
+*.parquet binary
+*.xpt binary
+*.xlsx binary
+*.png binary
+*.db binary
