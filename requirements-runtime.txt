@@ -1,0 +1,31 @@
+# Python packages the API container needs at runtime (Dockerfile). Install with the lock file as
+# constraints, so every package and dependency has the reference version:
+#
+#   pip install -r requirements-runtime.txt -c requirements-lock.txt
+#
+# Not here, because serving never imports them: xgboost, lightgbm, catboost (no served model is
+# boosted: Phase 04-06 selected logistic regression and a random forest), plotly / kaleido
+# (report figures), ucimlrepo / requests (dataset downloads), and dev / test tools.
+# tests/test_runtime_requirements.py serves predictions with explanations while those packages
+# are blocked, so a missing runtime package fails CI rather than the deployment.
+pandas
+numpy
+scipy
+scikit-learn
+lifelines
+shap
+matplotlib
+pyyaml
+openpyxl
+pyarrow
+joblib
+fastapi
+uvicorn[standard]
+gunicorn
+uvicorn-worker
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+python-multipart
+psycopg[binary]

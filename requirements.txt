@@ -26,6 +26,8 @@ pydantic-settings>=2.2
 python-multipart>=0.0.9   # FastAPI file uploads
 psycopg[binary]>=3.1      # PostgreSQL driver (SQLite needs none)
 httpx>=0.27               # FastAPI TestClient
+gunicorn>=23.0            # production server in the container (Linux only)
+uvicorn-worker>=0.4       # gunicorn worker class for uvicorn
 
 # Dev / quality
 pytest>=8.0
