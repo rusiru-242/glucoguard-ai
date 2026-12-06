@@ -64,6 +64,7 @@ services:
       FRONTEND_DIST: /home/user/app/frontend/dist
       JOB_EXECUTOR: process
       JOB_WORKERS: "1"
+      EXPLAIN_WORKERS: "1"
       WEB_CONCURRENCY: "1"
       API_KEY: "" # the browser app cannot send a key; protect a shared deployment at a gateway
       MODELS_RELEASE_URL: ${MODELS_RELEASE_URL:-}

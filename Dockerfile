@@ -68,6 +68,7 @@ ENV GLUCOGUARD_ENV=production \
     WEB_CONCURRENCY=1 \
     JOB_EXECUTOR=process \
     JOB_WORKERS=1 \
+    EXPLAIN_WORKERS=1 \
     FRONTEND_DIST=/home/user/app/frontend/dist \
     CORS_ORIGINS="" \
     AUTO_MIGRATE=false \

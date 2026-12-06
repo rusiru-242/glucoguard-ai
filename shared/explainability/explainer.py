@@ -41,9 +41,26 @@ from sklearn.pipeline import Pipeline
 from shared.explainability.feature_map import aggregation_matrix, column_owners
 
 TOLERANCE = 1e-4
+#: Environment variable that sets the number of explanation worker processes (the Docker image
+#: sets 1: each worker holds its own copy of the model, about 240 MB for the Module C forest,
+#: and os.cpu_count() in a container reports the host's CPUs, not the container's limit).
+EXPLAIN_WORKERS_ENV = "EXPLAIN_WORKERS"
+
+
+def default_n_jobs(env: str | None = None, cpus: int | None = None) -> int:
+    """EXPLAIN_WORKERS if set (>= 1), else min(8, CPUs - 1)."""
+    env = os.environ.get(EXPLAIN_WORKERS_ENV) if env is None else env
+    if env is not None and env.strip():
+        n = int(env)
+        if n < 1:
+            raise ValueError(f"{EXPLAIN_WORKERS_ENV} must be >= 1, got {n}")
+        return n
+    return min(8, max(1, (cpus or os.cpu_count() or 2) - 1))
+
+
 #: Tree SHAP with a background is about 0.1 s per row for the Module C forest; batches of at
 #: least PARALLEL_MIN_ROWS rows are split over worker processes (identical results).
-DEFAULT_N_JOBS = min(8, max(1, (os.cpu_count() or 2) - 1))
+DEFAULT_N_JOBS = default_n_jobs()
 PARALLEL_MIN_ROWS = 200
 FORESTS = {"RandomForestClassifier", "ExtraTreesClassifier"}
 BOOSTED = {"LGBMClassifier", "XGBClassifier", "CatBoostClassifier"}

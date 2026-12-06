@@ -246,3 +246,15 @@ def test_test_split_is_never_read(tmp_path: Path, data: dict) -> None:
     with pytest.raises(HeldOutAccessError):
         split_path(sneaky, "val", root)
     assert len(load_split(meta, "val", root)) == 200
+
+
+def test_explain_workers_setting() -> None:
+    from shared.explainability.explainer import default_n_jobs
+
+    assert default_n_jobs("1", cpus=16) == 1
+    assert default_n_jobs("3", cpus=2) == 3
+    assert default_n_jobs("", cpus=16) == 8  # empty = unset
+    assert default_n_jobs("", cpus=4) == 3
+    assert default_n_jobs("", cpus=1) == 1
+    with pytest.raises(ValueError, match="EXPLAIN_WORKERS"):
+        default_n_jobs("0", cpus=4)
