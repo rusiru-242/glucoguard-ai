@@ -133,7 +133,7 @@ def create_app(
 
     app = FastAPI(
         title="GlucoGuard AI API",
-        version="0.9.0",
+        version="1.0.0",
         description=DESCRIPTION,
         openapi_tags=TAGS,
         lifespan=lifespan,

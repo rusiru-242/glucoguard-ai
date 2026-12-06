@@ -3,7 +3,7 @@
   "info": {
     "title": "GlucoGuard AI API",
     "description": "\n**Research prototype - not a clinical diagnosis tool.** Estimates come from models trained on\nNHANES survey data (Modules A and B, cross-sectional associations) and 1999-2008 US hospital\ndata (Module C). They do not diagnose any condition and do not replace clinical judgement.\n\nThree modules: **A** early detection (adults without diagnosed diabetes), **B** complication\nassociations (adults with diagnosed diabetes), **C** 30-day readmission at discharge.\nEvery prediction response carries a `disclaimer` and the `model_versions` it used.\n",
-    "version": "0.9.0"
+    "version": "1.0.0"
   },
   "paths": {
     "/api/v1/health": {
