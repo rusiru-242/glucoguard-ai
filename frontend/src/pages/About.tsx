@@ -3,11 +3,16 @@
  * not results); every metric and every fairness flag is read live from /models.
  */
 import { AlertTriangle } from "lucide-react";
+import Markdown from "react-markdown";
 import { useModels } from "@/api/hooks";
 import { ProblemAlert } from "@/components/ProblemAlert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, Td, Th } from "@/components/ui/table";
 import { modelTitle, subgroupLabel } from "@/lib/models";
+// single source: documentation/references.md (the list only, without its heading and note)
+import referencesMd from "../../../documentation/references.md?raw";
+
+const REFERENCES = referencesMd.slice(referencesMd.indexOf("\n- ") + 1);
 
 function Section({
   id,
@@ -219,31 +224,19 @@ export function AboutPage() {
       </Section>
 
       <Section id="citations" title="Citations">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>
-            Centers for Disease Control and Prevention, National Center for Health Statistics.
-            National Health and Nutrition Examination Survey (NHANES) data and NHANES Public-Use
-            Linked Mortality Files.
-          </li>
-          <li>
-            Strack B, DeShazo JP, Gennings C, et al. Impact of HbA1c measurement on hospital
-            readmission rates: analysis of 70,000 clinical database patient records. BioMed Research
-            International. 2014. (UCI Diabetes 130-US Hospitals dataset.)
-          </li>
-          <li>
-            Smith JW, Everhart JE, Dickson WC, Knowler WC, Johannes RS. Using the ADAP learning
-            algorithm to forecast the onset of diabetes mellitus. Proc Annu Symp Comput Appl Med
-            Care. 1988. (Pima Indians Diabetes dataset.)
-          </li>
-          <li>
-            Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C–based equations to
-            estimate GFR without race. N Engl J Med. 2021.
-          </li>
-          <li>
-            Lundberg SM, Lee S-I. A unified approach to interpreting model predictions. NeurIPS.
-            2017. (SHAP.)
-          </li>
-        </ul>
+        <div className="prose-card" data-testid="references">
+          <Markdown
+            components={{
+              a: ({ href, children }) => (
+                <a href={href} className="text-primary underline" target="_blank" rel="noreferrer">
+                  {children}
+                </a>
+              ),
+            }}
+          >
+            {REFERENCES}
+          </Markdown>
+        </div>
       </Section>
     </div>
   );
