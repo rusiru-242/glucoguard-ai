@@ -1,14 +1,28 @@
-"""Alembic environment: uses the connection passed by ``session.upgrade`` or DATABASE_URL."""
+"""Alembic environment.
+
+Uses the connection passed by ``session.upgrade``; otherwise ``sqlalchemy.url`` from the
+ini file or, if empty, DATABASE_URL_DIRECT (Neon direct URL) and then DATABASE_URL.
+URLs carry credentials: never log or print them.
+"""
 
 from __future__ import annotations
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
 
 from backend.app.db.models import Base
 
 config = context.config
 target_metadata = Base.metadata
+
+
+def _url() -> str:
+    url = config.get_main_option("sqlalchemy.url")
+    if url:
+        return url
+    from backend.app.config import Settings
+    from backend.app.db.url import migration_url
+
+    return migration_url(Settings())
 
 
 def run_migrations_online() -> None:
@@ -20,26 +34,24 @@ def run_migrations_online() -> None:
         with context.begin_transaction():
             context.run_migrations()
         return
-    if not config.get_main_option("sqlalchemy.url"):
-        from backend.app.config import Settings
+    from backend.app.db.session import make_engine
 
-        config.set_main_option("sqlalchemy.url", Settings().database_url)
-    engine = engine_from_config(
-        config.get_section(config.config_ini_section) or {},
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
-    with engine.connect() as conn:
-        context.configure(connection=conn, target_metadata=target_metadata, render_as_batch=True)
-        with context.begin_transaction():
-            context.run_migrations()
+    # Engine built directly (not via the ini file): '%' in an encoded password would
+    # break configparser interpolation.
+    engine = make_engine(_url(), null_pool=True)
+    try:
+        with engine.connect() as conn:
+            context.configure(
+                connection=conn, target_metadata=target_metadata, render_as_batch=True
+            )
+            with context.begin_transaction():
+                context.run_migrations()
+    finally:
+        engine.dispose()
 
 
 def run_migrations_offline() -> None:
-    from backend.app.config import Settings
-
-    url = config.get_main_option("sqlalchemy.url") or Settings().database_url
-    context.configure(url=url, target_metadata=target_metadata, literal_binds=True)
+    context.configure(url=_url(), target_metadata=target_metadata, literal_binds=True)
     with context.begin_transaction():
         context.run_migrations()
 

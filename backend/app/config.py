@@ -9,9 +9,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from backend.app.db.url import normalize_database_url
 from shared.utilities.paths import get_project_root
 
 API_PREFIX = "/api/v1"
@@ -29,9 +30,28 @@ class Settings(BaseSettings):
     project_root: Path = Field(default_factory=get_project_root)
     fail_fast: bool = True  # startup fails if a model cannot be loaded; else /ready is false
 
-    # Database (SQLite for local dev and tests; PostgreSQL in deployment)
-    database_url: str = "sqlite:///./glucoguard.db"
+    # Database (SQLite for local dev and tests; PostgreSQL, e.g. Neon, in deployment).
+    # Both URLs carry credentials: never log or print them.
+    database_url: str = "sqlite:///./glucoguard.db"  # app connections (Neon: pooled URL)
+    database_url_direct: str | None = None  # migrations (Neon: direct URL); else database_url
+    db_pool_size: int = 2  # PostgreSQL only; kept small for Neon's free tier
+    db_max_overflow: int = 3
+    db_pool_recycle_seconds: int = 300  # Neon suspends idle computes
     auto_migrate: bool = True  # run Alembic migrations to head at startup
+
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_url(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("DATABASE_URL is empty")  # message never includes the value
+        return normalize_database_url(v)
+
+    @field_validator("database_url_direct")
+    @classmethod
+    def _normalize_direct_url(cls, v: str | None) -> str | None:
+        if v is None or not v.strip():
+            return None  # an empty DATABASE_URL_DIRECT= means "not set"
+        return normalize_database_url(v)
 
     # HTTP
     cors_origins: str = "http://localhost:5173"  # comma-separated

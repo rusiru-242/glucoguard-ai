@@ -44,6 +44,9 @@ class WorkerConfig:
     chunk_rows: int
     results_ttl_hours: float
     store_inputs: bool
+    db_pool_size: int = 2
+    db_max_overflow: int = 3
+    db_pool_recycle_seconds: int = 300
 
 
 @dataclass
@@ -66,7 +69,13 @@ def init_process(config: WorkerConfig) -> None:
     """Process-pool initializer: load and hash-check the models once per worker process."""
     reg = ModelRegistry.load(config.project_root, config.module_paths)
     reg.warm()
-    set_context(WorkerContext(reg, session_factory(make_engine(config.database_url)), config))
+    engine = make_engine(
+        config.database_url,
+        pool_size=config.db_pool_size,
+        max_overflow=config.db_max_overflow,
+        pool_recycle=config.db_pool_recycle_seconds,
+    )
+    set_context(WorkerContext(reg, session_factory(engine), config))
 
 
 def job_dir(jobs_dir: Path, job_id: str) -> Path:

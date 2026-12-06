@@ -100,6 +100,32 @@ mypy shared
 pytest
 ```
 
+## Database (Neon)
+
+The API can store predictions, batch jobs and the audit log in a
+[Neon](https://neon.tech) PostgreSQL database. Neon gives two connection strings for the same
+database. Put both in `.env` (never commit, print or log them):
+
+| Variable | Neon URL | Used by | Why |
+|---|---|---|---|
+| `DATABASE_URL` | **Pooled** (host contains `-pooler`) | API and batch job workers | Goes through Neon's PgBouncer, so many short-lived app connections share a few server connections. |
+| `DATABASE_URL_DIRECT` | **Direct** (no `-pooler`) | Alembic migrations (CLI and `AUTO_MIGRATE` at startup) | Schema changes need a real session: the pooler runs in transaction mode, which does not keep session state (locks, `SET`) between transactions. |
+
+If `DATABASE_URL_DIRECT` is empty, migrations use `DATABASE_URL`.
+
+- Paste the URLs as Neon shows them (`postgresql://...?sslmode=require&channel_binding=require`).
+  The scheme is switched to SQLAlchemy's psycopg 3 driver (`postgresql+psycopg://`); the query
+  parameters are kept.
+- Pooled (`-pooler`) connections turn off psycopg's server-side prepared statements
+  (`prepare_threshold=None`), as PgBouncer transaction mode requires.
+- Each process keeps a small pool (`DB_POOL_SIZE=2`, `DB_MAX_OVERFLOW=3`) with `pool_pre_ping`
+  and a 300 s recycle, because Neon suspends idle computes and closes their connections.
+- Check the connection: `python scripts/check_db.py` (pooled) or `--direct`. It prints the
+  dialect, server version, Alembic revision and `OK`, never the URL.
+- Apply migrations: `alembic -c backend/alembic.ini upgrade head`.
+- Tests never touch Neon: `tests/conftest.py` forces SQLite and blocks every PostgreSQL
+  connection.
+
 ## Roadmap
 
 - [x] Phase 01 – Project Foundation
