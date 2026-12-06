@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below. GlucoGuard AI is a research
+  prototype, not a clinical diagnosis tool. Cite the datasets separately
+  (DATA_LICENSES.md).
+type: software
+title: "GlucoGuard AI: a research prototype for diabetes risk screening, complication associations and 30-day readmission"
+version: 1.0.0
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/rusiru-242/glucoguard-ai"
+authors:
+  - alias: rusiru-242
+keywords:
+  - diabetes
+  - machine learning
+  - explainable AI
+  - NHANES
+  - hospital readmission
+  - research prototype
