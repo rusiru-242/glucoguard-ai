@@ -32,20 +32,23 @@ from modules.hospital_outcome.training.tiers import (  # noqa: E402
 )
 from shared.utilities.download import sha256_file  # noqa: E402
 from shared.utilities.logging_setup import setup_logging  # noqa: E402
+from shared.utilities.paths import get_project_root  # noqa: E402
 
 OLD_SENTENCE = "Risk category: "
 
 
 def main() -> int:
+    # reads and writes under GLUCOGUARD_ROOT, like the training scripts
+    root = get_project_root()
     setup_logging(None)
     cfg = load_training_config()
-    mdir = ROOT / cfg["output"]["models_dir"] / LABEL
+    mdir = root / cfg["output"]["models_dir"] / LABEL
     meta_path = mdir / "metadata.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if sha256_file(mdir / "model.joblib") != meta["model_sha256"]:
         raise SystemExit("model.joblib does not match metadata.json")
     model = joblib.load(mdir / "model.joblib")
-    val = load_split("val", load_data_config(cfg), ROOT)
+    val = load_split("val", load_data_config(cfg), root)
     feats = meta["features"]["numeric"] + meta["features"]["categorical"]
     p = model.predict_proba(val[feats])[:, 1]
     y = val[cfg["label"]].astype(int).to_numpy()
@@ -58,7 +61,7 @@ def main() -> int:
     meta["risk_tiers"] = tiers
     meta_path.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    report = ROOT / cfg["output"]["report"]
+    report = root / cfg["output"]["report"]
     section = tier_report_section(tiers)
     text = report.read_text(encoding="utf-8")
     if MARK_START not in text:  # replace the old two-category sentence
