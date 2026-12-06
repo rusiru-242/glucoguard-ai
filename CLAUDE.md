@@ -580,3 +580,45 @@ GlucoGuard-AI/
   common Vite defaults and were taken by other projects on the dev machine); the backend
   `CORS_ORIGINS` default and .env.example follow. A local `.env` with the old origin must be
   updated by hand.
+- **2026-12-06 – Phase 11 test tiers.** `requires_models` / `requires_data` mark tests that need the
+  git-ignored models or processed splits; tests/conftest.py skips them when absent. Everything
+  else runs on a fresh clone against committed synthetic fixture models (tests/fixtures/models/,
+  743 KiB, built by scripts/build_test_fixtures.py with the real pipeline code; their numbers
+  mean nothing). Fixture explainers use 200 background rows: with 100, one synthetic tree model
+  failed the 1e-4 SHAP additivity check. `.gitattributes` marks model and data files binary so
+  their hash-checked bytes never change. CI installs `requirements-lock.txt` (pinned freeze of the
+  reference venv) so the fixture pickles load with the versions they were built with.
+- **2026-12-06 – Phase 11 golden regression.** tests/integration/golden/module_{a,b,c}.json hold 50
+  VALIDATION row positions per module (seed 42), the split SHA-256, model versions and the projected
+  API outputs (status, probability, category, flags, top-3 factors); no patient inputs (rebuilt from
+  the splits). A cross-check ties them to the models: every probability equals the stored model
+  scoring the stored feature row (A, B kidney_reduced / CVD / eye, C). Regenerate
+  (scripts/generate_golden.py) only after a deliberate, logged model change.
+- **2026-12-06 – Phase 11 security design.**
+  - **Rate limiting.** In-memory token buckets per client and per API process (default 120
+    requests/min; batch uploads 10/min, own bucket), 429 + `Retry-After`; health, ready and docs
+    exempt. Client = socket peer, or the first `X-Forwarded-For` entry only with
+    `TRUST_PROXY_HEADERS=true`. Several processes multiply the limit: limit at the gateway too.
+  - **Uploads.** Extension + content; whole-file UTF-8 for CSV; XLSX without macros, embedded
+    objects or external links; unpacked size, entry count, compression ratio and cell count checked
+    before pandas; column limit. Downloads escape formula-leading text cells (`'` prefix; parquet
+    keeps raw values; the UI strips it).
+  - **Headers.** CSP `default-src 'none'; frame-ancestors 'none'` on the API (docs pages get a
+    policy admitting jsDelivr), nosniff, `Referrer-Policy: no-referrer`, `X-Frame-Options`, COOP,
+    Permissions-Policy, `no-store`; optional HSTS. Unhandled 500s get the same headers.
+  - **Frontend CSP.** Built app: `script-src 'self'` (zod jitless, no eval), `style-src` keeps
+    `'unsafe-inline'` for the dialog scroll lock's runtime `<style>`; `frame-ancestors` only via
+    the host's header (`vite preview` sends it). Playwright e2e now runs against the built app.
+  - **Not protected (documented in documentation/security.md).** No per-user auth; a job is
+    readable by anyone holding its ID (and the API key) until expiry.
+- **2026-12-06 – Phase 11 accessibility fixes (axe-core, serious/critical).** Home link name now
+  matches its text; chart wrappers are `inert` (tables are the accessible view); scrollable tables
+  are focusable regions; step-counter contrast. Light-mode tier ramp middle / high steps darkened
+  (#257de0 -> #1f74d6, #0f4a96 -> #0c4088) so badge text reaches 4.5:1; re-validated (adjacent
+  normal-vision ΔE 18.3, CVD 17.4; the categorical-only lightness-band check is not applicable).
+- **2026-12-06 – Phase 11 wording.** tests/test_wording.py bans causal and advice language in UI
+  strings, display config and API messages ("consider" and "recommend" included). By the user's
+  decision, Module A's screening recommendation "Consider an HbA1c or fasting glucose test"
+  (decided 2026-12-05) stays unchanged as the one explicit, documented allowlisted exception
+  (`ALLOWED` in the test, pinned by `test_lab_test_prompt_is_pinned`; explained in the wording
+  section of documentation/testing/manual_checklist.md).
