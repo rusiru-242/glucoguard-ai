@@ -1,0 +1,8300 @@
+{
+ "module": "B",
+ "endpoint": "/api/v1/predict/complications",
+ "split": "datasets/complications/processed/kidney/val.parquet",
+ "split_sha256": "66b1a9c62850d0b0b887d4699fd43da003726786a0173ed92f4a82d6c2e92016",
+ "model_versions": {
+  "module_b.kidney_reduced": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+  "module_b.cardiovascular": "module_b-cardiovascular-logistic_regression-4846af79f4",
+  "module_b.eye": "module_b-eye-logistic_regression-81e7af96f4",
+  "module_b.neuropathy": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+  "module_b.kidney": "module_b-kidney-logistic_regression-aa3ae4c232",
+  "module_b.cardiovascular_survival": "module_b-cardiovascular_survival-coxph-cd30c1718b"
+ },
+ "rows": [
+  {
+   "position": 25,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.4571,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         41.0
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         15.5
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         13.3
+        ],
+        [
+         "body_size",
+         "lower",
+         7.9
+        ],
+        [
+         "smoking_status",
+         "lower",
+         3.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1229,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         12.5
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         11.7
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         1.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         24.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         21.9
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         8.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.6166,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         31.6
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         28.6
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         4.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         12.7
+        ],
+        [
+         "LBXGH",
+         "lower",
+         9.2
+        ],
+        [
+         "smoking_status",
+         "lower",
+         3.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3366,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         38.5
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         14.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         2.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         18.0
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         9.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         8.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 27,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3323,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         30.2
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         18.1
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         7.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         11.7
+        ],
+        [
+         "smoking_status",
+         "lower",
+         3.9
+        ],
+        [
+         "body_size",
+         "lower",
+         1.1
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.4938,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         26.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         6.0
+        ],
+        [
+         "body_size",
+         "higher",
+         4.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         8.4
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         7.8
+        ],
+        [
+         "LBXGH",
+         "lower",
+         5.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     }
+    }
+   }
+  },
+  {
+   "position": 31,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3268,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         29.1
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         14.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXTC",
+         "lower",
+         18.5
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         14.0
+        ],
+        [
+         "body_size",
+         "lower",
+         2.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3759,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         38.0
+        ],
+        [
+         "LBXTC",
+         "higher",
+         18.2
+        ],
+        [
+         "smoking_status",
+         "higher",
+         8.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         13.4
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         7.5
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         2.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.579,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         43.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         8.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         7.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXGH",
+         "lower",
+         14.4
+        ],
+        [
+         "LBXTC",
+         "lower",
+         6.2
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         4.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3363,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         18.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         17.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         21.7
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         11.7
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         5.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 32,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.4344,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         25.8
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         20.8
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         11.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         13.4
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         3.5
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         1.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1741,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         16.2
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         8.0
+        ],
+        [
+         "body_size",
+         "higher",
+         7.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         23.6
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         16.6
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         5.5
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.6005,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         28.4
+        ],
+        [
+         "body_size",
+         "higher",
+         19.8
+        ],
+        [
+         "LBXGH",
+         "higher",
+         12.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         11.9
+        ],
+        [
+         "LBXTC",
+         "lower",
+         3.0
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         1.3
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3421,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         35.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         17.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         19.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         12.9
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         5.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 35,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2954,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         23.8
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         18.6
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         13.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBDHDD",
+         "lower",
+         16.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         14.0
+        ],
+        [
+         "smoking_status",
+         "lower",
+         4.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2038,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         30.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         14.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         21.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         15.5
+        ],
+        [
+         "smoking_status",
+         "lower",
+         5.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5887,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         18.8
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         17.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         14.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         8.8
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         8.6
+        ],
+        [
+         "smoking_status",
+         "lower",
+         4.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3842,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         28.1
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         22.7
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         10.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         20.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 36,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2432,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         17.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         13.2
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         12.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         27.0
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         12.5
+        ],
+        [
+         "body_size",
+         "lower",
+         5.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2519,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         37.9
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         15.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         7.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         14.5
+        ],
+        [
+         "smoking_status",
+         "lower",
+         6.0
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         5.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.24,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         9.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         6.8
+        ],
+        [
+         "LBXGH",
+         "higher",
+         6.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         33.0
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         20.3
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         10.9
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3637,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         27.9
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         14.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         18.5
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         13.3
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         4.2
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 48,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1781,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         10.2
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         7.7
+        ],
+        [
+         "smoking_status",
+         "higher",
+         4.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         19.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         17.9
+        ],
+        [
+         "body_size",
+         "lower",
+         10.0
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2404,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         19.7
+        ],
+        [
+         "smoking_status",
+         "higher",
+         12.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         17.5
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         15.0
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         3.5
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.301,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         23.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         6.3
+        ],
+        [
+         "smoking_status",
+         "higher",
+         4.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         20.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.5
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1707,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         16.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         52.3
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 66,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2699,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         20.1
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         16.2
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         8.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         18.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.5
+        ],
+        [
+         "body_size",
+         "lower",
+         9.8
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1359,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         15.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         8.1
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         3.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         23.0
+        ],
+        [
+         "body_size",
+         "lower",
+         12.5
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         11.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3296,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         26.1
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         7.8
+        ],
+        [
+         "body_size",
+         "higher",
+         4.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         16.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.0
+        ],
+        [
+         "LBXGH",
+         "lower",
+         10.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3359,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         19.8
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         19.2
+        ],
+        [
+         "body_size",
+         "higher",
+         13.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         14.3
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         13.7
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         5.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 70,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3596,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         15.6
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         15.0
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         13.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         28.4
+        ],
+        [
+         "body_size",
+         "lower",
+         7.5
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         1.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.4288,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         43.0
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         23.2
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         8.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "smoking_status",
+         "lower",
+         8.8
+        ],
+        [
+         "body_size",
+         "lower",
+         4.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         2.9
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5156,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         22.3
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         20.6
+        ],
+        [
+         "smoking_status",
+         "higher",
+         7.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         29.3
+        ],
+        [
+         "body_size",
+         "lower",
+         3.1
+        ],
+        [
+         "LBXTC",
+         "lower",
+         2.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3889,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         37.2
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.3
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         5.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         33.2
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         3.4
+        ],
+        [
+         "body_size",
+         "lower",
+         0.8
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 74,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1811,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         20.5
+        ],
+        [
+         "body_size",
+         "higher",
+         10.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         18.5
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         16.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         14.8
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.118,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         11.8
+        ],
+        [
+         "LBXTC",
+         "higher",
+         3.7
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         2.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         22.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         16.7
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         16.2
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3606,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         13.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         12.0
+        ],
+        [
+         "body_size",
+         "higher",
+         9.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         14.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         12.4
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2881,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         22.6
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         12.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         7.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         20.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         13.2
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         12.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 89,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2128,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         23.0
+        ],
+        [
+         "LBXTC",
+         "higher",
+         8.6
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         3.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         19.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.6
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         10.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1315,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         15.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         8.0
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         0.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         23.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         17.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         14.9
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.2681,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         13.0
+        ],
+        [
+         "body_size",
+         "higher",
+         12.5
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         3.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         30.3
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         10.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.8
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3671,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         31.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         19.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         13.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         14.3
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.4
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         6.6
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 111,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1553,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         9.2
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         6.1
+        ],
+        [
+         "LBXTC",
+         "higher",
+         4.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         35.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         15.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         9.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1711,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         23.5
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         13.7
+        ],
+        [
+         "body_size",
+         "higher",
+         1.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         21.0
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         12.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1307,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         5.3
+        ],
+        [
+         "body_size",
+         "higher",
+         0.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         23.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         16.8
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         16.3
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1931,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         13.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.3
+        ],
+        [
+         "body_size",
+         "higher",
+         4.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         42.3
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         11.3
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.5
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 142,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3503,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         31.2
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         15.2
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         12.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         9.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         8.8
+        ],
+        [
+         "body_size",
+         "lower",
+         6.8
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2219,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         18.1
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         15.6
+        ],
+        [
+         "smoking_status",
+         "higher",
+         9.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         13.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.9
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         9.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.6653,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         39.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         19.7
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         7.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         10.1
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         5.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1624,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         20.2
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.1
+        ],
+        [
+         "body_size",
+         "higher",
+         0.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         33.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         15.8
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         11.4
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 144,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1369,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         11.8
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         8.9
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         8.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         36.9
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         8.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.9
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1425,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         24.8
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         8.3
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         3.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         17.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.2
+        ],
+        [
+         "smoking_status",
+         "lower",
+         10.8
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.13,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         5.3
+        ],
+        [
+         "LBXGH",
+         "higher",
+         4.8
+        ],
+        [
+         "smoking_status",
+         "higher",
+         4.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         33.3
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         29.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.3
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1704,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         21.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.9
+        ],
+        [
+         "LBXGH",
+         "higher",
+         1.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         44.0
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         11.9
+        ],
+        [
+         "body_size",
+         "lower",
+         6.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 156,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2408,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         14.4
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         8.7
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         8.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         20.8
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         20.0
+        ],
+        [
+         "body_size",
+         "lower",
+         9.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3271,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         32.1
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         15.3
+        ],
+        [
+         "smoking_status",
+         "higher",
+         13.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         8.7
+        ],
+        [
+         "LBXTC",
+         "lower",
+         5.9
+        ],
+        [
+         "body_size",
+         "lower",
+         3.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.331,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         11.2
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         10.8
+        ],
+        [
+         "LBXGH",
+         "higher",
+         8.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         20.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         15.6
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         14.9
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.4245,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         32.1
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         16.3
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         13.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         10.0
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         8.0
+        ],
+        [
+         "body_size",
+         "lower",
+         7.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 159,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1896,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         15.5
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         14.8
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         3.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         26.1
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         13.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         8.0
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1271,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         10.8
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         10.3
+        ],
+        [
+         "LBXTC",
+         "higher",
+         3.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         27.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         18.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.8
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1811,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         10.9
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         5.2
+        ],
+        [
+         "smoking_status",
+         "higher",
+         3.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         37.7
+        ],
+        [
+         "LBXGH",
+         "lower",
+         13.5
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         10.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2478,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         17.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         9.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         25.0
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         20.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 161,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.6401,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         19.1
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         15.6
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         13.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         6.8
+        ],
+        [
+         "body_size",
+         "lower",
+         5.5
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         3.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2203,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         31.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         19.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         2.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         13.1
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         9.2
+        ],
+        [
+         "body_size",
+         "lower",
+         8.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.842,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         28.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         16.4
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         16.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         4.9
+        ],
+        [
+         "LBXGH",
+         "lower",
+         3.0
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         2.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2501,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         20.9
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         9.0
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         17.2
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         14.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 172,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.0629,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         11.6
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         2.9
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         2.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         44.2
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         11.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1333,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         13.1
+        ],
+        [
+         "LBXTC",
+         "higher",
+         9.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         4.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         22.1
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         16.5
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         13.5
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1216,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         10.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         3.6
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         1.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         43.3
+        ],
+        [
+         "LBXGH",
+         "lower",
+         11.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         8.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1117,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH1",
+         "higher",
+         7.6
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         5.6
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         47.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.4
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         10.4
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 174,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1191,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         9.7
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         8.7
+        ],
+        [
+         "smoking_status",
+         "higher",
+         5.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         56.3
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.5
+        ],
+        [
+         "LBXTC",
+         "lower",
+         3.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1739,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         11.6
+        ],
+        [
+         "body_size",
+         "higher",
+         10.8
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         10.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         17.8
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         11.3
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3787,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         17.0
+        ],
+        [
+         "body_size",
+         "higher",
+         13.2
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         6.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         39.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.9
+        ],
+        [
+         "LBXGH",
+         "lower",
+         2.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1989,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         24.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         8.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         3.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         46.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         3.8
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 177,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1515,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         12.9
+        ],
+        [
+         "LBXTC",
+         "higher",
+         5.4
+        ],
+        [
+         "LBXGH",
+         "higher",
+         2.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         41.5
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         15.6
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         11.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1373,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         15.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         5.3
+        ],
+        [
+         "body_size",
+         "higher",
+         5.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         24.2
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         17.6
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         16.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.4108,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         21.4
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         11.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         10.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         20.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.0
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         6.3
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3164,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         26.7
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         22.3
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         3.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         22.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         16.1
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         3.2
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 182,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3666,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBDHDD",
+         "higher",
+         12.3
+        ],
+        [
+         "body_size",
+         "higher",
+         12.3
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         11.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         14.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         13.1
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         1.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1342,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         16.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.0
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         3.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         18.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         16.9
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         12.2
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.4097,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         11.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         7.9
+        ],
+        [
+         "smoking_status",
+         "higher",
+         7.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         14.2
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         11.9
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         8.6
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2448,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         17.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         11.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         5.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         14.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         12.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         9.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 192,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.4236,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         14.7
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         14.1
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         13.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         13.3
+        ],
+        [
+         "LBXTC",
+         "lower",
+         12.7
+        ],
+        [
+         "LBXGH",
+         "lower",
+         2.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2555,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         25.9
+        ],
+        [
+         "LBXTC",
+         "higher",
+         17.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         9.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "smoking_status",
+         "lower",
+         11.3
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         11.3
+        ],
+        [
+         "body_size",
+         "lower",
+         9.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.68,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXGH",
+         "higher",
+         20.5
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         15.5
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         13.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         10.7
+        ],
+        [
+         "LBXTC",
+         "lower",
+         4.4
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         1.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3304,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         32.1
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         10.5
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         8.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         17.9
+        ],
+        [
+         "body_size",
+         "lower",
+         16.0
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         4.8
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 195,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2446,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         37.7
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         11.8
+        ],
+        [
+         "LBXGH",
+         "higher",
+         0.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBDHDD",
+         "lower",
+         20.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.3
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1493,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         16.7
+        ],
+        [
+         "LBXTC",
+         "higher",
+         9.3
+        ],
+        [
+         "body_size",
+         "higher",
+         0.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         15.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         11.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.6334,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         29.5
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         26.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         7.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBDHDD",
+         "lower",
+         8.3
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.4
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         5.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3334,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         34.9
+        ],
+        [
+         "body_size",
+         "higher",
+         11.3
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         1.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         14.8
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         14.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.7
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 196,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.4669,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         25.8
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         20.8
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         19.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         4.5
+        ],
+        [
+         "body_size",
+         "lower",
+         1.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3054,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         38.7
+        ],
+        [
+         "smoking_status",
+         "higher",
+         16.5
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         15.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         5.5
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         4.9
+        ],
+        [
+         "LBXGH",
+         "lower",
+         3.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5449,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         17.3
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         17.1
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         14.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXGH",
+         "lower",
+         7.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.1
+        ],
+        [
+         "LBXTC",
+         "lower",
+         4.6
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.4774,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         36.6
+        ],
+        [
+         "body_size",
+         "higher",
+         27.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         18.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         5.5
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         4.1
+        ],
+        [
+         "LBXGH",
+         "lower",
+         0.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 213,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.0491,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         7.3
+        ],
+        [
+         "LBXGH",
+         "higher",
+         2.8
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         2.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         43.9
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         15.0
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         7.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1147,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         9.8
+        ],
+        [
+         "smoking_status",
+         "higher",
+         9.6
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         9.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         21.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         16.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.9
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.052,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         5.2
+        ],
+        [
+         "smoking_status",
+         "higher",
+         2.0
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         1.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         33.8
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         25.2
+        ],
+        [
+         "LBXGH",
+         "lower",
+         12.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1064,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH1",
+         "higher",
+         9.7
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         5.1
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         3.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         45.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.7
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         9.7
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 220,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.4907,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         33.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         21.5
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         7.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         9.0
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         8.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         5.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3443,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         23.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         16.6
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         10.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         12.1
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         5.1
+        ],
+        [
+         "body_size",
+         "lower",
+         5.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.442,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         37.4
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         8.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         6.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         10.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         7.6
+        ],
+        [
+         "body_size",
+         "lower",
+         7.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.4463,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         35.7
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         15.1
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         13.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         9.9
+        ],
+        [
+         "body_size",
+         "lower",
+         8.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         6.5
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 239,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2413,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         17.0
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         13.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         9.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         18.3
+        ],
+        [
+         "body_size",
+         "lower",
+         11.3
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.0
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.26,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         33.8
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         13.5
+        ],
+        [
+         "LBXTC",
+         "higher",
+         8.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         20.7
+        ],
+        [
+         "smoking_status",
+         "lower",
+         5.2
+        ],
+        [
+         "body_size",
+         "lower",
+         3.8
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.499,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         17.3
+        ],
+        [
+         "LBXGH",
+         "higher",
+         14.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         12.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         13.6
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         10.7
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         7.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3452,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         18.1
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         14.7
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         8.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         26.4
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         13.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 250,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1803,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         3.8
+        ],
+        [
+         "smoking_status",
+         "higher",
+         3.5
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         3.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         5.5
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         5.1
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         3.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2163,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         26.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         7.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         27.9
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         7.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         5.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 254,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3538,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         9.7
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         4.9
+        ],
+        [
+         "smoking_status",
+         "higher",
+         3.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         4.9
+        ],
+        [
+         "body_size",
+         "lower",
+         4.2
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         3.3
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "insufficient_data",
+      "probability": null,
+      "risk_category": null
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2972,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH1",
+         "higher",
+         12.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.2
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         7.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         11.5
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         8.1
+        ],
+        [
+         "LBXGH",
+         "lower",
+         1.2
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 258,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.6083,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         21.8
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         18.5
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         15.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXGH",
+         "lower",
+         0.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.47,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         51.3
+        ],
+        [
+         "smoking_status",
+         "higher",
+         10.3
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         9.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         3.5
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         1.8
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         0.6
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.7631,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         23.8
+        ],
+        [
+         "body_size",
+         "higher",
+         15.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         14.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXTC",
+         "lower",
+         2.4
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         0.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.58,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         43.3
+        ],
+        [
+         "body_size",
+         "higher",
+         27.2
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         13.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         3.9
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         2.6
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 271,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1216,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         11.4
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         5.0
+        ],
+        [
+         "LBXGH",
+         "higher",
+         3.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         33.7
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         24.5
+        ],
+        [
+         "LBXTC",
+         "lower",
+         4.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2427,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         19.5
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         17.1
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         20.0
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         8.8
+        ],
+        [
+         "smoking_status",
+         "lower",
+         4.4
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1805,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         11.3
+        ],
+        [
+         "body_size",
+         "higher",
+         3.0
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         2.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         24.8
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         17.1
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         14.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1436,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         9.8
+        ],
+        [
+         "body_size",
+         "higher",
+         6.6
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         5.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         31.6
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         24.0
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 276,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.0628,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         10.9
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         8.3
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         0.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         24.9
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         18.8
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         9.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1171,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         10.1
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         6.2
+        ],
+        [
+         "LBXTC",
+         "higher",
+         5.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         20.0
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         18.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         15.5
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.101,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXGH",
+         "higher",
+         12.6
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         3.6
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         2.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         27.3
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         19.7
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         11.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1649,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         12.9
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.9
+        ],
+        [
+         "LBXGH",
+         "higher",
+         4.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         39.9
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         13.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 279,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2262,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         21.1
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         12.9
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         7.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         18.5
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         18.4
+        ],
+        [
+         "body_size",
+         "lower",
+         5.5
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.238,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         38.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         16.2
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         16.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         10.0
+        ],
+        [
+         "smoking_status",
+         "lower",
+         6.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5324,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         31.1
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         13.6
+        ],
+        [
+         "LBXGH",
+         "higher",
+         7.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         10.2
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         9.0
+        ],
+        [
+         "body_size",
+         "lower",
+         6.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3349,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         31.1
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         12.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         11.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         17.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         10.1
+        ],
+        [
+         "body_size",
+         "lower",
+         8.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 282,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1088,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBDHDD",
+         "higher",
+         9.1
+        ],
+        [
+         "body_size",
+         "higher",
+         3.5
+        ],
+        [
+         "smoking_status",
+         "higher",
+         2.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         40.8
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         12.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         11.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1513,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         12.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         11.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         6.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         17.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         16.8
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         12.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.2583,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         11.7
+        ],
+        [
+         "body_size",
+         "higher",
+         11.7
+        ],
+        [
+         "smoking_status",
+         "higher",
+         3.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         34.5
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         9.7
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.272,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         20.3
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         12.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         38.3
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         8.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 284,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.405,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         40.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         16.4
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         7.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXTC",
+         "lower",
+         8.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.9
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         5.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2809,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         12.4
+        ],
+        [
+         "smoking_status",
+         "higher",
+         10.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         9.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         17.3
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         8.0
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         5.3
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5835,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         37.2
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         13.8
+        ],
+        [
+         "LBXGH",
+         "higher",
+         8.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         7.9
+        ],
+        [
+         "LBXTC",
+         "lower",
+         3.8
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         3.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.4693,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         27.2
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         14.2
+        ],
+        [
+         "body_size",
+         "higher",
+         13.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         15.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         4.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         3.8
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 286,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2183,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         17.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         12.1
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         10.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         23.9
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.6
+        ],
+        [
+         "body_size",
+         "lower",
+         7.3
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1788,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         17.0
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         16.2
+        ],
+        [
+         "LBXTC",
+         "higher",
+         6.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         24.7
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         13.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         5.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.4711,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         30.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         15.0
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         7.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         19.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.9
+        ],
+        [
+         "LBXTC",
+         "lower",
+         3.8
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2805,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         28.7
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         9.2
+        ],
+        [
+         "body_size",
+         "higher",
+         4.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         22.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         20.7
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         8.6
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 297,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3083,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         20.3
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         19.3
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         6.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         13.4
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         13.1
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         4.9
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.3365,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         25.9
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         18.0
+        ],
+        [
+         "smoking_status",
+         "higher",
+         11.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         14.2
+        ],
+        [
+         "body_size",
+         "lower",
+         3.5
+        ],
+        [
+         "LBXTC",
+         "lower",
+         2.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.2653,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXGH",
+         "higher",
+         10.1
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         7.6
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         4.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         43.8
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         15.6
+        ],
+        [
+         "body_size",
+         "lower",
+         4.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2875,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         27.6
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         14.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         3.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         45.0
+        ],
+        [
+         "body_size",
+         "lower",
+         3.5
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         2.4
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 303,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.0679,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         10.9
+        ],
+        [
+         "LBXGH",
+         "higher",
+         2.5
+        ],
+        [
+         "smoking_status",
+         "higher",
+         2.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         16.7
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         15.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         14.3
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1111,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         11.8
+        ],
+        [
+         "LBXTC",
+         "higher",
+         5.7
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         3.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         22.4
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         17.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         16.6
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1048,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         8.2
+        ],
+        [
+         "smoking_status",
+         "higher",
+         2.7
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         0.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         22.1
+        ],
+        [
+         "body_size",
+         "lower",
+         12.5
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         12.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1622,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH1",
+         "higher",
+         11.0
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         2.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         24.5
+        ],
+        [
+         "body_size",
+         "lower",
+         22.4
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         15.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 307,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3394,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         39.0
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         9.8
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         5.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         15.7
+        ],
+        [
+         "body_size",
+         "lower",
+         8.4
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         7.6
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1144,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         9.5
+        ],
+        [
+         "LBXTC",
+         "higher",
+         5.1
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         3.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         23.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         15.5
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         14.6
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.5879,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         28.7
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         28.6
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXGH",
+         "lower",
+         10.1
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         8.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         6.9
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2956,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         33.7
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         10.5
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         5.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         15.8
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         14.3
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         8.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 316,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2196,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBDHDD",
+         "higher",
+         17.2
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         17.1
+        ],
+        [
+         "smoking_status",
+         "higher",
+         6.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         24.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.1
+        ],
+        [
+         "LBXTC",
+         "lower",
+         6.8
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1342,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXTC",
+         "higher",
+         12.0
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         5.9
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         5.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         23.0
+        ],
+        [
+         "smoking_status",
+         "lower",
+         16.1
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         16.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.2937,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         8.8
+        ],
+        [
+         "body_size",
+         "higher",
+         7.5
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         7.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         24.2
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         19.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2036,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         16.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         10.3
+        ],
+        [
+         "LBXGH",
+         "higher",
+         0.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         32.7
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         17.0
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 320,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1131,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBDHDD",
+         "higher",
+         7.9
+        ],
+        [
+         "smoking_status",
+         "higher",
+         6.1
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         4.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         35.2
+        ],
+        [
+         "INDFMPIR",
+         "lower",
+         12.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         12.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1495,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         16.3
+        ],
+        [
+         "body_size",
+         "higher",
+         8.5
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         5.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         17.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         14.5
+        ],
+        [
+         "smoking_status",
+         "lower",
+         10.2
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1143,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "smoking_status",
+         "higher",
+         6.3
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         1.4
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         0.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         28.4
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         14.5
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         13.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.0831,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         4.2
+        ],
+        [
+         "body_size",
+         "higher",
+         1.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         32.4
+        ],
+        [
+         "RIDAGEYR",
+         "lower",
+         31.1
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         11.1
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 321,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.057,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXGH",
+         "higher",
+         3.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         39.0
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         17.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1002,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         8.7
+        ],
+        [
+         "LBXTC",
+         "higher",
+         3.0
+        ],
+        [
+         "body_size",
+         "higher",
+         1.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         20.8
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         15.5
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         15.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.1238,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         9.7
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         0.2
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         30.5
+        ],
+        [
+         "LBXGH",
+         "lower",
+         11.9
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         9.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1283,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         8.1
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         1.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         43.7
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         14.7
+        ],
+        [
+         "body_size",
+         "lower",
+         11.5
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 331,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3099,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         17.8
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         17.7
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         16.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXTC",
+         "lower",
+         13.6
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         11.6
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1913,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXTC",
+         "higher",
+         19.3
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         15.5
+        ],
+        [
+         "smoking_status",
+         "higher",
+         12.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         18.5
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         13.0
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         5.8
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3795,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         22.1
+        ],
+        [
+         "body_size",
+         "higher",
+         9.8
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         7.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "LBXGH",
+         "lower",
+         18.9
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         10.4
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         9.6
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.2832,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         26.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         17.2
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         1.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIAGENDR",
+         "lower",
+         23.4
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         15.3
+        ],
+        [
+         "RIDRETH1",
+         "lower",
+         6.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 343,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2468,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         19.5
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         16.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         9.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         15.4
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         9.0
+        ],
+        [
+         "body_size",
+         "lower",
+         8.9
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1668,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         23.7
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         15.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         0.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         21.2
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         14.9
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         8.9
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3314,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         18.9
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         14.9
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         6.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         18.2
+        ],
+        [
+         "LBXGH",
+         "lower",
+         10.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1505,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         7.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         3.4
+        ],
+        [
+         "body_size",
+         "higher",
+         0.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         49.2
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         16.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 353,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1544,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         9.0
+        ],
+        [
+         "smoking_status",
+         "higher",
+         7.8
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         5.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         33.8
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         18.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         12.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1191,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         13.2
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         9.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         20.2
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         14.7
+        ],
+        [
+         "smoking_status",
+         "lower",
+         14.2
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3558,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         11.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         10.8
+        ],
+        [
+         "body_size",
+         "higher",
+         10.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         18.8
+        ],
+        [
+         "LBXGH",
+         "lower",
+         14.0
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         9.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3108,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         31.1
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         19.7
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         2.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "INDFMPIR",
+         "lower",
+         20.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         14.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         4.3
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 358,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.1695,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         14.3
+        ],
+        [
+         "body_size",
+         "higher",
+         9.4
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         5.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         46.2
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         13.9
+        ],
+        [
+         "smoking_status",
+         "lower",
+         4.7
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1637,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "body_size",
+         "higher",
+         18.3
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         8.5
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         2.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         22.7
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         16.5
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         15.9
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3127,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         15.3
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         12.3
+        ],
+        [
+         "LBXGH",
+         "higher",
+         5.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         42.1
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.5
+        ],
+        [
+         "smoking_status",
+         "lower",
+         6.1
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1851,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         6.2
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         6.2
+        ],
+        [
+         "body_size",
+         "higher",
+         5.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         48.0
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         18.0
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         11.8
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 365,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.2729,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         32.4
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         16.2
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         3.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         10.7
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         10.5
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1595,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDRETH3",
+         "higher",
+         30.8
+        ],
+        [
+         "LBXTC",
+         "higher",
+         4.3
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         4.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_duration",
+         "lower",
+         16.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         15.7
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         11.0
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.3974,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         30.2
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         12.4
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         6.9
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         13.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         12.1
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         9.6
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3102,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         26.5
+        ],
+        [
+         "RIDRETH1",
+         "higher",
+         13.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         8.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         18.8
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         13.8
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         9.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 367,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.3272,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         24.1
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         17.3
+        ],
+        [
+         "LBXTC",
+         "higher",
+         9.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         15.3
+        ],
+        [
+         "diabetes_treatment",
+         "lower",
+         14.2
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         4.3
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.2116,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_duration",
+         "higher",
+         19.3
+        ],
+        [
+         "smoking_status",
+         "higher",
+         10.1
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         9.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         14.7
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         10.7
+        ],
+        [
+         "body_size",
+         "lower",
+         8.3
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.4829,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         23.6
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         19.8
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         14.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         11.1
+        ],
+        [
+         "LBXGH",
+         "lower",
+         6.9
+        ],
+        [
+         "LBXTC",
+         "lower",
+         2.0
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.4099,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIAGENDR",
+         "higher",
+         23.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         18.9
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         11.5
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "diabetes_treatment",
+         "lower",
+         16.8
+        ],
+        [
+         "LBXGH",
+         "lower",
+         1.4
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 397,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.0469,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "INDFMPIR",
+         "higher",
+         10.4
+        ],
+        [
+         "diabetes_treatment",
+         "higher",
+         7.1
+        ],
+        [
+         "diabetes_duration",
+         "higher",
+         1.0
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         42.2
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         16.8
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         10.2
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.1824,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         22.4
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         10.4
+        ],
+        [
+         "LBXGH",
+         "higher",
+         4.6
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "blood_pressure",
+         "lower",
+         24.3
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         10.1
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         9.7
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.2112,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "LBXGH",
+         "higher",
+         17.5
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         7.3
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         5.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         33.6
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         19.4
+        ],
+        [
+         "LBDHDD",
+         "lower",
+         5.4
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.1994,
+      "risk_category": "Lower risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         18.8
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         5.9
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         5.1
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         52.7
+        ],
+        [
+         "RIAGENDR",
+         "lower",
+         10.5
+        ],
+        [
+         "body_size",
+         "lower",
+         0.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "position": 412,
+   "output": {
+    "status": "ok",
+    "complications": {
+     "cardiovascular": {
+      "status": "ok",
+      "probability": 0.6341,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "blood_pressure",
+         "higher",
+         28.0
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         23.2
+        ],
+        [
+         "LBDHDD",
+         "higher",
+         13.8
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "body_size",
+         "lower",
+         3.1
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         1.6
+        ],
+        [
+         "RIDRETH3",
+         "lower",
+         1.4
+        ]
+       ]
+      }
+     },
+     "eye": {
+      "status": "ok",
+      "probability": 0.4565,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         24.8
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         24.4
+        ],
+        [
+         "RIDRETH3",
+         "higher",
+         17.3
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDAGEYR",
+         "lower",
+         3.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         1.5
+        ],
+        [
+         "LBXGH",
+         "lower",
+         1.1
+        ]
+       ]
+      }
+     },
+     "kidney": {
+      "status": "ok",
+      "probability": 0.6091,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "RIDAGEYR",
+         "higher",
+         26.0
+        ],
+        [
+         "blood_pressure",
+         "higher",
+         18.7
+        ],
+        [
+         "INDFMPIR",
+         "higher",
+         11.7
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH3",
+         "lower",
+         18.0
+        ],
+        [
+         "LBXTC",
+         "lower",
+         2.6
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         2.2
+        ]
+       ]
+      }
+     },
+     "neuropathy": {
+      "status": "ok",
+      "probability": 0.3469,
+      "risk_category": "Elevated risk",
+      "explanation": {
+       "top_increasing": [
+        [
+         "diabetes_treatment",
+         "higher",
+         20.6
+        ],
+        [
+         "RIDAGEYR",
+         "higher",
+         13.5
+        ],
+        [
+         "RIAGENDR",
+         "higher",
+         10.4
+        ]
+       ],
+       "top_decreasing": [
+        [
+         "RIDRETH1",
+         "lower",
+         33.6
+        ],
+        [
+         "blood_pressure",
+         "lower",
+         8.2
+        ],
+        [
+         "diabetes_duration",
+         "lower",
+         1.9
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}
