@@ -17,6 +17,8 @@ from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.config import API_PREFIX, Settings, get_settings
+from backend.app.db.session import make_engine, session_factory, upgrade
+from backend.app.db.store import RecordStore
 from backend.app.deps import require_api_key
 from backend.app.errors import install_error_handlers
 from backend.app.log import get_api_logger, log_event, setup_api_logging
@@ -56,6 +58,12 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        engine = make_engine(settings.database_url)
+        if settings.auto_migrate:
+            upgrade(engine)
+        app.state.engine = engine
+        app.state.sessions = session_factory(engine)
+        app.state.records = RecordStore(app.state.sessions, settings.store_inputs)
         app.state.registry = registry
         app.state.registry_error = None
         if app.state.registry is None:
@@ -70,6 +78,7 @@ def create_app(
             app.state.registry.warm()
             log_event(log, "models loaded", models=len(app.state.registry.all_versions()))
         yield
+        engine.dispose()
 
     app = FastAPI(
         title="GlucoGuard AI API",
