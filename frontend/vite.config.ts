@@ -16,7 +16,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: 5180,
     strictPort: true, // fail clearly instead of moving to another port
     // the About page imports documentation/references.md: the dev server may read only that file
     // outside frontend/ (never .env or data). Vitest needs the default (it reads reports/ fixtures).

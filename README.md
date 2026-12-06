@@ -131,7 +131,7 @@ API running:
 ```bash
 cd frontend
 npm install
-npm run dev            # http://localhost:5173
+npm run dev            # http://localhost:5180
 ```
 
 - `VITE_API_BASE_URL` (default `http://127.0.0.1:8000/api/v1`) points it at the API; copy

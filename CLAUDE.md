@@ -576,4 +576,7 @@ GlucoGuard-AI/
   API already running against Neon. `E2E_CHANNEL=msedge` uses the installed Edge (the Playwright
   Chromium download stalled on the dev machine). Screenshots: `SCREENSHOTS=1` ->
   documentation/screenshots/.
-
+- **2026-12-06 – Frontend dev port 5180.** Vite runs on 5180 with `strictPort` (5173 / 5174 are
+  common Vite defaults and were taken by other projects on the dev machine); the backend
+  `CORS_ORIGINS` default and .env.example follow. A local `.env` with the old origin must be
+  updated by hand.

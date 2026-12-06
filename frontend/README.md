@@ -27,10 +27,13 @@ Requires Node 20+ (developed on Node 24) and the API running locally
 cd frontend
 npm install
 cp .env.example .env.local   # optional: change the API URL
-npm run dev                  # http://localhost:5173
+npm run dev                  # http://localhost:5180
 ```
 
-The API's `CORS_ORIGINS` must include the frontend's origin (default `http://localhost:5173`), and
+The dev server always uses port 5180 (`strictPort`): if the port is taken it stops with an error
+instead of moving to another port that the API's CORS setting would not allow.
+
+The API's `CORS_ORIGINS` must include the frontend's origin (default `http://localhost:5180`), and
 `API_KEY` must be unset for the browser to call it (see "No API key" below).
 
 ### Environment variables
