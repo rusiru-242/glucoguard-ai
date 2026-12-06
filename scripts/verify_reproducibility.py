@@ -54,6 +54,8 @@ import yaml  # noqa: E402
 
 DATASET_MODULES = ("early_detection", "complications", "readmission")
 SKIP_DIRS = {"processed", "interim"}
+# raw data files: read by the pipeline, never written, so they may be hard-linked
+LINKABLE_SUFFIXES = {".xpt", ".dat", ".csv", ".zip"}
 RETRAIN: dict[str, dict[str, Any]] = {
     "A": {
         "dir": "module_a/elevated_risk",
@@ -199,14 +201,26 @@ def _link_or_copy(src: Path, dst: Path) -> None:
 
 
 def make_workspace(work: Path) -> None:
-    """configs/ and the raw / external dataset files; nothing processed, no models."""
+    """configs/ and the raw / external dataset files; nothing processed, no models.
+
+    Only data files that the pipeline reads and never writes are hard-linked (saves space for the
+    large raw files). Everything else (MANIFEST.json and other text files) is copied: a hard link
+    would let a write in the scratch copy, e.g. the Pima download updating MANIFEST.json,
+    change this checkout.
+    """
     shutil.copytree(ROOT / "configs", work / "configs")
     for module in DATASET_MODULES:
         base = ROOT / "datasets" / module
         for p in base.rglob("*"):
             rel = p.relative_to(base)
-            if p.is_file() and not (set(rel.parts) & SKIP_DIRS) and p.name != "SPLITS.json":
-                _link_or_copy(p, work / "datasets" / module / rel)
+            if not p.is_file() or set(rel.parts) & SKIP_DIRS or p.name == "SPLITS.json":
+                continue
+            dst = work / "datasets" / module / rel
+            if p.suffix.lower() in LINKABLE_SUFFIXES:
+                _link_or_copy(p, dst)
+            else:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(p, dst)
 
 
 def fetch_missing_external(work: Path, logs: Path) -> list[str]:

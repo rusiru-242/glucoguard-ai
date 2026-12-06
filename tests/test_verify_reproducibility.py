@@ -69,3 +69,20 @@ def test_other_differences_still_fail() -> None:
     new["threshold"]["value"] = 0.3
     d, _ = vr.compare_metadata(_meta(), new, "logistic_regression", None)
     assert d == ["threshold/value: 0.2194 != 0.3"]
+
+
+def test_workspace_never_links_writable_files(tmp_path, monkeypatch) -> None:
+    """A write to MANIFEST.json in the scratch copy must not reach the checkout."""
+    root = tmp_path / "repo"
+    raw = root / "datasets" / "early_detection" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "DEMO_J.xpt").write_bytes(b"xpt")
+    manifest = root / "datasets" / "early_detection" / "MANIFEST.json"
+    manifest.write_text('{"downloaded_at": "before"}\n', encoding="utf-8")
+    (root / "configs").mkdir()
+    monkeypatch.setattr(vr, "ROOT", root)
+    work = tmp_path / "work"
+    vr.make_workspace(work)
+    (work / "datasets" / "early_detection" / "MANIFEST.json").write_text("{}", encoding="utf-8")
+    assert manifest.read_text(encoding="utf-8") == '{"downloaded_at": "before"}\n'
+    assert (work / "datasets" / "early_detection" / "raw" / "DEMO_J.xpt").read_bytes() == b"xpt"
