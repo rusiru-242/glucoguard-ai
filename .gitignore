@@ -53,3 +53,10 @@ Thumbs.db
 
 # --- Explanation backgrounds (TRAIN rows; the committed xai_background.json holds row positions + hashes)
 models/**/*.parquet
+
+# API runtime (local SQLite database, batch job files)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+var/

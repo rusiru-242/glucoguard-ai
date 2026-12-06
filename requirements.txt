@@ -21,6 +21,11 @@ fastapi>=0.110
 uvicorn[standard]>=0.29
 pydantic>=2.6
 sqlalchemy>=2.0
+alembic>=1.13
+pydantic-settings>=2.2
+python-multipart>=0.0.9   # FastAPI file uploads
+psycopg[binary]>=3.1      # PostgreSQL driver (SQLite needs none)
+httpx>=0.27               # FastAPI TestClient
 
 # Dev / quality
 pytest>=8.0
