@@ -1,18 +1,19 @@
 {
-  "started_at": "2026-12-06T11:32:02+00:00",
-  "git_commit": "3f2b81ef9d7d0f254781f07aa1cc9ba87b2b4200",
+  "started_at": "2026-12-06T13:47:09+00:00",
+  "git_commit": "6adac5b8704695da8b93bf481f504884e7d3474c",
   "python": "3.11.9",
   "platform": "Windows-10-10.0.26200-SP0",
   "cpu_count": 12,
-  "workspace_seconds": 0.0,
+  "downloaded_into_workspace": [
+    "pima"
+  ],
+  "workspace_seconds": 1.5,
   "build": {
     "seconds": 14.0,
     "manifests": {
       "early_detection": {
-        "identical": false,
-        "differences": [
-          "/external: only in committed"
-        ]
+        "identical": true,
+        "differences": []
       },
       "complications": {
         "identical": true,
@@ -23,15 +24,23 @@
         "differences": []
       }
     },
-    "ok": false
+    "ok": true
   },
   "train": {
     "models": {
       "A": {
         "model": "module_a/elevated_risk",
-        "seconds": 14.1,
+        "seconds": 14.8,
+        "selected": "logistic_regression",
         "metadata_identical": true,
         "metadata_differences": [],
+        "candidate_ci": {
+          "compared": [],
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "differences": [],
+          "candidates_not_retrained": []
+        },
         "max_abs_coefficient_difference": null,
         "max_abs_validation_probability_difference": 0.0,
         "validation_rows": 3457,
@@ -40,36 +49,52 @@
       },
       "B": {
         "model": "module_b/cardiovascular",
-        "seconds": 12.4,
-        "metadata_identical": false,
-        "metadata_differences": [
-          "bootstrap_ci/candidate_lightgbm_uncalibrated: only in committed",
-          "bootstrap_ci/candidate_xgboost_uncalibrated: only in committed"
-        ],
+        "seconds": 29.6,
+        "selected": "logistic_regression",
+        "metadata_identical": true,
+        "metadata_differences": [],
+        "candidate_ci": {
+          "compared": [
+            "lightgbm",
+            "xgboost"
+          ],
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "differences": [],
+          "candidates_not_retrained": []
+        },
         "max_abs_coefficient_difference": null,
         "max_abs_validation_probability_difference": 0.0,
         "validation_rows": 451,
         "model_sha256_identical": true,
-        "ok": false
+        "ok": true
       },
       "C": {
         "model": "module_c/readmit_30d",
-        "seconds": 1686.3,
-        "metadata_identical": false,
-        "metadata_differences": [
-          "bootstrap_ci/candidate_catboost_uncalibrated: only in committed",
-          "bootstrap_ci/candidate_lightgbm_uncalibrated: only in committed",
-          "bootstrap_ci/candidate_logistic_regression_uncalibrated: only in committed",
-          "bootstrap_ci/candidate_xgboost_uncalibrated: only in committed"
-        ],
+        "seconds": 1644.4,
+        "selected": "random_forest",
+        "metadata_identical": true,
+        "metadata_differences": [],
+        "candidate_ci": {
+          "compared": [],
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "differences": [],
+          "candidates_not_retrained": [
+            "catboost",
+            "lightgbm",
+            "logistic_regression",
+            "xgboost"
+          ]
+        },
         "max_abs_coefficient_difference": null,
         "max_abs_validation_probability_difference": 0.0,
         "validation_rows": 14911,
         "model_sha256_identical": true,
-        "ok": false
+        "ok": true
       }
     },
-    "ok": false
+    "ok": true
   },
   "lock": {
     "runs": 1,
@@ -79,9 +104,10 @@
     "models_checked": 11,
     "models_missing": [],
     "rebuilt_test_split_hashes_match": true,
-    "test_splits_checked": 7,
+    "test_splits_checked": 8,
+    "test_split_mismatches": [],
     "ok": true
   },
-  "total_seconds": 1730.6,
-  "ok": false
+  "total_seconds": 1707.7,
+  "ok": true
 }
