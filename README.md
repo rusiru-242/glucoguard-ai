@@ -96,9 +96,32 @@ and the data dictionary.
 ```bash
 ruff check .
 black --check .
-mypy shared
+mypy
 pytest
 ```
+
+## Running the API
+
+The FastAPI backend (Phase 09) wraps the three predictors; it adds no model logic. Settings come
+from environment variables or `.env` (see `.env.example`).
+
+```bash
+python scripts/run_api.py              # http://127.0.0.1:8000, auto-reload in development
+python scripts/run_api.py --no-reload  # as in deployment
+```
+
+- Interactive docs: <http://127.0.0.1:8000/api/v1/docs>
+- Readiness: `GET /api/v1/ready` returns 200 with model versions once every model is loaded and
+  its hash verified (startup fails if one is missing, unless `FAIL_FAST=false`).
+- Database: SQLite (`DATABASE_URL=sqlite:///./glucoguard.db`) by default; PostgreSQL (Neon)
+  as described in [Database (Neon)](#database-neon). Migrations run at startup
+  (`AUTO_MIGRATE=true`) or with `alembic -c backend/alembic.ini upgrade head`.
+- The trained models (`models/`) and the processed TRAIN splits (explanation backgrounds) must be
+  present.
+
+Endpoints, batch rules and errors: [documentation/api/](documentation/api/README.md). Privacy and
+retention: [documentation/api/privacy.md](documentation/api/privacy.md). Latency on the
+development machine: `python scripts/measure_api_latency.py` (writes `reports/api/latency.json`).
 
 ## Database (Neon)
 
