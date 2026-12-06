@@ -1,0 +1,91 @@
+# Local stack: the app image + PostgreSQL (+ optional pgAdmin). Research prototype - not for
+# clinical diagnosis. See documentation/deployment.md.
+#
+#   docker compose up --build                    # app on http://127.0.0.1:7860
+#   docker compose --profile pgadmin up          # also pgAdmin on http://127.0.0.1:5050
+#   docker compose down                          # keep the database volume (add -v to delete it)
+#
+# Needs POSTGRES_PASSWORD (and PGADMIN_PASSWORD for the pgadmin profile) in .env or the shell.
+# Settings are read from .env, but the database URLs are ALWAYS the local container's: a .env
+# that points at Neon (or any other server) is never used by this stack. The deployment
+# settings below (frontend, CORS, workers, migrations) also override .env.
+# Before the GitHub release exists, serve a local bundle: put dist/ (scripts/package_models.py)
+# next to this file and set MODELS_RELEASE_URL=file:///bundle/glucoguard-models-v1.0.0.zip.
+
+name: glucoguard
+
+x-local-db: &local-db
+  DATABASE_URL: postgresql://glucoguard:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/glucoguard
+  DATABASE_URL_DIRECT: ""
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: glucoguard
+      POSTGRES_USER: glucoguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql # PostgreSQL 18+ images keep versioned data below this path
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glucoguard -d glucoguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # one-off migration (production runs it once per release; AUTO_MIGRATE stays false)
+  migrate:
+    image: glucoguard-ai:local
+    build: .
+    entrypoint: ["alembic", "-c", "backend/alembic.ini", "upgrade", "head"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *local-db
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: glucoguard-ai:local
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      <<: *local-db
+      GLUCOGUARD_ENV: production
+      PORT: "7860"
+      CORS_ORIGINS: ""
+      AUTO_MIGRATE: "false"
+      PUBLIC_DEMO: "true"
+      # image defaults restated: values in .env (e.g. FRONTEND_DIST=, JOB_WORKERS=2) would win
+      FRONTEND_DIST: /home/user/app/frontend/dist
+      JOB_EXECUTOR: process
+      JOB_WORKERS: "1"
+      EXPLAIN_WORKERS: "1"
+      WEB_CONCURRENCY: "1"
+      API_KEY: "" # the browser app cannot send a key; protect a shared deployment at a gateway
+      MODELS_RELEASE_URL: ${MODELS_RELEASE_URL:-}
+    volumes:
+      - ./dist:/bundle:ro
+    ports:
+      - "127.0.0.1:7860:7860"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    profiles: ["pgadmin"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.org
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-} # set it in .env; pgAdmin refuses an empty one
+    ports:
+      - "127.0.0.1:5050:80"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

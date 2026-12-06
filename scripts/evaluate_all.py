@@ -129,10 +129,11 @@ def main(argv: list[str] | None = None) -> int:
         (out_dir / "test_results.json").write_text(
             json.dumps(clean(results), indent=1, sort_keys=True) + "\n", encoding="utf-8"
         )
-        # rebuild the report so its header shows the final run status
+        # rebuild the report and dashboard so they show the final run status
         (out_dir / "final_evaluation_report.md").write_text(
             build_report(results, figures, root=ROOT), encoding="utf-8"
         )
+        write_dashboard(results, out_dir / "dashboard")
     for mid, s in summary(results).items():
         print(f"{mid:45s} test ROC-AUC {s['test_roc_auc']:.3f}  drop flagged "
               f"{s['roc_auc_drop_flagged']}  calib flags {s['calibration_flags']}  "

@@ -31,12 +31,15 @@ from shared.explainability.run import (  # noqa: E402
 )
 from shared.utilities.config import load_config  # noqa: E402
 from shared.utilities.logging_setup import get_logger  # noqa: E402
+from shared.utilities.paths import get_project_root  # noqa: E402
 
 log = get_logger("explain_models")
-OUT = ROOT / "reports" / "xai"
 
 
 def main() -> int:
+    # reads and writes under GLUCOGUARD_ROOT, like the training scripts
+    root = get_project_root()
+    out = root / "reports" / "xai"
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--backgrounds", action="store_true", help="rebuild backgrounds and stop")
     ap.add_argument("--rebuild-backgrounds", action="store_true")
@@ -54,32 +57,32 @@ def main() -> int:
     if args.backgrounds:
         for m in entries:
             rows = build_background(
-                ROOT / m["dir"], ROOT, cfg["background"]["max_rows"], cfg["seed"]
+                root / m["dir"], root, cfg["background"]["max_rows"], cfg["seed"]
             )
             log.info("%s: background of %d TRAIN rows", m["id"], len(rows))
         return 0
 
     display = FeatureDisplay.load()
-    flags = phase07_flags(ROOT)
+    flags = phase07_flags(root)
     for m in entries:
         if args.examples_only:
-            refresh_examples(m, cfg, ROOT, display, OUT)
+            refresh_examples(m, cfg, root, display, out)
             log.info("%s: examples refreshed", m["id"])
         else:
             explain_model(
-                m, cfg, ROOT, display, OUT, flags, not args.no_png, args.rebuild_backgrounds
+                m, cfg, root, display, out, flags, not args.no_png, args.rebuild_backgrounds
             )
-    (OUT / "survival_cox.json").write_text(
-        json.dumps(clean(survival_coefficients(ROOT, cfg, display)), indent=1) + "\n",
+    (out / "survival_cox.json").write_text(
+        json.dumps(clean(survival_coefficients(root, cfg, display)), indent=1) + "\n",
         encoding="utf-8",
     )
     results = [
-        json.loads((OUT / m["id"] / "global_importance.json").read_text(encoding="utf-8"))
+        json.loads((out / m["id"] / "global_importance.json").read_text(encoding="utf-8"))
         for m in cfg["models"]
-        if (OUT / m["id"] / "global_importance.json").exists()
+        if (out / m["id"] / "global_importance.json").exists()
     ]
-    (OUT / "xai_report.md").write_text(build_report(results, OUT, display), encoding="utf-8")
-    log.info("wrote %s", OUT / "xai_report.md")
+    (out / "xai_report.md").write_text(build_report(results, out, display), encoding="utf-8")
+    log.info("wrote %s", out / "xai_report.md")
     return 0
 
 

@@ -23,6 +23,7 @@ from backend.app.db.session import make_engine, session_factory
 from backend.app.db.store import RecordStore
 from backend.app.log import get_api_logger, log_event
 from backend.app.services import batch
+from backend.app.services.disclaimer import PUBLIC_DEMO_NOTICE
 from backend.app.services.export import escape_formulas
 from backend.app.services.registry import ModelRegistry, ModulePaths
 from shared.utilities.io import read_table
@@ -48,6 +49,14 @@ class WorkerConfig:
     db_pool_size: int = 2
     db_max_overflow: int = 3
     db_pool_recycle_seconds: int = 300
+    public_demo: bool = False
+
+
+def with_notice(results: pd.DataFrame, public_demo: bool) -> pd.DataFrame:
+    """Downloads of a public deployment carry the demo notice as a last column on every row."""
+    if not public_demo:
+        return results
+    return results.assign(notice=PUBLIC_DEMO_NOTICE)
 
 
 @dataclass
@@ -163,7 +172,9 @@ def process_job(job_id: str) -> str:
         results = _concat(parts) if parts else pd.DataFrame()
         out_dir = job_dir(cfg.jobs_dir, job_id)
         results.to_parquet(out_dir / RESULTS_PARQUET, index=False)
-        escape_formulas(results).to_csv(out_dir / RESULTS_CSV, index=False)
+        escape_formulas(with_notice(results, cfg.public_demo)).to_csv(
+            out_dir / RESULTS_CSV, index=False
+        )
         if not cfg.store_inputs:
             src.unlink(missing_ok=True)
         now = utcnow()

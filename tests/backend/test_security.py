@@ -140,6 +140,25 @@ def test_forwarded_for_only_when_trusted(
         assert c.get(f"{API}/models", headers=hdr).status_code == 429
 
 
+def test_forwarded_for_left_entries_cannot_be_spoofed(
+    tmp_path: Path, module_paths: dict[str, ModulePaths], registry: ModelRegistry
+) -> None:
+    """The proxy appends the real address; whatever the client put before it is ignored."""
+    common = {"rate_limit_enabled": True, "rate_limit_per_minute": 1, "trust_proxy_headers": True}
+    with make_client(tmp_path / "one", module_paths, registry, **common) as c:
+        first = {"X-Forwarded-For": "1.1.1.1, 198.51.100.7"}
+        spoof = {"X-Forwarded-For": "2.2.2.2, 198.51.100.7"}
+        assert c.get(f"{API}/models", headers=first).status_code == 200
+        assert c.get(f"{API}/models", headers=spoof).status_code == 429
+    with make_client(tmp_path / "two", module_paths, registry, trusted_proxy_hops=2, **common) as c:
+        # two proxies (e.g. CDN + router): the client is the second entry from the right
+        a = {"X-Forwarded-For": "9.9.9.9, 198.51.100.7, 10.0.0.2"}
+        b = {"X-Forwarded-For": "8.8.8.8, 198.51.100.8, 10.0.0.2"}
+        assert c.get(f"{API}/models", headers=a).status_code == 200
+        assert c.get(f"{API}/models", headers=b).status_code == 200
+        assert c.get(f"{API}/models", headers=a).status_code == 429
+
+
 # --- upload hardening --------------------------------------------------------------------------
 
 

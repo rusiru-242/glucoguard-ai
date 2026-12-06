@@ -26,6 +26,7 @@ from modules.complication_intelligence.training.train import (  # noqa: E402
     train_classifier,
 )
 from shared.utilities.logging_setup import setup_logging  # noqa: E402
+from shared.utilities.paths import get_project_root  # noqa: E402
 from shared.utilities.seed import set_seed  # noqa: E402
 
 VARIANTS = ("kidney_reduced_no_bp", "cardiovascular_no_bp")
@@ -38,15 +39,18 @@ def main(argv: list[str] | None = None) -> int:
     setup_logging(args.log_level)
     cfg = load_module_config()
     set_seed(int(cfg["modelling"]["seed"]))
-    manifest = load_manifest(cfg, ROOT)
+    # data and outputs follow GLUCOGUARD_ROOT like the other training scripts (a scratch copy in
+    # scripts/verify_reproducibility.py must never write into this checkout)
+    root = get_project_root()
+    manifest = load_manifest(cfg, root)
     out = cfg["modelling"]["output"]
     for name in VARIANTS:
-        train_df, val_df = load_frames(dataset_name(cfg, name), cfg, ROOT, manifest)
+        train_df, val_df = load_frames(dataset_name(cfg, name), cfg, root, manifest)
         res = train_classifier(name, cfg, train_df, val_df, manifest)
-        save_artifacts(name, res.model, res.metadata, ROOT / out["models_dir"], ROOT)
+        save_artifacts(name, res.model, res.metadata, root / out["models_dir"], root)
         for cand, c in res.candidates.items():
             c.tuning.cv_results.to_csv(
-                ROOT / out["cv_results_dir"] / f"{name}_{cand}.csv",
+                root / out["cv_results_dir"] / f"{name}_{cand}.csv",
                 index=False,
                 float_format="%.6g",
             )

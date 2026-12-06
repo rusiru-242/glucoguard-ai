@@ -12,7 +12,7 @@ import type {
 import { ExplanationPanel } from "@/components/ExplanationPanel";
 import { ModelContext } from "@/components/ModelContext";
 import { ProblemAlert } from "@/components/ProblemAlert";
-import { BANNER_TEXT } from "@/components/ResearchBanner";
+import { BANNER_TEXT, DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
 import { riskLevel } from "@/lib/risk";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -332,7 +332,9 @@ export function ReportPage() {
   const m = result.modules;
   return (
     <article className="space-y-6" aria-labelledby="report-h">
-      <div className="print-only text-sm font-semibold">GlucoGuard AI · {BANNER_TEXT}</div>
+      <div className="print-only text-sm font-semibold">
+        GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}
+      </div>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 id="report-h" className="text-2xl font-bold">

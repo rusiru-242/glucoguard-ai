@@ -19,7 +19,7 @@ from backend.app.jobs import worker
 from backend.app.schemas.jobs import Job, JobAccepted, JobSummary
 from backend.app.services import templates as tpl
 from backend.app.services.batch import MODULE_CODES, combined_flats
-from backend.app.services.disclaimer import DISCLAIMER
+from backend.app.services.disclaimer import DISCLAIMER, PUBLIC_DEMO_NOTICE
 from backend.app.services.export import escape_formulas
 from backend.app.services.uploads import (
     check_columns,
@@ -235,7 +235,7 @@ def job_results(
     else:
         path, media = d / worker.RESULTS_XLSX, XLSX
         if not path.exists():  # built on first request from the stored results
-            _write_xlsx(d, job)
+            _write_xlsx(d, job, request.app.state.settings.public_demo)
     request.app.state.records.audit(
         endpoint_of(request), request_id_of(request), job.module, 200, job.rows_total, {}, job_id
     )
@@ -244,14 +244,15 @@ def job_results(
     )
 
 
-def _write_xlsx(d: Any, job: BatchJob) -> None:
-    res = pd.read_parquet(d / worker.RESULTS_PARQUET)
+def _write_xlsx(d: Any, job: BatchJob, public_demo: bool) -> None:
+    res = worker.with_notice(pd.read_parquet(d / worker.RESULTS_PARQUET), public_demo)
     buf = io.BytesIO()
+    notes = [DISCLAIMER, f"module: {job.module}", f"explain: {job.explain}"]
+    if public_demo:
+        notes.insert(0, PUBLIC_DEMO_NOTICE)
     with pd.ExcelWriter(buf, engine="openpyxl") as xw:
         escape_formulas(res).to_excel(xw, sheet_name="results", index=False)
-        pd.DataFrame(
-            {"note": [DISCLAIMER, f"module: {job.module}", f"explain: {job.explain}"]}
-        ).to_excel(xw, sheet_name="about", index=False)
+        pd.DataFrame({"note": notes}).to_excel(xw, sheet_name="about", index=False)
     tmp = d / (worker.RESULTS_XLSX + ".tmp")
     tmp.write_bytes(buf.getvalue())
     tmp.replace(d / worker.RESULTS_XLSX)

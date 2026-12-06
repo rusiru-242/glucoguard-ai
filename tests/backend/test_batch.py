@@ -14,11 +14,13 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
+from backend.app.config import Settings
 from backend.app.db.models import AuditLog, BatchJob, PredictionRecord, utcnow
 from backend.app.jobs import worker
 from backend.app.jobs.runner import RESTART_REASON, cleanup_expired
 from backend.app.schemas import examples as ex
 from backend.app.services import batch as batch_service
+from backend.app.services.disclaimer import PUBLIC_DEMO_NOTICE
 from backend.app.services.registry import ModelRegistry, ModulePaths
 from backend.app.services.templates import flatten_combined
 from shared.utilities.io import read_table
@@ -389,3 +391,32 @@ def test_job_times_carry_a_utc_offset(client: TestClient) -> None:
     job = run_job(client, "early-detection", csv_bytes(_frame(A_ROWS[:1])), explain="none")
     for k in ("created_at", "started_at", "finished_at", "expires_at"):
         assert job[k].endswith(("Z", "+00:00")), (k, job[k])
+
+
+@pytest.mark.parametrize("module", list(ROWS))
+def test_public_demo_notice_in_downloads(
+    tmp_path: Path, module_paths: dict[str, ModulePaths], registry: ModelRegistry, module: str
+) -> None:
+    """PUBLIC_DEMO=true: every downloaded row and the XLSX about sheet carry the notice; the
+    prediction columns are those of a deployment without it, and the stored parquet is untouched."""
+    content = csv_bytes(_frame(ROWS[module]))
+    with make_client(tmp_path / "off", module_paths, registry) as c:
+        plain = _download(c, run_job(c, module, content, explain="none")["job_id"])
+    with make_client(tmp_path / "on", module_paths, registry, public_demo=True) as c:
+        jid = run_job(c, module, content, explain="none")["job_id"]
+        csv = _download(c, jid)
+        r = c.get(f"{API}/batch/jobs/{jid}/results", params={"format": "xlsx"})
+        book = pd.read_excel(io.BytesIO(r.content), sheet_name=None)
+        d = worker.job_dir(c.app.state.jobs_dir, jid)  # type: ignore[attr-defined]
+        assert "notice" not in pd.read_parquet(d / worker.RESULTS_PARQUET).columns
+    assert "notice" not in plain.columns
+    for got in (csv, book["results"]):
+        assert list(got.columns) == [*plain.columns, "notice"]
+        assert (got["notice"] == PUBLIC_DEMO_NOTICE).all()
+        pd.testing.assert_frame_equal(got.drop(columns="notice"), plain, check_dtype=False)
+    notes = list(book["about"]["note"])
+    assert notes[0] == PUBLIC_DEMO_NOTICE and "Research prototype" in notes[1]
+
+
+def test_public_demo_is_off_by_default() -> None:
+    assert Settings.model_fields["public_demo"].default is False  # not read from .env

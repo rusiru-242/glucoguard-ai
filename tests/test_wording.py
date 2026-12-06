@@ -122,7 +122,7 @@ def test_report_and_print_view_carry_the_disclaimer(needle: str) -> None:
 
 def test_batch_downloads_carry_the_disclaimer() -> None:
     worker = (ROOT / "backend" / "app" / "routers" / "batch.py").read_text(encoding="utf-8")
-    assert '"note": [DISCLAIMER' in worker  # XLSX "about" sheet
+    assert "notes = [DISCLAIMER" in worker  # XLSX "about" sheet (tests/backend/test_batch.py)
     header = (FRONTEND_SRC / "test" / "fixtures" / "batch_results.csv").read_text("utf-8")
     first = header.splitlines()[0].split(",")
     for col in ("a_disclaimer", "b_disclaimer", "c_disclaimer"):

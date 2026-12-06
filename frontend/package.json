@@ -1,7 +1,7 @@
 {
   "name": "glucoguard-ai-frontend",
   "private": true,
-  "version": "0.10.0",
+  "version": "1.0.0",
   "description": "GlucoGuard AI dashboard (research prototype - not for clinical diagnosis)",
   "type": "module",
   "engines": {

@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-06T15:41:10+00:00",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "cpu_count": 12,
+  "server": "uvicorn, 1 worker (the image runs gunicorn with 1 uvicorn worker)",
+  "settings": {
+    "JOB_EXECUTOR": "process",
+    "JOB_WORKERS": 1,
+    "EXPLAIN_WORKERS": 1,
+    "PUBLIC_DEMO": true,
+    "database": "SQLite (temporary folder)"
+  },
+  "rss_note": "RSS summed over the API process and its children; OS-specific",
+  "fetch": {
+    "first_seconds": 0.61,
+    "first_output": "installed 38 files (20.2 MB) in 0.3 s; every hash verified",
+    "installed_check_seconds": 0.34,
+    "installed_check_output": "models present and verified (v1.0.0); nothing to download"
+  },
+  "cold_start_to_ready_seconds": 4.47,
+  "idle_rss_mib_after_start": 365.9,
+  "batches": [
+    {
+      "module": "combined",
+      "explain": "high_risk",
+      "rows": 1000,
+      "status": "done",
+      "seconds": 5.8,
+      "peak_rss_mib": 791.9
+    },
+    {
+      "module": "readmission",
+      "explain": "all",
+      "rows": 1000,
+      "status": "done",
+      "seconds": 123.3,
+      "peak_rss_mib": 790.8
+    }
+  ],
+  "idle_rss_mib_after_batches": 750.3,
+  "processes_after_batches": 3
+}

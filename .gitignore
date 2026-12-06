@@ -5,6 +5,7 @@ __pycache__/
 .eggs/
 build/
 dist/
+ci-build/
 .pytest_cache/
 .hypothesis/
 .ruff_cache/

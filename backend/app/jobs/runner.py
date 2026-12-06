@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import functools
+import multiprocessing
 from concurrent.futures import Executor, Future, ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -47,8 +48,14 @@ class JobRunner:
         self.mode = mode
         self.futures: dict[str, Future[str]] = {}
         if mode == "process":
+            # spawn, not Linux's default fork: the API process runs threads (event loop, DB
+            # pool), and forking a threaded process can deadlock. Spawn is what Windows uses,
+            # where the pool was developed; each worker loads the models in init_process.
             self.executor: Executor = ProcessPoolExecutor(
-                max_workers=workers, initializer=init_process, initargs=(config,)
+                max_workers=workers,
+                initializer=init_process,
+                initargs=(config,),
+                mp_context=multiprocessing.get_context("spawn"),
             )
         else:
             set_context(WorkerContext(registry, sessions, config))
