@@ -63,3 +63,16 @@ markers = [
 filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
+
+# ---------------------------------------------------------------- coverage
+# CI: pytest -m "not requires_models and not requires_data" --cov (fresh clone, fixture models).
+# Measured 90 % on that tier when the floor was set (Phase 11); the floor leaves room for
+# platform differences, not for untested new code.
+[tool.coverage.run]
+source = ["backend", "modules", "shared"]
+omit = ["backend/app/db/migrations/*"]
+
+[tool.coverage.report]
+fail_under = 85
+precision = 1
+skip_covered = true
