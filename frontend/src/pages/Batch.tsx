@@ -78,13 +78,13 @@ function Dropzone({ onFile, file }: { onFile: (f: File) => void; file: File | nu
         if (f) onFile(f);
       }}
       className={cn(
-        "flex flex-col items-center gap-2 rounded-lg border-2 border-dashed p-8 text-center",
-        over ? "border-primary bg-surface-muted" : "border-border",
+        "flex flex-col items-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition-colors duration-150 ease-out",
+        over ? "border-primary bg-primary-container" : "border-primary/40 bg-surface-muted",
       )}
       data-testid="dropzone"
     >
-      <UploadCloud className="size-8 text-muted" aria-hidden />
-      <p className="text-sm">
+      <UploadCloud className="size-9 text-primary" aria-hidden />
+      <p className="text-body-md">
         Drag and drop a CSV or Excel file here, or{" "}
         <button
           type="button"
@@ -95,11 +95,11 @@ function Dropzone({ onFile, file }: { onFile: (f: File) => void; file: File | nu
         </button>
         .
       </p>
-      <p className="text-xs text-muted">
+      <p className="text-body-sm text-muted">
         .csv or .xlsx · up to {MAX_UPLOAD_MB} MB · one row per person
       </p>
       {file ? (
-        <p className="flex items-center gap-2 text-sm font-medium">
+        <p className="flex items-center gap-2 text-label-lg">
           <FileSpreadsheet className="size-4" aria-hidden /> {file.name} (
           {(file.size / 1024).toFixed(1)} KB)
         </p>
@@ -129,9 +129,12 @@ function Progress({ value }: { value: number }) {
       aria-valuemax={100}
       aria-valuenow={Math.round(value)}
       aria-label="Job progress"
-      className="h-3 w-full overflow-hidden rounded-full bg-surface-muted"
+      className="h-2.5 w-full overflow-hidden rounded-full bg-surface-container"
     >
-      <div className="h-full bg-primary transition-[width]" style={{ width: `${value}%` }} />
+      <div
+        className="h-full rounded-full bg-primary transition-[width]"
+        style={{ width: `${value}%` }}
+      />
     </div>
   );
 }
@@ -171,7 +174,7 @@ function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
       {Object.entries(modules).map(([key, m]) => (
         <Card key={key}>
           <CardHeader>
-            <CardTitle as="h3" className="text-base">
+            <CardTitle as="h3" className="text-title-md">
               {SUMMARY_TITLES[key] ?? key}
             </CardTitle>
           </CardHeader>
@@ -191,13 +194,13 @@ function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
                 ))
               : null}
             {typeof m.recommend_lab_test === "number" ? (
-              <p className="text-sm">
+              <p className="text-body-md">
                 “Consider an HbA1c or fasting glucose test”: <strong>{m.recommend_lab_test}</strong>{" "}
                 rows
               </p>
             ) : null}
             {typeof m.in_top_20_percent === "number" ? (
-              <p className="text-sm">
+              <p className="text-body-md">
                 Top 20% flag: <strong>{m.in_top_20_percent}</strong> rows
               </p>
             ) : null}
@@ -210,14 +213,14 @@ function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
 
 function ExplanationCell({ cell }: { cell: string }) {
   const items = parseExplanationCell(cell);
-  if (!items.length) return <p className="text-sm">{cell}</p>;
+  if (!items.length) return <p className="text-body-md">{cell}</p>;
   return (
     <ul className="space-y-1">
       {items.map((it) => (
-        <li key={it.name} className="text-sm">
+        <li key={it.name} className="text-body-md">
           <span className="font-medium">{it.name}</span>{" "}
           <span className="text-muted">({it.value})</span>{" "}
-          <span className={it.direction === "higher" ? "text-higher" : "text-lower"}>
+          <span className={it.direction === "higher" ? "text-higher" : "text-primary"}>
             {it.direction === "higher" ? "↑ raised" : "↓ lowered"} the estimate — {it.share}% of
             this explanation
           </span>
@@ -234,7 +237,7 @@ function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
     <div className="space-y-5">
       {mods.map((m) => (
         <div key={m.code} className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold">
+          <span className="text-label-lg">
             Module {m.code} · {m.title}
           </span>
           <StatusBadge status={(row[m.status] || "invalid") as Status} />
@@ -247,24 +250,24 @@ function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
       ))}
       {entries.some(([k]) => isExplanation(k)) ? (
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold">Explanations (top factors)</h3>
+          <h3 className="text-label-lg">Explanations (top factors)</h3>
           {entries
             .filter(([k]) => isExplanation(k))
             .map(([k, v]) => (
               <div key={k}>
-                <p className="text-xs text-muted">{humanize(k)}</p>
+                <p className="text-body-sm text-muted">{humanize(k)}</p>
                 <ExplanationCell cell={v} />
               </div>
             ))}
         </section>
       ) : (
-        <p className="text-sm text-muted">
+        <p className="text-body-md text-muted">
           No explanation columns for this row (only “ok” high-risk rows are explained by default).
         </p>
       )}
       <section>
-        <h3 className="mb-2 text-sm font-semibold">All values</h3>
-        <dl className="grid grid-cols-[minmax(0,12rem)_1fr] gap-x-3 gap-y-1 text-sm">
+        <h3 className="mb-2 text-label-lg">All values</h3>
+        <dl className="grid grid-cols-[minmax(0,12rem)_1fr] gap-x-3 gap-y-1 text-body-md">
           {entries
             .filter(([k]) => !isExplanation(k))
             .map(([k, v]) => (
@@ -335,7 +338,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
 
   return (
     <section aria-labelledby="results-h" className="space-y-4">
-      <h2 id="results-h" className="text-lg font-semibold">
+      <h2 id="results-h" className="text-title-lg">
         Results
       </h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search">
@@ -398,7 +401,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
           />
         </div>
       </div>
-      <p className="text-sm text-muted" aria-live="polite" data-testid="results-count">
+      <p className="text-body-md text-muted" aria-live="polite" data-testid="results-count">
         {filtered.length} of {rows.length} rows
       </p>
       <Table>
@@ -420,7 +423,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
           {shown.map((r) => (
             <tr key={r.row} data-testid="result-row">
               <Td className="tabular-nums">{r.row}</Td>
-              <Td className="font-mono text-xs">{r.patient_id || "—"}</Td>
+              <Td className="font-mono text-body-sm">{r.patient_id || "—"}</Td>
               {mods.map((m) => (
                 <Td key={m.code}>
                   <div className="flex flex-wrap gap-1">
@@ -461,7 +464,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
         >
           Previous
         </Button>
-        <span className="text-sm text-muted">
+        <span className="text-body-md text-muted">
           Page {current + 1} of {pages}
         </span>
         <Button
@@ -518,18 +521,19 @@ export function BatchPage() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold">Batch analysis</h1>
-        <p className="max-w-3xl text-muted">
+      <header className="space-y-2 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft">
+        <h1 className="text-headline-md md:text-headline-lg">Batch analysis</h1>
+        <p className="max-w-3xl text-body-md text-muted">
           Score a file of people at once. Each row is scored independently: a row with a problem is
           marked “invalid” and the rest still run. Results files are deleted from the server after
           the retention period.
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-gutter-lg lg:grid-cols-2">
         <Card>
           <CardHeader>
+            <p className="eyebrow">Step 1 · Template</p>
             <CardTitle as="h2">1. Choose a module and get the template</CardTitle>
             <CardDescription>
               Templates list every column; the Excel version has a data dictionary sheet.
@@ -537,20 +541,25 @@ export function BatchPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium">Module</legend>
-              {BATCH_MODULES.map((m) => (
-                <label key={m} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="radio"
-                    name="module"
-                    value={m}
-                    checked={module === m}
-                    onChange={() => setModule(m)}
-                    className="size-4 accent-[var(--primary)]"
-                  />
-                  {MODULE_LABEL[m]}
-                </label>
-              ))}
+              <legend className="mb-2 text-label-lg">Module</legend>
+              <div className="grid gap-1.5 rounded-xl border border-outline-variant bg-surface-muted p-1.5 sm:grid-cols-2">
+                {BATCH_MODULES.map((m) => (
+                  <label
+                    key={m}
+                    className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-label-lg text-fg transition-colors duration-150 ease-out hover:bg-surface has-[:checked]:bg-primary has-[:checked]:text-primary-fg has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-focus"
+                  >
+                    <input
+                      type="radio"
+                      name="module"
+                      value={m}
+                      checked={module === m}
+                      onChange={() => setModule(m)}
+                      className="size-4 accent-[var(--primary)]"
+                    />
+                    {MODULE_LABEL[m]}
+                  </label>
+                ))}
+              </div>
             </fieldset>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm">
@@ -569,6 +578,7 @@ export function BatchPage() {
 
         <Card>
           <CardHeader>
+            <p className="eyebrow">Step 2 · Upload</p>
             <CardTitle as="h2">2. Upload the file</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -622,6 +632,7 @@ export function BatchPage() {
       {jobId ? (
         <Card>
           <CardHeader>
+            <p className="eyebrow">Step 3 · Progress</p>
             <CardTitle as="h2">3. Job progress</CardTitle>
             <CardDescription>
               {MODULE_LABEL[jobModule]} · job {jobId.slice(0, 8)}
@@ -630,7 +641,7 @@ export function BatchPage() {
           <CardContent className="space-y-4">
             {job.data ? (
               <>
-                <p className="text-sm font-medium" role="status" data-testid="job-status">
+                <p className="text-label-lg" role="status" data-testid="job-status">
                   Status: {humanize(job.data.status)} · {job.data.rows_done} of{" "}
                   {job.data.rows_total} rows ({job.data.progress.toFixed(0)}%)
                 </p>
@@ -663,7 +674,7 @@ export function BatchPage() {
             ) : job.isError ? (
               <ProblemAlert error={job.error} />
             ) : (
-              <p className="text-sm text-muted">Waiting for the job…</p>
+              <p className="text-body-md text-muted">Waiting for the job…</p>
             )}
           </CardContent>
         </Card>
@@ -671,7 +682,7 @@ export function BatchPage() {
 
       {done && summary.data ? (
         <section aria-labelledby="summary-h" className="space-y-4">
-          <h2 id="summary-h" className="text-lg font-semibold">
+          <h2 id="summary-h" className="text-title-lg">
             Summary
           </h2>
           <SummaryCharts summary={summary.data.summary as Record<string, unknown>} />
