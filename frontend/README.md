@@ -72,7 +72,8 @@ python ../scripts/export_frontend_fixtures.py   # test fixtures (runs the API in
 - `openapi.json`: the API's OpenAPI document; `npm run gen:api` turns it into TypeScript types.
 - `src/generated/data_dictionary.json`: per-field type, unit, allowed values, range and which
   module needs it (the same data as the Excel template's dictionary sheet). The form's labels,
-  units, ranges and "Needed for …" tags come from here and from the OpenAPI schema.
+  units and ranges come from here and from the OpenAPI schema; the required fields per
+  module come from `src/generated/required_fields.json` (configs/required_fields.yaml).
 - `src/generated/form_meta.json`: where each field goes on the form (required, more details,
   derived), the Module C drug list and the parameters of the read-only computed values
   (`configs/form_layout.yaml`, `backend/app/services/form_fields.py`), with expected values

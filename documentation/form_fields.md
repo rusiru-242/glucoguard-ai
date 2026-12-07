@@ -18,22 +18,48 @@ predictions are unchanged.
 | optional | Used only by research or exploratory models (Research view). |
 | eligibility | Decides whether the module applies; not a model feature. |
 
-**On the form**: `*` marks a required core field (configs/form_layout.yaml `required`;
-the step buttons and the Review step also count missing core alternatives such as
-height + weight or waist). An input with a condition is hidden, and not sent, while the
-condition does not hold. Research view only = asked only when Research view is on.
+**On the form**: every input a model of a module that will run uses is required (`*`;
+see *Required per module* below and configs/required_fields.yaml). *core* = without it
+the module returns `insufficient_data` (configs/form_layout.yaml `required`). An input
+with a condition is hidden, and not sent, while the condition does not hold. Research
+view only = asked only when Research view is on.
 
 Model names: A `elevated_risk`, `undiagnosed_diabetes`; B `kidney` (served: the reduced
 model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research
 `kidney_full`, exploratory `cv_survival`; C `readmission`.
+
+## Required per module
+
+Generated from configs/required_fields.yaml (scripts/build_required_fields.py: every
+feature of the served models, derived ones through their source inputs). The form
+requires a module's inputs only while that module will run; Research view adds the
+research models' inputs. Batch uploads stay lenient, and the API checks them only
+with `strict=true`.
+
+| Module | Runs when | Required inputs |
+|---|---|---|
+| A · Early detection | not diagnosed, not taking insulin or diabetes pills, age 20 or over, not pregnant | **21** |
+| B · Complication risk | diagnosed with diabetes, age 20 or over | **18** |
+| C · 30-day readmission | the 'Patient is being discharged from hospital' switch is on (an encounter is given), and the discharge is not to death or hospice | **22** |
+| B research models (kidney_full, cv_survival) | Research view on and Module B runs | +3 |
+
+Questions that decide which modules run are always required: `demographics.age_years`, `demographics.sex`, `diabetes.diagnosed_diabetes`, `demographics.pregnant` (only when not diagnosed), `diabetes.taking_insulin`, `diabetes.taking_diabetes_pills`.
+
+**Module A** (21 inputs): `demographics.age_years`, `demographics.sex`, `demographics.race_ethnicity`, `demographics.education`, `demographics.income_poverty_ratio`, `measurements.height_cm`, `measurements.weight_kg`, `measurements.waist_cm`, `measurements.systolic_bp`, `measurements.diastolic_bp`, `history.told_high_bp`, `history.on_bp_medication` (not when `history.told_high_bp` = no), `labs.total_cholesterol`, `labs.hdl_cholesterol`, `labs.creatinine`, `labs.uric_acid`, `history.smoking_status`, `history.drank_alcohol_past_year`, `history.drinks_per_day` (not when `history.drank_alcohol_past_year` = no), `history.sedentary_minutes_per_day`, `history.told_high_cholesterol`.
+
+**Module B** (18 inputs): `demographics.age_years`, `demographics.sex`, `demographics.race_ethnicity`, `demographics.income_poverty_ratio`, `measurements.height_cm`, `measurements.weight_kg`, `measurements.waist_cm`, `measurements.systolic_bp`, `measurements.diastolic_bp`, `history.told_high_bp`, `history.on_bp_medication` (not when `history.told_high_bp` = no), `labs.total_cholesterol`, `labs.hdl_cholesterol`, `history.smoking_status`, `diabetes.age_at_diagnosis`, `diabetes.taking_insulin`, `diabetes.taking_diabetes_pills`, `labs.hba1c`.
+
+**Module C** (22 inputs): `demographics.age_years`, `demographics.sex`, `demographics.race_ethnicity`, `hospital_encounter.admission_type`, `hospital_encounter.admission_source`, `hospital_encounter.discharge_disposition`, `hospital_encounter.payer_code`, `hospital_encounter.medical_specialty`, `hospital_encounter.time_in_hospital`, `hospital_encounter.num_lab_procedures`, `hospital_encounter.num_procedures`, `hospital_encounter.num_medications`, `hospital_encounter.number_diagnoses`, `hospital_encounter.number_inpatient`, `hospital_encounter.number_emergency`, `hospital_encounter.number_outpatient`, `hospital_encounter.diag_1`, `hospital_encounter.diag_2`, `hospital_encounter.diag_3`, `hospital_encounter.A1Cresult`, `hospital_encounter.max_glu_serum`, `hospital_encounter.medication_changed`; plus the diabetes drug list (each drug defaults to "No", an answer).
+
+**Research view, Module B** (adds): `labs.uric_acid`, `labs.bun`, `history.history_of_cvd`.
 
 
 ## Patient & demographics
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 1 | `demographics.age_years` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, eye, neuropathy; C: core: age_band or age_years (from demographics) | **\* required** |
-| 2 | `demographics.sex` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, neuropathy; C: recommended | **\* required** |
+| 1 | `demographics.age_years` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, eye, neuropathy; C: core: age_band or age_years (from demographics) | core |
+| 2 | `demographics.sex` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, neuropathy; C: recommended | core |
 | 3 | `demographics.race_ethnicity` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research); C: readmission | A: recommended; B: recommended; C: recommended | – |
 | 4 | `demographics.pregnant` | – | A: eligibility | when `demographics.sex` = female |
 | 5 | `demographics.education` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
@@ -51,7 +77,7 @@ model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 1 | `measurements.systolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: core; B: core for kidney, cardiovascular | **\* required** |
+| 1 | `measurements.systolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: core; B: core for kidney, cardiovascular | core |
 | 2 | `measurements.diastolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: recommended; B: recommended | – |
 | 3 | `history.told_high_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | – |
 | 4 | `history.on_bp_medication` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | – |
@@ -81,7 +107,7 @@ model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 1 | `diabetes.diagnosed_diabetes` | – | A: eligibility; B: eligibility | **\* required** |
+| 1 | `diabetes.diagnosed_diabetes` | – | A: eligibility; B: eligibility | core |
 | 2 | `diabetes.age_at_diagnosis` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for eye, neuropathy | when `diabetes.diagnosed_diabetes` = yes |
 | 3 | `diabetes.taking_insulin` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: eligibility; B: recommended | – |
 | 4 | `diabetes.taking_diabetes_pills` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: eligibility; B: recommended | – |
@@ -93,33 +119,33 @@ model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 1 | `hospital_encounter.admission_type` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 1 | `hospital_encounter.admission_type` | C: readmission | C: core | core; when the discharge switch is on |
 | 2 | `hospital_encounter.admission_source` | C: readmission | C: recommended | when the discharge switch is on |
-| 3 | `hospital_encounter.discharge_disposition` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 3 | `hospital_encounter.discharge_disposition` | C: readmission | C: core | core; when the discharge switch is on |
 | 4 | `hospital_encounter.payer_code` | C: readmission | C: recommended | when the discharge switch is on |
 | 5 | `hospital_encounter.medical_specialty` | C: readmission | C: recommended | when the discharge switch is on |
 ### This stay
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 6 | `hospital_encounter.time_in_hospital` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 6 | `hospital_encounter.time_in_hospital` | C: readmission | C: core | core; when the discharge switch is on |
 | 7 | `hospital_encounter.num_lab_procedures` | C: readmission | C: recommended | when the discharge switch is on |
 | 8 | `hospital_encounter.num_procedures` | C: readmission | C: recommended | when the discharge switch is on |
-| 9 | `hospital_encounter.num_medications` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 9 | `hospital_encounter.num_medications` | C: readmission | C: core | core; when the discharge switch is on |
 | 10 | `hospital_encounter.number_diagnoses` | C: readmission | C: recommended | when the discharge switch is on |
 ### Prior visits (past year)
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 11 | `hospital_encounter.number_inpatient` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 11 | `hospital_encounter.number_inpatient` | C: readmission | C: core | core; when the discharge switch is on |
 | 12 | `hospital_encounter.number_emergency` | C: readmission | C: recommended | when the discharge switch is on |
 | 13 | `hospital_encounter.number_outpatient` | C: readmission | C: recommended | when the discharge switch is on |
 ### Diagnoses
 
 | # | Field | Models | Role | On the form |
 |---|---|---|---|---|
-| 14 | `hospital_encounter.diag_1` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | **\* required**; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
-| 15 | `hospital_encounter.diag_1_icd10` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | **\* required**; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
+| 14 | `hospital_encounter.diag_1` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | core; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
+| 15 | `hospital_encounter.diag_1_icd10` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | core; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
 | 16 | `hospital_encounter.diag_2` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 2 (ICD-9 or ICD-10 code) |
 | 17 | `hospital_encounter.diag_2_icd10` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 2 (ICD-9 or ICD-10 code) |
 | 18 | `hospital_encounter.diag_3` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 3 (ICD-9 or ICD-10 code) |
@@ -170,7 +196,7 @@ Fields read by no model and no eligibility rule: none.
 
 ## Field count per step
 
-| Step | Inputs | of which `*` required | Research view only | Drug choices |
+| Step | Inputs | of which core | Research view only | Drug choices |
 |---|---|---|---|---|
 | Patient & demographics | 6 | 2 | 0 | 0 |
 | Body measurements | 3 | 0 | 0 | 0 |

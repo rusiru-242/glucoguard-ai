@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:  # allow `python scripts/<name>.py` without instal
 
 from typing import Any  # noqa: E402
 
+from backend.app.services import required_fields as rf  # noqa: E402
 from backend.app.services.form_fields import audit, load_layout  # noqa: E402
 from shared.utilities.paths import get_project_root  # noqa: E402
 
@@ -33,7 +34,7 @@ def _roles(roles: dict[str, str]) -> str:
 def _shown(place: dict[str, Any], research: bool) -> str:
     parts = []
     if place["required"]:
-        parts.append("**\\* required**")
+        parts.append("core")
     if research:
         parts.append("Research view only")
     if place["toggle"]:
@@ -48,7 +49,62 @@ def _shown(place: dict[str, Any], research: bool) -> str:
     return "; ".join(parts) or "–"
 
 
-def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
+def _required_section(req: dict[str, Any]) -> list[str]:
+    def skip(r: dict[str, Any]) -> str:
+        rule = r.get("skip_if")
+        if not rule:
+            return ""
+        v = "yes" if rule["equals"] else "no"
+        return f" (not when `{rule['field']}` = {v})"
+
+    lines = [
+        "## Required per module",
+        "",
+        "Generated from configs/required_fields.yaml (scripts/build_required_fields.py: every",
+        "feature of the served models, derived ones through their source inputs). The form",
+        "requires a module's inputs only while that module will run; Research view adds the",
+        "research models' inputs. Batch uploads stay lenient, and the API checks them only",
+        "with `strict=true`.",
+        "",
+        "| Module | Runs when | Required inputs |",
+        "|---|---|---|",
+    ]
+    for m, mod in req["modules"].items():
+        lines.append(
+            f"| {m} · {mod['title']} | {mod['runs_when']} | **{len(mod['form_inputs'])}** |"
+        )
+    for m, res in req["research"].items():
+        lines.append(
+            f"| {m} research models ({', '.join(res['models'])}) | Research view on and Module "
+            f"{m} runs | +{len(res['extra_form_inputs'])} |"
+        )
+    lines += [
+        "",
+        "Questions that decide which modules run are always required: "
+        + ", ".join(
+            f"`{r['field']}`" + (" (only when not diagnosed)" if r.get("skip_if") else "")
+            for r in req["routing"]
+        )
+        + ".",
+        "",
+    ]
+    for m, mod in req["modules"].items():
+        seen: dict[str, str] = {}
+        for r in mod["requirements"]:
+            for f in r["form"]:
+                seen.setdefault(f, skip(r))
+        meds = any(r["form"] == [] for r in mod["requirements"])
+        text = ", ".join(f"`{f}`{x}" for f, x in seen.items())
+        if meds:
+            text += '; plus the diabetes drug list (each drug defaults to "No", an answer)'
+        lines += [f"**Module {m}** ({len(seen)} inputs): {text}.", ""]
+    for m, res in req["research"].items():
+        extra = ", ".join(f"`{f}`" for f in res["extra_form_inputs"])
+        lines += [f"**Research view, Module {m}** (adds): {extra}.", ""]
+    return lines
+
+
+def render(rows: list[dict[str, Any]], layout: dict[str, Any], req: dict[str, Any]) -> str:
     meds = layout["medications"]
     lines = [
         "# Individual-assessment form: field audit",
@@ -73,16 +129,18 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
         "| optional | Used only by research or exploratory models (Research view). |",
         "| eligibility | Decides whether the module applies; not a model feature. |",
         "",
-        "**On the form**: `*` marks a required core field (configs/form_layout.yaml `required`;",
-        "the step buttons and the Review step also count missing core alternatives such as",
-        "height + weight or waist). An input with a condition is hidden, and not sent, while the",
-        "condition does not hold. Research view only = asked only when Research view is on.",
+        "**On the form**: every input a model of a module that will run uses is required (`*`;",
+        "see *Required per module* below and configs/required_fields.yaml). *core* = without it",
+        "the module returns `insufficient_data` (configs/form_layout.yaml `required`). An input",
+        "with a condition is hidden, and not sent, while the condition does not hold. Research",
+        "view only = asked only when Research view is on.",
         "",
         "Model names: A `elevated_risk`, `undiagnosed_diabetes`; B `kidney` (served: the reduced",
         "model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research",
         "`kidney_full`, exploratory `cv_survival`; C `readmission`.",
         "",
     ]
+    lines += _required_section(req)
     asked = [r for r in rows if r["form"] in ("asked", "research")]
     step: str | None = None
     group: object = object()  # sentinel: a step's first group always gets a table header
@@ -160,7 +218,7 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
     lines += [
         "## Field count per step",
         "",
-        "| Step | Inputs | of which `*` required | Research view only | Drug choices |",
+        "| Step | Inputs | of which core | Research view only | Drug choices |",
         "|---|---|---|---|---|",
     ]
     steps: dict[str, list[int]] = {}
@@ -194,7 +252,7 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     root = get_project_root()
-    text = render(audit(root), load_layout(root))
+    text = render(audit(root), load_layout(root), rf.load(root))
     path = root / OUT
     if "--check" in args:
         current = path.read_text(encoding="utf-8") if path.exists() else ""

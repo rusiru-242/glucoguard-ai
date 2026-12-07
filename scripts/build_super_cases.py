@@ -46,9 +46,9 @@ RESULTS = Path("frontend") / "src" / "test" / "fixtures" / "super_case_results.j
 ENC = form_layout.ENC
 
 
-def visible(item: form_layout.Item, values: dict[str, Any]) -> bool:
-    """Shown (and sent) by the form without Research view."""
-    if item.research:
+def visible(item: form_layout.Item, values: dict[str, Any], research: bool = False) -> bool:
+    """Shown (and sent) by the form (Research view off unless ``research``)."""
+    if item.research and not research:
         return False
     if item.toggle and not any(k.startswith(f"{ENC}.") for k in values):
         return False
@@ -64,13 +64,18 @@ def ordered_input(layout: form_layout.Layout, values: dict[str, Any]) -> dict[st
     by_id = {it.id: it for it in layout.items if it.kind != "auto"}
     for k in values:
         it = by_id.get(k)
-        if it is not None and not visible(it, values):
+        if it is not None and not visible(it, values, research=True):
             raise SystemExit(f"{k} would be hidden by the form, so it cannot be an input")
     return {k: values[k] for k in order if k in values}
 
 
-def request(layout: form_layout.Layout, values: dict[str, Any]) -> dict[str, Any]:
-    """What the form sends (frontend/src/lib/payload.ts toCombinedInput)."""
+def request(
+    layout: form_layout.Layout, values: dict[str, Any], research: bool = False
+) -> dict[str, Any]:
+    """What the form sends (frontend/src/lib/payload.ts toCombinedInput); Research-view-only
+    inputs only with ``research``."""
+    hidden = {it.id for it in layout.items if it.research and not research}
+    values = {k: v for k, v in values.items() if k not in hidden}
     body: dict[str, Any] = {}
     if "patient_id" in values:
         body["patient_id"] = values["patient_id"]
@@ -125,8 +130,30 @@ def build(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             for case in src["cases"]:
                 values = ordered_input(layout, case["input"])
                 body = request(layout, values)
-                r = client.post("/api/v1/predict/combined", json=body, params={"explain": True})
-                r.raise_for_status()
+                # strict=true, as the form sends it: every required input must be there
+                r = client.post(
+                    "/api/v1/predict/combined",
+                    json=body,
+                    params={"explain": True, "strict": True},
+                )
+                if r.status_code != 200:
+                    raise SystemExit(f"{case['key']}: {r.json()}")
+                if values.get("diabetes.diagnosed_diabetes"):
+                    # Research view: the research models' inputs are filled in too
+                    research = request(layout, values, research=True)
+                    flat = {k: v for s in SECTIONS for k, v in research[s].items()}
+                    b_fields = client.app.openapi()["components"]["schemas"]["ModuleBInput"]
+                    rb = client.post(
+                        "/api/v1/predict/complications",
+                        json={k: v for k, v in flat.items() if k in b_fields["properties"]},
+                        params={
+                            "strict": True,
+                            "include_research_models": True,
+                            "include_exploratory": True,
+                        },
+                    )
+                    if rb.status_code != 200:
+                        raise SystemExit(f"{case['key']} (Research view): {rb.json()}")
                 res = r.json()
                 responses[case["key"]] = res
                 cases.append(

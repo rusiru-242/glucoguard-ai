@@ -28,6 +28,7 @@ import re  # noqa: E402
 from typing import Any  # noqa: E402
 
 from backend.app.services import form_layout  # noqa: E402
+from backend.app.services import required_fields as rf  # noqa: E402
 from shared.utilities.paths import get_project_root  # noqa: E402
 
 OUT = Path("documentation") / "testing" / "manual_test_sheet.md"
@@ -255,6 +256,32 @@ def _output_rows(
     return rows
 
 
+def required_for_case(root: Path, case: dict[str, Any], research: bool) -> set[str]:
+    """The inputs the form requires for this patient (configs/required_fields.yaml): routing
+    questions plus every input of each module that runs (its recorded status), skip rules
+    applied; Research view adds the research models' inputs for Module B."""
+    data = rf.load(root)
+    values = case["input"]
+    status = {
+        "A": case["expected"]["early_detection"]["status"],
+        "B": case["expected"]["complications"]["status"],
+        "C": case["expected"]["readmission"]["status"],
+    }
+
+    def skipped(rule: dict[str, Any] | None) -> bool:
+        return bool(rule) and values.get(rule["field"]) is rule["equals"]  # type: ignore[index]
+
+    out = {r["field"] for r in data["routing"] if not skipped(r.get("skip_if"))}
+    for m, st in status.items():
+        if st == "not_applicable":
+            continue
+        reqs = list(data["modules"][m]["requirements"])
+        if research and m in data["research"]:
+            reqs += data["research"][m]["requirements"]
+        out |= {f for r in reqs if not skipped(r.get("skip_if")) for f in r["form"]}
+    return out
+
+
 def render(root: Path) -> str:
     layout = form_layout.load(root)
     data = json.loads((root / CASES).read_text(encoding="utf-8"))
@@ -299,41 +326,59 @@ def render(root: Path) -> str:
         "explanation's three largest shares raising (↑) and lowering (↓) the estimate. A different",
         "value means a model, threshold or form change: stop and report it.",
         "",
-        "`*` = required core field.",
+        "`*` = required for this patient: an input a model of a module that runs uses",
+        "(configs/required_fields.yaml), or a question that decides which modules run. The",
+        "*Research view inputs* table lists inputs the form shows and sends only with Research",
+        "view on (Module B's research models); leave them for a second pass with it on.",
         "",
     ]
     for case in cases:
         lines += [f"## {case['key']} – {case['label']}", "", case["description"], ""]
-        lines += [
-            f"### {case['key']} inputs ({len(case['input'])}, in form order)",
-            "",
-            "| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |",
-            "|---|---|---|---|---|---|---|---|---|",
+        research_ids = [f for f in case["input"] if getattr(item_of.get(f), "research", False)]
+        default_ids = [f for f in case["input"] if f not in research_ids]
+        tables = [
+            (f"### {case['key']} inputs ({len(default_ids)}, in form order)", default_ids, False),
         ]
-        n = 0
-        for fid in order:
-            if fid not in case["input"]:
-                continue
-            n += 1
-            raw = case["input"][fid]
-            it = item_of.get(fid, meds)
-            unit: str | None = None
-            if fid == form_layout.PATIENT_ID:
-                label, value = "Patient ID", str(raw).strip()
-            elif fid.startswith(form_layout.MED_PREFIX):
-                drug = fid.removeprefix(form_layout.MED_PREFIX)
-                label, value = drug[0].upper() + drug[1:], str(raw)
-            elif it.kind == "diagnosis":
-                label, value = fields.field(fid)["label"], fields.diagnosis_text(str(raw))
-            else:
-                f = fields.field(fid)
-                label, value, unit = f["label"], fields.value_text(f, raw), f["unit"]
-            lines.append(
-                f"| {n} | {section[(it.step, it.group)]} | {_cell(label)} | `{fid}` | "
-                f"{'*' if it.required else ''} | {_cell(value)} | {_cell(unit)} |  |  |"
+        if research_ids:
+            tables.append(
+                (
+                    f"### {case['key']} Research view inputs ({len(research_ids)})",
+                    research_ids,
+                    True,
+                )
             )
+        for heading, ids, research in tables:
+            required = required_for_case(root, case, research)
+            lines += [
+                heading,
+                "",
+                "| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |",
+                "|---|---|---|---|---|---|---|---|---|",
+            ]
+            n = 0
+            for fid in order:
+                if fid not in ids:
+                    continue
+                n += 1
+                raw = case["input"][fid]
+                it = item_of.get(fid, meds)
+                unit: str | None = None
+                if fid == form_layout.PATIENT_ID:
+                    label, value = "Patient ID", str(raw).strip()
+                elif fid.startswith(form_layout.MED_PREFIX):
+                    drug = fid.removeprefix(form_layout.MED_PREFIX)
+                    label, value = drug[0].upper() + drug[1:], str(raw)
+                elif it.kind == "diagnosis":
+                    label, value = fields.field(fid)["label"], fields.diagnosis_text(str(raw))
+                else:
+                    f = fields.field(fid)
+                    label, value, unit = f["label"], fields.value_text(f, raw), f["unit"]
+                lines.append(
+                    f"| {n} | {section[(it.step, it.group)]} | {_cell(label)} | `{fid}` | "
+                    f"{'*' if fid in required else ''} | {_cell(value)} | {_cell(unit)} |  |  |"
+                )
+            lines.append("")
         lines += [
-            "",
             f"### {case['key']} expected outputs",
             "",
             "| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |",

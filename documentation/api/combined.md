@@ -33,6 +33,22 @@ The API calls each predictor; the predictors' own eligibility rules decide the s
   `not_applicable` with the reason "no hospital_encounter given: Module C (readmission) was not
   run", and no Module C model version is listed.
 
+## Required fields (`strict=true`)
+
+`POST /api/v1/predict/combined?strict=true` (and the same option on `/early-detection`,
+`/complications` and `/readmission`) returns **422** with the problem type
+`required-fields-missing` when a module that would run lacks an input its served models use
+(configs/required_fields.yaml, generated from the model metadata by
+scripts/build_required_fields.py). Each `field_errors` entry names the field (`loc`, e.g.
+`["labs", "creatinine"]`), the module and models, and the alternatives that satisfy it
+("give bmi or height_cm + weight_kg"). Modules that would not run (`not_applicable`) require
+nothing; a field needed by several modules is reported once. On `/complications`,
+`include_research_models` and `include_exploratory` add the research models' inputs (BUN,
+uric acid; history of cardiovascular disease).
+
+The default is `strict=false`: missing values are imputed and the estimate is less certain,
+exactly as before (batch uploads always work this way). The web form sends `strict=true`.
+
 ## Module C defaults from the patient
 
 When the encounter omits them:
@@ -51,4 +67,6 @@ encounter value always wins.
 `POST /api/v1/batch/combined` takes the same fields flattened into one row
 (`GET /api/v1/templates/combined.csv`); encounter fields carry the prefix `encounter_`. A row
 with every `encounter_` cell empty has no encounter. Results have `a_`, `b_` and `c_` prefixed
-columns from each module's batch output.
+columns from each module's batch output. Template columns used by the models carry a
+trailing `*` (dropped when a file is read); the job summary's `rows_missing_required` counts,
+per module, the rows it scored although a required input was empty.
