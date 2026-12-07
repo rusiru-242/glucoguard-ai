@@ -72,6 +72,10 @@ python ../scripts/export_frontend_fixtures.py   # test fixtures (runs the API in
 - `src/generated/data_dictionary.json`: per-field type, unit, allowed values, range and which
   module needs it (the same data as the Excel template's dictionary sheet). The form's labels,
   units, ranges and "Needed for …" tags come from here and from the OpenAPI schema.
+- `src/generated/form_meta.json`: where each field goes on the form (required, more details,
+  derived), the Module C drug list and the parameters of the read-only computed values
+  (`configs/form_layout.yaml`, `backend/app/services/form_fields.py`), with expected values
+  computed by the predictors' code that `src/lib/derived.test.ts` checks the formulas against.
 - `src/generated/feature_display.json`: `configs/feature_display.yaml` (friendly names, outcomes).
 - `src/generated/model_cards.json`: the Phase 07 model cards, which the API does not serve.
 - `src/test/fixtures/`: `GET /models`, batch job / summary / results and two prediction responses,
