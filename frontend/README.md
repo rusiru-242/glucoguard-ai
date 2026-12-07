@@ -1,7 +1,8 @@
 # GlucoGuard AI — frontend
 
 React + TypeScript dashboard for the GlucoGuard AI API (Phase 10). **Research prototype — not for
-clinical diagnosis.** Every page shows this banner.
+clinical diagnosis.** The footer of every page says so. The app opens in the light theme; the
+dark theme is a toggle in the header.
 
 The frontend only calls the API. It holds no model logic: every probability, category, threshold,
 explanation and metric on screen comes from an API response or from a file the backend pipeline

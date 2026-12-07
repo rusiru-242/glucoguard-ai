@@ -52,7 +52,7 @@ patients (the "Load an example" buttons on Assess) or the API's upload templates
 
 Use NVDA (Windows) or VoiceOver (macOS) for 10-15 minutes.
 
-- [ ] The research-prototype banner is read on every page.
+- [ ] The research-prototype notice in the footer is read on every page.
 - [ ] Headings form a sensible outline (one `h1` per page); landmarks: banner, navigation,
       main, contentinfo.
 - [ ] Form fields read their label, unit and range; errors are announced.
@@ -74,7 +74,7 @@ Use NVDA (Windows) or VoiceOver (macOS) for 10-15 minutes.
 - [ ] Page 1 holds the "At a glance" table and data completeness; "Information provided"
       starts a new page and lists the inputs in form order; "How to read this report" is last.
 - [ ] No blank or nearly blank pages; table rows and sub-card headings are not split.
-- [ ] Navigation, banner, theme toggle, buttons and research-view controls are not printed;
+- [ ] Navigation, footer, theme toggle, buttons and research-view controls are not printed;
       the "Prepared for" label is.
 - [ ] Text, chips and tiers stay legible in greyscale (icons, borders and patterns, not colour
       alone).

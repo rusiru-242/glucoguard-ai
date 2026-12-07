@@ -662,7 +662,7 @@ GlucoGuard-AI/
   the right. The hop count of each platform is undocumented; documentation/deployment.md gives
   a two-network check after deploying.
 - **2026-12-06 – Public demo notice.** "Public research demo — do not enter real patient
-  information." shows in the banner on every page, on the assessment form, on the batch upload
+  information." shows on the assessment form, on the batch upload
   card and in the printed report. With `PUBLIC_DEMO=true` (image and compose; default false)
   batch CSV / XLSX downloads add a `notice` column and an about-sheet line. The stored parquet
   and the prediction columns are unchanged (tested).
@@ -805,3 +805,11 @@ GlucoGuard-AI/
     scroll; the report's "At a glance" is cards on phones (table on tablet, desktop and print).
     e2e/responsive.spec.ts checks every page at 360 / 390 / 768 / 1024 / 1440 px for sideways
     overflow (RESPONSIVE_SHOTS=1 saves screenshots to var/e2e/responsive/).
+- **2026-12-07 – Top banner removed, light theme by default (by the user's decision, branch
+  UI_New_design).** The page-wide notice strip ("Research prototype — not for clinical
+  diagnosis." / "Public research demo — do not enter real patient information.") is no longer
+  shown. The research-prototype statement stays on every screen in the footer ("GlucoGuard AI is
+  a research prototype. It is not a medical device…") and in the printed report's header and
+  footer; the demo notice stays on the assessment form, the batch upload card, the report and
+  the batch exports. The app opens in light mode whatever the OS setting; dark mode only by the
+  header toggle (still in memory only). Tests: DemoWarning.test.tsx, theme.test.tsx.
