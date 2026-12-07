@@ -1784,17 +1784,28 @@ export interface operations {
                      *             "members": []
                      *           },
                      *           {
-                     *             "kind": "feature",
-                     *             "feature": "RIDAGEYR",
+                     *             "kind": "group",
+                     *             "feature": "age",
                      *             "name": "Age",
-                     *             "value": 52,
-                     *             "value_display": "52 years",
-                     *             "unit": "years",
-                     *             "phrase": "age of 52 years",
+                     *             "value_display": "52 years, age group 40-59",
+                     *             "phrase": "age (52 years, age group 40-59)",
                      *             "direction": "higher",
-                     *             "share": 13.5,
-                     *             "contribution": 0.249505,
-                     *             "members": []
+                     *             "share": 19.4,
+                     *             "contribution": 0.360113,
+                     *             "members": [
+                     *               {
+                     *                 "feature": "RIDAGEYR",
+                     *                 "name": "Age",
+                     *                 "value": 52,
+                     *                 "value_display": "52 years"
+                     *               },
+                     *               {
+                     *                 "feature": "age_group",
+                     *                 "name": "Age group",
+                     *                 "value": "40-59",
+                     *                 "value_display": "age group 40-59"
+                     *               }
+                     *             ]
                      *           },
                      *           {
                      *             "kind": "group",
@@ -1883,7 +1894,7 @@ export interface operations {
                      *           "share": 0,
                      *           "contribution": 0
                      *         },
-                     *         "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, age of 52 years and blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Former smoking, some college education and never told of high cholesterol were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *         "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, age (52 years, age group 40-59) and blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Former smoking, some college education and never told of high cholesterol were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *         "waterfall": {
                      *           "base_value": -0.268034,
                      *           "steps": [
@@ -1896,12 +1907,12 @@ export interface operations {
                      *               "contribution": 0.627706
                      *             },
                      *             {
-                     *               "feature": "RIDAGEYR",
+                     *               "feature": "age",
                      *               "name": "Age",
-                     *               "value_display": "52 years",
+                     *               "value_display": "52 years, age group 40-59",
                      *               "direction": "higher",
-                     *               "share": 13.5,
-                     *               "contribution": 0.249505
+                     *               "share": 19.4,
+                     *               "contribution": 0.360113
                      *             },
                      *             {
                      *               "feature": "blood_pressure",
@@ -1918,14 +1929,6 @@ export interface operations {
                      *               "direction": "higher",
                      *               "share": 9.5,
                      *               "contribution": 0.177089
-                     *             },
-                     *             {
-                     *               "feature": "age_group",
-                     *               "name": "Age group",
-                     *               "value_display": "age group 40-59",
-                     *               "direction": "higher",
-                     *               "share": 6,
-                     *               "contribution": 0.110608
                      *             },
                      *             {
                      *               "feature": "LBDHDD",
@@ -1968,10 +1971,18 @@ export interface operations {
                      *               "contribution": -0.04949
                      *             },
                      *             {
-                     *               "name": "8 other features",
+                     *               "feature": "LBXSUA",
+                     *               "name": "Uric acid",
+                     *               "value_display": "5.9 mg/dL",
                      *               "direction": "higher",
-                     *               "share": 7.7,
-                     *               "contribution": 0.063522
+                     *               "share": 1.8,
+                     *               "contribution": 0.033258
+                     *             },
+                     *             {
+                     *               "name": "7 other features",
+                     *               "direction": "higher",
+                     *               "share": 5.9,
+                     *               "contribution": 0.030264
                      *             }
                      *           ],
                      *           "model_output": 1.15428,
@@ -2001,6 +2012,7 @@ export interface operations {
                      *             "value": 52,
                      *             "value_display": "52 years",
                      *             "not_provided": false,
+                     *             "group": "age",
                      *             "contribution": 0.249505
                      *           },
                      *           {
@@ -2018,6 +2030,7 @@ export interface operations {
                      *             "value": "40-59",
                      *             "value_display": "age group 40-59",
                      *             "not_provided": false,
+                     *             "group": "age",
                      *             "contribution": 0.110608
                      *           },
                      *           {
@@ -2240,6 +2253,30 @@ export interface operations {
                      *           },
                      *           {
                      *             "kind": "group",
+                     *             "feature": "age",
+                     *             "name": "Age",
+                     *             "value_display": "52 years, age group 40-59",
+                     *             "phrase": "age (52 years, age group 40-59)",
+                     *             "direction": "higher",
+                     *             "share": 19,
+                     *             "contribution": 0.546884,
+                     *             "members": [
+                     *               {
+                     *                 "feature": "RIDAGEYR",
+                     *                 "name": "Age",
+                     *                 "value": 52,
+                     *                 "value_display": "52 years"
+                     *               },
+                     *               {
+                     *                 "feature": "age_group",
+                     *                 "name": "Age group",
+                     *                 "value": "40-59",
+                     *                 "value_display": "age group 40-59"
+                     *               }
+                     *             ]
+                     *           },
+                     *           {
+                     *             "kind": "group",
                      *             "feature": "blood_pressure",
                      *             "name": "Blood pressure",
                      *             "value_display": "systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes",
@@ -2277,48 +2314,6 @@ export interface operations {
                      *                 "name": "High blood pressure (measured or treated)",
                      *                 "value": 1,
                      *                 "value_display": "yes"
-                     *               }
-                     *             ]
-                     *           },
-                     *           {
-                     *             "kind": "group",
-                     *             "feature": "body_size",
-                     *             "name": "Body size",
-                     *             "value_display": "BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg",
-                     *             "phrase": "body size (BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg)",
-                     *             "direction": "higher",
-                     *             "share": 10.3,
-                     *             "contribution": 0.29489,
-                     *             "members": [
-                     *               {
-                     *                 "feature": "BMXBMI",
-                     *                 "name": "BMI",
-                     *                 "value": 31.4,
-                     *                 "value_display": "31.4 kg/m²"
-                     *               },
-                     *               {
-                     *                 "feature": "BMXWAIST",
-                     *                 "name": "Waist circumference",
-                     *                 "value": 104,
-                     *                 "value_display": "104 cm"
-                     *               },
-                     *               {
-                     *                 "feature": "waist_height_ratio",
-                     *                 "name": "Waist-to-height ratio",
-                     *                 "value": 0.6419753086419753,
-                     *                 "value_display": "0.64"
-                     *               },
-                     *               {
-                     *                 "feature": "BMXHT",
-                     *                 "name": "Height",
-                     *                 "value": 162,
-                     *                 "value_display": "162 cm"
-                     *               },
-                     *               {
-                     *                 "feature": "BMXWT",
-                     *                 "name": "Weight",
-                     *                 "value": 82.4,
-                     *                 "value_display": "82 kg"
                      *               }
                      *             ]
                      *           }
@@ -2368,7 +2363,7 @@ export interface operations {
                      *           "share": 0,
                      *           "contribution": 0
                      *         },
-                     *         "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) and body size (BMI 31.4 kg/m², waist 104 cm, waist-to-height ratio 0.64, height 162 cm, weight 82 kg) were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Former smoking, female sex and sedentary time of 420 min/day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *         "text": "Compared with the average profile in the model's training data, non-Hispanic Black race/ethnicity, age (52 years, age group 40-59) and blood pressure (systolic 134 mmHg, diastolic 82 mmHg, told of high blood pressure: yes, blood pressure medication: yes, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. Former smoking, female sex and sedentary time of 420 min/day were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *         "waterfall": {
                      *           "base_value": -1.079958,
                      *           "steps": [
@@ -2379,6 +2374,14 @@ export interface operations {
                      *               "direction": "higher",
                      *               "share": 23.6,
                      *               "contribution": 0.67766
+                     *             },
+                     *             {
+                     *               "feature": "age",
+                     *               "name": "Age",
+                     *               "value_display": "52 years, age group 40-59",
+                     *               "direction": "higher",
+                     *               "share": 19,
+                     *               "contribution": 0.546884
                      *             },
                      *             {
                      *               "feature": "blood_pressure",
@@ -2395,22 +2398,6 @@ export interface operations {
                      *               "direction": "higher",
                      *               "share": 10.3,
                      *               "contribution": 0.29489
-                     *             },
-                     *             {
-                     *               "feature": "RIDAGEYR",
-                     *               "name": "Age",
-                     *               "value_display": "52 years",
-                     *               "direction": "higher",
-                     *               "share": 9.8,
-                     *               "contribution": 0.280794
-                     *             },
-                     *             {
-                     *               "feature": "age_group",
-                     *               "name": "Age group",
-                     *               "value_display": "age group 40-59",
-                     *               "direction": "higher",
-                     *               "share": 9.3,
-                     *               "contribution": 0.26609
                      *             },
                      *             {
                      *               "feature": "smoking_status",
@@ -2453,10 +2440,18 @@ export interface operations {
                      *               "contribution": -0.132844
                      *             },
                      *             {
-                     *               "name": "8 other features",
+                     *               "feature": "non_hdl",
+                     *               "name": "Non-HDL cholesterol",
+                     *               "value_display": "157 mg/dL",
                      *               "direction": "higher",
-                     *               "share": 8.9,
-                     *               "contribution": 0.167198
+                     *               "share": 3.6,
+                     *               "contribution": 0.10493
+                     *             },
+                     *             {
+                     *               "name": "7 other features",
+                     *               "direction": "higher",
+                     *               "share": 5.3,
+                     *               "contribution": 0.062268
                      *             }
                      *           ],
                      *           "model_output": 1.106596,
@@ -2477,6 +2472,7 @@ export interface operations {
                      *             "value": 52,
                      *             "value_display": "52 years",
                      *             "not_provided": false,
+                     *             "group": "age",
                      *             "contribution": 0.280794
                      *           },
                      *           {
@@ -2485,6 +2481,7 @@ export interface operations {
                      *             "value": "40-59",
                      *             "value_display": "age group 40-59",
                      *             "not_provided": false,
+                     *             "group": "age",
                      *             "contribution": 0.26609
                      *           },
                      *           {
@@ -2938,7 +2935,7 @@ export interface operations {
                      *                   "contribution": 0.05899
                      *                 },
                      *                 {
-                     *                   "feature": "RIDAGEYR",
+                     *                   "feature": "age",
                      *                   "name": "Age",
                      *                   "value_display": "62 years",
                      *                   "direction": "higher",
@@ -3044,6 +3041,7 @@ export interface operations {
                      *                 "value": 62,
                      *                 "value_display": "62 years",
                      *                 "not_provided": false,
+                     *                 "group": "age",
                      *                 "contribution": 0.051065
                      *               },
                      *               {
@@ -3292,7 +3290,7 @@ export interface operations {
                      *                   "contribution": 0.043066
                      *                 },
                      *                 {
-                     *                   "feature": "RIDAGEYR",
+                     *                   "feature": "age",
                      *                   "name": "Age",
                      *                   "value_display": "62 years",
                      *                   "direction": "higher",
@@ -3416,6 +3414,7 @@ export interface operations {
                      *                 "value": 62,
                      *                 "value_display": "62 years",
                      *                 "not_provided": false,
+                     *                 "group": "age",
                      *                 "contribution": 0.032152
                      *               },
                      *               {
@@ -3792,6 +3791,7 @@ export interface operations {
                      *                 "value": 62,
                      *                 "value_display": "62 years",
                      *                 "not_provided": false,
+                     *                 "group": "age",
                      *                 "contribution": -0.000214
                      *               }
                      *             ],
@@ -3891,17 +3891,22 @@ export interface operations {
                      *                 "members": []
                      *               },
                      *               {
-                     *                 "kind": "feature",
-                     *                 "feature": "RIDAGEYR",
+                     *                 "kind": "group",
+                     *                 "feature": "age",
                      *                 "name": "Age",
-                     *                 "value": 62,
                      *                 "value_display": "62 years",
-                     *                 "unit": "years",
-                     *                 "phrase": "age of 62 years",
+                     *                 "phrase": "age (62 years)",
                      *                 "direction": "lower",
                      *                 "share": 9.5,
                      *                 "contribution": -0.083735,
-                     *                 "members": []
+                     *                 "members": [
+                     *                   {
+                     *                     "feature": "RIDAGEYR",
+                     *                     "name": "Age",
+                     *                     "value": 62,
+                     *                     "value_display": "62 years"
+                     *                   }
+                     *                 ]
                      *               },
                      *               {
                      *                 "kind": "feature",
@@ -3923,7 +3928,7 @@ export interface operations {
                      *               "share": 0,
                      *               "contribution": 0
                      *             },
-                     *             "text": "Compared with the average profile in the model's training data, male sex, Mexican American race/ethnicity and blood pressure (systolic 138 mmHg, diastolic 76 mmHg) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Treatment with diabetes pills only, age of 62 years and diabetes diagnosed 12 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *             "text": "Compared with the average profile in the model's training data, male sex, Mexican American race/ethnicity and blood pressure (systolic 138 mmHg, diastolic 76 mmHg) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Treatment with diabetes pills only, age (62 years) and diabetes diagnosed 12 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *             "waterfall": {
                      *               "base_value": -0.113553,
                      *               "steps": [
@@ -3952,7 +3957,7 @@ export interface operations {
                      *                   "contribution": -0.182003
                      *                 },
                      *                 {
-                     *                   "feature": "RIDAGEYR",
+                     *                   "feature": "age",
                      *                   "name": "Age",
                      *                   "value_display": "62 years",
                      *                   "direction": "lower",
@@ -4034,6 +4039,7 @@ export interface operations {
                      *                 "value": 62,
                      *                 "value_display": "62 years",
                      *                 "not_provided": false,
+                     *                 "group": "age",
                      *                 "contribution": -0.083735
                      *               },
                      *               {
@@ -4807,17 +4813,22 @@ export interface operations {
                      *                     ]
                      *                   },
                      *                   {
-                     *                     "kind": "feature",
-                     *                     "feature": "RIDAGEYR",
+                     *                     "kind": "group",
+                     *                     "feature": "age",
                      *                     "name": "Age",
-                     *                     "value": 67,
                      *                     "value_display": "67 years",
-                     *                     "unit": "years",
-                     *                     "phrase": "age of 67 years",
+                     *                     "phrase": "age (67 years)",
                      *                     "direction": "higher",
                      *                     "share": 19.7,
                      *                     "contribution": 0.223115,
-                     *                     "members": []
+                     *                     "members": [
+                     *                       {
+                     *                         "feature": "RIDAGEYR",
+                     *                         "name": "Age",
+                     *                         "value": 67,
+                     *                         "value_display": "67 years"
+                     *                       }
+                     *                     ]
                      *                   },
                      *                   {
                      *                     "kind": "feature",
@@ -4877,7 +4888,7 @@ export interface operations {
                      *                   "share": 0,
                      *                   "contribution": 0
                      *                 },
-                     *                 "text": "Compared with the average profile in the model's training data, blood pressure (systolic 146 mmHg, diastolic 72 mmHg, high blood pressure, measured or treated: yes), age of 67 years and treatment with insulin and diabetes pills were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Family income-to-poverty ratio of 3.20, never smoking and total cholesterol of 176 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *                 "text": "Compared with the average profile in the model's training data, blood pressure (systolic 146 mmHg, diastolic 72 mmHg, high blood pressure, measured or treated: yes), age (67 years) and treatment with insulin and diabetes pills were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Family income-to-poverty ratio of 3.20, never smoking and total cholesterol of 176 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *                 "waterfall": {
                      *                   "base_value": -0.097131,
                      *                   "steps": [
@@ -4890,7 +4901,7 @@ export interface operations {
                      *                       "contribution": 0.325435
                      *                     },
                      *                     {
-                     *                       "feature": "RIDAGEYR",
+                     *                       "feature": "age",
                      *                       "name": "Age",
                      *                       "value_display": "67 years",
                      *                       "direction": "higher",
@@ -4987,6 +4998,7 @@ export interface operations {
                      *                     "value": 67,
                      *                     "value_display": "67 years",
                      *                     "not_provided": false,
+                     *                     "group": "age",
                      *                     "contribution": 0.223115
                      *                   },
                      *                   {
@@ -5142,17 +5154,22 @@ export interface operations {
                      *                     "members": []
                      *                   },
                      *                   {
-                     *                     "kind": "feature",
-                     *                     "feature": "RIDAGEYR",
+                     *                     "kind": "group",
+                     *                     "feature": "age",
                      *                     "name": "Age",
-                     *                     "value": 67,
                      *                     "value_display": "67 years",
-                     *                     "unit": "years",
-                     *                     "phrase": "age of 67 years",
+                     *                     "phrase": "age (67 years)",
                      *                     "direction": "higher",
                      *                     "share": 21.3,
                      *                     "contribution": 0.233607,
-                     *                     "members": []
+                     *                     "members": [
+                     *                       {
+                     *                         "feature": "RIDAGEYR",
+                     *                         "name": "Age",
+                     *                         "value": 67,
+                     *                         "value_display": "67 years"
+                     *                       }
+                     *                     ]
                      *                   },
                      *                   {
                      *                     "kind": "feature",
@@ -5223,7 +5240,7 @@ export interface operations {
                      *                   "share": 0,
                      *                   "contribution": 0
                      *                 },
-                     *                 "text": "Compared with the average profile in the model's training data, non-Hispanic White race/ethnicity, age of 67 years and treatment with insulin and diabetes pills were most associated with a higher estimated risk of reported cardiovascular disease. Family income-to-poverty ratio of 3.20, never smoking and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *                 "text": "Compared with the average profile in the model's training data, non-Hispanic White race/ethnicity, age (67 years) and treatment with insulin and diabetes pills were most associated with a higher estimated risk of reported cardiovascular disease. Family income-to-poverty ratio of 3.20, never smoking and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *                 "waterfall": {
                      *                   "base_value": -0.182132,
                      *                   "steps": [
@@ -5236,7 +5253,7 @@ export interface operations {
                      *                       "contribution": 0.285912
                      *                     },
                      *                     {
-                     *                       "feature": "RIDAGEYR",
+                     *                       "feature": "age",
                      *                       "name": "Age",
                      *                       "value_display": "67 years",
                      *                       "direction": "higher",
@@ -5332,6 +5349,7 @@ export interface operations {
                      *                     "value": 67,
                      *                     "value_display": "67 years",
                      *                     "not_provided": false,
+                     *                     "group": "age",
                      *                     "contribution": 0.233607
                      *                   },
                      *                   {
@@ -5628,7 +5646,7 @@ export interface operations {
                      *                       "contribution": 0.063062
                      *                     },
                      *                     {
-                     *                       "feature": "RIDAGEYR",
+                     *                       "feature": "age",
                      *                       "name": "Age",
                      *                       "value_display": "67 years",
                      *                       "direction": "lower",
@@ -5743,6 +5761,7 @@ export interface operations {
                      *                     "value": 67,
                      *                     "value_display": "67 years",
                      *                     "not_provided": false,
+                     *                     "group": "age",
                      *                     "contribution": -0.033642
                      *                   },
                      *                   {
@@ -5842,17 +5861,22 @@ export interface operations {
                      *                     "members": []
                      *                   },
                      *                   {
-                     *                     "kind": "feature",
-                     *                     "feature": "RIDAGEYR",
+                     *                     "kind": "group",
+                     *                     "feature": "age",
                      *                     "name": "Age",
-                     *                     "value": 67,
                      *                     "value_display": "67 years",
-                     *                     "unit": "years",
-                     *                     "phrase": "age of 67 years",
+                     *                     "phrase": "age (67 years)",
                      *                     "direction": "higher",
                      *                     "share": 10.2,
                      *                     "contribution": 0.122103,
-                     *                     "members": []
+                     *                     "members": [
+                     *                       {
+                     *                         "feature": "RIDAGEYR",
+                     *                         "name": "Age",
+                     *                         "value": 67,
+                     *                         "value_display": "67 years"
+                     *                       }
+                     *                     ]
                      *                   },
                      *                   {
                      *                     "kind": "group",
@@ -5923,7 +5947,7 @@ export interface operations {
                      *                   "share": 0,
                      *                   "contribution": 0
                      *                 },
-                     *                 "text": "Compared with the average profile in the model's training data, treatment with insulin and diabetes pills, age of 67 years and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Female sex, family income-to-poverty ratio of 3.20 and non-Hispanic White race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+                     *                 "text": "Compared with the average profile in the model's training data, treatment with insulin and diabetes pills, age (67 years) and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Female sex, family income-to-poverty ratio of 3.20 and non-Hispanic White race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
                      *                 "waterfall": {
                      *                   "base_value": -0.113553,
                      *                   "steps": [
@@ -5944,7 +5968,7 @@ export interface operations {
                      *                       "contribution": -0.278172
                      *                     },
                      *                     {
-                     *                       "feature": "RIDAGEYR",
+                     *                       "feature": "age",
                      *                       "name": "Age",
                      *                       "value_display": "67 years",
                      *                       "direction": "higher",
@@ -6026,6 +6050,7 @@ export interface operations {
                      *                     "value": 67,
                      *                     "value_display": "67 years",
                      *                     "not_provided": false,
+                     *                     "group": "age",
                      *                     "contribution": 0.122103
                      *                   },
                      *                   {
@@ -6107,8 +6132,6 @@ export interface operations {
                      *           "reasons": [],
                      *           "missing_optional_fields": [
                      *             "diabetes_duration_years",
-                     *             "height_cm",
-                     *             "weight_kg",
                      *             "uric_acid",
                      *             "bun",
                      *             "history_of_cvd"

@@ -13,21 +13,19 @@
     "early_detection": {
       "patient_id": "demo-combined-002",
       "status": "ok",
-      "probability": 0.4032,
+      "probability": 0.6031,
       "risk_category": "Elevated risk",
       "threshold": 0.3045,
       "model_version": "module_a-elevated_risk-logistic_regression-a0a207135d",
       "recommend_lab_test": true,
       "recommend_lab_test_text": "Consider an HbA1c or fasting glucose test",
-      "undiagnosed_diabetes_probability": 0.2321,
+      "undiagnosed_diabetes_probability": 0.0714,
       "undiagnosed_diabetes_threshold": 0.0325,
       "secondary_model_version": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
       "reasons": [],
       "missing_optional_fields": [
         "education",
         "income_poverty_ratio",
-        "height_cm",
-        "weight_kg",
         "told_high_bp",
         "on_bp_medication",
         "told_high_cholesterol",
@@ -48,8 +46,8 @@
           "rows": 500
         },
         "base_value": -0.268034,
-        "model_output": 0.36788,
-        "probability": 0.4032,
+        "model_output": 1.043409,
+        "probability": 0.6031,
         "top_increasing": [
           {
             "kind": "feature",
@@ -60,7 +58,7 @@
             "unit": null,
             "phrase": "current smoking",
             "direction": "higher",
-            "share": 3.7,
+            "share": 4.7,
             "contribution": 0.247251,
             "members": []
           },
@@ -73,7 +71,7 @@
             "unit": "mg/dL",
             "phrase": "HDL cholesterol of 39 mg/dL",
             "direction": "higher",
-            "share": 3.1,
+            "share": 4.0,
             "contribution": 0.211553,
             "members": []
           },
@@ -86,25 +84,12 @@
             "unit": "mg/dL",
             "phrase": "non-HDL cholesterol of 171 mg/dL",
             "direction": "higher",
-            "share": 1.8,
+            "share": 2.3,
             "contribution": 0.121016,
             "members": []
           }
         ],
         "top_decreasing": [
-          {
-            "kind": "feature",
-            "feature": "RIDAGEYR",
-            "name": "Age",
-            "value": 45.0,
-            "value_display": "45 years",
-            "unit": "years",
-            "phrase": "age of 45 years",
-            "direction": "lower",
-            "share": 1.4,
-            "contribution": -0.095524,
-            "members": []
-          },
           {
             "kind": "feature",
             "feature": "RIDRETH3",
@@ -114,9 +99,53 @@
             "unit": null,
             "phrase": "other Hispanic race/ethnicity",
             "direction": "lower",
-            "share": 0.8,
+            "share": 1.0,
             "contribution": -0.051351,
             "members": []
+          },
+          {
+            "kind": "group",
+            "feature": "body_size",
+            "name": "Body size",
+            "value": null,
+            "value_display": "BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg",
+            "unit": null,
+            "phrase": "body size (BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg)",
+            "direction": "lower",
+            "share": 0.7,
+            "contribution": -0.037924,
+            "members": [
+              {
+                "feature": "BMXBMI",
+                "name": "BMI",
+                "value": 29.5,
+                "value_display": "29.5 kg/m²"
+              },
+              {
+                "feature": "BMXWAIST",
+                "name": "Waist circumference",
+                "value": 101.0,
+                "value_display": "101 cm"
+              },
+              {
+                "feature": "waist_height_ratio",
+                "name": "Waist-to-height ratio",
+                "value": 0.5674157303370787,
+                "value_display": "0.57"
+              },
+              {
+                "feature": "BMXHT",
+                "name": "Height",
+                "value": 178.0,
+                "value_display": "178 cm"
+              },
+              {
+                "feature": "BMXWT",
+                "name": "Weight",
+                "value": 93.5,
+                "value_display": "94 kg"
+              }
+            ]
           },
           {
             "kind": "group",
@@ -127,7 +156,7 @@
             "unit": null,
             "phrase": "alcohol use (amount 2 drinks/day, any in the past year: yes)",
             "direction": "lower",
-            "share": 0.4,
+            "share": 0.5,
             "contribution": -0.025775,
             "members": [
               {
@@ -149,21 +178,18 @@
           "features": [
             "Told of high blood pressure",
             "Blood pressure medication",
-            "Height",
             "Serum creatinine",
             "Uric acid",
-            "Weight",
             "Sedentary time",
-            "Waist-to-height ratio",
             "Education",
             "Told of high cholesterol",
             "Family income-to-poverty ratio"
           ],
           "direction": "higher",
-          "share": 85.4,
-          "contribution": 0.022959
+          "share": 84.5,
+          "contribution": 0.726298
         },
-        "text": "Compared with the average profile in the model's training data, current smoking, HDL cholesterol of 39 mg/dL and non-HDL cholesterol of 171 mg/dL were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Age of 45 years, other Hispanic race/ethnicity and alcohol use (amount 2 drinks/day, any in the past year: yes) were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "text": "Compared with the average profile in the model's training data, current smoking, HDL cholesterol of 39 mg/dL and non-HDL cholesterol of 171 mg/dL were most associated with a higher estimated risk of an HbA1c of 5.7% or higher. Other Hispanic race/ethnicity, body size (BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg) and alcohol use (amount 2 drinks/day, any in the past year: yes) were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
         "waterfall": {
           "base_value": -0.268034,
           "steps": [
@@ -172,7 +198,7 @@
               "name": "Smoking",
               "value_display": "current smoking",
               "direction": "higher",
-              "share": 3.7,
+              "share": 4.7,
               "contribution": 0.247251
             },
             {
@@ -180,7 +206,7 @@
               "name": "HDL cholesterol",
               "value_display": "39 mg/dL",
               "direction": "higher",
-              "share": 3.1,
+              "share": 4.0,
               "contribution": 0.211553
             },
             {
@@ -188,31 +214,15 @@
               "name": "Non-HDL cholesterol",
               "value_display": "171 mg/dL",
               "direction": "higher",
-              "share": 1.8,
+              "share": 2.3,
               "contribution": 0.121016
-            },
-            {
-              "feature": "age_group",
-              "name": "Age group",
-              "value_display": "age group 40-59",
-              "direction": "higher",
-              "share": 1.6,
-              "contribution": 0.110608
-            },
-            {
-              "feature": "RIDAGEYR",
-              "name": "Age",
-              "value_display": "45 years",
-              "direction": "lower",
-              "share": 1.4,
-              "contribution": -0.095524
             },
             {
               "feature": "blood_pressure",
               "name": "Blood pressure",
               "value_display": "systolic 128 mmHg, diastolic 80 mmHg, high blood pressure, measured or treated: yes",
               "direction": "higher",
-              "share": 0.9,
+              "share": 1.1,
               "contribution": 0.059878
             },
             {
@@ -220,15 +230,23 @@
               "name": "Race/ethnicity",
               "value_display": "other Hispanic race/ethnicity",
               "direction": "lower",
-              "share": 0.8,
+              "share": 1.0,
               "contribution": -0.051351
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg",
+              "direction": "lower",
+              "share": 0.7,
+              "contribution": -0.037924
             },
             {
               "feature": "alcohol_use",
               "name": "Alcohol use",
               "value_display": "amount 2 drinks/day, any in the past year: yes",
               "direction": "lower",
-              "share": 0.4,
+              "share": 0.5,
               "contribution": -0.025775
             },
             {
@@ -236,7 +254,7 @@
               "name": "Total cholesterol",
               "value_display": "210 mg/dL",
               "direction": "higher",
-              "share": 0.4,
+              "share": 0.5,
               "contribution": 0.024784
             },
             {
@@ -244,27 +262,35 @@
               "name": "Sex",
               "value_display": "male sex",
               "direction": "higher",
-              "share": 0.3,
+              "share": 0.4,
               "contribution": 0.023111
             },
             {
+              "feature": "age",
+              "name": "Age",
+              "value_display": "45 years, age group 40-59",
+              "direction": "higher",
+              "share": 0.3,
+              "contribution": 0.015084
+            },
+            {
               "feature": null,
-              "name": "2 other features",
+              "name": "1 other features",
               "value_display": null,
               "direction": "lower",
-              "share": 0.2,
-              "contribution": -0.012595
+              "share": 0.0,
+              "contribution": -0.002481
             },
             {
               "feature": null,
               "name": "Values not provided",
               "value_display": null,
               "direction": "higher",
-              "share": 85.4,
-              "contribution": 0.022959
+              "share": 84.5,
+              "contribution": 0.726298
             }
           ],
-          "model_output": 0.36788,
+          "model_output": 1.043409,
           "output_space": "log_odds"
         },
         "details": [
@@ -287,15 +313,6 @@
             "contribution": -1.07989
           },
           {
-            "feature": "BMXHT",
-            "name": "Height",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": -0.803526
-          },
-          {
             "feature": "LBXSCR",
             "name": "Serum creatinine",
             "value": null,
@@ -312,15 +329,6 @@
             "not_provided": true,
             "group": null,
             "contribution": -0.612526
-          },
-          {
-            "feature": "BMXWT",
-            "name": "Weight",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": 0.282075
           },
           {
             "feature": "smoking_status",
@@ -350,15 +358,6 @@
             "contribution": -0.185214
           },
           {
-            "feature": "waist_height_ratio",
-            "name": "Waist-to-height ratio",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": -0.181888
-          },
-          {
             "feature": "non_hdl",
             "name": "Non-HDL cholesterol",
             "value": 171.0,
@@ -373,7 +372,7 @@
             "value": "40-59",
             "value_display": "age group 40-59",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": 0.110608
           },
           {
@@ -382,7 +381,7 @@
             "value": 45.0,
             "value_display": "45 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": -0.095524
           },
           {
@@ -393,6 +392,24 @@
             "not_provided": true,
             "group": null,
             "contribution": 0.068734
+          },
+          {
+            "feature": "BMXWT",
+            "name": "Weight",
+            "value": 93.5,
+            "value_display": "94 kg",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": 0.06514
+          },
+          {
+            "feature": "BMXHT",
+            "name": "Height",
+            "value": 178.0,
+            "value_display": "178 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.063268
           },
           {
             "feature": "RIDRETH3",
@@ -420,6 +437,15 @@
             "not_provided": true,
             "group": null,
             "contribution": 0.047858
+          },
+          {
+            "feature": "waist_height_ratio",
+            "name": "Waist-to-height ratio",
+            "value": 0.5674157303370787,
+            "value_display": "0.57",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.029682
           },
           {
             "feature": "LBXTC",
@@ -529,8 +555,8 @@
           "rows": 500
         },
         "base_value": -1.079958,
-        "model_output": 5.639773,
-        "probability": 0.2321,
+        "model_output": 0.88329,
+        "probability": 0.0714,
         "top_increasing": [
           {
             "kind": "feature",
@@ -541,21 +567,8 @@
             "unit": "mg/dL",
             "phrase": "HDL cholesterol of 39 mg/dL",
             "direction": "higher",
-            "share": 2.8,
+            "share": 4.1,
             "contribution": 0.452475,
-            "members": []
-          },
-          {
-            "kind": "feature",
-            "feature": "age_group",
-            "name": "Age group",
-            "value": "40-59",
-            "value_display": "age group 40-59",
-            "unit": null,
-            "phrase": "age group 40-59",
-            "direction": "higher",
-            "share": 1.7,
-            "contribution": 0.26609,
             "members": []
           },
           {
@@ -567,9 +580,41 @@
             "unit": "mg/dL",
             "phrase": "non-HDL cholesterol of 171 mg/dL",
             "direction": "higher",
-            "share": 1.1,
+            "share": 1.6,
             "contribution": 0.182078,
             "members": []
+          },
+          {
+            "kind": "group",
+            "feature": "blood_pressure",
+            "name": "Blood pressure",
+            "value": null,
+            "value_display": "systolic 128 mmHg, diastolic 80 mmHg, high blood pressure, measured or treated: yes",
+            "unit": null,
+            "phrase": "blood pressure (systolic 128 mmHg, diastolic 80 mmHg, high blood pressure, measured or treated: yes)",
+            "direction": "higher",
+            "share": 1.5,
+            "contribution": 0.171183,
+            "members": [
+              {
+                "feature": "sbp_mean",
+                "name": "Systolic blood pressure",
+                "value": 128.0,
+                "value_display": "128 mmHg"
+              },
+              {
+                "feature": "dbp_mean",
+                "name": "Diastolic blood pressure",
+                "value": 80.0,
+                "value_display": "80 mmHg"
+              },
+              {
+                "feature": "hypertension",
+                "name": "High blood pressure (measured or treated)",
+                "value": 1.0,
+                "value_display": "yes"
+              }
+            ]
           }
         ],
         "top_decreasing": [
@@ -582,32 +627,60 @@
             "unit": null,
             "phrase": "BMI category overweight",
             "direction": "lower",
-            "share": 0.7,
+            "share": 1.0,
             "contribution": -0.108838,
             "members": []
           },
           {
-            "kind": "feature",
-            "feature": "RIDAGEYR",
-            "name": "Age",
-            "value": 45.0,
-            "value_display": "45 years",
-            "unit": "years",
-            "phrase": "age of 45 years",
+            "kind": "group",
+            "feature": "body_size",
+            "name": "Body size",
+            "value": null,
+            "value_display": "BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg",
+            "unit": null,
+            "phrase": "body size (BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg)",
             "direction": "lower",
-            "share": 0.7,
-            "contribution": -0.107503,
-            "members": []
+            "share": 0.1,
+            "contribution": -0.013602,
+            "members": [
+              {
+                "feature": "BMXBMI",
+                "name": "BMI",
+                "value": 29.5,
+                "value_display": "29.5 kg/m²"
+              },
+              {
+                "feature": "BMXWAIST",
+                "name": "Waist circumference",
+                "value": 101.0,
+                "value_display": "101 cm"
+              },
+              {
+                "feature": "waist_height_ratio",
+                "name": "Waist-to-height ratio",
+                "value": 0.5674157303370787,
+                "value_display": "0.57"
+              },
+              {
+                "feature": "BMXHT",
+                "name": "Height",
+                "value": 178.0,
+                "value_display": "178 cm"
+              },
+              {
+                "feature": "BMXWT",
+                "name": "Weight",
+                "value": 93.5,
+                "value_display": "94 kg"
+              }
+            ]
           }
         ],
         "not_provided": {
           "features": [
             "Blood pressure medication",
-            "Height",
             "Told of high blood pressure",
             "Serum creatinine",
-            "Weight",
-            "Waist-to-height ratio",
             "Uric acid",
             "Told of high cholesterol",
             "Family income-to-poverty ratio",
@@ -615,10 +688,10 @@
             "Sedentary time"
           ],
           "direction": "higher",
-          "share": 89.7,
-          "contribution": 5.492315
+          "share": 87.9,
+          "contribution": 0.861349
         },
-        "text": "Compared with the average profile in the model's training data, HDL cholesterol of 39 mg/dL, age group 40-59 and non-HDL cholesterol of 171 mg/dL were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. BMI category overweight and age of 45 years were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "text": "Compared with the average profile in the model's training data, HDL cholesterol of 39 mg/dL, non-HDL cholesterol of 171 mg/dL and blood pressure (systolic 128 mmHg, diastolic 80 mmHg, high blood pressure, measured or treated: yes) were most associated with a higher estimated risk of an HbA1c of 6.5% or higher. BMI category overweight and body size (BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg) were most associated with a lower estimated risk. Some values were not provided, so this estimate is less certain. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
         "waterfall": {
           "base_value": -1.079958,
           "steps": [
@@ -627,23 +700,15 @@
               "name": "HDL cholesterol",
               "value_display": "39 mg/dL",
               "direction": "higher",
-              "share": 2.8,
+              "share": 4.1,
               "contribution": 0.452475
-            },
-            {
-              "feature": "age_group",
-              "name": "Age group",
-              "value_display": "age group 40-59",
-              "direction": "higher",
-              "share": 1.7,
-              "contribution": 0.26609
             },
             {
               "feature": "non_hdl",
               "name": "Non-HDL cholesterol",
               "value_display": "171 mg/dL",
               "direction": "higher",
-              "share": 1.1,
+              "share": 1.6,
               "contribution": 0.182078
             },
             {
@@ -651,47 +716,39 @@
               "name": "Blood pressure",
               "value_display": "systolic 128 mmHg, diastolic 80 mmHg, high blood pressure, measured or treated: yes",
               "direction": "higher",
-              "share": 1.1,
+              "share": 1.5,
               "contribution": 0.171183
+            },
+            {
+              "feature": "age",
+              "name": "Age",
+              "value_display": "45 years, age group 40-59",
+              "direction": "higher",
+              "share": 1.4,
+              "contribution": 0.158587
             },
             {
               "feature": "RIAGENDR",
               "name": "Sex",
               "value_display": "male sex",
               "direction": "higher",
-              "share": 0.9,
+              "share": 1.3,
               "contribution": 0.141628
-            },
-            {
-              "feature": "body_size",
-              "name": "Body size",
-              "value_display": "BMI 29.5 kg/m², waist 101 cm",
-              "direction": "higher",
-              "share": 0.7,
-              "contribution": 0.111914
             },
             {
               "feature": "bmi_category",
               "name": "BMI category",
               "value_display": "BMI category overweight",
               "direction": "lower",
-              "share": 0.7,
+              "share": 1.0,
               "contribution": -0.108838
-            },
-            {
-              "feature": "RIDAGEYR",
-              "name": "Age",
-              "value_display": "45 years",
-              "direction": "lower",
-              "share": 0.7,
-              "contribution": -0.107503
             },
             {
               "feature": "RIDRETH3",
               "name": "Race/ethnicity",
               "value_display": "other Hispanic race/ethnicity",
               "direction": "higher",
-              "share": 0.3,
+              "share": 0.5,
               "contribution": 0.052595
             },
             {
@@ -699,27 +756,43 @@
               "name": "Smoking",
               "value_display": "current smoking",
               "direction": "higher",
-              "share": 0.2,
+              "share": 0.4,
               "contribution": 0.038995
             },
             {
-              "feature": null,
-              "name": "2 other features",
-              "value_display": null,
+              "feature": "alcohol_use",
+              "name": "Alcohol use",
+              "value_display": "amount 2 drinks/day, any in the past year: yes",
               "direction": "higher",
               "share": 0.2,
-              "contribution": 0.026798
+              "contribution": 0.018017
+            },
+            {
+              "feature": "body_size",
+              "name": "Body size",
+              "value_display": "BMI 29.5 kg/m², waist 101 cm, waist-to-height ratio 0.57, height 178 cm, weight 94 kg",
+              "direction": "lower",
+              "share": 0.1,
+              "contribution": -0.013602
+            },
+            {
+              "feature": null,
+              "name": "1 other features",
+              "value_display": null,
+              "direction": "higher",
+              "share": 0.1,
+              "contribution": 0.008781
             },
             {
               "feature": null,
               "name": "Values not provided",
               "value_display": null,
               "direction": "higher",
-              "share": 89.7,
-              "contribution": 5.492315
+              "share": 87.9,
+              "contribution": 0.861349
             }
           ],
-          "model_output": 5.639773,
+          "model_output": 0.88329,
           "output_space": "log_odds"
         },
         "details": [
@@ -731,15 +804,6 @@
             "not_provided": true,
             "group": "blood_pressure",
             "contribution": -3.497701
-          },
-          {
-            "feature": "BMXHT",
-            "name": "Height",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": 3.147893
           },
           {
             "feature": "told_high_bp",
@@ -758,24 +822,6 @@
             "not_provided": true,
             "group": null,
             "contribution": 1.47501
-          },
-          {
-            "feature": "BMXWT",
-            "name": "Weight",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": 0.754046
-          },
-          {
-            "feature": "waist_height_ratio",
-            "name": "Waist-to-height ratio",
-            "value": null,
-            "value_display": "not provided",
-            "not_provided": true,
-            "group": "body_size",
-            "contribution": 0.729027
           },
           {
             "feature": "LBXSUA",
@@ -810,7 +856,7 @@
             "value": "40-59",
             "value_display": "age group 40-59",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": 0.26609
           },
           {
@@ -877,6 +923,33 @@
             "contribution": 0.141628
           },
           {
+            "feature": "BMXHT",
+            "name": "Height",
+            "value": 178.0,
+            "value_display": "178 cm",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.118317
+          },
+          {
+            "feature": "waist_height_ratio",
+            "name": "Waist-to-height ratio",
+            "value": 0.5674157303370787,
+            "value_display": "0.57",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": -0.117298
+          },
+          {
+            "feature": "BMXWT",
+            "name": "Weight",
+            "value": 93.5,
+            "value_display": "94 kg",
+            "not_provided": false,
+            "group": "body_size",
+            "contribution": 0.110099
+          },
+          {
             "feature": "bmi_category",
             "name": "BMI category",
             "value": "overweight",
@@ -891,7 +964,7 @@
             "value": 45.0,
             "value_display": "45 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": -0.107503
           },
           {

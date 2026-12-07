@@ -1,10 +1,21 @@
 {
   "generated_by": "export_frontend_meta.py",
   "source": "configs/feature_display.yaml",
-  "source_sha256": "551df31c69bcb66e6f66de8544dc775e7c5d776aaf7b2623a5ceb16121a75b6a",
+  "source_sha256": "b2ebd12ddbfe719c455ea3d7d7156ed7c0d8d4a1e8f2c9f19666ae4e446b4142",
   "missing_default": "{name} not provided",
   "missing_note_min_share": 0.05,
   "groups": {
+    "age": {
+      "name": "Age",
+      "members": [
+        "RIDAGEYR",
+        "age_group"
+      ],
+      "labels": {
+        "RIDAGEYR": "",
+        "age_group": ""
+      }
+    },
     "blood_pressure": {
       "name": "Blood pressure",
       "members": [
