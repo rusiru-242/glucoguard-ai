@@ -108,3 +108,26 @@ test("about", async ({ page }) => {
   await expect(page.getByTestId("fairness-flags")).toBeVisible();
   await shot(page, "10-about");
 });
+
+test("phone and tablet", async ({ page }) => {
+  // phone: home with the navigation drawer open, and the report's at-a-glance cards
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByTestId("home-hero-image")).toBeVisible();
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+  await page.screenshot({
+    path: path.join(OUT, "13-home-mobile-menu.png"),
+    animations: "disabled",
+  });
+  await makeReport(page);
+  await page
+    .getByTestId("glance-card-b_kidney")
+    .evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await page.screenshot({ path: path.join(OUT, "14-report-mobile.png"), animations: "disabled" });
+  // tablet: the home page
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/");
+  await expect(page.getByText("module_c.readmit_30d").first()).toBeVisible();
+  await page.screenshot({ path: path.join(OUT, "15-home-tablet.png"), animations: "disabled" });
+});
