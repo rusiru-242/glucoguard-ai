@@ -15,12 +15,11 @@ import {
   waistHeightRatio,
   yearsSinceDiagnosis,
 } from "./derived";
-import { FORM_FIELDS } from "./fields";
-import { EXAMPLES, fromCombinedInput, toCombinedInput } from "./payload";
+import { ALL_FIELDS } from "./fields";
 
 /** Python case (flat friendly names) -> form values keyed by section.field. */
 const SECTION_OF: Record<string, string> = Object.fromEntries(
-  Object.entries(FORM_FIELDS).flatMap(([s, fields]) => fields.map((f) => [f.name, s])),
+  ALL_FIELDS.filter((f) => f.section !== "hospital_encounter").map((f) => [f.name, f.section]),
 );
 const toValues = (input: Record<string, unknown>) =>
   Object.fromEntries(
@@ -67,26 +66,6 @@ describe("read-only derived values equal the predictors' code (form_meta.json ex
       const { total_prior_visits, ...meds } = expected;
       expect(medicationSummary(v)).toEqual(meds);
       expect(totalPriorVisits(v)).toBe(total_prior_visits);
-    },
-  );
-});
-
-describe("examples survive the form", () => {
-  it.each(EXAMPLES.map((e) => [e.key, e] as const))(
-    "%s: the request equals the API example apart from derived fields",
-    (_, e) => {
-      const body = toCombinedInput(fromCombinedInput(e.body)) as Record<string, unknown>;
-      const derived = new Set(Object.keys((meta as { derived: Record<string, string> }).derived));
-      for (const [section, fields] of Object.entries(e.body)) {
-        if (section === "patient_id") continue;
-        for (const [name, value] of Object.entries(fields as Record<string, unknown>)) {
-          const got = (body[section] as Record<string, unknown>)[name];
-          // derived fields the form does not ask are either recomputed (medication summary)
-          // or left to the API (BMI from height and weight, encounter age from demographics)
-          if (derived.has(`${section}.${name}`) && got === undefined) continue;
-          expect(got, `${section}.${name}`).toEqual(value);
-        }
-      }
     },
   );
 });

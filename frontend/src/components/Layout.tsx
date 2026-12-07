@@ -107,10 +107,15 @@ export function Layout() {
           </p>
           <nav
             aria-label="Footer"
-            className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 border-y border-primary/15 py-2"
+            className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-2 border-y border-primary/15 py-2"
           >
             {NAV.filter((n) => n.to !== "/").map((n) => (
-              <Link key={n.to} to={n.to} className="text-label-md text-primary hover:underline">
+              // min 24 px tall targets (WCAG 2.2 target size) when the links wrap on a phone
+              <Link
+                key={n.to}
+                to={n.to}
+                className="inline-flex min-h-6 items-center text-label-md text-primary hover:underline"
+              >
                 {n.label}
               </Link>
             ))}

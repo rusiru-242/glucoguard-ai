@@ -4,6 +4,7 @@
  * the API's response is what the report shows.
  */
 import { FIELD_BY_ID, REQUIREMENTS, type ModuleCode } from "./fields";
+import { sentValues } from "./layout";
 import { encounterEntered, isProvided, type FormValues } from "./payload";
 
 export interface ModulePreview {
@@ -33,7 +34,9 @@ function missingFor(values: FormValues, module: ModuleCode) {
   }));
 }
 
-export function previewModules(values: FormValues): ModulePreview[] {
+/** Judged on what the API will receive: inputs the form hides are not sent. */
+export function previewModules(shown: FormValues, research = false): ModulePreview[] {
+  const values = sentValues(shown, research);
   const diagnosed = yes(values["diabetes.diagnosed_diabetes"]);
   const onMeds =
     yes(values["diabetes.taking_insulin"]) || yes(values["diabetes.taking_diabetes_pills"]);

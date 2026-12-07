@@ -19,7 +19,7 @@ export interface FormMeta {
   age_bands: string[];
   age_group: { bins: number[]; labels: string[] };
   hypertension: { sbp_min: number; dbp_min: number };
-  form: Record<string, "required" | "more" | "derived" | "unused">;
+  form: Record<string, "asked" | "research" | "derived" | "removed" | "unused">;
 }
 export const FORM_META = meta as unknown as FormMeta;
 
@@ -174,108 +174,57 @@ export interface DerivedRow {
 const yn = (b: boolean | null) => (b === null ? null : b ? "Yes" : "No");
 const fixed = (n: number | null, d: number) => (n === null ? null : n.toFixed(d));
 
-/** The computed values shown read-only in each section. */
-export function derivedRows(section: string, v: Values): DerivedRow[] {
-  switch (section) {
-    case "demographics":
-      return [
-        {
-          id: "age_group",
-          label: "Age group",
-          value: ageGroup(v),
-          note: "From age (Module A)",
-        },
-      ];
-    case "measurements":
-      return [
-        {
-          id: "bmi",
-          label: "BMI (kg/m²)",
-          value: fixed(bmi(v), 1),
-          note: "Weight ÷ height²",
-        },
-        {
-          id: "waist_height_ratio",
-          label: "Waist-to-height ratio",
-          value: fixed(waistHeightRatio(v), 2),
-          note: "Waist ÷ height",
-        },
-      ];
-    case "labs":
-      return [
-        {
-          id: "non_hdl",
-          label: "Non-HDL cholesterol (mg/dL)",
-          value: fixed(nonHdl(v), 0),
-          note: "Total − HDL cholesterol",
-        },
-      ];
-    case "diabetes":
-      return [
-        {
-          id: "diabetes_duration_years",
-          label: "Years since diagnosis",
-          value: fixed(yearsSinceDiagnosis(v), 0),
-          note: "Age − age at diagnosis",
-        },
-        {
-          id: "taking_diabetes_medication",
-          label: "Taking diabetes medication",
-          value: yn(takingDiabetesMedication(v)),
-          note: "Insulin or diabetes pills",
-        },
-      ];
-    case "history":
-      return [
-        {
-          id: "hypertension",
-          label: "High blood pressure, measured or treated",
-          value: yn(hypertension(v)),
-          note: `Systolic ≥ ${FORM_META.hypertension.sbp_min} or diastolic ≥ ${FORM_META.hypertension.dbp_min} mmHg, told of high blood pressure, or on medication`,
-        },
-      ];
-    case "hospital_encounter": {
-      const m = medicationSummary(v);
-      return [
-        {
-          id: "age_band",
-          label: "Age band",
-          value: encounterAgeBand(v),
-          note: "From the age in Demographics",
-        },
-        {
-          id: "gender",
-          label: "Gender",
-          value: encounterGender(v),
-          note: "From sex in Demographics",
-        },
-        {
-          id: "race",
-          label: "Race",
-          value: encounterRace(v),
-          note: "From race/ethnicity in Demographics",
-        },
-        {
-          id: "total_prior_visits",
-          label: "Prior visits, total",
-          value: fixed(totalPriorVisits(v), 0),
-          note: "Outpatient + emergency + inpatient",
-        },
-        {
-          id: "n_meds",
-          label: "Diabetes drugs used / increased / decreased",
-          value: `${m.n_meds_used} / ${m.n_meds_up} / ${m.n_meds_down}`,
-          note: "From the diabetes medication list",
-        },
-        {
-          id: "on_diabetes_medication",
-          label: "On diabetes medication",
-          value: yn(m.on_diabetes_medication),
-          note: "Any drug in the list not “No”",
-        },
-      ];
-    }
+/**
+ * The computed value an `auto` item of configs/form_layout.yaml shows read-only, or null for an
+ * unknown key. `value` is null while its inputs are missing.
+ */
+export function autoRow(key: string, v: Values): DerivedRow | null {
+  switch (key) {
+    case "bmi":
+      return { id: key, label: "BMI (kg/m²)", value: fixed(bmi(v), 1), note: "Weight ÷ height²" };
+    case "waist_height_ratio":
+      return {
+        id: key,
+        label: "Waist-to-height ratio",
+        value: fixed(waistHeightRatio(v), 2),
+        note: "Waist ÷ height",
+      };
+    case "hypertension":
+      return {
+        id: key,
+        label: "High blood pressure, measured or treated",
+        value: yn(hypertension(v)),
+        note: `Systolic ≥ ${FORM_META.hypertension.sbp_min} or diastolic ≥ ${FORM_META.hypertension.dbp_min} mmHg, told of high blood pressure, or on medication`,
+      };
+    case "non_hdl":
+      return {
+        id: key,
+        label: "Non-HDL cholesterol (mg/dL)",
+        value: fixed(nonHdl(v), 0),
+        note: "Total − HDL cholesterol",
+      };
+    case "diabetes_duration_years":
+      return {
+        id: key,
+        label: "Years since diagnosis",
+        value: fixed(yearsSinceDiagnosis(v), 0),
+        note: "Age − age at diagnosis",
+      };
+    case "age_band":
+      return {
+        id: key,
+        label: "Age band",
+        value: encounterAgeBand(v),
+        note: "From the age in Patient & demographics",
+      };
+    case "on_diabetes_medication":
+      return {
+        id: key,
+        label: "Diabetes medication",
+        value: yn(medicationSummary(v).on_diabetes_medication),
+        note: "Yes when a drug in the medication list is not “No”",
+      };
     default:
-      return [];
+      return null;
   }
 }

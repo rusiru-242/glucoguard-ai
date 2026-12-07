@@ -804,13 +804,19 @@ export interface components {
             diag_1_icd10?: string | null;
             /** Diag 1 Group */
             diag_1_group?: ("circulatory" | "respiratory" | "digestive" | "diabetes" | "injury" | "musculoskeletal" | "genitourinary" | "neoplasms" | "other") | null;
-            /** Diag 2 */
+            /**
+             * Diag 2
+             * @description Secondary diagnosis
+             */
             diag_2?: string | null;
             /** Diag 2 Icd10 */
             diag_2_icd10?: string | null;
             /** Diag 2 Group */
             diag_2_group?: ("circulatory" | "respiratory" | "digestive" | "diabetes" | "injury" | "musculoskeletal" | "genitourinary" | "neoplasms" | "other") | null;
-            /** Diag 3 */
+            /**
+             * Diag 3
+             * @description Additional diagnosis
+             */
             diag_3?: string | null;
             /** Diag 3 Icd10 */
             diag_3_icd10?: string | null;
@@ -1363,13 +1369,19 @@ export interface components {
             diag_1_icd10?: string | null;
             /** Diag 1 Group */
             diag_1_group?: ("circulatory" | "respiratory" | "digestive" | "diabetes" | "injury" | "musculoskeletal" | "genitourinary" | "neoplasms" | "other") | null;
-            /** Diag 2 */
+            /**
+             * Diag 2
+             * @description Secondary diagnosis
+             */
             diag_2?: string | null;
             /** Diag 2 Icd10 */
             diag_2_icd10?: string | null;
             /** Diag 2 Group */
             diag_2_group?: ("circulatory" | "respiratory" | "digestive" | "diabetes" | "injury" | "musculoskeletal" | "genitourinary" | "neoplasms" | "other") | null;
-            /** Diag 3 */
+            /**
+             * Diag 3
+             * @description Additional diagnosis
+             */
             diag_3?: string | null;
             /** Diag 3 Icd10 */
             diag_3_icd10?: string | null;

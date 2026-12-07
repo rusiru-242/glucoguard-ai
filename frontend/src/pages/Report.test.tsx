@@ -3,15 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { http } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import type { CombinedInput, CombinedResult } from "@/api/types";
-import { EXAMPLES, toCombinedInput, fromCombinedInput } from "@/lib/payload";
+import { EXAMPLES, SUPER_CASES, toCombinedInput } from "@/lib/payload";
 import { STATUS_LABEL } from "@/lib/status";
 import undiagnosed from "@/test/fixtures/combined_undiagnosed.json";
 import { renderAt } from "@/test/render";
 import { fixtures, server, url } from "@/test/server";
 
-const discharge = toCombinedInput(
-  fromCombinedInput(EXAMPLES.find((e) => e.key === "discharge")!.body),
-);
+const discharge = toCombinedInput(EXAMPLES.find((e) => e.key === "P4")!.values);
 const combined = fixtures.combined as unknown as CombinedResult;
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 
@@ -150,5 +148,18 @@ describe("report", () => {
     for (const el of screen.getAllByTestId(/^complication-/)) {
       expect(el.className).not.toMatch(/print-avoid-break/);
     }
+  });
+
+  it("lists the information provided in form order, on its own printed page", async () => {
+    renderReport(combined);
+    const info = await screen.findByTestId("information-provided");
+    expect(info).toHaveClass("print-page-before");
+    const ids = [...info.querySelectorAll("[data-input]")]
+      .map((el) => el.getAttribute("data-input")!)
+      .filter((id) => !id.startsWith("auto."));
+    // the request of P4, so exactly P4's inputs in the order of demo_data/super_cases.json
+    expect(ids).toEqual(Object.keys(SUPER_CASES.find((c) => c.key === "P4")!.input));
+    expect(within(info).getByText("Body measurements")).toBeInTheDocument();
+    expect(within(info).getByText(/ICD-9 428 · Heart failure/)).toBeInTheDocument();
   });
 });

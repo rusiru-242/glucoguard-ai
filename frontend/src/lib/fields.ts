@@ -9,27 +9,21 @@
 import openapi from "../../openapi.json";
 import dictionary from "@/generated/data_dictionary.json";
 import display from "@/generated/feature_display.json";
+import layout from "@/generated/form_layout.json";
 import { FORM_META, medId } from "./derived";
 
 export type ModuleCode = "A" | "B" | "C";
+/** Sections of the combined request (API structure; the form's steps are in layout.ts). */
 export type SectionKey =
   "demographics" | "measurements" | "labs" | "diabetes" | "history" | "hospital_encounter";
 
-export const SECTIONS: { key: SectionKey; title: string; description: string }[] = [
-  { key: "demographics", title: "Demographics", description: "Age, sex and background" },
-  { key: "measurements", title: "Measurements", description: "Body size and blood pressure" },
-  { key: "labs", title: "Labs", description: "Laboratory results, if available" },
-  { key: "diabetes", title: "Diabetes", description: "Diagnosis and diabetes medication" },
-  {
-    key: "history",
-    title: "History",
-    description: "Blood pressure, cholesterol, smoking, alcohol",
-  },
-  {
-    key: "hospital_encounter",
-    title: "Hospital encounter",
-    description: "Only for a hospital stay ending in discharge (Module C)",
-  },
+export const SECTIONS: { key: SectionKey }[] = [
+  { key: "demographics" },
+  { key: "measurements" },
+  { key: "labs" },
+  { key: "diabetes" },
+  { key: "history" },
+  { key: "hospital_encounter" },
 ];
 
 export type FieldKind = "number" | "integer" | "boolean" | "enum" | "coded" | "text";
@@ -56,11 +50,11 @@ export interface FieldDef {
   /** "used_for" text from the backend data dictionary, e.g. "A: core; B: optional" */
   usedFor: string;
   /**
-   * Place on the form (configs/form_layout.yaml via form_meta.json): "required" first,
-   * "more" in the collapsed "More details", "medication" in the Module C drug list; "derived"
-   * fields are not asked (computed and shown read-only) and "unused" ones are not shown.
+   * Place on the form (configs/form_layout.yaml via form_meta.json): "asked", "research" (asked
+   * only with Research view on), "medication" (Module C drug list); "derived" fields are
+   * computed, "removed" ones no longer asked (the API still accepts both).
    */
-  form: "required" | "more" | "derived" | "unused" | "medication";
+  form: "asked" | "research" | "derived" | "removed" | "unused" | "medication";
 }
 
 type Json = Record<string, unknown>;
@@ -192,7 +186,7 @@ function buildField(section: SectionKey, name: string): FieldDef {
     description: src.description ?? null,
     modules,
     usedFor: row?.used_for ?? "",
-    form: FORM_META.form[`${section}.${name}`] ?? "more",
+    form: FORM_META.form[`${section}.${name}`] ?? "asked",
   };
 }
 
@@ -231,21 +225,24 @@ export const ALL_FIELDS: FieldDef[] = SECTIONS.flatMap(({ key }) => FIELDS[key])
 
 export const MEDICATION_FIELDS: FieldDef[] = FORM_META.medications.map(medicationField);
 
-/** Inputs the form shows per section: required first, then "more", then the drug list. */
-const RANK = { required: 0, more: 1, medication: 2 } as const;
-const shown = (f: FieldDef): f is FieldDef & { form: keyof typeof RANK } => f.form in RANK;
-export const FORM_FIELDS: Record<SectionKey, FieldDef[]> = Object.fromEntries(
-  SECTIONS.map(({ key }) => [
-    key,
-    [...FIELDS[key], ...(key === "hospital_encounter" ? MEDICATION_FIELDS : [])]
-      .filter(shown)
-      .sort((a, b) => RANK[a.form] - RANK[b.form]),
-  ]),
-) as Record<SectionKey, FieldDef[]>;
-export const ALL_FORM_FIELDS: FieldDef[] = SECTIONS.flatMap(({ key }) => FORM_FIELDS[key]);
-
 export const FIELD_BY_ID: Record<string, FieldDef> = Object.fromEntries(
   [...ALL_FIELDS, ...MEDICATION_FIELDS].map((f) => [f.id, f]),
+);
+
+const LAYOUT = layout as unknown as {
+  input_order: string[];
+  removed: Record<string, string>;
+  steps: { groups: { items: { id: string; fields: string[] }[] }[] }[];
+};
+/** Every input the form asks, in form order (configs/form_layout.yaml); patient_id apart. */
+export const ALL_FORM_FIELDS: FieldDef[] = LAYOUT.input_order
+  .filter((id) => id !== "patient_id")
+  .map((id) => FIELD_BY_ID[id]!);
+/** Combined-request field -> the form input that fills it (diag_1_icd10 -> diag_1). */
+const INPUT_FOR: Record<string, string> = Object.fromEntries(
+  LAYOUT.steps.flatMap((s) =>
+    s.groups.flatMap((g) => g.items.flatMap((i) => (i.fields ?? []).map((f) => [f, i.id]))),
+  ),
 );
 
 /** Field names of the Module B request (used only for the Research view call). */
@@ -300,9 +297,16 @@ function parseRequirements(): Requirement[] {
       if (module === "C" && alternatives.some((a) => a.includes("hospital_encounter.age_years"))) {
         alternatives = [...alternatives, ["demographics.age_years"]];
       }
-      // the form does not ask for derived fields (BMI: height + weight is asked instead)
-      alternatives = alternatives.filter((a) =>
-        a.every((id) => FIELD_BY_ID[id]?.form !== "derived"),
+      // the form does not ask derived or removed fields (BMI: height + weight is asked
+      // instead); a field filled by another input counts as that input (diag_1_icd10 is typed
+      // into the diagnosis input diag_1)
+      alternatives = alternatives
+        .filter((a) =>
+          a.every((id) => !["derived", "removed"].includes(FIELD_BY_ID[id]?.form ?? "")),
+        )
+        .map((a) => [...new Set(a.map((id) => INPUT_FOR[id] ?? id))]);
+      alternatives = alternatives.filter(
+        (a, i) => alternatives.findIndex((b) => JSON.stringify(b) === JSON.stringify(a)) === i,
       );
       if (!alternatives.length) continue;
       const key = `${module}|${scope.join(",")}|${JSON.stringify(alternatives)}`;

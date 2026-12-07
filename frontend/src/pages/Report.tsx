@@ -12,6 +12,7 @@ import type {
 import { ExplanationPanel } from "@/components/ExplanationPanel";
 import { ModelContext } from "@/components/ModelContext";
 import { ProblemAlert } from "@/components/ProblemAlert";
+import { ProvidedList } from "@/components/ProvidedList";
 import { BANNER_TEXT, DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
 import { riskLevel } from "@/lib/risk";
@@ -23,9 +24,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Switch } from "@/components/ui/switch";
 import { pct, withoutPrototypeNotice } from "@/lib/format";
 import { COMPLICATION_TITLE, modelIdFromVersion, outcomeText } from "@/lib/models";
-import { toModuleBInput } from "@/lib/payload";
+import { fromCombinedInput, toModuleBInput } from "@/lib/payload";
 import { useAssessment } from "@/state/assessment";
-import { useState } from "react";
 
 function Reasons({ status, reasons }: { status: Status; reasons: string[] }) {
   if (status === "ok" || !reasons.length) return null;
@@ -379,8 +379,7 @@ function ReadmissionCard({ r }: { r: Readmission }) {
 }
 
 export function ReportPage() {
-  const { result, request, receivedAt } = useAssessment();
-  const [researchView, setResearchView] = useState(false);
+  const { result, request, receivedAt, researchView, setResearchView } = useAssessment();
   const bDiagnosed = result?.modules.complications.status === "ok";
   const research = useResearchComplications(
     request ? toModuleBInput(request) : null,
@@ -459,6 +458,26 @@ export function ReportPage() {
         research={researchView && research.data ? research.data : null}
       />
       <ReadmissionCard r={m.readmission} />
+
+      {request ? (
+        <section
+          aria-labelledby="provided-h"
+          className="print-page-before space-y-4 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft print:border-0 print:p-0 print:shadow-none"
+          data-testid="information-provided"
+        >
+          <div>
+            <h2 id="provided-h" className="text-headline-sm text-fg">
+              Information provided
+            </h2>
+            <p className="text-body-md text-muted">
+              What was sent for this report, in the order of the form. Computed values are worked
+              out from the other answers.
+            </p>
+          </div>
+          {/* the request holds only what was sent, so every input it contains is listed */}
+          <ProvidedList values={fromCombinedInput(request)} research headingLevel={3} />
+        </section>
+      ) : null}
 
       <footer className="space-y-3 rounded-2xl border border-outline-variant bg-surface p-6 text-body-sm text-muted print-avoid-break print:border-0 print:border-t print:p-0 print:pt-4">
         <p className="text-label-lg text-fg">Model versions</p>

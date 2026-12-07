@@ -1,26 +1,26 @@
 /**
- * Form values (strings, keyed by field id) <-> the combined request body. Field selection and
+ * Form values (strings, keyed by input id) <-> the combined request body. Field selection and
  * type conversion, plus the fields the form computes instead of asking (configs/form_layout.yaml):
  * the Module C medication summary is computed from the drug list exactly as the training data
- * was (derived.ts). The API validates everything again.
+ * was (derived.ts). Inputs the form hides (layout.ts isVisible) are not sent. The API validates
+ * everything again.
  */
-import openapi from "../../openapi.json";
+import superCases from "@/generated/super_cases.json";
 import type { CombinedInput } from "@/api/types";
-import {
-  FORM_META,
-  medicationsEntered,
-  medicationSummary,
-  medId,
-  type MedicationSummary,
-} from "./derived";
-import { ALL_FORM_FIELDS, FIELD_BY_ID, MODULE_B_FIELDS, SECTIONS, type SectionKey } from "./fields";
+import { FORM_META, medicationSummary, medId, type MedicationSummary } from "./derived";
+import { ALL_FORM_FIELDS, FIELD_BY_ID, MODULE_B_FIELDS, SECTIONS } from "./fields";
+import { codeSystem } from "./icd9";
+import { INPUT_OF_FIELD, inputVisible, TOGGLES } from "./layout";
 
 export type FormValues = Record<string, string>;
 export const PATIENT_ID = "patient_id";
+/** The Hospital encounter step's switch ("Patient is being discharged from hospital"). */
+export const ENCOUNTER = "encounter";
 
 export function emptyValues(): FormValues {
   return Object.fromEntries([
     [PATIENT_ID, ""],
+    ...TOGGLES.map((t) => [t, ""]),
     ...ALL_FORM_FIELDS.map((f) => [
       f.id,
       f.form === "medication" ? FORM_META.medication_default : "",
@@ -50,14 +50,9 @@ function convert(id: string, raw: string): unknown {
   }
 }
 
-/** A hospital encounter is entered when any encounter answer is given (drugs: not "No"). */
+/** A hospital encounter is sent when the step's switch is on. */
 export function encounterEntered(values: FormValues): boolean {
-  return (
-    ALL_FORM_FIELDS.some(
-      (f) =>
-        f.section === "hospital_encounter" && f.form !== "medication" && isProvided(values[f.id]),
-    ) || medicationsEntered(values)
-  );
+  return values[ENCOUNTER] === "true";
 }
 
 /** "Medication changed" is necessarily yes when a drug's dose went up or down. */
@@ -65,15 +60,26 @@ export function medicationChangeForced(values: FormValues): boolean {
   return medicationSummary(values).n_meds_changed > 0;
 }
 
-/** Build the combined request: only provided fields; no encounter section when it is empty. */
-export function toCombinedInput(values: FormValues): CombinedInput {
+/**
+ * Build the combined request: provided inputs the form shows (Research-view-only inputs only
+ * when `research` is on); no encounter section when its switch is off. A diagnosis is sent as
+ * diag_N (ICD-9) or diag_N_icd10 (ICD-10).
+ */
+export function toCombinedInput(values: FormValues, research = false): CombinedInput {
   const body: Record<string, unknown> = {};
   if (isProvided(values[PATIENT_ID])) body.patient_id = values[PATIENT_ID]!.trim();
   for (const { key } of SECTIONS) {
     const section: Record<string, unknown> = {};
     for (const f of ALL_FORM_FIELDS.filter((x) => x.section === key && x.form !== "medication")) {
       const raw = values[f.id];
-      if (isProvided(raw)) section[f.name] = convert(f.id, raw!);
+      if (!isProvided(raw) || !inputVisible(f.id, values, research)) continue;
+      if (/^diag_\d$/.test(f.name) && codeSystem(raw!) === "icd10") {
+        section[`${f.name}_icd10`] = raw!.trim().toUpperCase();
+      } else if (/^diag_\d$/.test(f.name)) {
+        section[f.name] = raw!.trim().toUpperCase();
+      } else {
+        section[f.name] = convert(f.id, raw!);
+      }
     }
     if (key === "hospital_encounter") {
       if (encounterEntered(values)) {
@@ -145,7 +151,7 @@ export function fromCombinedInput(body: Record<string, unknown>): FormValues {
   for (const { key } of SECTIONS) {
     const section = (body[key] ?? {}) as Record<string, unknown>;
     for (const [name, v] of Object.entries(section)) {
-      const id = `${key}.${name}`;
+      const id = INPUT_OF_FIELD[`${key}.${name}`] ?? `${key}.${name}`;
       if (id in values && v !== null && v !== undefined) values[id] = String(v);
     }
   }
@@ -162,6 +168,7 @@ export function fromCombinedInput(body: Record<string, unknown>): FormValues {
   }
   const enc = body.hospital_encounter as Record<string, unknown> | undefined | null;
   if (enc) {
+    values[ENCOUNTER] = "true";
     if (!isProvided(values["demographics.age_years"]) && typeof enc.age_years === "number") {
       values["demographics.age_years"] = String(enc.age_years);
     }
@@ -170,48 +177,39 @@ export function fromCombinedInput(body: Record<string, unknown>): FormValues {
   return values;
 }
 
-/* ------------------------------------------------------------ examples (from the API docs) */
-type OpenApiExamples = Record<string, { summary?: string; value: Record<string, unknown> }>;
-const combinedExamples = (
-  openapi as unknown as {
-    paths: Record<
-      string,
-      { post: { requestBody: { content: { "application/json": { examples: OpenApiExamples } } } } }
-    >;
+/* --------------------------------------------- example patients (demo_data/super_cases.json) */
+export interface SuperCase {
+  key: string;
+  label: string;
+  description: string;
+  /** form values in form order */
+  input: Record<string, string | number | boolean>;
+  /** the combined request the form sends for them */
+  request: Record<string, unknown>;
+  /** the real models' outputs for that request (scripts/build_super_cases.py) */
+  expected: Record<string, unknown>;
+}
+export const SUPER_CASES: SuperCase[] = (superCases as unknown as { cases: SuperCase[] }).cases;
+
+/** Example input -> form values (the step switch is on when an encounter value is given). */
+export function fromCaseInput(input: SuperCase["input"]): FormValues {
+  const values = emptyValues();
+  for (const [id, v] of Object.entries(input)) values[id] = String(v);
+  if (Object.keys(input).some((id) => id.startsWith("hospital_encounter."))) {
+    values[ENCOUNTER] = "true";
   }
-).paths["/api/v1/predict/combined"]!.post.requestBody.content["application/json"].examples;
+  return values;
+}
 
-const withEncounter = combinedExamples.diagnosed_with_encounter!.value;
-const { hospital_encounter: _omit, ...diagnosedOnly } = withEncounter;
-void _omit;
-
-/** The fictional request examples published in the API's OpenAPI document. */
+/** The fictional example patients P1-P5 (Load-example buttons). */
 export const EXAMPLES: {
   key: string;
   label: string;
   description: string;
-  body: Record<string, unknown>;
-}[] = [
-  {
-    key: "undiagnosed",
-    label: "Undiagnosed adult",
-    description: "Runs Module A (early detection)",
-    body: combinedExamples.undiagnosed!.value,
-  },
-  {
-    key: "diagnosed",
-    label: "Diagnosed patient",
-    description: "Runs Module B (complications)",
-    body: { ...diagnosedOnly, patient_id: "demo-diagnosed" },
-  },
-  {
-    key: "discharge",
-    label: "Hospital discharge",
-    description: "Runs Modules B and C (complications + readmission)",
-    body: withEncounter,
-  },
-];
-
-export const SECTION_TITLES: Record<SectionKey, string> = Object.fromEntries(
-  SECTIONS.map((s) => [s.key, s.title]),
-) as Record<SectionKey, string>;
+  values: FormValues;
+}[] = SUPER_CASES.map((c) => ({
+  key: c.key,
+  label: `${c.key} ${c.label}`,
+  description: c.description,
+  values: fromCaseInput(c.input),
+}));
