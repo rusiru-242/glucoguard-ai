@@ -6,6 +6,7 @@ GlucoGuard AI is a research prototype, not a clinical diagnosis tool.
 |---|---|
 | [final_report.md](final_report.md) | The project report: data, methods, results, explainability, limitations |
 | [user_guide.md](user_guide.md) | Using the web app and the API |
+| [form_fields.md](form_fields.md) | Assessment form audit: every field, the models that use it, required / more details / derived (generated) |
 | [demo_guide.md](demo_guide.md) | A 7–10 minute demo script, backup plan and examiner questions |
 | [deployment.md](deployment.md) | Docker image, Hugging Face Spaces, Render / Railway, production settings |
 | [reproduce.md](reproduce.md) | Rebuilding every result from public data |

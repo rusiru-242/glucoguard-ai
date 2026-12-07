@@ -1,5 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, Eraser, FileInput, Loader2, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  CircleSlash,
+  Eraser,
+  FileInput,
+  Loader2,
+  Send,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import { FormProvider, useForm, useWatch, type Resolver } from "react-hook-form";
 import { useNavigate } from "react-router";
@@ -12,16 +22,27 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
-import { FIELDS, REQUIREMENTS, SECTIONS, type ModuleCode } from "@/lib/fields";
+import { derivedRows, FORM_META } from "@/lib/derived";
+import {
+  FIELD_BY_ID,
+  FORM_FIELDS,
+  REQUIREMENTS,
+  SECTIONS,
+  type FieldDef,
+  type ModuleCode,
+  type SectionKey,
+} from "@/lib/fields";
 import {
   EXAMPLES,
   emptyValues,
   fromCombinedInput,
+  isProvided,
+  medicationChangeForced,
   PATIENT_ID,
   toCombinedInput,
   type FormValues,
 } from "@/lib/payload";
-import { previewModules } from "@/lib/routing";
+import { previewModules, type ModulePreview as Preview } from "@/lib/routing";
 import { cn } from "@/lib/utils";
 import { formSchema, fromKey, toKey, type FormShape } from "@/lib/validation";
 import { useAssessment } from "@/state/assessment";
@@ -47,10 +68,31 @@ function needLabel(fieldId: string): string | null {
       `${m}${scope.length ? ` (${scope.join(", ")})` : ""}${alt ? " – or an alternative" : ""}`,
     );
   }
-  return parts.length ? `Needed for ${parts.join("; ")}` : null;
+  if (parts.length) return `Needed for ${parts.join("; ")}`;
+  if (FORM_META.routing.includes(fieldId) || FORM_META.eligibility.includes(fieldId))
+    return "Decides which modules apply";
+  return null;
 }
+const isCore = (fieldId: string) =>
+  REQUIREMENTS.some((r) => r.alternatives.some((a) => a.includes(fieldId)));
 
 const STEPS = [...SECTIONS.map((s) => s.key), "review"] as const;
+const PRIMARY_DIAGNOSIS = ["diag_1", "diag_1_icd10", "diag_1_group"].map(
+  (n) => `hospital_encounter.${n}`,
+);
+
+/** Missing core requirements (of modules that will run) per section, for the step badges. */
+function missingBySection(previews: Preview[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const p of previews) {
+    if (!p.willRun) continue;
+    for (const m of p.missing) {
+      const sections = new Set(m.ids.map((id) => FIELD_BY_ID[id]?.section ?? id.split(".")[0]!));
+      for (const s of sections) out[s] = (out[s] ?? 0) + 1;
+    }
+  }
+  return out;
+}
 
 export function AssessPage() {
   const assessment = useAssessment();
@@ -66,10 +108,11 @@ export function AssessPage() {
   const watched = useWatch({ control: methods.control }) as FormShape;
   const values = useMemo(() => fromForm({ ...toForm(emptyValues()), ...watched }), [watched]);
   const previews = useMemo(() => previewModules(values), [values]);
+  const missing = useMemo(() => missingBySection(previews), [previews]);
   const needs = useMemo(
     () =>
       Object.fromEntries(
-        SECTIONS.flatMap((s) => FIELDS[s.key]).map((f) => [f.id, needLabel(f.id)]),
+        SECTIONS.flatMap((s) => FORM_FIELDS[s.key]).map((f) => [f.id, needLabel(f.id)]),
       ),
     [],
   );
@@ -90,7 +133,7 @@ export function AssessPage() {
   };
 
   const next = async () => {
-    const keys = section ? FIELDS[section.key].map((f) => toKey(f.id)) : [];
+    const keys = section ? FORM_FIELDS[section.key].map((f) => toKey(f.id)) : [];
     if (step === 0) keys.push(PATIENT_ID);
     const ok = await methods.trigger(keys);
     if (ok) {
@@ -111,18 +154,15 @@ export function AssessPage() {
     });
   });
 
-  const entered = (key: string) =>
-    FIELDS[key as keyof typeof FIELDS]?.filter((f) => (values[f.id] ?? "").trim() !== "").length ??
-    0;
-
   return (
     <div className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold">Individual assessment</h1>
         <p className="max-w-3xl text-muted">
-          Enter what is known; every field is optional for the API. Fields marked “Needed for …” are
-          required by a module — without them that module returns “insufficient data”. Values stay
-          in this browser tab’s memory only.
+          Each section starts with the fields the modules need (marked{" "}
+          <span className="text-critical">*</span>): without them a module returns “insufficient
+          data”. “More details” improve accuracy. Values such as BMI are computed from your answers
+          and shown read-only. Values stay in this browser tab’s memory only.
         </p>
         <div
           className="flex flex-wrap items-center gap-2"
@@ -159,7 +199,7 @@ export function AssessPage() {
                 {STEPS.map((s, i) => {
                   const title =
                     s === "review" ? "Review" : SECTIONS.find((x) => x.key === s)!.title;
-                  const count = s === "review" ? 0 : entered(s);
+                  const gaps = s === "review" ? 0 : (missing[s] ?? 0);
                   return (
                     <li key={s}>
                       <button
@@ -174,7 +214,11 @@ export function AssessPage() {
                         )}
                       >
                         {i + 1}. {title}
-                        {count ? <span className="ml-1">({count})</span> : null}
+                        {gaps ? (
+                          <span className="ml-1" data-testid={`step-missing-${s}`}>
+                            · {gaps} missing
+                          </span>
+                        ) : null}
                       </button>
                     </li>
                   );
@@ -185,32 +229,16 @@ export function AssessPage() {
             <Card>
               <CardContent className="space-y-5 pt-5">
                 {section ? (
-                  <>
-                    <div>
-                      <h2 className="text-lg font-semibold">{section.title}</h2>
-                      <p className="text-sm text-muted">{section.description}</p>
-                    </div>
-                    {section.key === "demographics" ? (
-                      <div className="space-y-1.5">
-                        <Label htmlFor={PATIENT_ID}>Patient ID (pseudonymous, optional)</Label>
-                        <Input
-                          id={PATIENT_ID}
-                          autoComplete="off"
-                          {...methods.register(PATIENT_ID)}
-                        />
-                        <p className="text-xs text-muted">
-                          Never a name or record number. It is stored with the result.
-                        </p>
-                      </div>
-                    ) : null}
-                    <div className="grid gap-x-6 gap-y-4 md:grid-cols-2">
-                      {FIELDS[section.key].map((f) => (
-                        <FieldInput key={f.id} field={f} need={needs[f.id] ?? null} />
-                      ))}
-                    </div>
-                  </>
+                  <SectionForm
+                    sectionKey={section.key}
+                    title={section.title}
+                    description={section.description}
+                    values={values}
+                    needs={needs}
+                    register={methods.register}
+                  />
                 ) : (
-                  <Review values={values} />
+                  <Review values={values} previews={previews} />
                 )}
               </CardContent>
             </Card>
@@ -261,12 +289,205 @@ export function AssessPage() {
   );
 }
 
-function Review({ values }: { values: FormValues }) {
+function SectionForm({
+  sectionKey,
+  title,
+  description,
+  values,
+  needs,
+  register,
+}: {
+  sectionKey: SectionKey;
+  title: string;
+  description: string;
+  values: FormValues;
+  needs: Record<string, string | null>;
+  register: ReturnType<typeof useForm<FormShape>>["register"];
+}) {
+  const fields = FORM_FIELDS[sectionKey];
+  const required = fields.filter((f) => f.form === "required");
+  const more = fields.filter((f) => f.form === "more");
+  const meds = fields.filter((f) => f.form === "medication");
+  const derived = derivedRows(sectionKey, values);
+  const entered = (list: FieldDef[]) => list.filter((f) => isProvided(values[f.id])).length;
+  const medsChanged = meds.filter((f) => values[f.id] !== FORM_META.medication_default).length;
+  const forced = sectionKey === "hospital_encounter" && medicationChangeForced(values);
+
+  const input = (f: FieldDef) => (
+    <FieldInput
+      key={f.id}
+      field={f}
+      need={needs[f.id] ?? null}
+      required={isCore(f.id)}
+      note={
+        f.id === "hospital_encounter.medication_changed" && forced
+          ? "Sent as “yes”: a drug in the medication list was increased or decreased."
+          : undefined
+      }
+    />
+  );
+  const primaryDiagnosis = required.filter((f) => PRIMARY_DIAGNOSIS.includes(f.id));
+  const otherRequired = required.filter((f) => !PRIMARY_DIAGNOSIS.includes(f.id));
+
+  return (
+    <>
+      <div>
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="text-sm text-muted">{description}</p>
+      </div>
+      {sectionKey === "demographics" ? (
+        <div className="space-y-1.5">
+          <Label htmlFor={PATIENT_ID}>Patient ID (pseudonymous, optional)</Label>
+          <Input id={PATIENT_ID} autoComplete="off" {...register(PATIENT_ID)} />
+          <p className="text-xs text-muted">
+            Never a name or record number. It is stored with the result.
+          </p>
+        </div>
+      ) : null}
+
+      <section aria-labelledby={`${sectionKey}-required-h`} className="space-y-3">
+        <h3 id={`${sectionKey}-required-h`} className="text-sm font-semibold">
+          Required{" "}
+          <span className="font-normal text-muted">
+            (<span className="text-critical">*</span> = needed by a module; without it that module
+            returns “insufficient data”)
+          </span>
+        </h3>
+        {otherRequired.length ? (
+          <div className="grid gap-x-6 gap-y-4 md:grid-cols-2">{otherRequired.map(input)}</div>
+        ) : (
+          <p className="text-sm text-muted">Nothing required in this section.</p>
+        )}
+        {primaryDiagnosis.length ? (
+          <fieldset className="rounded-md border border-border p-3">
+            <legend className="px-1 text-sm font-semibold">
+              Primary diagnosis <span className="text-critical">*</span>{" "}
+              <span className="font-normal text-muted">— give one of the three</span>
+            </legend>
+            <div className="grid gap-x-6 gap-y-4 md:grid-cols-3">{primaryDiagnosis.map(input)}</div>
+          </fieldset>
+        ) : null}
+      </section>
+
+      {derived.length ? (
+        <section
+          aria-labelledby={`${sectionKey}-derived-h`}
+          className="rounded-md bg-surface-muted p-3"
+          data-testid={`derived-${sectionKey}`}
+        >
+          <h3 id={`${sectionKey}-derived-h`} className="text-sm font-semibold">
+            Computed from your answers <span className="font-normal text-muted">(read-only)</span>
+          </h3>
+          <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+            {derived.map((d) => (
+              <div key={d.id} data-testid={`derived-${d.id}`}>
+                <dt className="text-muted">{d.label}</dt>
+                <dd>
+                  <span className="font-medium">{d.value ?? "—"}</span>
+                  <span className="ml-2 text-xs text-muted">{d.note}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+
+      {more.length ? (
+        <details className="group rounded-md border border-border" data-testid="more-details">
+          <summary className="cursor-pointer px-3 py-2 text-sm font-semibold">
+            More details — improves accuracy{" "}
+            <span className="font-normal text-muted">
+              ({entered(more)} of {more.length} entered)
+            </span>
+          </summary>
+          <div className="grid gap-x-6 gap-y-4 border-t border-border p-3 md:grid-cols-2">
+            {more.map(input)}
+          </div>
+        </details>
+      ) : null}
+
+      {meds.length ? (
+        <details className="rounded-md border border-border" data-testid="medication-list">
+          <summary className="cursor-pointer px-3 py-2 text-sm font-semibold">
+            Diabetes medications (optional){" "}
+            <span className="font-normal text-muted">
+              ({medsChanged ? `${medsChanged} not “No”` : "all “No”"})
+            </span>
+          </summary>
+          <div className="space-y-3 border-t border-border p-3">
+            <p className="text-xs text-muted">
+              Status of each diabetes drug during the stay: No (not prescribed), Steady, Up (dose
+              increased) or Down (dose decreased). The model uses insulin, metformin and the counts
+              of drugs used, increased and decreased.
+            </p>
+            <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2 md:grid-cols-3">
+              {meds.map(input)}
+            </div>
+          </div>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
+function Checklist({ previews }: { previews: Preview[] }) {
+  return (
+    <section aria-labelledby="checklist-h" className="space-y-2">
+      <h3 id="checklist-h" className="text-base font-semibold">
+        Before you submit
+      </h3>
+      <ul className="space-y-2">
+        {previews.map((p) => {
+          const gaps = p.willRun && p.missing.length > 0;
+          const Icon = !p.willRun ? CircleSlash : gaps ? AlertTriangle : CheckCircle2;
+          const tone = !p.willRun ? "text-neutral" : gaps ? "text-warning" : "text-ok";
+          return (
+            <li
+              key={p.module}
+              className={cn(
+                "rounded-md border p-3 text-sm",
+                gaps ? "border-warning" : "border-border",
+              )}
+              data-testid={`checklist-${p.module}`}
+              data-state={!p.willRun ? "not-applicable" : gaps ? "missing" : "ready"}
+            >
+              <p className="flex items-center gap-2 font-semibold">
+                <Icon className={`size-4 ${tone}`} aria-hidden />
+                Module {p.module} · {p.title}:{" "}
+                <span className={tone}>
+                  {!p.willRun ? "will not run" : gaps ? "missing required fields" : "will run"}
+                </span>
+              </p>
+              {!p.willRun ? <p className="mt-1 text-xs text-muted">{p.reason}</p> : null}
+              {gaps ? (
+                <>
+                  <p className="mt-1">Missing: {p.missing.map((m) => m.label).join("; ")}</p>
+                  <p className="mt-1 text-xs text-muted">
+                    {p.module === "B"
+                      ? "The complications that need these fields will return “insufficient data”."
+                      : "This module will return “insufficient data” unless they are entered."}
+                  </p>
+                </>
+              ) : null}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Review({ values, previews }: { values: FormValues; previews: Preview[] }) {
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-semibold">Review</h2>
+      <Checklist previews={previews} />
       {SECTIONS.map((s) => {
-        const rows = FIELDS[s.key].filter((f) => (values[f.id] ?? "").trim() !== "");
+        const rows = FORM_FIELDS[s.key].filter(
+          (f) =>
+            isProvided(values[f.id]) &&
+            !(f.form === "medication" && values[f.id] === FORM_META.medication_default),
+        );
         return (
           <div key={s.key}>
             <h3 className="text-sm font-semibold">{s.title}</h3>

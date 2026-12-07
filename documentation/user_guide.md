@@ -30,10 +30,27 @@ A module never guesses: if it cannot score, it says why.
 1. **Start.** Open **Assessment**. To try it, click **Load an example**: *Undiagnosed adult*,
    *Diagnosed patient* or *Hospital discharge*. These examples are fictional.
 2. **Fill the steps.** Demographics, Measurements, Labs, Diabetes, History and, for Module C,
-   the hospital encounter. Leave a field empty if the value is unknown. Units are shown next to
-   each field, and values outside plausible ranges are rejected with a message.
-3. **Review.** The routing preview shows which modules will run. The API's answer is what the
-   report shows.
+   the hospital encounter. Each step has three parts:
+   - **Required** comes first. Fields marked `*` are needed by a module: without them that
+     module (or, for Module B, that complication) returns `insufficient_data`. The questions
+     that decide which modules apply (diagnosed diabetes, pregnancy, diabetes medication) are
+     here too.
+   - **Computed from your answers** shows values the form works out for you, read-only: BMI
+     (from height and weight), waist-to-height ratio, non-HDL cholesterol, age group, years
+     since diagnosis, high blood pressure (measured or treated) and, for the encounter, the age
+     band, gender and race taken from Demographics.
+   - **More details — improves accuracy** is collapsed. These inputs are optional; a missing
+     value is filled in by the model from its training data, so the estimate is less certain.
+
+   For the hospital encounter, the primary diagnosis can be given as an ICD-9 code, an ICD-10
+   code or a diagnosis group (one of the three). **Diabetes medications (optional)** is
+   collapsed and lists the 23 diabetes drugs of the training data, each set to "No" until you
+   change it (Steady, Up or Down). Units are shown next to each field, and values outside
+   plausible ranges are rejected with a message. Every field and the models that use it are
+   listed in [form_fields.md](form_fields.md).
+3. **Review.** The step buttons show how many required fields are missing. The Review step
+   lists, per module, "will run", "missing: …" or why it does not apply. The API's answer is
+   what the report shows.
 4. **Submit.** The report opens.
 
 Your entries stay in this browser tab's memory only. They are lost when you close or reload the
@@ -61,7 +78,9 @@ Other features:
   - the exploratory cardiovascular-mortality model.
 
   Neither supports any claim.
-- **Print / Save as PDF** prints the report with the research and public-demo notices.
+- **Print / Save as PDF** prints the report with the research and public-demo notices once at
+  the top and the research notice once in the footer. Module cards continue across pages; each
+  card's heading stays with its first lines.
 
 ## 4. Batch predictions (Batch page)
 

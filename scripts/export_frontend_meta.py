@@ -10,6 +10,9 @@ Writes, under frontend/:
   (type, unit, allowed values, range, which module needs the field), built by the same backend
   function as the xlsx template's ``data_dictionary`` sheet;
 - ``src/generated/feature_display.json`` - configs/feature_display.yaml as JSON;
+- ``src/generated/form_meta.json`` - the form layout (configs/form_layout.yaml), the Module C
+  drug list, the derivation parameters and expected derived values computed by the predictors'
+  code (backend/app/services/form_fields.py; needs the models);
 - ``src/generated/model_cards.json`` - the Phase 07 model cards (markdown), which the API does
   not serve;
 - ``src/test/fixtures/models.json`` - the ``GET /models`` response, for the test mocks only (the
@@ -44,6 +47,7 @@ from backend.app.config import Settings  # noqa: E402
 from backend.app.main import create_app  # noqa: E402
 from backend.app.schemas.models import ModelList  # noqa: E402
 from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
+from backend.app.services.form_fields import form_meta  # noqa: E402
 from backend.app.services.registry import ModelRegistry, RegistryError  # noqa: E402
 from backend.app.services.templates import MODULES, dictionary  # noqa: E402
 from shared.utilities.download import sha256_text  # noqa: E402
@@ -91,6 +95,7 @@ def build(reg: ModelRegistry | None) -> dict[Path, Any]:
         out[GENERATED / "data_dictionary.json"] = {"generated_by": Path(__file__).name, **dd}
         models = ModelList(disclaimer=DISCLAIMER, models=reg.describe()).model_dump(mode="json")
         out[FRONTEND / "src" / "test" / "fixtures" / "models.json"] = models
+        out[GENERATED / "form_meta.json"] = {"generated_by": Path(__file__).name, **form_meta(ROOT)}
 
     display = yaml.safe_load(DISPLAY.read_text(encoding="utf-8"))
     out[GENERATED / "feature_display.json"] = {
@@ -118,7 +123,10 @@ def check() -> int:
         if current is None or json.loads(current) != json.loads(_render(data)):
             stale.append(path.relative_to(ROOT).as_posix())
     if reg is None:
-        print("real models absent: data_dictionary.json and fixtures/models.json not checked")
+        print(
+            "real models absent: data_dictionary.json, form_meta.json and fixtures/models.json"
+            " not checked"
+        )
     if stale:
         print("out of date (run python scripts/export_frontend_meta.py):")
         for p in stale:

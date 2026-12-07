@@ -143,7 +143,8 @@ body {
 }
 
 /* ---------- Print: one clean A4 report ---------- */
-.print-only {
+.print-only,
+.print-only-inline {
   display: none;
 }
 @media print {
@@ -181,8 +182,20 @@ body {
   .print-only {
     display: block !important;
   }
-  .print-avoid-break {
+  .print-only-inline {
+    display: inline !important;
+  }
+  /* Cards may break across pages (no blank pages); headings stay with their first lines. */
+  .print-avoid-break,
+  li {
     break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .print-keep-with-next {
+    break-after: avoid;
   }
   * {
     -webkit-print-color-adjust: exact;

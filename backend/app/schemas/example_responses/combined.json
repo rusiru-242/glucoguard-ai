@@ -95,17 +95,24 @@
                 ]
               },
               {
-                "kind": "feature",
-                "feature": "RIDAGEYR",
+                "kind": "group",
+                "feature": "age",
                 "name": "Age",
-                "value": 67.0,
+                "value": null,
                 "value_display": "67 years",
-                "unit": "years",
-                "phrase": "age of 67 years",
+                "unit": null,
+                "phrase": "age (67 years)",
                 "direction": "higher",
                 "share": 19.7,
                 "contribution": 0.223115,
-                "members": []
+                "members": [
+                  {
+                    "feature": "RIDAGEYR",
+                    "name": "Age",
+                    "value": 67.0,
+                    "value_display": "67 years"
+                  }
+                ]
               },
               {
                 "kind": "feature",
@@ -168,7 +175,7 @@
               "share": 0.0,
               "contribution": 0.0
             },
-            "text": "Compared with the average profile in the model's training data, blood pressure (systolic 146 mmHg, diastolic 72 mmHg, high blood pressure, measured or treated: yes), age of 67 years and treatment with insulin and diabetes pills were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Family income-to-poverty ratio of 3.20, never smoking and total cholesterol of 176 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+            "text": "Compared with the average profile in the model's training data, blood pressure (systolic 146 mmHg, diastolic 72 mmHg, high blood pressure, measured or treated: yes), age (67 years) and treatment with insulin and diabetes pills were most associated with a higher estimated risk of a kidney disease indicator (ACR >= 30 mg/g or eGFR < 60). Family income-to-poverty ratio of 3.20, never smoking and total cholesterol of 176 mg/dL were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
             "waterfall": {
               "base_value": -0.097131,
               "steps": [
@@ -181,7 +188,7 @@
                   "contribution": 0.325435
                 },
                 {
-                  "feature": "RIDAGEYR",
+                  "feature": "age",
                   "name": "Age",
                   "value_display": "67 years",
                   "direction": "higher",
@@ -280,7 +287,7 @@
                 "value": 67.0,
                 "value_display": "67 years",
                 "not_provided": false,
-                "group": null,
+                "group": "age",
                 "contribution": 0.223115
               },
               {
@@ -446,17 +453,24 @@
                 "members": []
               },
               {
-                "kind": "feature",
-                "feature": "RIDAGEYR",
+                "kind": "group",
+                "feature": "age",
                 "name": "Age",
-                "value": 67.0,
+                "value": null,
                 "value_display": "67 years",
-                "unit": "years",
-                "phrase": "age of 67 years",
+                "unit": null,
+                "phrase": "age (67 years)",
                 "direction": "higher",
                 "share": 21.3,
                 "contribution": 0.233607,
-                "members": []
+                "members": [
+                  {
+                    "feature": "RIDAGEYR",
+                    "name": "Age",
+                    "value": 67.0,
+                    "value_display": "67 years"
+                  }
+                ]
               },
               {
                 "kind": "feature",
@@ -532,7 +546,7 @@
               "share": 0.0,
               "contribution": 0.0
             },
-            "text": "Compared with the average profile in the model's training data, non-Hispanic White race/ethnicity, age of 67 years and treatment with insulin and diabetes pills were most associated with a higher estimated risk of reported cardiovascular disease. Family income-to-poverty ratio of 3.20, never smoking and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+            "text": "Compared with the average profile in the model's training data, non-Hispanic White race/ethnicity, age (67 years) and treatment with insulin and diabetes pills were most associated with a higher estimated risk of reported cardiovascular disease. Family income-to-poverty ratio of 3.20, never smoking and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
             "waterfall": {
               "base_value": -0.182132,
               "steps": [
@@ -545,7 +559,7 @@
                   "contribution": 0.285912
                 },
                 {
-                  "feature": "RIDAGEYR",
+                  "feature": "age",
                   "name": "Age",
                   "value_display": "67 years",
                   "direction": "higher",
@@ -644,7 +658,7 @@
                 "value": 67.0,
                 "value_display": "67 years",
                 "not_provided": false,
-                "group": null,
+                "group": "age",
                 "contribution": 0.233607
               },
               {
@@ -955,7 +969,7 @@
                   "contribution": 0.063062
                 },
                 {
-                  "feature": "RIDAGEYR",
+                  "feature": "age",
                   "name": "Age",
                   "value_display": "67 years",
                   "direction": "lower",
@@ -1077,7 +1091,7 @@
                 "value": 67.0,
                 "value_display": "67 years",
                 "not_provided": false,
-                "group": null,
+                "group": "age",
                 "contribution": -0.033642
               },
               {
@@ -1182,17 +1196,24 @@
                 "members": []
               },
               {
-                "kind": "feature",
-                "feature": "RIDAGEYR",
+                "kind": "group",
+                "feature": "age",
                 "name": "Age",
-                "value": 67.0,
+                "value": null,
                 "value_display": "67 years",
-                "unit": "years",
-                "phrase": "age of 67 years",
+                "unit": null,
+                "phrase": "age (67 years)",
                 "direction": "higher",
                 "share": 10.2,
                 "contribution": 0.122103,
-                "members": []
+                "members": [
+                  {
+                    "feature": "RIDAGEYR",
+                    "name": "Age",
+                    "value": 67.0,
+                    "value_display": "67 years"
+                  }
+                ]
               },
               {
                 "kind": "group",
@@ -1268,7 +1289,7 @@
               "share": 0.0,
               "contribution": 0.0
             },
-            "text": "Compared with the average profile in the model's training data, treatment with insulin and diabetes pills, age of 67 years and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Female sex, family income-to-poverty ratio of 3.20 and non-Hispanic White race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+            "text": "Compared with the average profile in the model's training data, treatment with insulin and diabetes pills, age (67 years) and body size (BMI 33.0 kg/m², waist 110 cm) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Female sex, family income-to-poverty ratio of 3.20 and non-Hispanic White race/ethnicity were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
             "waterfall": {
               "base_value": -0.113553,
               "steps": [
@@ -1289,7 +1310,7 @@
                   "contribution": -0.278172
                 },
                 {
-                  "feature": "RIDAGEYR",
+                  "feature": "age",
                   "name": "Age",
                   "value_display": "67 years",
                   "direction": "higher",
@@ -1373,7 +1394,7 @@
                 "value": 67.0,
                 "value_display": "67 years",
                 "not_provided": false,
-                "group": null,
+                "group": "age",
                 "contribution": 0.122103
               },
               {
@@ -1459,8 +1480,6 @@
       "reasons": [],
       "missing_optional_fields": [
         "diabetes_duration_years",
-        "height_cm",
-        "weight_kg",
         "uric_acid",
         "bun",
         "history_of_cvd"

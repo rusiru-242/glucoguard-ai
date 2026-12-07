@@ -146,7 +146,17 @@ def test_bad_group_config_is_rejected(groups: dict, match: str) -> None:
 
 def test_project_groups_match_model_features() -> None:
     d = FeatureDisplay.load()
-    assert set(d.groups) == {"blood_pressure", "body_size", "alcohol_use", "prior_hospital_use"}
+    assert set(d.groups) == {
+        "age",
+        "blood_pressure",
+        "body_size",
+        "alcohol_use",
+        "prior_hospital_use",
+    }
+    assert d.group_of["RIDAGEYR"] == d.group_of["age_group"] == "age"
+    # an empty member label shows the value alone: "age (52 years, age group 40-59)"
+    assert d.member_text("RIDAGEYR", 52.0) == "52 years"
+    assert d.member_text("age_group", "40-59") == "age group 40-59"
     assert d.group_of["sbp_mean"] == "blood_pressure"
     assert d.group_of["number_inpatient"] == "prior_hospital_use"
     assert d.member_text("sbp_mean", 142.0) == "systolic 142 mmHg"

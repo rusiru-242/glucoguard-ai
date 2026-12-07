@@ -9,6 +9,7 @@
 import openapi from "../../openapi.json";
 import dictionary from "@/generated/data_dictionary.json";
 import display from "@/generated/feature_display.json";
+import { FORM_META, medId } from "./derived";
 
 export type ModuleCode = "A" | "B" | "C";
 export type SectionKey =
@@ -54,6 +55,12 @@ export interface FieldDef {
   modules: ModuleCode[];
   /** "used_for" text from the backend data dictionary, e.g. "A: core; B: optional" */
   usedFor: string;
+  /**
+   * Place on the form (configs/form_layout.yaml via form_meta.json): "required" first,
+   * "more" in the collapsed "More details", "medication" in the Module C drug list; "derived"
+   * fields are not asked (computed and shown read-only) and "unused" ones are not shown.
+   */
+  form: "required" | "more" | "derived" | "unused" | "medication";
 }
 
 type Json = Record<string, unknown>;
@@ -185,10 +192,32 @@ function buildField(section: SectionKey, name: string): FieldDef {
     description: src.description ?? null,
     modules,
     usedFor: row?.used_for ?? "",
+    form: FORM_META.form[`${section}.${name}`] ?? "more",
   };
 }
 
-/** Fields per section, in API order. patient_id is handled separately. */
+const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** One No / Steady / Up / Down choice per Module C diabetes drug (not an API field). */
+function medicationField(drug: string): FieldDef {
+  return {
+    id: medId(drug),
+    section: "hospital_encounter",
+    name: `med_${drug}`,
+    label: capitalise(drug),
+    unit: null,
+    kind: "enum",
+    min: null,
+    max: null,
+    options: FORM_META.medication_statuses.map((s) => ({ value: s, label: s })),
+    description: null,
+    modules: ["C"],
+    usedFor: "C: optional",
+    form: "medication",
+  };
+}
+
+/** API fields per section, in API order (every field the API accepts). patient_id is separate. */
 export const FIELDS: Record<SectionKey, FieldDef[]> = Object.fromEntries(
   SECTIONS.map(({ key }) => [
     key,
@@ -199,8 +228,24 @@ export const FIELDS: Record<SectionKey, FieldDef[]> = Object.fromEntries(
 ) as Record<SectionKey, FieldDef[]>;
 
 export const ALL_FIELDS: FieldDef[] = SECTIONS.flatMap(({ key }) => FIELDS[key]);
+
+export const MEDICATION_FIELDS: FieldDef[] = FORM_META.medications.map(medicationField);
+
+/** Inputs the form shows per section: required first, then "more", then the drug list. */
+const RANK = { required: 0, more: 1, medication: 2 } as const;
+const shown = (f: FieldDef): f is FieldDef & { form: keyof typeof RANK } => f.form in RANK;
+export const FORM_FIELDS: Record<SectionKey, FieldDef[]> = Object.fromEntries(
+  SECTIONS.map(({ key }) => [
+    key,
+    [...FIELDS[key], ...(key === "hospital_encounter" ? MEDICATION_FIELDS : [])]
+      .filter(shown)
+      .sort((a, b) => RANK[a.form] - RANK[b.form]),
+  ]),
+) as Record<SectionKey, FieldDef[]>;
+export const ALL_FORM_FIELDS: FieldDef[] = SECTIONS.flatMap(({ key }) => FORM_FIELDS[key]);
+
 export const FIELD_BY_ID: Record<string, FieldDef> = Object.fromEntries(
-  ALL_FIELDS.map((f) => [f.id, f]),
+  [...ALL_FIELDS, ...MEDICATION_FIELDS].map((f) => [f.id, f]),
 );
 
 /** Field names of the Module B request (used only for the Research view call). */
@@ -255,6 +300,11 @@ function parseRequirements(): Requirement[] {
       if (module === "C" && alternatives.some((a) => a.includes("hospital_encounter.age_years"))) {
         alternatives = [...alternatives, ["demographics.age_years"]];
       }
+      // the form does not ask for derived fields (BMI: height + weight is asked instead)
+      alternatives = alternatives.filter((a) =>
+        a.every((id) => FIELD_BY_ID[id]?.form !== "derived"),
+      );
+      if (!alternatives.length) continue;
       const key = `${module}|${scope.join(",")}|${JSON.stringify(alternatives)}`;
       if (!seen.has(key)) {
         seen.add(key);

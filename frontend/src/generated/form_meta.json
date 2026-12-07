@@ -1,0 +1,338 @@
+{
+  "generated_by": "export_frontend_meta.py",
+  "routing": [
+    "diabetes.diagnosed_diabetes"
+  ],
+  "eligibility": [
+    "demographics.pregnant",
+    "diabetes.taking_insulin",
+    "diabetes.taking_diabetes_pills"
+  ],
+  "derived": {
+    "measurements.bmi": "weight / height² (the predictors compute it when BMI is not given)",
+    "diabetes.diabetes_duration_years": "age - age at diagnosis (the predictor derives the duration)",
+    "diabetes.taking_diabetes_medication": "insulin or diabetes pills (combined request mapping)",
+    "hospital_encounter.age_years": "demographics age (combined request mapping)",
+    "hospital_encounter.age_band": "demographics age (combined request mapping)",
+    "hospital_encounter.gender": "demographics sex (combined request mapping)",
+    "hospital_encounter.race": "demographics race/ethnicity, mapped to the UCI categories",
+    "hospital_encounter.insulin": "diabetes medication list (insulin row)",
+    "hospital_encounter.metformin": "diabetes medication list (metformin row)",
+    "hospital_encounter.n_meds_used": "diabetes medication list: drugs not 'No'",
+    "hospital_encounter.n_meds_changed": "diabetes medication list: drugs 'Up' or 'Down'",
+    "hospital_encounter.n_meds_up": "diabetes medication list: drugs 'Up'",
+    "hospital_encounter.n_meds_down": "diabetes medication list: drugs 'Down'",
+    "hospital_encounter.on_diabetes_medication": "diabetes medication list: any drug not 'No'"
+  },
+  "medications": [
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "examide",
+    "citoglipton",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone"
+  ],
+  "medication_statuses": [
+    "No",
+    "Steady",
+    "Up",
+    "Down"
+  ],
+  "medication_default": "No",
+  "sex_to_uci": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "race_to_uci": {
+    "nh_white": "Caucasian",
+    "nh_black": "AfricanAmerican",
+    "mexican_american": "Hispanic",
+    "other_hispanic": "Hispanic",
+    "nh_asian": "Asian",
+    "other_multi": "Other"
+  },
+  "age_bands": [
+    "[0-10)",
+    "[10-20)",
+    "[20-30)",
+    "[30-40)",
+    "[40-50)",
+    "[50-60)",
+    "[60-70)",
+    "[70-80)",
+    "[80-90)",
+    "[90-100)"
+  ],
+  "age_group": {
+    "bins": [
+      20.0,
+      40.0,
+      60.0
+    ],
+    "labels": [
+      "20-39",
+      "40-59",
+      "60+"
+    ]
+  },
+  "hypertension": {
+    "sbp_min": 130,
+    "dbp_min": 80
+  },
+  "form": {
+    "demographics.age_years": "required",
+    "demographics.sex": "required",
+    "demographics.race_ethnicity": "more",
+    "demographics.education": "more",
+    "demographics.income_poverty_ratio": "more",
+    "demographics.pregnant": "required",
+    "measurements.bmi": "derived",
+    "measurements.waist_cm": "required",
+    "measurements.height_cm": "required",
+    "measurements.weight_kg": "required",
+    "measurements.systolic_bp": "required",
+    "measurements.diastolic_bp": "more",
+    "labs.hba1c": "required",
+    "labs.total_cholesterol": "more",
+    "labs.hdl_cholesterol": "more",
+    "labs.uric_acid": "more",
+    "labs.creatinine": "more",
+    "labs.bun": "more",
+    "diabetes.diagnosed_diabetes": "required",
+    "diabetes.age_at_diagnosis": "required",
+    "diabetes.diabetes_duration_years": "derived",
+    "diabetes.taking_insulin": "required",
+    "diabetes.taking_diabetes_pills": "required",
+    "diabetes.taking_diabetes_medication": "derived",
+    "history.told_high_bp": "more",
+    "history.on_bp_medication": "more",
+    "history.told_high_cholesterol": "more",
+    "history.history_of_cvd": "more",
+    "history.smoking_status": "more",
+    "history.drank_alcohol_past_year": "more",
+    "history.drinks_per_day": "more",
+    "history.sedentary_minutes_per_day": "more",
+    "hospital_encounter.age_band": "derived",
+    "hospital_encounter.age_years": "derived",
+    "hospital_encounter.gender": "derived",
+    "hospital_encounter.race": "derived",
+    "hospital_encounter.admission_type": "required",
+    "hospital_encounter.discharge_disposition": "required",
+    "hospital_encounter.admission_source": "more",
+    "hospital_encounter.time_in_hospital": "required",
+    "hospital_encounter.num_lab_procedures": "more",
+    "hospital_encounter.num_procedures": "more",
+    "hospital_encounter.num_medications": "required",
+    "hospital_encounter.number_outpatient": "more",
+    "hospital_encounter.number_emergency": "more",
+    "hospital_encounter.number_inpatient": "required",
+    "hospital_encounter.number_diagnoses": "more",
+    "hospital_encounter.payer_code": "more",
+    "hospital_encounter.medical_specialty": "more",
+    "hospital_encounter.diag_1": "required",
+    "hospital_encounter.diag_1_icd10": "required",
+    "hospital_encounter.diag_1_group": "required",
+    "hospital_encounter.diag_2": "more",
+    "hospital_encounter.diag_2_icd10": "more",
+    "hospital_encounter.diag_2_group": "more",
+    "hospital_encounter.diag_3": "more",
+    "hospital_encounter.diag_3_icd10": "more",
+    "hospital_encounter.diag_3_group": "more",
+    "hospital_encounter.max_glu_serum": "more",
+    "hospital_encounter.A1Cresult": "more",
+    "hospital_encounter.insulin": "derived",
+    "hospital_encounter.metformin": "derived",
+    "hospital_encounter.n_meds_used": "derived",
+    "hospital_encounter.n_meds_changed": "derived",
+    "hospital_encounter.n_meds_up": "derived",
+    "hospital_encounter.n_meds_down": "derived",
+    "hospital_encounter.medication_changed": "more",
+    "hospital_encounter.on_diabetes_medication": "derived"
+  },
+  "examples": {
+    "patients": [
+      {
+        "input": {
+          "age_years": 52,
+          "sex": "female",
+          "race_ethnicity": "nh_black",
+          "height_cm": 162,
+          "weight_kg": 82.4,
+          "waist_cm": 104,
+          "systolic_bp": 134,
+          "diastolic_bp": 82,
+          "total_cholesterol": 205,
+          "hdl_cholesterol": 48,
+          "told_high_bp": false
+        },
+        "expected": {
+          "bmi": 31.4,
+          "waist_height_ratio": 0.6419753086419753,
+          "non_hdl": 157.0,
+          "age_group": "40-59",
+          "hypertension": 1.0,
+          "diabetes_duration_years": null,
+          "taking_diabetes_medication": null,
+          "encounter_age_band": "[50-60)",
+          "encounter_gender": "Female",
+          "encounter_race": "AfricanAmerican"
+        }
+      },
+      {
+        "input": {
+          "age_years": 39,
+          "sex": "male",
+          "race_ethnicity": "other_multi",
+          "height_cm": 180,
+          "weight_kg": 70,
+          "systolic_bp": 118,
+          "diastolic_bp": 70,
+          "told_high_bp": false,
+          "diagnosed_diabetes": true,
+          "age_at_diagnosis": 31,
+          "taking_insulin": false,
+          "taking_diabetes_pills": false
+        },
+        "expected": {
+          "bmi": 21.6,
+          "waist_height_ratio": null,
+          "non_hdl": null,
+          "age_group": "20-39",
+          "hypertension": 0.0,
+          "diabetes_duration_years": 8.0,
+          "taking_diabetes_medication": false,
+          "encounter_age_band": "[30-40)",
+          "encounter_gender": "Male",
+          "encounter_race": "Other"
+        }
+      },
+      {
+        "input": {
+          "age_years": 60,
+          "sex": "female",
+          "race_ethnicity": "mexican_american",
+          "height_cm": 155.5,
+          "weight_kg": 61.3,
+          "waist_cm": 88,
+          "systolic_bp": 128,
+          "diastolic_bp": 79,
+          "on_bp_medication": true,
+          "diagnosed_diabetes": true,
+          "age_at_diagnosis": 60,
+          "taking_insulin": true
+        },
+        "expected": {
+          "bmi": 25.4,
+          "waist_height_ratio": 0.5659163987138264,
+          "non_hdl": null,
+          "age_group": "60+",
+          "hypertension": 1.0,
+          "diabetes_duration_years": 0.0,
+          "taking_diabetes_medication": true,
+          "encounter_age_band": "[60-70)",
+          "encounter_gender": "Female",
+          "encounter_race": "Hispanic"
+        }
+      },
+      {
+        "input": {
+          "age_years": 75,
+          "sex": "male",
+          "systolic_bp": 129,
+          "told_high_bp": false,
+          "total_cholesterol": 150
+        },
+        "expected": {
+          "bmi": null,
+          "waist_height_ratio": null,
+          "non_hdl": null,
+          "age_group": "60+",
+          "hypertension": null,
+          "diabetes_duration_years": null,
+          "taking_diabetes_medication": null,
+          "encounter_age_band": "[70-80)",
+          "encounter_gender": "Male",
+          "encounter_race": null
+        }
+      }
+    ],
+    "encounters": [
+      {
+        "input": {
+          "number_outpatient": 1,
+          "number_emergency": 0,
+          "number_inpatient": 2,
+          "medications": {
+            "insulin": "Up",
+            "metformin": "Steady",
+            "glipizide": "Down"
+          }
+        },
+        "expected": {
+          "n_meds_used": 3,
+          "n_meds_up": 1,
+          "n_meds_down": 1,
+          "n_meds_changed": 2,
+          "insulin": "Up",
+          "metformin": "Steady",
+          "on_diabetes_medication": true,
+          "total_prior_visits": 3
+        }
+      },
+      {
+        "input": {
+          "number_outpatient": 0,
+          "number_emergency": 3,
+          "medications": {}
+        },
+        "expected": {
+          "n_meds_used": 0,
+          "n_meds_up": 0,
+          "n_meds_down": 0,
+          "n_meds_changed": 0,
+          "insulin": "No",
+          "metformin": "No",
+          "on_diabetes_medication": false,
+          "total_prior_visits": null
+        }
+      },
+      {
+        "input": {
+          "number_inpatient": 0,
+          "number_outpatient": 0,
+          "number_emergency": 0,
+          "medications": {
+            "pioglitazone": "Steady"
+          }
+        },
+        "expected": {
+          "n_meds_used": 1,
+          "n_meds_up": 0,
+          "n_meds_down": 0,
+          "n_meds_changed": 0,
+          "insulin": "No",
+          "metformin": "No",
+          "on_diabetes_medication": true,
+          "total_prior_visits": 0
+        }
+      }
+    ]
+  }
+}

@@ -108,8 +108,9 @@ def test_explanation_examples_use_associated_with() -> None:
 @pytest.mark.parametrize(
     "needle",
     [
-        'className="print-only',  # printed header line with the disclaimer
-        '<Alert tone="warning" title={BANNER_TEXT}>',  # on screen and in print
+        'className="print-only',  # printed header: research + demo notice and the disclaimer
+        "GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}",
+        '<Alert tone="warning" title={BANNER_TEXT} className="no-print">',  # on screen
         "not the cause of any condition. {BANNER_TEXT}",  # footer, printed too
     ],
 )

@@ -180,7 +180,7 @@
               "contribution": 0.05899
             },
             {
-              "feature": "RIDAGEYR",
+              "feature": "age",
               "name": "Age",
               "value_display": "62 years",
               "direction": "higher",
@@ -292,7 +292,7 @@
             "value": 62.0,
             "value_display": "62 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": 0.051065
           },
           {
@@ -552,7 +552,7 @@
               "contribution": 0.043066
             },
             {
-              "feature": "RIDAGEYR",
+              "feature": "age",
               "name": "Age",
               "value_display": "62 years",
               "direction": "higher",
@@ -683,7 +683,7 @@
             "value": 62.0,
             "value_display": "62 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": 0.032152
           },
           {
@@ -1079,7 +1079,7 @@
             "value": 62.0,
             "value_display": "62 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": -0.000214
           }
         ],
@@ -1184,17 +1184,24 @@
             "members": []
           },
           {
-            "kind": "feature",
-            "feature": "RIDAGEYR",
+            "kind": "group",
+            "feature": "age",
             "name": "Age",
-            "value": 62.0,
+            "value": null,
             "value_display": "62 years",
-            "unit": "years",
-            "phrase": "age of 62 years",
+            "unit": null,
+            "phrase": "age (62 years)",
             "direction": "lower",
             "share": 9.5,
             "contribution": -0.083735,
-            "members": []
+            "members": [
+              {
+                "feature": "RIDAGEYR",
+                "name": "Age",
+                "value": 62.0,
+                "value_display": "62 years"
+              }
+            ]
           },
           {
             "kind": "feature",
@@ -1216,7 +1223,7 @@
           "share": 0.0,
           "contribution": 0.0
         },
-        "text": "Compared with the average profile in the model's training data, male sex, Mexican American race/ethnicity and blood pressure (systolic 138 mmHg, diastolic 76 mmHg) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Treatment with diabetes pills only, age of 62 years and diabetes diagnosed 12 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
+        "text": "Compared with the average profile in the model's training data, male sex, Mexican American race/ethnicity and blood pressure (systolic 138 mmHg, diastolic 76 mmHg) were most associated with a higher estimated risk of reduced foot sensation on the monofilament test. Treatment with diabetes pills only, age (62 years) and diabetes diagnosed 12 years ago were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
         "waterfall": {
           "base_value": -0.113553,
           "steps": [
@@ -1245,7 +1252,7 @@
               "contribution": -0.182003
             },
             {
-              "feature": "RIDAGEYR",
+              "feature": "age",
               "name": "Age",
               "value_display": "62 years",
               "direction": "lower",
@@ -1330,7 +1337,7 @@
             "value": 62.0,
             "value_display": "62 years",
             "not_provided": false,
-            "group": null,
+            "group": "age",
             "contribution": -0.083735
           },
           {

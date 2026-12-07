@@ -12,28 +12,31 @@ export interface ModulePreview {
   willRun: boolean;
   reason: string;
   /** requirement descriptions not satisfied -> insufficient_data (Module B: per complication) */
-  missing: { label: string; scope: string[] }[];
+  missing: { label: string; scope: string[]; ids: string[] }[];
 }
 
 const yes = (v: string | undefined) => v === "true";
 
+function unmet(values: FormValues, module: ModuleCode) {
+  return REQUIREMENTS.filter((r) => r.module === module).filter(
+    (r) => !r.alternatives.some((alt) => alt.every((id) => isProvided(values[id]))),
+  );
+}
+
 function missingFor(values: FormValues, module: ModuleCode) {
-  return REQUIREMENTS.filter((r) => r.module === module)
-    .filter((r) => !r.alternatives.some((alt) => alt.every((id) => isProvided(values[id]))))
-    .map((r) => ({
-      scope: r.scope,
-      label: r.alternatives
-        .map((alt) => alt.map((id) => FIELD_BY_ID[id]?.label ?? id).join(" + "))
-        .join(" or "),
-    }));
+  return unmet(values, module).map((r) => ({
+    scope: r.scope,
+    ids: r.alternatives.flat(),
+    label: r.alternatives
+      .map((alt) => alt.map((id) => FIELD_BY_ID[id]?.label ?? id).join(" + "))
+      .join(" or "),
+  }));
 }
 
 export function previewModules(values: FormValues): ModulePreview[] {
   const diagnosed = yes(values["diabetes.diagnosed_diabetes"]);
   const onMeds =
-    yes(values["diabetes.taking_insulin"]) ||
-    yes(values["diabetes.taking_diabetes_pills"]) ||
-    yes(values["diabetes.taking_diabetes_medication"]);
+    yes(values["diabetes.taking_insulin"]) || yes(values["diabetes.taking_diabetes_pills"]);
   const age = Number(values["demographics.age_years"]);
   const under20 = isProvided(values["demographics.age_years"]) && age < 20;
   const pregnant = yes(values["demographics.pregnant"]);

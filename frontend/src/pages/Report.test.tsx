@@ -125,4 +125,30 @@ describe("report", () => {
     renderAt("/report");
     expect(await screen.findByText("No report yet")).toBeInTheDocument();
   });
+
+  it("prints the research-prototype notice once at the top and once in the footer", async () => {
+    const { container } = renderReport(combined);
+    await screen.findByRole("heading", { name: "Patient report" });
+    // what the print stylesheet shows: everything except .no-print
+    const printed = container.cloneNode(true) as HTMLElement;
+    printed.querySelectorAll(".no-print").forEach((el) => el.remove());
+    const text = printed.textContent ?? "";
+    expect(text.match(/Research prototype/gi)).toHaveLength(2);
+    expect(printed.querySelector(".print-only")?.textContent).toMatch(/Research prototype/);
+    expect(printed.querySelector("footer")?.textContent).toMatch(/Research prototype/);
+    // module-specific caveats are still printed
+    expect(text).toMatch(/not a forecast|predict whether one will develop/);
+    expect(text).toMatch(/1999-2008 US hospital data/);
+  });
+
+  it("lets module cards break across printed pages", async () => {
+    renderReport(combined);
+    await screen.findByRole("heading", { name: "Patient report" });
+    for (const code of ["A", "B", "C"]) {
+      expect(card(code).className).not.toMatch(/break-inside-avoid/);
+    }
+    for (const el of screen.getAllByTestId(/^complication-/)) {
+      expect(el.className).not.toMatch(/print-avoid-break/);
+    }
+  });
 });

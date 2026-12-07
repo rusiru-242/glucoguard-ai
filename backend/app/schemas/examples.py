@@ -101,7 +101,14 @@ COMBINED: dict[str, Any] = {
         "race_ethnicity": "nh_white",
         "income_poverty_ratio": 3.2,
     },
-    "measurements": {"bmi": 33.0, "waist_cm": 110, "systolic_bp": 146, "diastolic_bp": 72},
+    "measurements": {
+        "bmi": 33.0,
+        "height_cm": 170,
+        "weight_kg": 95.4,
+        "waist_cm": 110,
+        "systolic_bp": 146,
+        "diastolic_bp": 72,
+    },
     "labs": {"hba1c": 8.1, "total_cholesterol": 176, "hdl_cholesterol": 45},
     "diabetes": {
         "diagnosed_diabetes": True,
@@ -143,7 +150,14 @@ COMBINED: dict[str, Any] = {
 COMBINED_UNDIAGNOSED: dict[str, Any] = {
     "patient_id": "demo-combined-002",
     "demographics": {"age_years": 45, "sex": "male", "race_ethnicity": "other_hispanic"},
-    "measurements": {"bmi": 29.5, "waist_cm": 101, "systolic_bp": 128, "diastolic_bp": 80},
+    "measurements": {
+        "bmi": 29.5,
+        "height_cm": 178,
+        "weight_kg": 93.5,
+        "waist_cm": 101,
+        "systolic_bp": 128,
+        "diastolic_bp": 80,
+    },
     "labs": {"total_cholesterol": 210, "hdl_cholesterol": 39},
     "diabetes": {"diagnosed_diabetes": False},
     "history": {"smoking_status": "current", "drank_alcohol_past_year": True, "drinks_per_day": 2},
