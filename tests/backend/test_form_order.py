@@ -122,8 +122,14 @@ def test_manual_test_sheet_rows_follow_the_form() -> None:
     sheet = (ROOT / "documentation" / "testing" / "manual_test_sheet.md").read_text(
         encoding="utf-8"
     )
-    ids = re.findall(r"^\| \d+ \|[^`\n]*\| `([^`]+)` \|", sheet, flags=re.M)
-    assert ids == ORDER
+    for case in _cases():
+        part = sheet.split(f"### {case['key']} inputs")[1].split("###")[0]
+        ids = re.findall(r"^\| \d+ \|[^`\n]*\| `([^`]+)` \|", part, flags=re.M)
+        # every input of the patient, in form order
+        assert ids == list(case["input"]), case["key"]
+        assert ids == [i for i in ORDER if i in case["input"]], case["key"]
+        outputs = sheet.split(f"### {case['key']} expected outputs")[1].split("##")[0]
+        assert len(re.findall(r"^\| [ABC] · ", outputs, flags=re.M)) == 7, case["key"]
     assert _script("build_manual_test_sheet").main(["--check"]) == 0
 
 

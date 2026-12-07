@@ -5,115 +5,283 @@ demo_data/super_cases.json; do not edit by hand. -->
 
 Research prototype, not a clinical diagnosis tool. The example patients are fictional.
 
-For each patient: click **Load an example → P1 / P2 / P3 / P4 / P5** on Assessment,
-step through the form and check every value below appears at its step, in this order
-(rows follow the form). Empty cells are left empty on the form; drugs not listed stay
-"No". Then **Get report** and compare with *Expected outputs*. The outputs were
-recorded with the real models by scripts/build_super_cases.py; the test
-tests/backend/test_form_order.py checks they still match.
+For each patient: on **Assessment** click **Load an example → P1 / P2 / P3 / P4 / P5**,
+step through the form and check that every input below appears at its step, in this
+order, with this value and unit (drugs not listed stay "No"; inputs not listed stay
+empty). Then **Get report**: the report's *Information provided* page lists the same
+rows in the same order, and its *At a glance* table and module sections should show the
+expected outputs. Write what you see in **Actual** and mark **Pass?** (✓ / ✗).
 
-`*` = required core field. *Shown when* = the input is hidden (and not sent) otherwise.
+The outputs were recorded with the real models by scripts/build_super_cases.py;
+tests/backend/test_form_order.py checks they still match. Probabilities are the
+calibrated estimates as the report prints them (1 decimal place). Top factors are the
+explanation's three largest shares raising (↑) and lowering (↓) the estimate. A different
+value means a model, threshold or form change: stop and report it.
 
-## Inputs in form order
+`*` = required core field.
 
-| # | Step | Sub-section | Field | Id | * | Shown when | P1 | P2 | P3 | P4 | P5 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Patient & demographics |  | Patient ID | `patient_id` |  |  | demo-P1 | demo-P2 | demo-P3 | demo-P4 | demo-P5 |
-| 2 | Patient & demographics |  | Age | `demographics.age_years` | * |  | 34 | 58 | 63 | 74 | 46 |
-| 3 | Patient & demographics |  | Sex | `demographics.sex` | * |  | female | male | female | male | female |
-| 4 | Patient & demographics |  | Race/ethnicity | `demographics.race_ethnicity` |  |  | nh_white | nh_black | mexican_american | nh_white | nh_asian |
-| 5 | Patient & demographics |  | Currently pregnant | `demographics.pregnant` |  | `demographics.sex` = female | No |  |  |  |  |
-| 6 | Patient & demographics |  | Education | `demographics.education` |  |  | college_grad | high_school | some_college |  | college_grad |
-| 7 | Patient & demographics |  | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  |  | 4.1 | 1.3 | 2.2 | 1.8 | 3.6 |
-| 8 | Body measurements |  | Height | `measurements.height_cm` |  |  | 166 | 175 | 158 | 172 | 160 |
-| 9 | Body measurements |  | Weight | `measurements.weight_kg` |  |  | 60.5 | 108 | 79 | 88 | 64 |
-| 10 | Body measurements |  | Waist circumference | `measurements.waist_cm` |  |  | 76 | 121 | 102 | 109 | 84 |
-| 11 | Blood pressure |  | Systolic blood pressure | `measurements.systolic_bp` | * |  | 112 | 152 | 141 | 148 | 124 |
-| 12 | Blood pressure |  | Diastolic blood pressure | `measurements.diastolic_bp` |  |  | 70 | 94 | 78 | 72 | 76 |
-| 13 | Blood pressure |  | Told of high blood pressure | `history.told_high_bp` |  |  | No | Yes | Yes | Yes | No |
-| 14 | Blood pressure |  | Blood pressure medication | `history.on_bp_medication` |  |  | No | Yes | Yes | Yes | No |
-| 15 | Lab results |  | Total cholesterol | `labs.total_cholesterol` |  |  | 172 | 236 | 188 | 162 | 178 |
-| 16 | Lab results |  | HDL cholesterol | `labs.hdl_cholesterol` |  |  | 64 | 34 | 46 | 38 | 58 |
-| 17 | Lab results |  | Serum creatinine | `labs.creatinine` |  |  | 0.78 | 1.12 | 0.96 |  |  |
-| 18 | Lab results |  | Uric acid | `labs.uric_acid` |  |  | 4.2 | 7.6 | 5.8 |  |  |
-| 19 | Lab results |  | Blood urea nitrogen (BUN) | `labs.bun` |  | Research view on |  |  |  |  |  |
-| 20 | Lifestyle & history |  | Smoking | `history.smoking_status` |  |  | never | current | former | former | never |
-| 21 | Lifestyle & history |  | Alcohol in the past year | `history.drank_alcohol_past_year` |  |  | Yes | Yes | No |  | No |
-| 22 | Lifestyle & history |  | Drinks per drinking day | `history.drinks_per_day` |  |  | 1 | 3 |  |  |  |
-| 23 | Lifestyle & history |  | Sedentary time | `history.sedentary_minutes_per_day` |  |  | 300 | 600 | 420 |  |  |
-| 24 | Lifestyle & history |  | Told of high cholesterol | `history.told_high_cholesterol` |  |  | No | Yes | Yes | Yes | No |
-| 25 | Lifestyle & history |  | Ever told CHF, CHD, angina, heart attack or stroke (exploratory model only) | `history.history_of_cvd` |  | Research view on |  |  |  |  |  |
-| 26 | Diabetes |  | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * |  | No | No | Yes | Yes | Yes |
-| 27 | Diabetes |  | Age when first told they had diabetes | `diabetes.age_at_diagnosis` |  | `diabetes.diagnosed_diabetes` = Yes |  |  | 51 | 52 | 42 |
-| 28 | Diabetes |  | Taking insulin | `diabetes.taking_insulin` |  |  | No | No | No | Yes | No |
-| 29 | Diabetes |  | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  |  | No | No | Yes | Yes | Yes |
-| 30 | Diabetes |  | HbA1c | `labs.hba1c` |  | `diabetes.diagnosed_diabetes` = Yes |  |  | 8.2 | 9.1 | 6.8 |
-| 31 | Hospital encounter | Admission | Admission type | `hospital_encounter.admission_type` | * | discharge switch on |  |  |  | 1 | 3 |
-| 32 | Hospital encounter | Admission | Admission source | `hospital_encounter.admission_source` |  | discharge switch on |  |  |  | 7 | 1 |
-| 33 | Hospital encounter | Admission | Discharge destination | `hospital_encounter.discharge_disposition` | * | discharge switch on |  |  |  | 6 | 1 |
-| 34 | Hospital encounter | Admission | Payer | `hospital_encounter.payer_code` |  | discharge switch on |  |  |  | MC | BC |
-| 35 | Hospital encounter | Admission | Admitting specialty | `hospital_encounter.medical_specialty` |  | discharge switch on |  |  |  | InternalMedicine | Orthopedics |
-| 36 | Hospital encounter | This stay | Length of stay | `hospital_encounter.time_in_hospital` | * | discharge switch on |  |  |  | 8 | 2 |
-| 37 | Hospital encounter | This stay | Lab tests during stay | `hospital_encounter.num_lab_procedures` |  | discharge switch on |  |  |  | 62 | 18 |
-| 38 | Hospital encounter | This stay | Procedures during stay | `hospital_encounter.num_procedures` |  | discharge switch on |  |  |  | 1 | 2 |
-| 39 | Hospital encounter | This stay | Medications during stay | `hospital_encounter.num_medications` | * | discharge switch on |  |  |  | 24 | 9 |
-| 40 | Hospital encounter | This stay | Number of diagnoses | `hospital_encounter.number_diagnoses` |  | discharge switch on |  |  |  | 9 | 5 |
-| 41 | Hospital encounter | Prior visits (past year) | Inpatient admissions in prior year | `hospital_encounter.number_inpatient` | * | discharge switch on |  |  |  | 3 | 0 |
-| 42 | Hospital encounter | Prior visits (past year) | Emergency visits in prior year | `hospital_encounter.number_emergency` |  | discharge switch on |  |  |  | 2 | 0 |
-| 43 | Hospital encounter | Prior visits (past year) | Outpatient visits in prior year | `hospital_encounter.number_outpatient` |  | discharge switch on |  |  |  | 1 | 0 |
-| 44 | Hospital encounter | Diagnoses | Primary diagnosis | `hospital_encounter.diag_1` | * | discharge switch on |  |  |  | 428 | 715 |
-| 45 | Hospital encounter | Diagnoses | Secondary diagnosis | `hospital_encounter.diag_2` |  | discharge switch on |  |  |  | 250.02 | 250 |
-| 46 | Hospital encounter | Diagnoses | Additional diagnosis | `hospital_encounter.diag_3` |  | discharge switch on |  |  |  | 584 |  |
-| 47 | Hospital encounter | Labs & medications during the stay | HbA1c test during stay | `hospital_encounter.A1Cresult` |  | discharge switch on |  |  |  | >8 | None |
-| 48 | Hospital encounter | Labs & medications during the stay | Serum glucose test | `hospital_encounter.max_glu_serum` |  | discharge switch on |  |  |  | None | None |
-| 49 | Hospital encounter | Labs & medications during the stay | Diabetes medication changed | `hospital_encounter.medication_changed` |  | discharge switch on |  |  |  | Yes | No |
-| 50 | Hospital encounter | Labs & medications during the stay | Drug: metformin | `hospital_encounter.med_metformin` |  | discharge switch on | No | No | No | Steady | Steady |
-| 51 | Hospital encounter | Labs & medications during the stay | Drug: repaglinide | `hospital_encounter.med_repaglinide` |  | discharge switch on | No | No | No | No | No |
-| 52 | Hospital encounter | Labs & medications during the stay | Drug: nateglinide | `hospital_encounter.med_nateglinide` |  | discharge switch on | No | No | No | No | No |
-| 53 | Hospital encounter | Labs & medications during the stay | Drug: chlorpropamide | `hospital_encounter.med_chlorpropamide` |  | discharge switch on | No | No | No | No | No |
-| 54 | Hospital encounter | Labs & medications during the stay | Drug: glimepiride | `hospital_encounter.med_glimepiride` |  | discharge switch on | No | No | No | No | No |
-| 55 | Hospital encounter | Labs & medications during the stay | Drug: acetohexamide | `hospital_encounter.med_acetohexamide` |  | discharge switch on | No | No | No | No | No |
-| 56 | Hospital encounter | Labs & medications during the stay | Drug: glipizide | `hospital_encounter.med_glipizide` |  | discharge switch on | No | No | No | No | No |
-| 57 | Hospital encounter | Labs & medications during the stay | Drug: glyburide | `hospital_encounter.med_glyburide` |  | discharge switch on | No | No | No | No | No |
-| 58 | Hospital encounter | Labs & medications during the stay | Drug: tolbutamide | `hospital_encounter.med_tolbutamide` |  | discharge switch on | No | No | No | No | No |
-| 59 | Hospital encounter | Labs & medications during the stay | Drug: pioglitazone | `hospital_encounter.med_pioglitazone` |  | discharge switch on | No | No | No | No | No |
-| 60 | Hospital encounter | Labs & medications during the stay | Drug: rosiglitazone | `hospital_encounter.med_rosiglitazone` |  | discharge switch on | No | No | No | No | No |
-| 61 | Hospital encounter | Labs & medications during the stay | Drug: acarbose | `hospital_encounter.med_acarbose` |  | discharge switch on | No | No | No | No | No |
-| 62 | Hospital encounter | Labs & medications during the stay | Drug: miglitol | `hospital_encounter.med_miglitol` |  | discharge switch on | No | No | No | No | No |
-| 63 | Hospital encounter | Labs & medications during the stay | Drug: troglitazone | `hospital_encounter.med_troglitazone` |  | discharge switch on | No | No | No | No | No |
-| 64 | Hospital encounter | Labs & medications during the stay | Drug: tolazamide | `hospital_encounter.med_tolazamide` |  | discharge switch on | No | No | No | No | No |
-| 65 | Hospital encounter | Labs & medications during the stay | Drug: examide | `hospital_encounter.med_examide` |  | discharge switch on | No | No | No | No | No |
-| 66 | Hospital encounter | Labs & medications during the stay | Drug: citoglipton | `hospital_encounter.med_citoglipton` |  | discharge switch on | No | No | No | No | No |
-| 67 | Hospital encounter | Labs & medications during the stay | Drug: insulin | `hospital_encounter.med_insulin` |  | discharge switch on | No | No | No | Up | No |
-| 68 | Hospital encounter | Labs & medications during the stay | Drug: glyburide-metformin | `hospital_encounter.med_glyburide-metformin` |  | discharge switch on | No | No | No | No | No |
-| 69 | Hospital encounter | Labs & medications during the stay | Drug: glipizide-metformin | `hospital_encounter.med_glipizide-metformin` |  | discharge switch on | No | No | No | No | No |
-| 70 | Hospital encounter | Labs & medications during the stay | Drug: glimepiride-pioglitazone | `hospital_encounter.med_glimepiride-pioglitazone` |  | discharge switch on | No | No | No | No | No |
-| 71 | Hospital encounter | Labs & medications during the stay | Drug: metformin-rosiglitazone | `hospital_encounter.med_metformin-rosiglitazone` |  | discharge switch on | No | No | No | No | No |
-| 72 | Hospital encounter | Labs & medications during the stay | Drug: metformin-pioglitazone | `hospital_encounter.med_metformin-pioglitazone` |  | discharge switch on | No | No | No | No | No |
+## P1 – Healthy adult
 
-## Expected outputs
+Not diagnosed, normal measurements (Module A)
 
-- **P1 Healthy adult** (Not diagnosed, normal measurements (Module A)):
-  - A Lower risk (0.0197); lab-test prompt no
-  - B not_applicable
-  - C not_applicable
-- **P2 High-risk adult** (Not diagnosed, several risk factors (Module A)):
-  - A Elevated risk (0.8073); lab-test prompt yes
-  - B not_applicable
-  - C not_applicable
-- **P3 Diagnosed patient** (Diagnosed with diabetes, no hospital stay (Module B)):
-  - A not_applicable
-  - B cardiovascular Lower risk (0.1563), eye Elevated risk (0.1675), kidney Elevated risk (0.3805), neuropathy Lower risk (0.2450)
-  - C not_applicable
-- **P4 Hospital discharge** (Diagnosed, long emergency stay with prior admissions (Modules B and C)):
-  - A not_applicable
-  - B cardiovascular Elevated risk (0.5615), eye Elevated risk (0.3596), kidney Elevated risk (0.7735), neuropathy Elevated risk (0.5098)
-  - C High risk (0.2338)
-- **P5 Low-risk discharge** (Diagnosed, short planned stay, no prior admissions (Modules B and C)):
-  - A not_applicable
-  - B cardiovascular Lower risk (0.0324), eye Lower risk (0.1151), kidney Lower risk (0.0533), neuropathy Lower risk (0.1280)
-  - C Lower risk (0.0281)
+### P1 inputs (26, in form order)
 
-Probabilities are the models' calibrated estimates as the report shows them
-(percent there). A different value means a model, threshold or form change: stop and
-report it.
+| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 Patient & demographics | Patient ID | `patient_id` |  | demo-P1 |  |  |  |
+| 2 | 1 Patient & demographics | Age | `demographics.age_years` | * | 34 | years |  |  |
+| 3 | 1 Patient & demographics | Sex | `demographics.sex` | * | Female |  |  |  |
+| 4 | 1 Patient & demographics | Race/ethnicity | `demographics.race_ethnicity` |  | Non-Hispanic White |  |  |  |
+| 5 | 1 Patient & demographics | Currently pregnant | `demographics.pregnant` |  | No |  |  |  |
+| 6 | 1 Patient & demographics | Education | `demographics.education` |  | College graduate |  |  |  |
+| 7 | 1 Patient & demographics | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  | 4.1 |  |  |  |
+| 8 | 2 Body measurements | Height | `measurements.height_cm` |  | 166 | cm |  |  |
+| 9 | 2 Body measurements | Weight | `measurements.weight_kg` |  | 60.5 | kg |  |  |
+| 10 | 2 Body measurements | Waist circumference | `measurements.waist_cm` |  | 76 | cm |  |  |
+| 11 | 3 Blood pressure | Systolic blood pressure | `measurements.systolic_bp` | * | 112 | mmHg |  |  |
+| 12 | 3 Blood pressure | Diastolic blood pressure | `measurements.diastolic_bp` |  | 70 | mmHg |  |  |
+| 13 | 3 Blood pressure | Told of high blood pressure | `history.told_high_bp` |  | No |  |  |  |
+| 14 | 3 Blood pressure | Blood pressure medication | `history.on_bp_medication` |  | No |  |  |  |
+| 15 | 4 Lab results | Total cholesterol | `labs.total_cholesterol` |  | 172 | mg/dL |  |  |
+| 16 | 4 Lab results | HDL cholesterol | `labs.hdl_cholesterol` |  | 64 | mg/dL |  |  |
+| 17 | 4 Lab results | Serum creatinine | `labs.creatinine` |  | 0.78 | mg/dL |  |  |
+| 18 | 4 Lab results | Uric acid | `labs.uric_acid` |  | 4.2 | mg/dL |  |  |
+| 19 | 5 Lifestyle & history | Smoking | `history.smoking_status` |  | Never |  |  |  |
+| 20 | 5 Lifestyle & history | Alcohol in the past year | `history.drank_alcohol_past_year` |  | Yes |  |  |  |
+| 21 | 5 Lifestyle & history | Drinks per drinking day | `history.drinks_per_day` |  | 1 | drinks/day |  |  |
+| 22 | 5 Lifestyle & history | Sedentary time | `history.sedentary_minutes_per_day` |  | 300 | min/day |  |  |
+| 23 | 5 Lifestyle & history | Told of high cholesterol | `history.told_high_cholesterol` |  | No |  |  |  |
+| 24 | 6 Diabetes | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * | No |  |  |  |
+| 25 | 6 Diabetes | Taking insulin | `diabetes.taking_insulin` |  | No |  |  |  |
+| 26 | 6 Diabetes | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  | No |  |  |  |
+
+### P1 expected outputs
+
+| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |
+|---|---|---|---|---|---|---|---|
+| A · Elevated risk (HbA1c ≥ 5.7%) | OK | 2.0% | Lower risk | — | ↑ Sedentary time 1.3%, Alcohol use 0.9%<br>↓ Age 29.0%, Body size 20.1%, Race/ethnicity 19.5% |  |  |
+| A · Lab-test prompt (HbA1c ≥ 6.5%) | OK | 0.0% | No prompt | Lab-test prompt: no | ↑ Alcohol use 3.3%, Uric acid 2.0%, Sedentary time 1.3%<br>↓ Body size 25.1%, Age 20.2%, Race/ethnicity 17.3% |  |  |
+| B · Kidney disease indicator | Not applicable | — | — | — | — |  |  |
+| B · Cardiovascular disease | Not applicable | — | — | — | — |  |  |
+| B · Eye (retinopathy) | Not applicable | — | — | — | — |  |  |
+| B · Neuropathy | Not applicable | — | — | — | — |  |  |
+| C · 30-day readmission | Not applicable | — | — | — | — |  |  |
+
+## P2 – High-risk adult
+
+Not diagnosed, several risk factors (Module A)
+
+### P2 inputs (25, in form order)
+
+| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 Patient & demographics | Patient ID | `patient_id` |  | demo-P2 |  |  |  |
+| 2 | 1 Patient & demographics | Age | `demographics.age_years` | * | 58 | years |  |  |
+| 3 | 1 Patient & demographics | Sex | `demographics.sex` | * | Male |  |  |  |
+| 4 | 1 Patient & demographics | Race/ethnicity | `demographics.race_ethnicity` |  | Non-Hispanic Black |  |  |  |
+| 5 | 1 Patient & demographics | Education | `demographics.education` |  | High-school |  |  |  |
+| 6 | 1 Patient & demographics | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  | 1.3 |  |  |  |
+| 7 | 2 Body measurements | Height | `measurements.height_cm` |  | 175 | cm |  |  |
+| 8 | 2 Body measurements | Weight | `measurements.weight_kg` |  | 108 | kg |  |  |
+| 9 | 2 Body measurements | Waist circumference | `measurements.waist_cm` |  | 121 | cm |  |  |
+| 10 | 3 Blood pressure | Systolic blood pressure | `measurements.systolic_bp` | * | 152 | mmHg |  |  |
+| 11 | 3 Blood pressure | Diastolic blood pressure | `measurements.diastolic_bp` |  | 94 | mmHg |  |  |
+| 12 | 3 Blood pressure | Told of high blood pressure | `history.told_high_bp` |  | Yes |  |  |  |
+| 13 | 3 Blood pressure | Blood pressure medication | `history.on_bp_medication` |  | Yes |  |  |  |
+| 14 | 4 Lab results | Total cholesterol | `labs.total_cholesterol` |  | 236 | mg/dL |  |  |
+| 15 | 4 Lab results | HDL cholesterol | `labs.hdl_cholesterol` |  | 34 | mg/dL |  |  |
+| 16 | 4 Lab results | Serum creatinine | `labs.creatinine` |  | 1.12 | mg/dL |  |  |
+| 17 | 4 Lab results | Uric acid | `labs.uric_acid` |  | 7.6 | mg/dL |  |  |
+| 18 | 5 Lifestyle & history | Smoking | `history.smoking_status` |  | Current |  |  |  |
+| 19 | 5 Lifestyle & history | Alcohol in the past year | `history.drank_alcohol_past_year` |  | Yes |  |  |  |
+| 20 | 5 Lifestyle & history | Drinks per drinking day | `history.drinks_per_day` |  | 3 | drinks/day |  |  |
+| 21 | 5 Lifestyle & history | Sedentary time | `history.sedentary_minutes_per_day` |  | 600 | min/day |  |  |
+| 22 | 5 Lifestyle & history | Told of high cholesterol | `history.told_high_cholesterol` |  | Yes |  |  |  |
+| 23 | 6 Diabetes | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * | No |  |  |  |
+| 24 | 6 Diabetes | Taking insulin | `diabetes.taking_insulin` |  | No |  |  |  |
+| 25 | 6 Diabetes | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  | No |  |  |  |
+
+### P2 expected outputs
+
+| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |
+|---|---|---|---|---|---|---|---|
+| A · Elevated risk (HbA1c ≥ 5.7%) | OK | 80.7% | Elevated risk | — | ↑ Age 19.6%, Race/ethnicity 18.8%, Body size 11.7%<br>↓ Sedentary time 2.5%, Alcohol use 2.2%, Serum creatinine 1.0% |  |  |
+| A · Lab-test prompt (HbA1c ≥ 6.5%) | OK | 19.6% | Prompt shown | Lab-test prompt: yes | ↑ Body size 17.7%, Age 17.3%, Race/ethnicity 13.4%<br>↓ Serum creatinine 3.2%, Sedentary time 3.1%, Alcohol use 2.0% |  |  |
+| B · Kidney disease indicator | Not applicable | — | — | — | — |  |  |
+| B · Cardiovascular disease | Not applicable | — | — | — | — |  |  |
+| B · Eye (retinopathy) | Not applicable | — | — | — | — |  |  |
+| B · Neuropathy | Not applicable | — | — | — | — |  |  |
+| C · 30-day readmission | Not applicable | — | — | — | — |  |  |
+
+## P3 – Diagnosed patient
+
+Diagnosed with diabetes, no hospital stay (Module B)
+
+### P3 inputs (26, in form order)
+
+| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 Patient & demographics | Patient ID | `patient_id` |  | demo-P3 |  |  |  |
+| 2 | 1 Patient & demographics | Age | `demographics.age_years` | * | 63 | years |  |  |
+| 3 | 1 Patient & demographics | Sex | `demographics.sex` | * | Female |  |  |  |
+| 4 | 1 Patient & demographics | Race/ethnicity | `demographics.race_ethnicity` |  | Mexican American |  |  |  |
+| 5 | 1 Patient & demographics | Education | `demographics.education` |  | Some college |  |  |  |
+| 6 | 1 Patient & demographics | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  | 2.2 |  |  |  |
+| 7 | 2 Body measurements | Height | `measurements.height_cm` |  | 158 | cm |  |  |
+| 8 | 2 Body measurements | Weight | `measurements.weight_kg` |  | 79 | kg |  |  |
+| 9 | 2 Body measurements | Waist circumference | `measurements.waist_cm` |  | 102 | cm |  |  |
+| 10 | 3 Blood pressure | Systolic blood pressure | `measurements.systolic_bp` | * | 141 | mmHg |  |  |
+| 11 | 3 Blood pressure | Diastolic blood pressure | `measurements.diastolic_bp` |  | 78 | mmHg |  |  |
+| 12 | 3 Blood pressure | Told of high blood pressure | `history.told_high_bp` |  | Yes |  |  |  |
+| 13 | 3 Blood pressure | Blood pressure medication | `history.on_bp_medication` |  | Yes |  |  |  |
+| 14 | 4 Lab results | Total cholesterol | `labs.total_cholesterol` |  | 188 | mg/dL |  |  |
+| 15 | 4 Lab results | HDL cholesterol | `labs.hdl_cholesterol` |  | 46 | mg/dL |  |  |
+| 16 | 4 Lab results | Serum creatinine | `labs.creatinine` |  | 0.96 | mg/dL |  |  |
+| 17 | 4 Lab results | Uric acid | `labs.uric_acid` |  | 5.8 | mg/dL |  |  |
+| 18 | 5 Lifestyle & history | Smoking | `history.smoking_status` |  | Former |  |  |  |
+| 19 | 5 Lifestyle & history | Alcohol in the past year | `history.drank_alcohol_past_year` |  | No |  |  |  |
+| 20 | 5 Lifestyle & history | Sedentary time | `history.sedentary_minutes_per_day` |  | 420 | min/day |  |  |
+| 21 | 5 Lifestyle & history | Told of high cholesterol | `history.told_high_cholesterol` |  | Yes |  |  |  |
+| 22 | 6 Diabetes | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * | Yes |  |  |  |
+| 23 | 6 Diabetes | Age when first told they had diabetes | `diabetes.age_at_diagnosis` |  | 51 | years |  |  |
+| 24 | 6 Diabetes | Taking insulin | `diabetes.taking_insulin` |  | No |  |  |  |
+| 25 | 6 Diabetes | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  | Yes |  |  |  |
+| 26 | 6 Diabetes | HbA1c | `labs.hba1c` |  | 8.2 | % |  |  |
+
+### P3 expected outputs
+
+| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |
+|---|---|---|---|---|---|---|---|
+| A · Elevated risk (HbA1c ≥ 5.7%) | Not applicable | — | — | — | — |  |  |
+| A · Lab-test prompt (HbA1c ≥ 6.5%) | Not applicable | — | — | — | — |  |  |
+| B · Kidney disease indicator | OK | 38.0% | Elevated risk | — | ↑ Blood pressure 19.5%, HbA1c 9.6%, Age 8.7%<br>↓ Race/ethnicity 19.5%, Diabetes treatment 14.0%, Body size 11.9% |  |  |
+| B · Cardiovascular disease | OK | 15.6% | Lower risk | — | ↑ Age 8.7%, Smoking 5.2%, HDL cholesterol 2.3%<br>↓ Race/ethnicity 36.8%, Diabetes treatment 22.2%, Body size 9.8% |  |  |
+| B · Eye (retinopathy) | OK | 16.8% | Elevated risk | — | ↑ Smoking 23.2%, Total cholesterol 5.2%, HDL cholesterol 3.2%<br>↓ Diabetes treatment 33.8%, Sex 23.7%, Family income-to-poverty ratio 3.7% |  |  |
+| B · Neuropathy | OK | 24.5% | Lower risk | — | ↑ Race/ethnicity 21.4%, Blood pressure 5.1%, HbA1c 2.5%<br>↓ Sex 29.1%, Diabetes treatment 19.0%, Body size 14.1% |  |  |
+| C · 30-day readmission | Not applicable | — | — | — | — |  |  |
+
+## P4 – Hospital discharge
+
+Diagnosed, long emergency stay with prior admissions (Modules B and C)
+
+### P4 inputs (42, in form order)
+
+| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 Patient & demographics | Patient ID | `patient_id` |  | demo-P4 |  |  |  |
+| 2 | 1 Patient & demographics | Age | `demographics.age_years` | * | 74 | years |  |  |
+| 3 | 1 Patient & demographics | Sex | `demographics.sex` | * | Male |  |  |  |
+| 4 | 1 Patient & demographics | Race/ethnicity | `demographics.race_ethnicity` |  | Non-Hispanic White |  |  |  |
+| 5 | 1 Patient & demographics | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  | 1.8 |  |  |  |
+| 6 | 2 Body measurements | Height | `measurements.height_cm` |  | 172 | cm |  |  |
+| 7 | 2 Body measurements | Weight | `measurements.weight_kg` |  | 88 | kg |  |  |
+| 8 | 2 Body measurements | Waist circumference | `measurements.waist_cm` |  | 109 | cm |  |  |
+| 9 | 3 Blood pressure | Systolic blood pressure | `measurements.systolic_bp` | * | 148 | mmHg |  |  |
+| 10 | 3 Blood pressure | Diastolic blood pressure | `measurements.diastolic_bp` |  | 72 | mmHg |  |  |
+| 11 | 3 Blood pressure | Told of high blood pressure | `history.told_high_bp` |  | Yes |  |  |  |
+| 12 | 3 Blood pressure | Blood pressure medication | `history.on_bp_medication` |  | Yes |  |  |  |
+| 13 | 4 Lab results | Total cholesterol | `labs.total_cholesterol` |  | 162 | mg/dL |  |  |
+| 14 | 4 Lab results | HDL cholesterol | `labs.hdl_cholesterol` |  | 38 | mg/dL |  |  |
+| 15 | 5 Lifestyle & history | Smoking | `history.smoking_status` |  | Former |  |  |  |
+| 16 | 5 Lifestyle & history | Told of high cholesterol | `history.told_high_cholesterol` |  | Yes |  |  |  |
+| 17 | 6 Diabetes | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * | Yes |  |  |  |
+| 18 | 6 Diabetes | Age when first told they had diabetes | `diabetes.age_at_diagnosis` |  | 52 | years |  |  |
+| 19 | 6 Diabetes | Taking insulin | `diabetes.taking_insulin` |  | Yes |  |  |  |
+| 20 | 6 Diabetes | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  | Yes |  |  |  |
+| 21 | 6 Diabetes | HbA1c | `labs.hba1c` |  | 9.1 | % |  |  |
+| 22 | 7a Admission | Admission type | `hospital_encounter.admission_type` | * | Emergency |  |  |  |
+| 23 | 7a Admission | Admission source | `hospital_encounter.admission_source` |  | Emergency Room |  |  |  |
+| 24 | 7a Admission | Discharge destination | `hospital_encounter.discharge_disposition` | * | Discharged/transferred to home with home health service |  |  |  |
+| 25 | 7a Admission | Payer | `hospital_encounter.payer_code` |  | MC |  |  |  |
+| 26 | 7a Admission | Admitting specialty | `hospital_encounter.medical_specialty` |  | InternalMedicine |  |  |  |
+| 27 | 7b This stay | Length of stay | `hospital_encounter.time_in_hospital` | * | 8 | days |  |  |
+| 28 | 7b This stay | Lab tests during stay | `hospital_encounter.num_lab_procedures` |  | 62 | tests |  |  |
+| 29 | 7b This stay | Procedures during stay | `hospital_encounter.num_procedures` |  | 1 | procedures |  |  |
+| 30 | 7b This stay | Medications during stay | `hospital_encounter.num_medications` | * | 24 | medications |  |  |
+| 31 | 7b This stay | Number of diagnoses | `hospital_encounter.number_diagnoses` |  | 9 | diagnoses |  |  |
+| 32 | 7c Prior visits (past year) | Inpatient admissions in prior year | `hospital_encounter.number_inpatient` | * | 3 | admissions |  |  |
+| 33 | 7c Prior visits (past year) | Emergency visits in prior year | `hospital_encounter.number_emergency` |  | 2 | visits |  |  |
+| 34 | 7c Prior visits (past year) | Outpatient visits in prior year | `hospital_encounter.number_outpatient` |  | 1 | visits |  |  |
+| 35 | 7d Diagnoses | Primary diagnosis | `hospital_encounter.diag_1` | * | 428 – Heart failure (circulatory) |  |  |  |
+| 36 | 7d Diagnoses | Secondary diagnosis | `hospital_encounter.diag_2` |  | 250.02 – Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled (diabetes) |  |  |  |
+| 37 | 7d Diagnoses | Additional diagnosis | `hospital_encounter.diag_3` |  | 584 – Acute kidney failure (genitourinary) |  |  |  |
+| 38 | 7e Labs & medications during the stay | HbA1c test during stay | `hospital_encounter.A1Cresult` |  | HbA1c above 8% |  |  |  |
+| 39 | 7e Labs & medications during the stay | Serum glucose test | `hospital_encounter.max_glu_serum` |  | No |  |  |  |
+| 40 | 7e Labs & medications during the stay | Diabetes medication changed | `hospital_encounter.medication_changed` |  | Yes |  |  |  |
+| 41 | 7e Labs & medications during the stay | Metformin | `hospital_encounter.med_metformin` |  | Steady |  |  |  |
+| 42 | 7e Labs & medications during the stay | Insulin | `hospital_encounter.med_insulin` |  | Up |  |  |  |
+
+### P4 expected outputs
+
+| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |
+|---|---|---|---|---|---|---|---|
+| A · Elevated risk (HbA1c ≥ 5.7%) | Not applicable | — | — | — | — |  |  |
+| A · Lab-test prompt (HbA1c ≥ 6.5%) | Not applicable | — | — | — | — |  |  |
+| B · Kidney disease indicator | OK | 77.3% | Elevated risk | — | ↑ Age 27.9%, Blood pressure 21.8%, HbA1c 13.0%<br>↓ Total cholesterol 2.3%, Body size 0.3%, Sex 0.2% |  |  |
+| B · Cardiovascular disease | OK | 56.1% | Elevated risk | — | ↑ Age 31.9%, Race/ethnicity 17.7%, Diabetes treatment 13.2%<br>↓ Body size 6.7%, HbA1c 1.3%, Blood pressure 0.1% |  |  |
+| B · Eye (retinopathy) | OK | 36.0% | Elevated risk | — | ↑ Diabetes treatment 30.6%, Years since diabetes diagnosis 20.8%, Smoking 13.0%<br>↓ Age 5.3%, Race/ethnicity 4.4%, Body size 3.5% |  |  |
+| B · Neuropathy | OK | 51.0% | Elevated risk | — | ↑ Diabetes treatment 33.5%, Age 27.5%, Sex 17.0%<br>↓ Race/ethnicity 5.1%, Blood pressure 2.5% |  |  |
+| C · 30-day readmission | OK | 23.4% | High risk | Top 20%: yes | ↑ Prior hospital use 68.8%, Discharge destination 3.9%, Number of diagnoses 3.3%<br>↓ HbA1c test during stay 4.5%, Metformin at discharge 2.8%, Diabetes medications used 0.5% |  |  |
+
+## P5 – Low-risk discharge
+
+Diagnosed, short planned stay, no prior admissions (Modules B and C)
+
+### P5 inputs (42, in form order)
+
+| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 Patient & demographics | Patient ID | `patient_id` |  | demo-P5 |  |  |  |
+| 2 | 1 Patient & demographics | Age | `demographics.age_years` | * | 46 | years |  |  |
+| 3 | 1 Patient & demographics | Sex | `demographics.sex` | * | Female |  |  |  |
+| 4 | 1 Patient & demographics | Race/ethnicity | `demographics.race_ethnicity` |  | Non-Hispanic Asian |  |  |  |
+| 5 | 1 Patient & demographics | Education | `demographics.education` |  | College graduate |  |  |  |
+| 6 | 1 Patient & demographics | Family income-to-poverty ratio | `demographics.income_poverty_ratio` |  | 3.6 |  |  |  |
+| 7 | 2 Body measurements | Height | `measurements.height_cm` |  | 160 | cm |  |  |
+| 8 | 2 Body measurements | Weight | `measurements.weight_kg` |  | 64 | kg |  |  |
+| 9 | 2 Body measurements | Waist circumference | `measurements.waist_cm` |  | 84 | cm |  |  |
+| 10 | 3 Blood pressure | Systolic blood pressure | `measurements.systolic_bp` | * | 124 | mmHg |  |  |
+| 11 | 3 Blood pressure | Diastolic blood pressure | `measurements.diastolic_bp` |  | 76 | mmHg |  |  |
+| 12 | 3 Blood pressure | Told of high blood pressure | `history.told_high_bp` |  | No |  |  |  |
+| 13 | 3 Blood pressure | Blood pressure medication | `history.on_bp_medication` |  | No |  |  |  |
+| 14 | 4 Lab results | Total cholesterol | `labs.total_cholesterol` |  | 178 | mg/dL |  |  |
+| 15 | 4 Lab results | HDL cholesterol | `labs.hdl_cholesterol` |  | 58 | mg/dL |  |  |
+| 16 | 5 Lifestyle & history | Smoking | `history.smoking_status` |  | Never |  |  |  |
+| 17 | 5 Lifestyle & history | Alcohol in the past year | `history.drank_alcohol_past_year` |  | No |  |  |  |
+| 18 | 5 Lifestyle & history | Told of high cholesterol | `history.told_high_cholesterol` |  | No |  |  |  |
+| 19 | 6 Diabetes | Ever told by a doctor they have diabetes | `diabetes.diagnosed_diabetes` | * | Yes |  |  |  |
+| 20 | 6 Diabetes | Age when first told they had diabetes | `diabetes.age_at_diagnosis` |  | 42 | years |  |  |
+| 21 | 6 Diabetes | Taking insulin | `diabetes.taking_insulin` |  | No |  |  |  |
+| 22 | 6 Diabetes | Taking diabetes pills | `diabetes.taking_diabetes_pills` |  | Yes |  |  |  |
+| 23 | 6 Diabetes | HbA1c | `labs.hba1c` |  | 6.8 | % |  |  |
+| 24 | 7a Admission | Admission type | `hospital_encounter.admission_type` | * | Elective |  |  |  |
+| 25 | 7a Admission | Admission source | `hospital_encounter.admission_source` |  | Physician Referral |  |  |  |
+| 26 | 7a Admission | Discharge destination | `hospital_encounter.discharge_disposition` | * | Discharged to home |  |  |  |
+| 27 | 7a Admission | Payer | `hospital_encounter.payer_code` |  | BC |  |  |  |
+| 28 | 7a Admission | Admitting specialty | `hospital_encounter.medical_specialty` |  | Orthopedics |  |  |  |
+| 29 | 7b This stay | Length of stay | `hospital_encounter.time_in_hospital` | * | 2 | days |  |  |
+| 30 | 7b This stay | Lab tests during stay | `hospital_encounter.num_lab_procedures` |  | 18 | tests |  |  |
+| 31 | 7b This stay | Procedures during stay | `hospital_encounter.num_procedures` |  | 2 | procedures |  |  |
+| 32 | 7b This stay | Medications during stay | `hospital_encounter.num_medications` | * | 9 | medications |  |  |
+| 33 | 7b This stay | Number of diagnoses | `hospital_encounter.number_diagnoses` |  | 5 | diagnoses |  |  |
+| 34 | 7c Prior visits (past year) | Inpatient admissions in prior year | `hospital_encounter.number_inpatient` | * | 0 | admissions |  |  |
+| 35 | 7c Prior visits (past year) | Emergency visits in prior year | `hospital_encounter.number_emergency` |  | 0 | visits |  |  |
+| 36 | 7c Prior visits (past year) | Outpatient visits in prior year | `hospital_encounter.number_outpatient` |  | 0 | visits |  |  |
+| 37 | 7d Diagnoses | Primary diagnosis | `hospital_encounter.diag_1` | * | 715 – Osteoarthrosis and allied disorders (musculoskeletal) |  |  |  |
+| 38 | 7d Diagnoses | Secondary diagnosis | `hospital_encounter.diag_2` |  | 250 – Diabetes mellitus (diabetes) |  |  |  |
+| 39 | 7e Labs & medications during the stay | HbA1c test during stay | `hospital_encounter.A1Cresult` |  | No HbA1c test during the stay |  |  |  |
+| 40 | 7e Labs & medications during the stay | Serum glucose test | `hospital_encounter.max_glu_serum` |  | No |  |  |  |
+| 41 | 7e Labs & medications during the stay | Diabetes medication changed | `hospital_encounter.medication_changed` |  | No |  |  |  |
+| 42 | 7e Labs & medications during the stay | Metformin | `hospital_encounter.med_metformin` |  | Steady |  |  |  |
+
+### P5 expected outputs
+
+| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |
+|---|---|---|---|---|---|---|---|
+| A · Elevated risk (HbA1c ≥ 5.7%) | Not applicable | — | — | — | — |  |  |
+| A · Lab-test prompt (HbA1c ≥ 6.5%) | Not applicable | — | — | — | — |  |  |
+| B · Kidney disease indicator | OK | 5.3% | Lower risk | — | ↑ Sex 0.1%<br>↓ Blood pressure 25.7%, Age 20.9%, Body size 12.7% |  |  |
+| B · Cardiovascular disease | OK | 3.2% | Lower risk | — | ↑ HbA1c 1.4%<br>↓ Age 26.4%, Blood pressure 21.1%, Family income-to-poverty ratio 10.7% |  |  |
+| B · Eye (retinopathy) | OK | 11.5% | Lower risk | — | ↑ Race/ethnicity 25.5%, Age 4.9%, Total cholesterol 1.1%<br>↓ Blood pressure 22.5%, Diabetes treatment 13.0%, Years since diabetes diagnosis 11.1% |  |  |
+| B · Neuropathy | OK | 12.8% | Lower risk | — | ↑ Race/ethnicity 11.8%, Blood pressure 5.7%<br>↓ Age 31.4%, Body size 20.4%, Sex 11.8% |  |  |
+| C · 30-day readmission | OK | 2.8% | Lower risk | Top 20%: no | ↑ Diabetes medication prescribed 2.0%, Secondary diagnosis group 1.8%, Diabetes medications used 1.3%<br>↓ Discharge destination 20.1%, Prior hospital use 19.8%, Age band 8.4% |  |  |

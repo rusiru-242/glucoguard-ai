@@ -1,10 +1,18 @@
-"""Write documentation/testing/manual_test_sheet.md: P1-P5 field by field, in form order.
+"""Write documentation/testing/manual_test_sheet.md: P1-P5, every input and expected output.
 
     python scripts/build_manual_test_sheet.py           # write
     python scripts/build_manual_test_sheet.py --check   # exit 1 if the committed file is stale
 
-Rows follow configs/form_layout.yaml (backend/app/services/form_layout.py input_order); values
-and expected outputs come from demo_data/super_cases.json (scripts/build_super_cases.py). No
+Per example patient (demo_data/super_cases.json, scripts/build_super_cases.py): every input in
+configs/form_layout.yaml order (backend/app/services/form_layout.py input_order) with the label,
+readable value and unit the form and the report's "Information provided" page show, then every
+expected output (status, probability to 1 dp, category, flags, top 3 factors each way), with
+empty "Actual" and "Pass?" columns for manual testing.
+
+Labels, values and units are read from the files the frontend builds its form from
+(frontend/openapi.json, frontend/src/generated/*.json, written by
+scripts/export_frontend_meta.py), with the frontend's rules (src/lib/fields.ts, src/lib/layout.ts);
+the Vitest test src/pages/ManualSheet.test.tsx checks the sheet against the rendered report. No
 models needed.
 """
 
@@ -16,97 +24,260 @@ if str(ROOT) not in sys.path:  # allow `python scripts/<name>.py` without instal
     sys.path.insert(0, str(ROOT))
 
 import json  # noqa: E402
+import re  # noqa: E402
 from typing import Any  # noqa: E402
 
-import yaml  # noqa: E402
-
-from backend.app.schemas import combined as combined_schema  # noqa: E402
 from backend.app.services import form_layout  # noqa: E402
 from shared.utilities.paths import get_project_root  # noqa: E402
 
 OUT = Path("documentation") / "testing" / "manual_test_sheet.md"
-DISPLAY: dict[str, dict[str, Any]] = yaml.safe_load(
-    (ROOT / "configs" / "feature_display.yaml").read_text(encoding="utf-8")
-)["features"]
 CASES = Path("demo_data") / "super_cases.json"
-SECTION_MODEL = {
-    "demographics": combined_schema.Demographics,
-    "measurements": combined_schema.Measurements,
-    "labs": combined_schema.Labs,
-    "diabetes": combined_schema.Diabetes,
-    "history": combined_schema.History,
-    "hospital_encounter": combined_schema.HospitalEncounter,
+GENERATED = Path("frontend") / "src" / "generated"
+OPENAPI = Path("frontend") / "openapi.json"
+# the full combined responses of the same run (scripts/build_super_cases.py): super_cases.json
+# keeps probabilities to 4 decimals, and rounding those again could differ from the report
+RESULTS = Path("frontend") / "src" / "test" / "fixtures" / "super_case_results.json"
+
+SCHEMA_OF = {"A": "ModuleAInput", "B": "ModuleBInput", "C": "ModuleCInput"}
+SECTION_SCHEMA = {
+    "demographics": "Demographics",
+    "measurements": "Measurements",
+    "labs": "Labs",
+    "diabetes": "Diabetes",
+    "history": "History",
+    "hospital_encounter": "HospitalEncounter",
+}
+PRETTY_UNIT = {"kg/m2": "kg/m²"}
+NO_UNIT = {"category", "yes/no", "band", "group", "ID or description", "ratio"}
+COMPLICATIONS = ("kidney", "cardiovascular", "eye", "neuropathy")
+COMPLICATION_TITLE = {
+    "kidney": "Kidney disease indicator",
+    "cardiovascular": "Cardiovascular disease",
+    "eye": "Eye (retinopathy)",
+    "neuropathy": "Neuropathy",
 }
 
 
-def _label(fid: str) -> str:
-    if fid == form_layout.PATIENT_ID:
-        return "Patient ID"
-    if fid.startswith(form_layout.MED_PREFIX):
-        return f"Drug: {fid.removeprefix(form_layout.MED_PREFIX)}"
-    section, name = fid.split(".", 1)
-    info = SECTION_MODEL[section].model_fields[name]
-    extra = info.json_schema_extra if isinstance(info.json_schema_extra, dict) else {}
-    key = extra.get("nhanes") or extra.get("column")
-    shown = DISPLAY.get(str(key), {}).get("name") if key else None  # as the form labels it
-    text = str(shown or info.description or name.replace("_", " "))
-    return text[0].upper() + text[1:]
+class Fields:
+    """The form's field labels, units and option texts (frontend src/lib/fields.ts)."""
+
+    def __init__(self, root: Path) -> None:
+        def load(p: Path) -> Any:
+            return json.loads((root / p).read_text(encoding="utf-8"))
+
+        self.schemas = load(OPENAPI)["components"]["schemas"]
+        self.features = load(GENERATED / "feature_display.json")["features"]
+        self.dictionary = load(GENERATED / "data_dictionary.json")["combined"]
+        icd = load(GENERATED / "icd9_codes.json")
+        self.icd9 = {c["code"]: c for c in icd["codes"]}
+        self.icd9_re = re.compile(icd["icd9_pattern"])
+        self.icd10_re = re.compile(icd["icd10_pattern"])
+        self.icd10_note = icd["icd10_note"]
+
+    @staticmethod
+    def _flat(p: dict[str, Any]) -> dict[str, Any]:
+        out = dict(p)
+        for alt in p.get("anyOf", []):
+            if alt.get("type") and alt["type"] != "null" and "type" not in out:
+                out["type"] = alt["type"]
+            if alt.get("enum") and "enum" not in out:
+                out["enum"] = alt["enum"]
+        return out
+
+    def field(self, fid: str) -> dict[str, Any]:
+        section, name = fid.split(".", 1)
+        enc = section == "hospital_encounter"
+        modules = [
+            m
+            for m in ("A", "B", "C")
+            if (enc if m == "C" else not enc and name in self.schemas[SCHEMA_OF[m]]["properties"])
+        ]
+        section_prop = self.schemas[SECTION_SCHEMA[section]]["properties"][name]
+        src = self._flat(
+            (self.schemas[SCHEMA_OF[modules[0]]]["properties"].get(name) if modules else None)
+            or section_prop
+        )
+        column = f"encounter_{name}" if enc else name
+        row = next((r for r in self.dictionary if r["column"] == column), None)
+        types = [
+            a.get("type", "") for a in section_prop.get("anyOf", [section_prop])
+        ]  # fmt: skip
+        types = [t for t in types if t and t != "null"]
+        key = src.get("nhanes") or src.get("column")
+        feat = self.features.get(key, {}) if key else {}
+        kind, options = "text", {}
+        if "integer" in types and "string" in types:
+            kind = "coded"
+            for m in re.finditer(
+                r"(\d+) = (.*?)(?=, \d+ = |$)", (row or {}).get("allowed_values") or ""
+            ):
+                options[m.group(1)] = m.group(2)  # fmt: skip
+        elif src.get("enum"):
+            kind = "enum"
+            options = {v: self._option(feat, v) for v in src["enum"]}
+        elif "boolean" in types:
+            kind = "boolean"
+        elif "integer" in types:
+            kind = "integer"
+        elif "number" in types:
+            kind = "number"
+        elif row and row.get("allowed_values"):
+            kind = "enum"
+            options = {v: self._option(feat, v) for v in row["allowed_values"].split(", ")}
+        if feat.get("name"):
+            label = feat["name"]
+        elif src.get("description"):
+            label = src["description"]
+        else:
+            label = name.replace("_", " ").capitalize()
+        raw_unit = src.get("unit")
+        unit = None
+        if kind in ("number", "integer"):
+            unit = feat.get("unit") or (
+                PRETTY_UNIT.get(raw_unit, raw_unit)
+                if raw_unit and raw_unit not in NO_UNIT
+                else None
+            )
+        return {"label": label, "unit": unit, "kind": kind, "options": options}
+
+    @staticmethod
+    def _option(feat: dict[str, Any], value: str) -> str:
+        phrase = (feat.get("values") or {}).get(value)
+        if phrase:
+            return phrase[0].upper() + phrase[1:]
+        return value.replace("_", " ")
+
+    def value_text(self, f: dict[str, Any], raw: Any) -> str:
+        """frontend src/lib/layout.ts valueText."""
+        if f["kind"] == "boolean":
+            return "Yes" if raw is True or raw == "true" else "No"
+        text = str(raw)
+        label = f["options"].get(text)
+        if not label:
+            return text
+        if f["kind"] == "coded":
+            return label
+        noun = f" {f['label'].lower()}"
+        return label[: -len(noun)] if label.lower().endswith(noun) else label
+
+    def diagnosis_text(self, raw: str) -> str:
+        """frontend src/lib/layout.ts diagnosisText."""
+        v = raw.strip().upper()
+        if self.icd9_re.fullmatch(v) or self.icd9_re.match(v):
+            e = self.icd9.get(v) or self.icd9.get(_uci_form(v))
+            return (
+                f"{v} – {e['name']} ({e['group']})"
+                if e
+                else f"{v} – ICD-9 code not in the training data's list"
+            )
+        if self.icd10_re.match(v):
+            return f"{v} – ICD-10: {self.icd10_note}"
+        return v  # fmt: skip
+
+
+def _uci_form(code: str) -> str:
+    if code[:1] in ("V", "E"):
+        return code
+    whole, _, part = code.partition(".")
+    n = str(int(whole))
+    return f"{n}.{part}" if part else n
 
 
 def _cell(v: Any) -> str:
-    if v is None:
-        return ""
-    if isinstance(v, bool):
-        return "Yes" if v else "No"
-    return str(v).replace("|", "\\|")
+    return "" if v is None else str(v).replace("|", "\\|")
 
 
-def _when(it: form_layout.Item) -> str:
+def _pct(x: float | None) -> str:
+    """As the report prints it (JavaScript toFixed(1) of the unrounded probability)."""
+    return "—" if x is None else f"{x * 100:.1f}%"
+
+
+def _factors(expl: dict[str, Any] | None, names: dict[str, str]) -> str:
+    if not expl:
+        return "—"
     parts = []
-    if it.research:
-        parts.append("Research view on")
-    if it.toggle:
-        parts.append("discharge switch on")
-    if it.show_if:
-        parts.append(f"`{it.show_if['field']}` = {_cell(it.show_if['equals'])}")
-    return "; ".join(parts)
+    for key, arrow in (("top_increasing", "↑"), ("top_decreasing", "↓")):
+        items = expl.get(key) or []
+        if items:
+            parts.append(
+                f"{arrow} " + ", ".join(f"{names.get(k, k)} {share:.1f}%" for k, _, share in items)
+            )
+    return "<br>".join(parts) or "—"
 
 
-def _outputs(case: dict[str, Any]) -> list[str]:
+STATUS_TEXT = {
+    "ok": "OK",
+    "not_applicable": "Not applicable",
+    "insufficient_data": "Insufficient data",
+    "invalid": "Invalid input",
+}
+
+
+def _output_rows(
+    case: dict[str, Any], full: dict[str, Any], names: dict[str, str]
+) -> list[list[str]]:
+    """Statuses, categories, flags and factors from the expected outputs; probabilities from the
+    full response."""
     e = case["expected"]
     a, b, c = e["early_detection"], e["complications"], e["readmission"]
-    lines = []
-    if a["status"] == "ok":
-        lab = "yes" if a.get("recommend_lab_test") else "no"
-        lines.append(f"A {a['risk_category']} ({a['probability']:.4f}); lab-test prompt {lab}")
-    else:
-        lines.append(f"A {a['status']}")
-    if b["status"] == "ok":
-        comps = ", ".join(
-            f"{k} {v['risk_category']} ({v['probability']:.4f})"
-            for k, v in b["complications"].items()
-            if v["status"] == "ok"
+    fa, fb, fc = (full["modules"][k] for k in ("early_detection", "complications", "readmission"))
+    rows: list[list[str]] = []
+
+    def add(model: str, status: str, prob: Any, cat: Any, flags: str, expl: Any) -> None:
+        ok = status == "ok"
+        rows.append(
+            [
+                model,
+                STATUS_TEXT.get(status, status),
+                _pct(prob) if ok else "—",
+                cat if ok and cat else "—",
+                flags if ok else "—",
+                _factors(expl, names) if ok else "—",
+            ]
         )
-        lines.append(f"B {comps}")
-    else:
-        lines.append(f"B {b['status']}")
-    if c["status"] == "ok":
-        lines.append(f"C {c['risk_category']} ({c['probability']:.4f})")
-    else:
-        lines.append(f"C {c['status']}")
-    return lines
+
+    lab = "Lab-test prompt: " + ("yes" if a.get("recommend_lab_test") else "no")
+    add("A · Elevated risk (HbA1c ≥ 5.7%)", a["status"], fa.get("probability"),
+        a.get("risk_category"), "—", a.get("explanation"))  # fmt: skip
+    add("A · Lab-test prompt (HbA1c ≥ 6.5%)", a["status"],
+        fa.get("undiagnosed_diabetes_probability"),
+        ("Prompt shown" if a.get("recommend_lab_test") else "No prompt"), lab,
+        a.get("lab_test_explanation"))  # fmt: skip
+    for n in COMPLICATIONS:
+        comp = (b.get("complications") or {}).get(n) if b["status"] == "ok" else None
+        status = comp["status"] if comp else b["status"]
+        fcomp = (fb.get("complications") or {}).get(n) or {}
+        add(f"B · {COMPLICATION_TITLE[n]}", status, fcomp.get("probability"),
+            (comp or {}).get("risk_category"), "—", (comp or {}).get("explanation"))  # fmt: skip
+    top = "Top 20%: " + ("yes" if c.get("in_top_20_percent") else "no")
+    add("C · 30-day readmission", c["status"], fc.get("probability"), c.get("risk_category"),
+        top, c.get("explanation"))  # fmt: skip
+    return rows
 
 
 def render(root: Path) -> str:
     layout = form_layout.load(root)
     data = json.loads((root / CASES).read_text(encoding="utf-8"))
     cases = data["cases"]
-    steps = {s["key"]: s for s in layout.steps}
-    groups = {(s["key"], g.get("key", "")): g.get("title") or "" for s in layout.steps
-              for g in s["groups"]}  # fmt: skip
-    item_of = {it.id: it for it in layout.items if it.kind != "auto"}
+    full = json.loads((root / RESULTS).read_text(encoding="utf-8"))["cases"]
+    fields = Fields(root)
+    display = json.loads((root / GENERATED / "feature_display.json").read_text(encoding="utf-8"))
+    names = {k: v["name"] for k, v in display["features"].items()}
+    names.update({k: v["name"] for k, v in display["groups"].items()})
+    # "1 Patient & demographics", or "7a Admission" for a titled sub-section (as the report)
+    section: dict[tuple[str, str], str] = {}
+    for n, st in enumerate(layout.steps, start=1):
+        titled = [g for g in st["groups"] if g.get("title")]
+        for g in st["groups"]:
+            label = f"{n} {st['title']}"
+            if g.get("title"):
+                label = f"{n}{chr(97 + titled.index(g))} {g['title']}"
+            section[(st["key"], g.get("key", ""))] = label
+    item_of = {it.id: it for it in layout.items if it.kind not in ("auto", "medications")}
     meds = next(it for it in layout.items if it.kind == "medications")
+    order = form_layout.input_order(layout)
     keys = [c["key"] for c in cases]
+
     lines = [
         "# Manual test sheet: example patients P1–P5",
         "",
@@ -115,42 +286,62 @@ def render(root: Path) -> str:
         "",
         "Research prototype, not a clinical diagnosis tool. The example patients are fictional.",
         "",
-        "For each patient: click **Load an example → " + " / ".join(keys) + "** on Assessment,",
-        "step through the form and check every value below appears at its step, in this order",
-        "(rows follow the form). Empty cells are left empty on the form; drugs not listed stay",
-        '"No". Then **Get report** and compare with *Expected outputs*. The outputs were',
-        "recorded with the real models by scripts/build_super_cases.py; the test",
-        "tests/backend/test_form_order.py checks they still match.",
+        "For each patient: on **Assessment** click **Load an example → " + " / ".join(keys) + "**,",
+        "step through the form and check that every input below appears at its step, in this",
+        'order, with this value and unit (drugs not listed stay "No"; inputs not listed stay',
+        "empty). Then **Get report**: the report's *Information provided* page lists the same",
+        "rows in the same order, and its *At a glance* table and module sections should show the",
+        "expected outputs. Write what you see in **Actual** and mark **Pass?** (✓ / ✗).",
         "",
-        "`*` = required core field. *Shown when* = the input is hidden (and not sent) otherwise.",
+        "The outputs were recorded with the real models by scripts/build_super_cases.py;",
+        "tests/backend/test_form_order.py checks they still match. Probabilities are the",
+        "calibrated estimates as the report prints them (1 decimal place). Top factors are the",
+        "explanation's three largest shares raising (↑) and lowering (↓) the estimate. A different",
+        "value means a model, threshold or form change: stop and report it.",
         "",
-        "## Inputs in form order",
-        "",
-        "| # | Step | Sub-section | Field | Id | * | Shown when | " + " | ".join(keys) + " |",
-        "|---|---|---|---|---|---|---|" + "---|" * len(keys),
-    ]
-    for n, fid in enumerate(form_layout.input_order(layout), start=1):
-        it = item_of.get(fid, meds)
-        vals = [_cell(c["input"].get(fid)) for c in cases]
-        if it.kind == "medications":
-            vals = [v or "No" for v in vals]
-        lines.append(
-            f"| {n} | {steps[it.step]['title']} | {groups[(it.step, it.group)]} | "
-            f"{_label(fid)} | `{fid}` | {'*' if it.required else ''} | {_when(it)} | "
-            + " | ".join(vals)
-            + " |"
-        )
-    lines += ["", "## Expected outputs", ""]
-    for c in cases:
-        lines.append(f"- **{c['key']} {c['label']}** ({c['description']}):")
-        lines += [f"  - {x}" for x in _outputs(c)]
-    lines += [
-        "",
-        "Probabilities are the models' calibrated estimates as the report shows them",
-        "(percent there). A different value means a model, threshold or form change: stop and",
-        "report it.",
+        "`*` = required core field.",
         "",
     ]
+    for case in cases:
+        lines += [f"## {case['key']} – {case['label']}", "", case["description"], ""]
+        lines += [
+            f"### {case['key']} inputs ({len(case['input'])}, in form order)",
+            "",
+            "| # | Section | Field | Id | * | Value | Unit | Actual | Pass? |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        n = 0
+        for fid in order:
+            if fid not in case["input"]:
+                continue
+            n += 1
+            raw = case["input"][fid]
+            it = item_of.get(fid, meds)
+            unit: str | None = None
+            if fid == form_layout.PATIENT_ID:
+                label, value = "Patient ID", str(raw).strip()
+            elif fid.startswith(form_layout.MED_PREFIX):
+                drug = fid.removeprefix(form_layout.MED_PREFIX)
+                label, value = drug[0].upper() + drug[1:], str(raw)
+            elif it.kind == "diagnosis":
+                label, value = fields.field(fid)["label"], fields.diagnosis_text(str(raw))
+            else:
+                f = fields.field(fid)
+                label, value, unit = f["label"], fields.value_text(f, raw), f["unit"]
+            lines.append(
+                f"| {n} | {section[(it.step, it.group)]} | {_cell(label)} | `{fid}` | "
+                f"{'*' if it.required else ''} | {_cell(value)} | {_cell(unit)} |  |  |"
+            )
+        lines += [
+            "",
+            f"### {case['key']} expected outputs",
+            "",
+            "| Model | Status | Probability | Category | Flags | Top 3 factors | Actual | Pass? |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for row in _output_rows(case, full[case["key"]], names):
+            lines.append("| " + " | ".join(_cell(x) for x in row) + " |  |  |")
+        lines.append("")
     return "\n".join(lines)
 
 
