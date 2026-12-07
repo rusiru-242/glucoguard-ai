@@ -137,6 +137,8 @@ jobs:
       - name: Frontend metadata up to date
         # without the real models only the model-independent files are compared
         run: python scripts/export_frontend_meta.py --check
+      - name: Required fields up to date
+        run: python scripts/build_required_fields.py --check
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
