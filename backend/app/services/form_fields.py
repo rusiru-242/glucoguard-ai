@@ -8,8 +8,10 @@ the model metadata (features and core fields) and the predictors' field maps:
 - its role per module: ``core`` (missing -> ``insufficient_data``), ``recommended`` (a feature
   of a served model), ``optional`` (only research / exploratory models), ``eligibility`` (only
   decides whether the module applies) or unused;
-- its place on the form (configs/form_layout.yaml): ``required``, ``more`` (collapsed "More
-  details"), ``derived`` (computed, shown read-only) or ``unused``.
+- its place on the form (configs/form_layout.yaml, read by backend/app/services/form_layout.py):
+  ``asked`` (step, sub-section, position, * required, shown-if condition), ``research`` (asked
+  only with Research view on), ``derived`` (computed), ``removed`` (with the reason) or
+  ``unused``.
 
 ``derived_examples`` computes the form's read-only values for a few fictional inputs with the
 real predictor code, so the frontend's display formulas are tested against it.
@@ -28,6 +30,7 @@ import pandas as pd
 import yaml
 
 from backend.app.schemas.combined import ENCOUNTER_FIELDS, SECTIONS
+from backend.app.services import form_layout
 from backend.app.services.combined import (
     RACE_TO_UCI,
     SEX_TO_UCI,
@@ -100,6 +103,7 @@ ROLE_ORDER = ["core", "recommended", "optional", "eligibility"]
 
 
 def load_layout(root: Path) -> dict[str, Any]:
+    form_layout.load(root)  # validates the steps (every field asked once, derived or removed)
     layout: dict[str, Any] = yaml.safe_load(
         (root / "configs" / "form_layout.yaml").read_text(encoding="utf-8")
     )
@@ -169,8 +173,15 @@ def all_fields() -> list[str]:
 
 
 def audit(root: Path) -> list[dict[str, Any]]:
-    """One row per combined-request field, in form order."""
+    """One row per combined-request field: asked ones in form order, then derived, removed."""
     layout = load_layout(root)
+    lay = form_layout.load(root)
+    step_title = {s["key"]: s["title"] for s in lay.steps}
+    group_title = {(s["key"], g.get("key", "")): g.get("title") for s in lay.steps for g in s["groups"]}
+    placed: dict[str, tuple[int, form_layout.Item]] = {}
+    for pos, it in enumerate(lay.items):
+        for f in it.fields:
+            placed[f] = (pos, it)
     core = _core(root)
     used: dict[str, dict[str, list[str]]] = {}  # field -> module -> [model labels]
     research: dict[str, dict[str, list[str]]] = {}
@@ -206,18 +217,25 @@ def audit(root: Path) -> list[dict[str, Any]]:
             roles.setdefault("C", "core" if name == "age_years" else "recommended")
             if name == "age_years":
                 roles["C"] = "core: age_band or age_years (from demographics)"
+        place: dict[str, Any] | None = None
         if fid in layout["derived"]:
             form = "derived"
+        elif fid in lay.removed:
+            form = "removed"
         elif not roles:
             form = "unused"
-        elif (
-            any(r.startswith("core") for r in roles.values())
-            or fid in layout["routing"]
-            or fid in layout["eligibility"]
-        ):
-            form = "required"
         else:
-            form = "more"
+            pos, it = placed[fid]
+            form = "research" if it.research else "asked"
+            place = {
+                "position": pos,
+                "step": step_title[it.step],
+                "group": group_title[(it.step, it.group)],
+                "required": it.required,
+                "show_if": it.show_if,
+                "toggle": it.toggle,
+                "diagnosis_slot": it.slot,
+            }
         labels = {m: used.get(fid, {}).get(m, []) + research.get(fid, {}).get(m, []) for m in "ABC"}
         rows.append(
             {
@@ -227,10 +245,15 @@ def audit(root: Path) -> list[dict[str, Any]]:
                 "roles": roles,
                 "models": {m: v for m, v in labels.items() if v},
                 "form": form,
+                "place": place,
                 "derived_from": layout["derived"].get(fid),
+                "removed_because": lay.removed.get(fid),
             }
         )
-    return rows
+    rank = {"asked": 0, "research": 0, "derived": 1, "removed": 2, "unused": 3}
+    return sorted(
+        rows, key=lambda r: (rank[r["form"]], r["place"]["position"] if r["place"] else 0)
+    )
 
 
 # ------------------------------------------------------------------ derived display values

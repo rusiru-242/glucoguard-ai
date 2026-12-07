@@ -5,8 +5,9 @@
 Every field of the combined request (`POST /api/v1/predict/combined`), the models that
 read it and where the form shows it. Sources: model metadata (features and core
 fields), the predictors' field maps, backend/app/services/combined.py and
-configs/form_layout.yaml. The API still accepts every field; the form only stops asking
-for derived ones. Models, thresholds and predictions are unchanged.
+configs/form_layout.yaml (the single source of the form's order). The API still accepts
+every field; the form does not ask derived or removed ones. Models, thresholds and
+predictions are unchanged.
 
 **Role per module**
 
@@ -17,134 +18,167 @@ for derived ones. Models, thresholds and predictions are unchanged.
 | optional | Used only by research or exploratory models (Research view). |
 | eligibility | Decides whether the module applies; not a model feature. |
 
-**Place on the form**
-
-| Place | Meaning |
-|---|---|
-| Required | Shown first, marked `*` when it is core for a module. Also the questions that decide routing (diagnosed diabetes) and eligibility (pregnancy, diabetes medication). |
-| More details | In the collapsed "More details — improves accuracy" part of the section. |
-| Derived (read-only) | Not asked: computed from other answers and shown read-only. |
-| Unused | Read by no model and no eligibility rule (removed). |
+**On the form**: `*` marks a required core field (configs/form_layout.yaml `required`;
+the step buttons and the Review step also count missing core alternatives such as
+height + weight or waist). An input with a condition is hidden, and not sent, while the
+condition does not hold. Research view only = asked only when Research view is on.
 
 Model names: A `elevated_risk`, `undiagnosed_diabetes`; B `kidney` (served: the reduced
 model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research
 `kidney_full`, exploratory `cv_survival`; C `readmission`.
 
-## Demographics
 
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `age_years` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, eye, neuropathy; C: core: age_band or age_years (from demographics) | Required |
-| `sex` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, neuropathy; C: recommended | Required |
-| `race_ethnicity` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research); C: readmission | A: recommended; B: recommended; C: recommended | More details |
-| `education` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
-| `income_poverty_ratio` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: recommended; B: recommended | More details |
-| `pregnant` | – | A: eligibility | Required |
+## Patient & demographics
 
-## Measurements
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `demographics.age_years` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, eye, neuropathy; C: core: age_band or age_years (from demographics) | **\* required** |
+| 2 | `demographics.sex` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory); C: readmission | A: core; B: core for kidney, cardiovascular, neuropathy; C: recommended | **\* required** |
+| 3 | `demographics.race_ethnicity` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research); C: readmission | A: recommended; B: recommended; C: recommended | – |
+| 4 | `demographics.pregnant` | – | A: eligibility | when `demographics.sex` = female |
+| 5 | `demographics.education` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 6 | `demographics.income_poverty_ratio` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: recommended; B: recommended | – |
 
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `bmi` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | Derived (read-only): weight / height² (the predictors compute it when BMI is not given) |
-| `waist_cm` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | Required |
-| `height_cm` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | Required |
-| `weight_kg` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | Required |
-| `systolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: core; B: core for kidney, cardiovascular | Required |
-| `diastolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: recommended; B: recommended | More details |
+## Body measurements
 
-## Labs
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `measurements.height_cm` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | – |
+| 2 | `measurements.weight_kg` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | – |
+| 3 | `measurements.waist_cm` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | – |
 
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `hba1c` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for kidney, eye, neuropathy | Required |
-| `total_cholesterol` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | More details |
-| `hdl_cholesterol` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | More details |
-| `uric_acid` | A: elevated_risk, undiagnosed_diabetes; B: kidney_full (research) | A: recommended; B: optional | More details |
-| `creatinine` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
-| `bun` | B: kidney_full (research) | B: optional | More details |
+## Blood pressure
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `measurements.systolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: core; B: core for kidney, cardiovascular | **\* required** |
+| 2 | `measurements.diastolic_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: recommended; B: recommended | – |
+| 3 | `history.told_high_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | – |
+| 4 | `history.on_bp_medication` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | – |
+
+## Lab results
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `labs.total_cholesterol` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | – |
+| 2 | `labs.hdl_cholesterol` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | – |
+| 3 | `labs.creatinine` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 4 | `labs.uric_acid` | A: elevated_risk, undiagnosed_diabetes; B: kidney_full (research) | A: recommended; B: optional | – |
+| 5 | `labs.bun` | B: kidney_full (research) | B: optional | Research view only |
+
+## Lifestyle & history
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `history.smoking_status` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | – |
+| 2 | `history.drank_alcohol_past_year` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 3 | `history.drinks_per_day` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 4 | `history.sedentary_minutes_per_day` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 5 | `history.told_high_cholesterol` | A: elevated_risk, undiagnosed_diabetes | A: recommended | – |
+| 6 | `history.history_of_cvd` | B: cv_survival (exploratory) | B: optional | Research view only |
 
 ## Diabetes
 
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `diagnosed_diabetes` | – | A: eligibility; B: eligibility | Required |
-| `age_at_diagnosis` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for eye, neuropathy | Required |
-| `diabetes_duration_years` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for eye, neuropathy | Derived (read-only): age - age at diagnosis (the predictor derives the duration) |
-| `taking_insulin` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: eligibility; B: recommended | Required |
-| `taking_diabetes_pills` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: eligibility; B: recommended | Required |
-| `taking_diabetes_medication` | – | A: eligibility | Derived (read-only): insulin or diabetes pills (combined request mapping) |
-
-## History
-
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `told_high_bp` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | More details |
-| `on_bp_medication` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research) | A: recommended; B: recommended | More details |
-| `told_high_cholesterol` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
-| `history_of_cvd` | B: cv_survival (exploratory) | B: optional | More details |
-| `smoking_status` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, kidney_full (research), cv_survival (exploratory) | A: recommended; B: recommended | More details |
-| `drank_alcohol_past_year` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
-| `drinks_per_day` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
-| `sedentary_minutes_per_day` | A: elevated_risk, undiagnosed_diabetes | A: recommended | More details |
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `diabetes.diagnosed_diabetes` | – | A: eligibility; B: eligibility | **\* required** |
+| 2 | `diabetes.age_at_diagnosis` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for eye, neuropathy | when `diabetes.diagnosed_diabetes` = yes |
+| 3 | `diabetes.taking_insulin` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | A: eligibility; B: recommended | – |
+| 4 | `diabetes.taking_diabetes_pills` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: eligibility; B: recommended | – |
+| 5 | `labs.hba1c` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for kidney, eye, neuropathy | when `diabetes.diagnosed_diabetes` = yes |
 
 ## Hospital encounter
 
-| Field | Models | Role | Form |
-|---|---|---|---|
-| `age_band` | C: readmission | C: core: age_band or age_years | Derived (read-only): demographics age (combined request mapping) |
-| `age_years` | C: readmission | C: core: age_band or age_years | Derived (read-only): demographics age (combined request mapping) |
-| `gender` | C: readmission | C: recommended | Derived (read-only): demographics sex (combined request mapping) |
-| `race` | C: readmission | C: recommended | Derived (read-only): demographics race/ethnicity, mapped to the UCI categories |
-| `admission_type` | C: readmission | C: core | Required |
-| `discharge_disposition` | C: readmission | C: core | Required |
-| `admission_source` | C: readmission | C: recommended | More details |
-| `time_in_hospital` | C: readmission | C: core | Required |
-| `num_lab_procedures` | C: readmission | C: recommended | More details |
-| `num_procedures` | C: readmission | C: recommended | More details |
-| `num_medications` | C: readmission | C: core | Required |
-| `number_outpatient` | C: readmission | C: recommended | More details |
-| `number_emergency` | C: readmission | C: recommended | More details |
-| `number_inpatient` | C: readmission | C: core | Required |
-| `number_diagnoses` | C: readmission | C: recommended | More details |
-| `payer_code` | C: readmission | C: recommended | More details |
-| `medical_specialty` | C: readmission | C: recommended | More details |
-| `diag_1` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | Required |
-| `diag_1_icd10` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | Required |
-| `diag_1_group` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | Required |
-| `diag_2` | C: readmission | C: recommended | More details |
-| `diag_2_icd10` | C: readmission | C: recommended | More details |
-| `diag_2_group` | C: readmission | C: recommended | More details |
-| `diag_3` | C: readmission | C: recommended | More details |
-| `diag_3_icd10` | C: readmission | C: recommended | More details |
-| `diag_3_group` | C: readmission | C: recommended | More details |
-| `max_glu_serum` | C: readmission | C: recommended | More details |
-| `A1Cresult` | C: readmission | C: recommended | More details |
-| `insulin` | C: readmission | C: recommended | Derived (read-only): diabetes medication list (insulin row) |
-| `metformin` | C: readmission | C: recommended | Derived (read-only): diabetes medication list (metformin row) |
-| `n_meds_used` | C: readmission | C: recommended | Derived (read-only): diabetes medication list: drugs not 'No' |
-| `n_meds_changed` | C: readmission | C: recommended | Derived (read-only): diabetes medication list: drugs 'Up' or 'Down' |
-| `n_meds_up` | C: readmission | C: recommended | Derived (read-only): diabetes medication list: drugs 'Up' |
-| `n_meds_down` | C: readmission | C: recommended | Derived (read-only): diabetes medication list: drugs 'Down' |
-| `medication_changed` | C: readmission | C: recommended | More details |
-| `on_diabetes_medication` | C: readmission | C: recommended | Derived (read-only): diabetes medication list: any drug not 'No' |
-| *Diabetes medications (23 drugs)* | C: readmission (through the derived counts, insulin and metformin) | C: recommended | Collapsed "Diabetes medications (optional)", each No / Steady / Up / Down, default "No" |
+### Admission
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 1 | `hospital_encounter.admission_type` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 2 | `hospital_encounter.admission_source` | C: readmission | C: recommended | when the discharge switch is on |
+| 3 | `hospital_encounter.discharge_disposition` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 4 | `hospital_encounter.payer_code` | C: readmission | C: recommended | when the discharge switch is on |
+| 5 | `hospital_encounter.medical_specialty` | C: readmission | C: recommended | when the discharge switch is on |
+### This stay
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 6 | `hospital_encounter.time_in_hospital` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 7 | `hospital_encounter.num_lab_procedures` | C: readmission | C: recommended | when the discharge switch is on |
+| 8 | `hospital_encounter.num_procedures` | C: readmission | C: recommended | when the discharge switch is on |
+| 9 | `hospital_encounter.num_medications` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 10 | `hospital_encounter.number_diagnoses` | C: readmission | C: recommended | when the discharge switch is on |
+### Prior visits (past year)
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 11 | `hospital_encounter.number_inpatient` | C: readmission | C: core | **\* required**; when the discharge switch is on |
+| 12 | `hospital_encounter.number_emergency` | C: readmission | C: recommended | when the discharge switch is on |
+| 13 | `hospital_encounter.number_outpatient` | C: readmission | C: recommended | when the discharge switch is on |
+### Diagnoses
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 14 | `hospital_encounter.diag_1` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | **\* required**; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
+| 15 | `hospital_encounter.diag_1_icd10` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | **\* required**; when the discharge switch is on; diagnosis input 1 (ICD-9 or ICD-10 code) |
+| 16 | `hospital_encounter.diag_2` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 2 (ICD-9 or ICD-10 code) |
+| 17 | `hospital_encounter.diag_2_icd10` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 2 (ICD-9 or ICD-10 code) |
+| 18 | `hospital_encounter.diag_3` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 3 (ICD-9 or ICD-10 code) |
+| 19 | `hospital_encounter.diag_3_icd10` | C: readmission | C: recommended | when the discharge switch is on; diagnosis input 3 (ICD-9 or ICD-10 code) |
+### Labs & medications during the stay
+
+| # | Field | Models | Role | On the form |
+|---|---|---|---|---|
+| 20 | `hospital_encounter.A1Cresult` | C: readmission | C: recommended | when the discharge switch is on |
+| 21 | `hospital_encounter.max_glu_serum` | C: readmission | C: recommended | when the discharge switch is on |
+| 22 | `hospital_encounter.medication_changed` | C: readmission | C: recommended | when the discharge switch is on |
+| 23 | *Diabetes drugs (23)* | C: readmission (through the derived counts, insulin and metformin) | C: recommended | Collapsed list, each No / Steady / Up / Down, default "No" |
 
 Drugs, in form order: `metformin`, `repaglinide`, `nateglinide`, `chlorpropamide`, `glimepiride`, `acetohexamide`, `glipizide`, `glyburide`, `tolbutamide`, `pioglitazone`, `rosiglitazone`, `acarbose`, `miglitol`, `troglitazone`, `tolazamide`, `examide`, `citoglipton`, `insulin`, `glyburide-metformin`, `glipizide-metformin`, `glimepiride-pioglitazone`, `metformin-rosiglitazone`, `metformin-pioglitazone`.
 
-## Field count per section
+## Derived (not asked)
 
-Inputs on the form. Before: every combined-request field was an input. After: the
-Required part, the collapsed More details part and, for the hospital encounter, the
-collapsed drug list (one No / Steady / Up / Down choice per drug, default "No").
+Computed from other answers. *Shown* = displayed read-only at its place in the form.
 
-| Section | Before | After: Required | After: More details | After: drug list | Derived (read-only) | Unused |
-|---|---|---|---|---|---|---|
-| Demographics | 6 | 3 | 3 | 0 | 0 | 0 |
-| Measurements | 6 | 4 | 1 | 0 | 1 | 0 |
-| Labs | 6 | 1 | 5 | 0 | 0 | 0 |
-| Diabetes | 6 | 4 | 0 | 0 | 2 | 0 |
-| History | 8 | 0 | 8 | 0 | 0 | 0 |
-| Hospital encounter | 36 | 8 | 17 | 23 | 11 | 0 |
-| **Total** | **68** | **20** | **34** | **23** | **14** | **0** |
+| Field | Models | Role | Computed from | Shown |
+|---|---|---|---|---|
+| `measurements.bmi` | A: elevated_risk, undiagnosed_diabetes; B: kidney, cardiovascular, eye, neuropathy, kidney_full (research) | A: core: bmi, or height_cm + weight_kg, or waist_cm; B: recommended | weight / height² (the predictors compute it when BMI is not given) | yes |
+| `diabetes.diabetes_duration_years` | B: kidney, cardiovascular, eye, neuropathy, kidney_full (research), cv_survival (exploratory) | B: core for eye, neuropathy | age - age at diagnosis (the predictor derives the duration) | yes |
+| `diabetes.taking_diabetes_medication` | – | A: eligibility | insulin or diabetes pills (combined request mapping) | – |
+| `hospital_encounter.age_band` | C: readmission | C: core: age_band or age_years | demographics age (combined request mapping) | yes |
+| `hospital_encounter.age_years` | C: readmission | C: core: age_band or age_years | demographics age (combined request mapping) | – |
+| `hospital_encounter.gender` | C: readmission | C: recommended | demographics sex (combined request mapping) | – |
+| `hospital_encounter.race` | C: readmission | C: recommended | demographics race/ethnicity, mapped to the UCI categories | – |
+| `hospital_encounter.insulin` | C: readmission | C: recommended | diabetes medication list (insulin row) | – |
+| `hospital_encounter.metformin` | C: readmission | C: recommended | diabetes medication list (metformin row) | – |
+| `hospital_encounter.n_meds_used` | C: readmission | C: recommended | diabetes medication list: drugs not 'No' | – |
+| `hospital_encounter.n_meds_changed` | C: readmission | C: recommended | diabetes medication list: drugs 'Up' or 'Down' | – |
+| `hospital_encounter.n_meds_up` | C: readmission | C: recommended | diabetes medication list: drugs 'Up' | – |
+| `hospital_encounter.n_meds_down` | C: readmission | C: recommended | diabetes medication list: drugs 'Down' | – |
+| `hospital_encounter.on_diabetes_medication` | C: readmission | C: recommended | diabetes medication list: any drug not 'No' | yes |
 
-The 23 drug choices replace 7 summary fields (`insulin`, `metformin`, `n_meds_used`, `n_meds_changed`, `n_meds_up`, `n_meds_down`, `on_diabetes_medication`); the training data was summarised from these drug columns.
+## Removed from the form
+
+The API, batch files and upload templates still accept these fields.
+
+| Field | Models | Role | Reason |
+|---|---|---|---|
+| `hospital_encounter.diag_1_group` | C: readmission | C: core: one of diag_1, diag_1_icd10, diag_1_group | The diagnosis input takes the ICD-9 (or ICD-10) code; the predictor derives the group from it with the training grouping, so a separate group choice would only duplicate it. |
+| `hospital_encounter.diag_2_group` | C: readmission | C: recommended | Same as diag_1_group. |
+| `hospital_encounter.diag_3_group` | C: readmission | C: recommended | Same as diag_1_group. |
+
+Fields read by no model and no eligibility rule: none.
+
+## Field count per step
+
+| Step | Inputs | of which `*` required | Research view only | Drug choices |
+|---|---|---|---|---|
+| Patient & demographics | 6 | 2 | 0 | 0 |
+| Body measurements | 3 | 0 | 0 | 0 |
+| Blood pressure | 4 | 1 | 0 | 0 |
+| Lab results | 5 | 0 | 1 | 0 |
+| Lifestyle & history | 6 | 0 | 1 | 0 |
+| Diabetes | 5 | 1 | 0 | 0 |
+| Hospital encounter | 19 | 6 | 0 | 23 |
+| **Total** | **48** | **10** | **2** | **23** |
+
+Plus the patient ID. 14 fields are derived and 3 removed; the 23 drug choices are summarised into the derived medication fields as in training.

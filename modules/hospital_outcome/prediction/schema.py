@@ -74,10 +74,10 @@ class ModuleCInput(BaseModel):
     diag_1: str | None = _f("ICD-9 code", None, max_length=10, description="Primary diagnosis")
     diag_1_icd10: str | None = _f("ICD-10 code", None, max_length=10)
     diag_1_group: DiagGroup | None = _f("group", "diag_1_group")
-    diag_2: str | None = _f("ICD-9 code", None, max_length=10)
+    diag_2: str | None = _f("ICD-9 code", None, max_length=10, description="Secondary diagnosis")
     diag_2_icd10: str | None = _f("ICD-10 code", None, max_length=10)
     diag_2_group: DiagGroup | None = _f("group", "diag_2_group")
-    diag_3: str | None = _f("ICD-9 code", None, max_length=10)
+    diag_3: str | None = _f("ICD-9 code", None, max_length=10, description="Additional diagnosis")
     diag_3_icd10: str | None = _f("ICD-10 code", None, max_length=10)
     diag_3_group: DiagGroup | None = _f("group", "diag_3_group")
 
