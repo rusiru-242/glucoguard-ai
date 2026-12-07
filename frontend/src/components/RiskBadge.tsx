@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { riskLevel } from "@/lib/risk";
 
 /**
- * Risk categories as an ordinal teal ramp (validated, colour-blind safe), always with a
+ * Risk categories as an ordinal blue ramp (validated, colour-blind safe), always with a
  * level icon and the category text. Two-level models (A, B) use the ramp's ends.
  */
 const ICON = { 1: SignalLow, 2: SignalMedium, 3: SignalHigh } as const;

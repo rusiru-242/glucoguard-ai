@@ -12,9 +12,9 @@ const LOGO =
   "data:image/svg+xml," +
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="14" height="14">' +
-      '<rect width="32" height="32" rx="8" fill="#0f766e"/>' +
+      '<rect width="32" height="32" rx="8" fill="#1d4ed8"/>' +
       '<path d="M16 6c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z" fill="#ffffff"/>' +
-      '<path d="M12.5 19.5a3.5 3.5 0 0 0 3.5 3.5" fill="none" stroke="#0f766e" ' +
+      '<path d="M12.5 19.5a3.5 3.5 0 0 0 3.5 3.5" fill="none" stroke="#1d4ed8" ' +
       'stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/></svg>',
   );
 
@@ -52,7 +52,7 @@ export function pageCss({
   margin: 24mm 13mm 17mm 13mm;
   @top-left {
     content: url("${LOGO}") "  GlucoGuard AI";
-    ${box} font-size: 10pt; font-weight: 700; color: #0f766e; vertical-align: bottom;
+    ${box} font-size: 10pt; font-weight: 700; color: #1d4ed8; vertical-align: bottom;
     padding-bottom: 3mm;
   }
   @top-center {
