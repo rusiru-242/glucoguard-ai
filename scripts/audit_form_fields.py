@@ -149,8 +149,13 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
                 f"{r['removed_because']} |"
             )
     unused = [r for r in rows if r["form"] == "unused"]
-    lines += ["", "Fields read by no model and no eligibility rule: " + (
-        ", ".join(f"`{r['id']}`" for r in unused) if unused else "none") + ".", ""]
+    lines += [
+        "",
+        "Fields read by no model and no eligibility rule: "
+        + (", ".join(f"`{r['id']}`" for r in unused) if unused else "none")
+        + ".",
+        "",
+    ]
 
     lines += [
         "## Field count per step",

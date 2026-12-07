@@ -78,9 +78,7 @@ def _outputs(case: dict[str, Any]) -> list[str]:
     lines = []
     if a["status"] == "ok":
         lab = "yes" if a.get("recommend_lab_test") else "no"
-        lines.append(
-            f"A {a['risk_category']} ({a['probability']:.4f}); lab-test prompt {lab}"
-        )
+        lines.append(f"A {a['risk_category']} ({a['probability']:.4f}); lab-test prompt {lab}")
     else:
         lines.append(f"A {a['status']}")
     if b["status"] == "ok":
@@ -164,7 +162,9 @@ def main(argv: list[str] | None = None) -> int:
     if "--check" in args:
         current = path.read_text(encoding="utf-8") if path.exists() else ""
         if current.replace("\r\n", "\n") != text:
-            print(f"{OUT.as_posix()} is out of date (run python scripts/build_manual_test_sheet.py)")
+            print(
+                f"{OUT.as_posix()} is out of date (run python scripts/build_manual_test_sheet.py)"
+            )
             return 1
         print(f"{OUT.as_posix()} is up to date")
         return 0

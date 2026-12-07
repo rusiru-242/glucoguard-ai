@@ -177,7 +177,9 @@ def audit(root: Path) -> list[dict[str, Any]]:
     layout = load_layout(root)
     lay = form_layout.load(root)
     step_title = {s["key"]: s["title"] for s in lay.steps}
-    group_title = {(s["key"], g.get("key", "")): g.get("title") for s in lay.steps for g in s["groups"]}
+    group_title = {
+        (s["key"], g.get("key", "")): g.get("title") for s in lay.steps for g in s["groups"]
+    }
     placed: dict[str, tuple[int, form_layout.Item]] = {}
     for pos, it in enumerate(lay.items):
         for f in it.fields:

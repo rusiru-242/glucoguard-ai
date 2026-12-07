@@ -69,14 +69,14 @@ def all_combined_fields() -> list[str]:
 
 def _item(step: dict[str, Any], group: dict[str, Any], spec: Any) -> Item:
     toggle = (step.get("toggle") or {}).get("key")
-    base = {"step": step["key"], "group": group.get("key", ""), "toggle": toggle}
+    base: dict[str, Any] = {"step": step["key"], "group": group.get("key", ""), "toggle": toggle}
     if spec == PATIENT_ID:
         return Item(kind="patient_id", id=PATIENT_ID, **base)
     if isinstance(spec, str):
         return Item(kind="field", id=spec, fields=(spec,), **base)
     if not isinstance(spec, dict):
         raise ValueError(f"form_layout: unreadable item {spec!r}")
-    common = {
+    common: dict[str, Any] = {
         "required": bool(spec.get("required", False)),
         "research": bool(spec.get("research", False)),
         "show_if": spec.get("show_if"),
@@ -174,7 +174,9 @@ def frontend_copy(layout: Layout) -> dict[str, Any]:
         for group in step["groups"]:
             items = [it.as_dict() for it in layout.items if it.step == step["key"]]
             items = [i for i in items if i["group"] == group.get("key", "")]
-            groups.append({"key": group.get("key", ""), "title": group.get("title"), "items": items})
+            groups.append(
+                {"key": group.get("key", ""), "title": group.get("title"), "items": items}
+            )
         steps.append(
             {
                 "key": step["key"],

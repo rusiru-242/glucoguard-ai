@@ -53,8 +53,8 @@ import yaml  # noqa: E402
 from backend.app.config import Settings  # noqa: E402
 from backend.app.main import create_app  # noqa: E402
 from backend.app.schemas.models import ModelList  # noqa: E402
-from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
 from backend.app.services import form_layout  # noqa: E402
+from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
 from backend.app.services.form_fields import form_meta  # noqa: E402
 from backend.app.services.registry import ModelRegistry, RegistryError  # noqa: E402
 from backend.app.services.templates import MODULES, dictionary  # noqa: E402
