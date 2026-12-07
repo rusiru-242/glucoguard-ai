@@ -10,7 +10,8 @@ const ev = (id: string) => EVALUATIONS[id] as Evaluation;
 describe("model performance dashboard", () => {
   it("renders the curves, tables and global importance from the dashboard JSON", async () => {
     renderAt("/models");
-    expect(await screen.findByTestId("val-vs-test")).toBeInTheDocument();
+    // first render of the lazy /models route (charts): its cold module load can pass 5 s on a fresh clone
+    expect(await screen.findByTestId("val-vs-test", {}, { timeout: 12000 })).toBeInTheDocument();
     for (const id of ["chart-roc", "chart-pr", "chart-calibration", "chart-decision"]) {
       expect(screen.getByTestId(id)).toBeInTheDocument();
     }
