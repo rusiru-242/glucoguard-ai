@@ -354,6 +354,10 @@ body {
     display: inline !important;
   }
   /* Cards may break across pages (no blank pages); headings stay with their first lines. */
+  /* "Information provided" starts its own page */
+  .print-page-before {
+    break-before: page;
+  }
   .print-avoid-break,
   li {
     break-inside: avoid;

@@ -806,7 +806,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
-      "description": ""
+      "description": "Secondary diagnosis"
     },
     {
       "column": "diag_2_icd10",
@@ -839,7 +839,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
-      "description": ""
+      "description": "Additional diagnosis"
     },
     {
       "column": "diag_3_icd10",
@@ -1567,7 +1567,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
-      "description": ""
+      "description": "Secondary diagnosis"
     },
     {
       "column": "encounter_diag_2_icd10",
@@ -1600,7 +1600,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
-      "description": ""
+      "description": "Additional diagnosis"
     },
     {
       "column": "encounter_diag_3_icd10",

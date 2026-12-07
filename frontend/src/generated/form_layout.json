@@ -1,0 +1,1029 @@
+{
+  "generated_by": "export_frontend_meta.py",
+  "source": "configs/form_layout.yaml",
+  "steps": [
+    {
+      "key": "patient",
+      "title": "Patient & demographics",
+      "description": "Age, sex and background",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "patient_id",
+              "id": "patient_id",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.age_years",
+              "fields": [
+                "demographics.age_years"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.sex",
+              "fields": [
+                "demographics.sex"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.race_ethnicity",
+              "fields": [
+                "demographics.race_ethnicity"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.pregnant",
+              "fields": [
+                "demographics.pregnant"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": {
+                "field": "demographics.sex",
+                "equals": "female"
+              },
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.education",
+              "fields": [
+                "demographics.education"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "patient",
+              "group": "",
+              "kind": "field",
+              "id": "demographics.income_poverty_ratio",
+              "fields": [
+                "demographics.income_poverty_ratio"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "body",
+      "title": "Body measurements",
+      "description": "Height, weight and waist",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "body",
+              "group": "",
+              "kind": "field",
+              "id": "measurements.height_cm",
+              "fields": [
+                "measurements.height_cm"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "body",
+              "group": "",
+              "kind": "field",
+              "id": "measurements.weight_kg",
+              "fields": [
+                "measurements.weight_kg"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "body",
+              "group": "",
+              "kind": "auto",
+              "id": "bmi",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "body",
+              "group": "",
+              "kind": "field",
+              "id": "measurements.waist_cm",
+              "fields": [
+                "measurements.waist_cm"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "body",
+              "group": "",
+              "kind": "auto",
+              "id": "waist_height_ratio",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "blood_pressure",
+      "title": "Blood pressure",
+      "description": "Measured blood pressure and blood-pressure history",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "blood_pressure",
+              "group": "",
+              "kind": "field",
+              "id": "measurements.systolic_bp",
+              "fields": [
+                "measurements.systolic_bp"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "blood_pressure",
+              "group": "",
+              "kind": "field",
+              "id": "measurements.diastolic_bp",
+              "fields": [
+                "measurements.diastolic_bp"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "blood_pressure",
+              "group": "",
+              "kind": "field",
+              "id": "history.told_high_bp",
+              "fields": [
+                "history.told_high_bp"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "blood_pressure",
+              "group": "",
+              "kind": "field",
+              "id": "history.on_bp_medication",
+              "fields": [
+                "history.on_bp_medication"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "blood_pressure",
+              "group": "",
+              "kind": "auto",
+              "id": "hypertension",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "labs",
+      "title": "Lab results",
+      "description": "Laboratory results, if available",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "field",
+              "id": "labs.total_cholesterol",
+              "fields": [
+                "labs.total_cholesterol"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "field",
+              "id": "labs.hdl_cholesterol",
+              "fields": [
+                "labs.hdl_cholesterol"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "auto",
+              "id": "non_hdl",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "field",
+              "id": "labs.creatinine",
+              "fields": [
+                "labs.creatinine"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "field",
+              "id": "labs.uric_acid",
+              "fields": [
+                "labs.uric_acid"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "labs",
+              "group": "",
+              "kind": "field",
+              "id": "labs.bun",
+              "fields": [
+                "labs.bun"
+              ],
+              "required": false,
+              "research": true,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lifestyle",
+      "title": "Lifestyle & history",
+      "description": "Smoking, alcohol, activity and cholesterol history",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.smoking_status",
+              "fields": [
+                "history.smoking_status"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.drank_alcohol_past_year",
+              "fields": [
+                "history.drank_alcohol_past_year"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.drinks_per_day",
+              "fields": [
+                "history.drinks_per_day"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.sedentary_minutes_per_day",
+              "fields": [
+                "history.sedentary_minutes_per_day"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.told_high_cholesterol",
+              "fields": [
+                "history.told_high_cholesterol"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "lifestyle",
+              "group": "",
+              "kind": "field",
+              "id": "history.history_of_cvd",
+              "fields": [
+                "history.history_of_cvd"
+              ],
+              "required": false,
+              "research": true,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "diabetes",
+      "title": "Diabetes",
+      "description": "Diagnosis, treatment and HbA1c",
+      "toggle": null,
+      "groups": [
+        {
+          "key": "",
+          "title": null,
+          "items": [
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "field",
+              "id": "diabetes.diagnosed_diabetes",
+              "fields": [
+                "diabetes.diagnosed_diabetes"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "field",
+              "id": "diabetes.age_at_diagnosis",
+              "fields": [
+                "diabetes.age_at_diagnosis"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": {
+                "field": "diabetes.diagnosed_diabetes",
+                "equals": true
+              },
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "auto",
+              "id": "diabetes_duration_years",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": {
+                "field": "diabetes.diagnosed_diabetes",
+                "equals": true
+              },
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "field",
+              "id": "diabetes.taking_insulin",
+              "fields": [
+                "diabetes.taking_insulin"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "field",
+              "id": "diabetes.taking_diabetes_pills",
+              "fields": [
+                "diabetes.taking_diabetes_pills"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": null,
+              "slot": null
+            },
+            {
+              "step": "diabetes",
+              "group": "",
+              "kind": "field",
+              "id": "labs.hba1c",
+              "fields": [
+                "labs.hba1c"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": {
+                "field": "diabetes.diagnosed_diabetes",
+                "equals": true
+              },
+              "toggle": null,
+              "slot": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hospital_encounter",
+      "title": "Hospital encounter",
+      "description": "Only for a hospital stay ending in discharge (Module C)",
+      "toggle": {
+        "key": "encounter",
+        "label": "Patient is being discharged from hospital"
+      },
+      "groups": [
+        {
+          "key": "admission",
+          "title": "Admission",
+          "items": [
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "field",
+              "id": "hospital_encounter.admission_type",
+              "fields": [
+                "hospital_encounter.admission_type"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "field",
+              "id": "hospital_encounter.admission_source",
+              "fields": [
+                "hospital_encounter.admission_source"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "field",
+              "id": "hospital_encounter.discharge_disposition",
+              "fields": [
+                "hospital_encounter.discharge_disposition"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "auto",
+              "id": "age_band",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "field",
+              "id": "hospital_encounter.payer_code",
+              "fields": [
+                "hospital_encounter.payer_code"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "admission",
+              "kind": "field",
+              "id": "hospital_encounter.medical_specialty",
+              "fields": [
+                "hospital_encounter.medical_specialty"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            }
+          ]
+        },
+        {
+          "key": "stay",
+          "title": "This stay",
+          "items": [
+            {
+              "step": "hospital_encounter",
+              "group": "stay",
+              "kind": "field",
+              "id": "hospital_encounter.time_in_hospital",
+              "fields": [
+                "hospital_encounter.time_in_hospital"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "stay",
+              "kind": "field",
+              "id": "hospital_encounter.num_lab_procedures",
+              "fields": [
+                "hospital_encounter.num_lab_procedures"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "stay",
+              "kind": "field",
+              "id": "hospital_encounter.num_procedures",
+              "fields": [
+                "hospital_encounter.num_procedures"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "stay",
+              "kind": "field",
+              "id": "hospital_encounter.num_medications",
+              "fields": [
+                "hospital_encounter.num_medications"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "stay",
+              "kind": "field",
+              "id": "hospital_encounter.number_diagnoses",
+              "fields": [
+                "hospital_encounter.number_diagnoses"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            }
+          ]
+        },
+        {
+          "key": "prior_visits",
+          "title": "Prior visits (past year)",
+          "items": [
+            {
+              "step": "hospital_encounter",
+              "group": "prior_visits",
+              "kind": "field",
+              "id": "hospital_encounter.number_inpatient",
+              "fields": [
+                "hospital_encounter.number_inpatient"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "prior_visits",
+              "kind": "field",
+              "id": "hospital_encounter.number_emergency",
+              "fields": [
+                "hospital_encounter.number_emergency"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "prior_visits",
+              "kind": "field",
+              "id": "hospital_encounter.number_outpatient",
+              "fields": [
+                "hospital_encounter.number_outpatient"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            }
+          ]
+        },
+        {
+          "key": "diagnoses",
+          "title": "Diagnoses",
+          "items": [
+            {
+              "step": "hospital_encounter",
+              "group": "diagnoses",
+              "kind": "diagnosis",
+              "id": "hospital_encounter.diag_1",
+              "fields": [
+                "hospital_encounter.diag_1",
+                "hospital_encounter.diag_1_icd10"
+              ],
+              "required": true,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": 1
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "diagnoses",
+              "kind": "diagnosis",
+              "id": "hospital_encounter.diag_2",
+              "fields": [
+                "hospital_encounter.diag_2",
+                "hospital_encounter.diag_2_icd10"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": 2
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "diagnoses",
+              "kind": "diagnosis",
+              "id": "hospital_encounter.diag_3",
+              "fields": [
+                "hospital_encounter.diag_3",
+                "hospital_encounter.diag_3_icd10"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": 3
+            }
+          ]
+        },
+        {
+          "key": "labs_medications",
+          "title": "Labs & medications during the stay",
+          "items": [
+            {
+              "step": "hospital_encounter",
+              "group": "labs_medications",
+              "kind": "field",
+              "id": "hospital_encounter.A1Cresult",
+              "fields": [
+                "hospital_encounter.A1Cresult"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "labs_medications",
+              "kind": "field",
+              "id": "hospital_encounter.max_glu_serum",
+              "fields": [
+                "hospital_encounter.max_glu_serum"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "labs_medications",
+              "kind": "field",
+              "id": "hospital_encounter.medication_changed",
+              "fields": [
+                "hospital_encounter.medication_changed"
+              ],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "labs_medications",
+              "kind": "auto",
+              "id": "on_diabetes_medication",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            },
+            {
+              "step": "hospital_encounter",
+              "group": "labs_medications",
+              "kind": "medications",
+              "id": "",
+              "fields": [],
+              "required": false,
+              "research": false,
+              "show_if": null,
+              "toggle": "encounter",
+              "slot": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "input_order": [
+    "patient_id",
+    "demographics.age_years",
+    "demographics.sex",
+    "demographics.race_ethnicity",
+    "demographics.pregnant",
+    "demographics.education",
+    "demographics.income_poverty_ratio",
+    "measurements.height_cm",
+    "measurements.weight_kg",
+    "measurements.waist_cm",
+    "measurements.systolic_bp",
+    "measurements.diastolic_bp",
+    "history.told_high_bp",
+    "history.on_bp_medication",
+    "labs.total_cholesterol",
+    "labs.hdl_cholesterol",
+    "labs.creatinine",
+    "labs.uric_acid",
+    "labs.bun",
+    "history.smoking_status",
+    "history.drank_alcohol_past_year",
+    "history.drinks_per_day",
+    "history.sedentary_minutes_per_day",
+    "history.told_high_cholesterol",
+    "history.history_of_cvd",
+    "diabetes.diagnosed_diabetes",
+    "diabetes.age_at_diagnosis",
+    "diabetes.taking_insulin",
+    "diabetes.taking_diabetes_pills",
+    "labs.hba1c",
+    "hospital_encounter.admission_type",
+    "hospital_encounter.admission_source",
+    "hospital_encounter.discharge_disposition",
+    "hospital_encounter.payer_code",
+    "hospital_encounter.medical_specialty",
+    "hospital_encounter.time_in_hospital",
+    "hospital_encounter.num_lab_procedures",
+    "hospital_encounter.num_procedures",
+    "hospital_encounter.num_medications",
+    "hospital_encounter.number_diagnoses",
+    "hospital_encounter.number_inpatient",
+    "hospital_encounter.number_emergency",
+    "hospital_encounter.number_outpatient",
+    "hospital_encounter.diag_1",
+    "hospital_encounter.diag_2",
+    "hospital_encounter.diag_3",
+    "hospital_encounter.A1Cresult",
+    "hospital_encounter.max_glu_serum",
+    "hospital_encounter.medication_changed",
+    "hospital_encounter.med_metformin",
+    "hospital_encounter.med_repaglinide",
+    "hospital_encounter.med_nateglinide",
+    "hospital_encounter.med_chlorpropamide",
+    "hospital_encounter.med_glimepiride",
+    "hospital_encounter.med_acetohexamide",
+    "hospital_encounter.med_glipizide",
+    "hospital_encounter.med_glyburide",
+    "hospital_encounter.med_tolbutamide",
+    "hospital_encounter.med_pioglitazone",
+    "hospital_encounter.med_rosiglitazone",
+    "hospital_encounter.med_acarbose",
+    "hospital_encounter.med_miglitol",
+    "hospital_encounter.med_troglitazone",
+    "hospital_encounter.med_tolazamide",
+    "hospital_encounter.med_examide",
+    "hospital_encounter.med_citoglipton",
+    "hospital_encounter.med_insulin",
+    "hospital_encounter.med_glyburide-metformin",
+    "hospital_encounter.med_glipizide-metformin",
+    "hospital_encounter.med_glimepiride-pioglitazone",
+    "hospital_encounter.med_metformin-rosiglitazone",
+    "hospital_encounter.med_metformin-pioglitazone"
+  ],
+  "routing": [
+    "diabetes.diagnosed_diabetes"
+  ],
+  "eligibility": [
+    "demographics.pregnant",
+    "diabetes.taking_insulin",
+    "diabetes.taking_diabetes_pills"
+  ],
+  "derived": {
+    "measurements.bmi": "weight / height² (the predictors compute it when BMI is not given)",
+    "diabetes.diabetes_duration_years": "age - age at diagnosis (the predictor derives the duration)",
+    "diabetes.taking_diabetes_medication": "insulin or diabetes pills (combined request mapping)",
+    "hospital_encounter.age_years": "demographics age (combined request mapping)",
+    "hospital_encounter.age_band": "demographics age (combined request mapping)",
+    "hospital_encounter.gender": "demographics sex (combined request mapping)",
+    "hospital_encounter.race": "demographics race/ethnicity, mapped to the UCI categories",
+    "hospital_encounter.insulin": "diabetes medication list (insulin row)",
+    "hospital_encounter.metformin": "diabetes medication list (metformin row)",
+    "hospital_encounter.n_meds_used": "diabetes medication list: drugs not 'No'",
+    "hospital_encounter.n_meds_changed": "diabetes medication list: drugs 'Up' or 'Down'",
+    "hospital_encounter.n_meds_up": "diabetes medication list: drugs 'Up'",
+    "hospital_encounter.n_meds_down": "diabetes medication list: drugs 'Down'",
+    "hospital_encounter.on_diabetes_medication": "diabetes medication list: any drug not 'No'"
+  },
+  "removed": {
+    "hospital_encounter.diag_1_group": "The diagnosis input takes the ICD-9 (or ICD-10) code; the predictor derives the group from it with the training grouping, so a separate group choice would only duplicate it.",
+    "hospital_encounter.diag_2_group": "Same as diag_1_group.",
+    "hospital_encounter.diag_3_group": "Same as diag_1_group."
+  }
+}

@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CombinedInput, CombinedResult } from "@/api/types";
 import { DEMO_TEXT } from "@/components/ResearchBanner";
-import { EXAMPLES, fromCombinedInput, toCombinedInput } from "@/lib/payload";
+import { EXAMPLES, toCombinedInput } from "@/lib/payload";
 import { renderAt } from "@/test/render";
 import { fixtures } from "@/test/server";
 
@@ -33,9 +33,7 @@ describe("public demo warning", () => {
   });
 
   it("is in the printed report header (Print / Save as PDF)", async () => {
-    const request: CombinedInput = toCombinedInput(
-      fromCombinedInput(EXAMPLES.find((e) => e.key === "discharge")!.body),
-    );
+    const request: CombinedInput = toCombinedInput(EXAMPLES.find((e) => e.key === "P4")!.values);
     renderAt("/report", { request, result: fixtures.combined as unknown as CombinedResult });
     await screen.findByRole("heading", { name: "Patient report" });
     const printed = document.querySelector(".print-only");

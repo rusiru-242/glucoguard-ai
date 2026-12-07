@@ -1,7 +1,11 @@
 /** Client-side checks built from the API schema ranges (the API re-validates everything). */
 import { z } from "zod";
 import { ALL_FORM_FIELDS, type FieldDef } from "./fields";
+import { codeSystem } from "./icd9";
+import { TOGGLES } from "./layout";
 import { PATIENT_ID } from "./payload";
+
+const DIAGNOSIS = /^hospital_encounter\.diag_\d$/;
 
 // No runtime code generation: zod 4's JIT probes `new Function`, which the production CSP
 // (script-src 'self', no 'unsafe-eval') blocks and reports as a violation.
@@ -11,6 +15,15 @@ function fieldSchema(f: FieldDef) {
   return z.string().superRefine((raw, ctx) => {
     const v = raw.trim();
     if (v === "") return;
+    if (DIAGNOSIS.test(f.id)) {
+      if (!codeSystem(v)) {
+        ctx.addIssue({
+          code: "custom",
+          message: "Enter an ICD-9 code (e.g. 428, 250.83, V57) or an ICD-10 code (e.g. I50.9)",
+        });
+      }
+      return;
+    }
     if (f.kind === "number" || f.kind === "integer") {
       const n = Number(v);
       if (!Number.isFinite(n)) {
@@ -54,6 +67,7 @@ const AGE_AT_DIAGNOSIS = toKey("diabetes.age_at_diagnosis");
 export const formSchema = z
   .object({
     [PATIENT_ID]: z.string().max(100, "At most 100 characters"),
+    ...Object.fromEntries(TOGGLES.map((t) => [t, z.string()])),
     ...Object.fromEntries(ALL_FORM_FIELDS.map((f) => [toKey(f.id), fieldSchema(f)])),
   })
   .superRefine((v, ctx) => {

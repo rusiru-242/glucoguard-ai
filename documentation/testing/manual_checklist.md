@@ -32,9 +32,14 @@ patients (the "Load an example" buttons on Assess) or the API's upload templates
 - [ ] Every interactive element shows a visible focus ring; the focus order follows the visual
       order on Home, Assess, Report, Batch, Models and About.
 - [ ] Main navigation and the theme toggle work with `Enter` / `Space`.
-- [ ] **Assess:** load the "Hospital discharge" example; move through all form steps with the
-      step buttons; change a numeric field, a yes/no field and a select; submit with
+- [ ] **Assess:** load the "P4 Hospital discharge" example; move through all form steps with
+      the step buttons; change a numeric field, a yes/no field and a select; submit with
       "Get report". Validation errors are announced next to their field and focus is not lost.
+      `Tab` moves through each step's inputs in the order of
+      [manual_test_sheet.md](manual_test_sheet.md).
+- [ ] **Example patients:** for P1–P5, check the values and expected outputs in
+      [manual_test_sheet.md](manual_test_sheet.md) (generated from configs/form_layout.yaml and
+      demo_data/super_cases.json).
 - [ ] **Report:** reach every module card, the explanation details and "Print / Save as PDF".
 - [ ] **Batch:** the file chooser opens from the keyboard; upload the combined template; the
       results table scrolls horizontally with the arrow keys once focused; "Details for row N"

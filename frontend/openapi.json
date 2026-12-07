@@ -7352,6 +7352,7 @@
               }
             ],
             "title": "Diag 2",
+            "description": "Secondary diagnosis",
             "unit": "ICD-9 code"
           },
           "diag_2_icd10": {
@@ -7400,6 +7401,7 @@
               }
             ],
             "title": "Diag 3",
+            "description": "Additional diagnosis",
             "unit": "ICD-9 code"
           },
           "diag_3_icd10": {
@@ -9358,6 +9360,7 @@
               }
             ],
             "title": "Diag 2",
+            "description": "Secondary diagnosis",
             "unit": "ICD-9 code"
           },
           "diag_2_icd10": {
@@ -9408,6 +9411,7 @@
               }
             ],
             "title": "Diag 3",
+            "description": "Additional diagnosis",
             "unit": "ICD-9 code"
           },
           "diag_3_icd10": {

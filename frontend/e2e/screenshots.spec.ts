@@ -1,6 +1,7 @@
 /**
  * Page screenshots for documentation/screenshots/ (light mode, plus the report in dark mode).
- * Only fictional OpenAPI examples and the API's own template are used.
+ * Only the fictional example patients (demo_data/super_cases.json) and the API's own
+ * template are used.
  *
  *   SCREENSHOTS=1 npx playwright test e2e/screenshots.spec.ts
  */
@@ -36,8 +37,27 @@ test("home", async ({ page }) => {
 
 test("assessment form", async ({ page }) => {
   await page.goto("/assess");
-  await page.getByRole("button", { name: /Diagnosed patient/ }).click();
+  await page.getByRole("button", { name: /P3 Diagnosed patient/ }).click();
   await shot(page, "02-assess");
+  // the hospital encounter step: sub-sections and the diagnosis input with its ICD-9 name
+  await page.getByRole("button", { name: /P4 Hospital discharge/ }).click();
+  await page
+    .getByRole("navigation", { name: "Form steps" })
+    .getByRole("button", { name: /Hospital encounter/ })
+    .click();
+  await expect(page.getByText("ICD-9 428 · Heart failure")).toBeVisible();
+  await shot(page, "11-assess-encounter");
+});
+
+test("assessment form on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/assess");
+  await page.getByRole("button", { name: /P2 High-risk adult/ }).click();
+  await page
+    .getByRole("navigation", { name: "Form steps" })
+    .getByRole("button", { name: /Blood pressure/ })
+    .click();
+  await shot(page, "12-assess-mobile");
 });
 
 test("report (light and dark)", async ({ page }) => {

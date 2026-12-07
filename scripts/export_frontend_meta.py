@@ -13,6 +13,12 @@ Writes, under frontend/:
 - ``src/generated/form_meta.json`` - the form layout (configs/form_layout.yaml), the Module C
   drug list, the derivation parameters and expected derived values computed by the predictors'
   code (backend/app/services/form_fields.py; needs the models);
+- ``src/generated/form_layout.json`` - configs/form_layout.yaml resolved into steps, groups and
+  items with the input order (backend/app/services/form_layout.py; no models needed);
+- ``src/generated/icd9_codes.json`` - the diagnosis picker's ICD-9 codes and names
+  (modules/hospital_outcome/prediction/icd9_codes.json) and the ICD-9 / ICD-10 code patterns
+  the predictor accepts;
+- ``src/generated/super_cases.json`` - the example patients P1-P5 (demo_data/super_cases.json);
 - ``src/generated/model_cards.json`` - the Phase 07 model cards (markdown), which the API does
   not serve;
 - ``src/test/fixtures/models.json`` - the ``GET /models`` response, for the test mocks only (the
@@ -26,7 +32,8 @@ backend schema, model or display-config change.
 
 writes nothing and exits 1 if any committed file differs from what would be written (Phase 11
 contract check). Without the real models (fresh clone, CI) only the model-independent files
-(openapi.json, feature_display.json, model_cards.json) are checked; the rest is reported as
+(openapi.json, feature_display.json, form_layout.json, icd9_codes.json, super_cases.json,
+model_cards.json) are checked; the rest is reported as
 skipped.
 """
 
@@ -46,16 +53,20 @@ import yaml  # noqa: E402
 from backend.app.config import Settings  # noqa: E402
 from backend.app.main import create_app  # noqa: E402
 from backend.app.schemas.models import ModelList  # noqa: E402
+from backend.app.services import form_layout  # noqa: E402
 from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
 from backend.app.services.form_fields import form_meta  # noqa: E402
 from backend.app.services.registry import ModelRegistry, RegistryError  # noqa: E402
 from backend.app.services.templates import MODULES, dictionary  # noqa: E402
+from modules.hospital_outcome.prediction import diagnosis  # noqa: E402
 from shared.utilities.download import sha256_text  # noqa: E402
 
 FRONTEND = ROOT / "frontend"
 GENERATED = FRONTEND / "src" / "generated"
 DISPLAY = ROOT / "configs" / "feature_display.yaml"
 CARDS = ROOT / "reports" / "evaluation" / "model_cards"
+ICD9 = ROOT / "modules" / "hospital_outcome" / "prediction" / "icd9_codes.json"
+SUPER_CASES = ROOT / "demo_data" / "super_cases.json"
 
 
 def _clean(v: Any) -> Any:
@@ -103,6 +114,25 @@ def build(reg: ModelRegistry | None) -> dict[Path, Any]:
         "source": "configs/feature_display.yaml",
         "source_sha256": sha256_text(DISPLAY),  # LF-normalised: same on every OS
         **display,
+    }
+    out[GENERATED / "form_layout.json"] = {
+        "generated_by": Path(__file__).name,
+        **form_layout.frontend_copy(form_layout.load(ROOT)),
+    }
+    icd9 = json.loads(ICD9.read_text(encoding="utf-8"))
+    out[GENERATED / "icd9_codes.json"] = {
+        "generated_by": Path(__file__).name,
+        "source": ICD9.relative_to(ROOT).as_posix(),
+        "icd9_pattern": diagnosis._ICD9.pattern,
+        "icd10_pattern": diagnosis._ICD10.pattern,
+        "icd10_note": diagnosis.ICD10_NOTE,
+        "codes": [{k: c[k] for k in ("code", "name", "group")} for c in icd9["codes"]],
+    }
+    cases = json.loads(SUPER_CASES.read_text(encoding="utf-8"))
+    out[GENERATED / "super_cases.json"] = {
+        "generated_by": Path(__file__).name,
+        "source": SUPER_CASES.relative_to(ROOT).as_posix(),
+        **{k: v for k, v in cases.items() if k != "generated_by"},
     }
     cards = {p.stem: p.read_text(encoding="utf-8") for p in sorted(CARDS.glob("*.md"))}
     out[GENERATED / "model_cards.json"] = {

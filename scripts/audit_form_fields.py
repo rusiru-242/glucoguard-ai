@@ -20,20 +20,6 @@ from backend.app.services.form_fields import audit, load_layout  # noqa: E402
 from shared.utilities.paths import get_project_root  # noqa: E402
 
 OUT = Path("documentation") / "form_fields.md"
-TITLES = {
-    "demographics": "Demographics",
-    "measurements": "Measurements",
-    "labs": "Labs",
-    "diabetes": "Diabetes",
-    "history": "History",
-    "hospital_encounter": "Hospital encounter",
-}
-FORM = {
-    "required": "Required",
-    "more": "More details",
-    "derived": "Derived (read-only)",
-    "unused": "**Unused**",
-}
 
 
 def _models(models: dict[str, list[str]]) -> str:
@@ -42,6 +28,24 @@ def _models(models: dict[str, list[str]]) -> str:
 
 def _roles(roles: dict[str, str]) -> str:
     return "; ".join(f"{m}: {r}" for m, r in roles.items()) or "–"
+
+
+def _shown(place: dict[str, Any], research: bool) -> str:
+    parts = []
+    if place["required"]:
+        parts.append("**\\* required**")
+    if research:
+        parts.append("Research view only")
+    if place["toggle"]:
+        parts.append("when the discharge switch is on")
+    cond = place["show_if"]
+    if cond:
+        v = cond["equals"]
+        v = ("yes" if v else "no") if isinstance(v, bool) else v
+        parts.append(f"when `{cond['field']}` = {v}")
+    if place["diagnosis_slot"]:
+        parts.append(f"diagnosis input {place['diagnosis_slot']} (ICD-9 or ICD-10 code)")
+    return "; ".join(parts) or "–"
 
 
 def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
@@ -54,8 +58,9 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
         "Every field of the combined request (`POST /api/v1/predict/combined`), the models that",
         "read it and where the form shows it. Sources: model metadata (features and core",
         "fields), the predictors' field maps, backend/app/services/combined.py and",
-        "configs/form_layout.yaml. The API still accepts every field; the form only stops asking",
-        "for derived ones. Models, thresholds and predictions are unchanged.",
+        "configs/form_layout.yaml (the single source of the form's order). The API still accepts",
+        "every field; the form does not ask derived or removed ones. Models, thresholds and",
+        "predictions are unchanged.",
         "",
         "**Role per module**",
         "",
@@ -68,80 +73,119 @@ def render(rows: list[dict[str, Any]], layout: dict[str, Any]) -> str:
         "| optional | Used only by research or exploratory models (Research view). |",
         "| eligibility | Decides whether the module applies; not a model feature. |",
         "",
-        "**Place on the form**",
-        "",
-        "| Place | Meaning |",
-        "|---|---|",
-        "| Required | Shown first, marked `*` when it is core for a module. Also the questions "
-        "that decide routing (diagnosed diabetes) and eligibility (pregnancy, diabetes "
-        "medication). |",
-        '| More details | In the collapsed "More details — improves accuracy" part of the '
-        "section. |",
-        "| Derived (read-only) | Not asked: computed from other answers and shown read-only. |",
-        "| Unused | Read by no model and no eligibility rule (removed). |",
+        "**On the form**: `*` marks a required core field (configs/form_layout.yaml `required`;",
+        "the step buttons and the Review step also count missing core alternatives such as",
+        "height + weight or waist). An input with a condition is hidden, and not sent, while the",
+        "condition does not hold. Research view only = asked only when Research view is on.",
         "",
         "Model names: A `elevated_risk`, `undiagnosed_diabetes`; B `kidney` (served: the reduced",
         "model without BUN / uric acid), `cardiovascular`, `eye`, `neuropathy`, research",
         "`kidney_full`, exploratory `cv_survival`; C `readmission`.",
         "",
     ]
-    for section, title in TITLES.items():
-        sec = [r for r in rows if r["section"] == section]
-        lines += [
-            f"## {title}",
-            "",
-            "| Field | Models | Role | Form |",
-            "|---|---|---|---|",
-        ]
-        for r in sec:
-            form = FORM[r["form"]]
-            if r["derived_from"]:
-                form += f": {r['derived_from']}"
+    asked = [r for r in rows if r["form"] in ("asked", "research")]
+    step: str | None = None
+    group: object = object()  # sentinel: a step's first group always gets a table header
+    for r in asked:
+        pl = r["place"]
+        if pl["step"] != step:
+            step, group = pl["step"], object()
+            n = 0
+            lines += ["", f"## {step}", ""]
+        if pl["group"] != group:
+            group = pl["group"]
+            if group:
+                lines += [f"### {group}", ""]
+            lines += ["| # | Field | Models | Role | On the form |", "|---|---|---|---|---|"]
+        n += 1
+        lines.append(
+            f"| {n} | `{r['id']}` | {_models(r['models'])} | {_roles(r['roles'])} | "
+            f"{_shown(pl, r['form'] == 'research')} |"
+        )
+        if r["id"] == "hospital_encounter.medication_changed":
             lines.append(
-                f"| `{r['name']}` | {_models(r['models'])} | {_roles(r['roles'])} | {form} |"
+                f"| {n + 1} | *Diabetes drugs ({len(meds)})* | C: readmission (through the "
+                "derived counts, insulin and metformin) | C: recommended | Collapsed list, each "
+                'No / Steady / Up / Down, default "No" |'
             )
-        if section == "hospital_encounter":
-            lines += [
-                f"| *Diabetes medications ({len(meds)} drugs)* | C: readmission (through the "
-                "derived counts, insulin and metformin) | C: recommended | Collapsed "
-                '"Diabetes medications (optional)", each No / Steady / Up / Down, default '
-                '"No" |',
-                "",
-                "Drugs, in form order: " + ", ".join(f"`{m}`" for m in meds) + ".",
-            ]
-        lines.append("")
+    lines += [
+        "",
+        "Drugs, in form order: " + ", ".join(f"`{m}`" for m in meds) + ".",
+        "",
+        "## Derived (not asked)",
+        "",
+        "Computed from other answers. *Shown* = displayed read-only at its place in the form.",
+        "",
+        "| Field | Models | Role | Computed from | Shown |",
+        "|---|---|---|---|---|",
+    ]
+    autos = {
+        item["auto"]
+        for st in layout["steps"]
+        for g in st["groups"]
+        for item in g["items"]
+        if isinstance(item, dict) and "auto" in item
+    }
+    for r in rows:
+        if r["form"] == "derived":
+            shown = "yes" if r["name"] in autos else "–"
+            lines.append(
+                f"| `{r['id']}` | {_models(r['models'])} | {_roles(r['roles'])} | "
+                f"{r['derived_from']} | {shown} |"
+            )
+    lines += [
+        "",
+        "## Removed from the form",
+        "",
+        "The API, batch files and upload templates still accept these fields.",
+        "",
+        "| Field | Models | Role | Reason |",
+        "|---|---|---|---|",
+    ]
+    for r in rows:
+        if r["form"] == "removed":
+            lines.append(
+                f"| `{r['id']}` | {_models(r['models'])} | {_roles(r['roles'])} | "
+                f"{r['removed_because']} |"
+            )
+    unused = [r for r in rows if r["form"] == "unused"]
+    lines += [
+        "",
+        "Fields read by no model and no eligibility rule: "
+        + (", ".join(f"`{r['id']}`" for r in unused) if unused else "none")
+        + ".",
+        "",
+    ]
 
     lines += [
-        "## Field count per section",
+        "## Field count per step",
         "",
-        "Inputs on the form. Before: every combined-request field was an input. After: the",
-        "Required part, the collapsed More details part and, for the hospital encounter, the",
-        'collapsed drug list (one No / Steady / Up / Down choice per drug, default "No").',
-        "",
-        "| Section | Before | After: Required | After: More details | After: drug list | "
-        "Derived (read-only) | Unused |",
-        "|---|---|---|---|---|---|---|",
+        "| Step | Inputs | of which `*` required | Research view only | Drug choices |",
+        "|---|---|---|---|---|",
     ]
-    tot = [0] * 6
-    for section, title in TITLES.items():
-        sec = [r for r in rows if r["section"] == section]
-        vals = [
-            len(sec),
-            sum(r["form"] == "required" for r in sec),
-            sum(r["form"] == "more" for r in sec),
-            len(meds) if section == "hospital_encounter" else 0,
-            sum(r["form"] == "derived" for r in sec),
-            sum(r["form"] == "unused" for r in sec),
-        ]
-        tot = [a + b for a, b in zip(tot, vals, strict=True)]
-        lines.append(f"| {title} | " + " | ".join(str(v) for v in vals) + " |")
+    steps: dict[str, list[int]] = {}
+    for r in asked:
+        pl = r["place"]
+        c = steps.setdefault(pl["step"], [0, 0, 0, 0])
+        if pl["diagnosis_slot"] and r["id"].endswith("_icd10"):
+            continue  # same input as diag_N
+        c[0] += 1
+        c[1] += int(pl["required"])
+        c[2] += int(r["form"] == "research")
+        if r["id"] == "hospital_encounter.medication_changed":
+            c[3] = len(meds)
+    tot = [0, 0, 0, 0]
+    for name, c in steps.items():
+        tot = [a + b for a, b in zip(tot, c, strict=True)]
+        lines.append(f"| {name} | " + " | ".join(str(v) for v in c) + " |")
     lines.append("| **Total** | " + " | ".join(f"**{v}**" for v in tot) + " |")
-    summary = [r for r in rows if r["derived_from"] and "medication list" in r["derived_from"]]
+    derived = sum(r["form"] == "derived" for r in rows)
+    removed = sum(r["form"] == "removed" for r in rows)
     lines += [
         "",
-        f"The {len(meds)} drug choices replace {len(summary)} summary fields ("
-        + ", ".join(f"`{r['name']}`" for r in summary)
-        + "); the training data was summarised from these drug columns.",
+        f"Plus the patient ID. {derived} fields are derived and {removed} removed; the "
+        f"{len(meds)} drug choices are summarised into the derived medication fields as in "
+        "training.",
         "",
     ]
     return "\n".join(lines)

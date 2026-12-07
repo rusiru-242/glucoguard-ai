@@ -14,6 +14,9 @@ export interface Assessment {
   result: CombinedResult | null;
   receivedAt: Date | null;
   setReport: (request: CombinedInput, result: CombinedResult) => void;
+  /** Research view: research-only inputs on the form, research models on the report */
+  researchView: boolean;
+  setResearchView: (on: boolean) => void;
   clear: () => void;
 }
 
@@ -31,6 +34,7 @@ export function AssessmentProvider({
   const [request, setRequest] = useState<CombinedInput | null>(initial?.request ?? null);
   const [result, setResult] = useState<CombinedResult | null>(initial?.result ?? null);
   const [receivedAt, setReceivedAt] = useState<Date | null>(initial ? new Date() : null);
+  const [researchView, setResearchView] = useState(false);
   const value = useMemo<Assessment>(
     () => ({
       values,
@@ -43,6 +47,8 @@ export function AssessmentProvider({
         setResult(res);
         setReceivedAt(new Date());
       },
+      researchView,
+      setResearchView,
       clear: () => {
         setValues(emptyValues());
         setRequest(null);
@@ -50,7 +56,7 @@ export function AssessmentProvider({
         setReceivedAt(null);
       },
     }),
-    [values, request, result, receivedAt],
+    [values, request, result, receivedAt, researchView],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -1,0 +1,5262 @@
+{
+ "generated_by": "scripts/build_icd9_codes.py",
+ "about": "ICD-9-CM diagnosis codes of the Module C TRAIN encounters with their official names (CMS v32 long titles for billable codes, else the NCHS 2011 tabular-list title) and their training group. Used only to label the form's diagnosis picker.",
+ "sources": {
+  "cms": {
+   "label": "CMS ICD-9-CM v32 (FY2015) diagnosis and procedure code titles",
+   "url": "https://www.cms.gov/medicare/coding/icd9providerdiagnosticcodes/downloads/icd-9-cm-v32-master-descriptions.zip",
+   "sha256": "45a7d05ddcadf124af88375b64cdf068bb1e3f999ce7fdacb91f65f4e6d55f08"
+  },
+  "nchs": {
+   "label": "NCHS ICD-9-CM 2011 tabular list of diseases (Dtab12)",
+   "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD9-CM/2011/Dtab12.zip",
+   "sha256": "e163792f5b20b9df056635b572ec700b50e0084377d94d001f44833dea00e32a"
+  }
+ },
+ "codes": [
+  {
+   "code": "10",
+   "name": "Primary tuberculous infection",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "11",
+   "name": "Pulmonary tuberculosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "14",
+   "name": "Tuberculosis of intestines, peritoneum, and mesenteric glands",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "110",
+   "name": "Dermatophytosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "111",
+   "name": "Dermatomycosis, other and unspecified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "112",
+   "name": "Candidiasis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "114",
+   "name": "Coccidioidomycosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "115",
+   "name": "Histoplasmosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "117",
+   "name": "Other mycoses",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "122",
+   "name": "Echinococcosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "131",
+   "name": "Trichomoniasis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "132",
+   "name": "Pediculosis and phthirus infestation",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "135",
+   "name": "Sarcoidosis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "136",
+   "name": "Other and unspecified infectious and parasitic diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "138",
+   "name": "Late effects of acute poliomyelitis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "139",
+   "name": "Late effects of other infectious and parasitic diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "140",
+   "name": "Malignant neoplasm of lip",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "141",
+   "name": "Malignant neoplasm of tongue",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "142",
+   "name": "Malignant neoplasm of major salivary glands",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "143",
+   "name": "Malignant neoplasm of gum",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "145",
+   "name": "Malignant neoplasm of other and unspecified parts of mouth",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "146",
+   "name": "Malignant neoplasm of oropharynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "147",
+   "name": "Malignant neoplasm of nasopharynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "148",
+   "name": "Malignant neoplasm of hypopharynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "149",
+   "name": "Malignant neoplasm of other and ill-defined sites within the lip, oral cavity, and pharynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "150",
+   "name": "Malignant neoplasm of esophagus",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "151",
+   "name": "Malignant neoplasm of stomach",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "152",
+   "name": "Malignant neoplasm of small intestine, including duodenum",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "153",
+   "name": "Malignant neoplasm of colon",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "154",
+   "name": "Malignant neoplasm of rectum, rectosigmoid junction, and anus",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "155",
+   "name": "Malignant neoplasm of liver and intrahepatic bile ducts",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "156",
+   "name": "Malignant neoplasm of gallbladder and extrahepatic bile ducts",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "157",
+   "name": "Malignant neoplasm of pancreas",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "158",
+   "name": "Malignant neoplasm of retroperitoneum and peritoneum",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "160",
+   "name": "Malignant neoplasm of nasal cavities, middle ear, and accessory sinuses",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "161",
+   "name": "Malignant neoplasm of larynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "162",
+   "name": "Malignant neoplasm of trachea, bronchus, and lung",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "163",
+   "name": "Malignant neoplasm of pleura",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "164",
+   "name": "Malignant neoplasm of thymus, heart, and mediastinum",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "170",
+   "name": "Malignant neoplasm of bone and articular cartilage",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "171",
+   "name": "Malignant neoplasm of connective and other soft tissue",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "172",
+   "name": "Malignant melanoma of skin",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "173",
+   "name": "Other and unspecified malignant neoplasm of skin",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "174",
+   "name": "Malignant neoplasm of female breast",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "175",
+   "name": "Malignant neoplasm of male breast",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "179",
+   "name": "Malignant neoplasm of uterus, part unspecified",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "180",
+   "name": "Malignant neoplasm of cervix uteri",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "182",
+   "name": "Malignant neoplasm of body of uterus",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "183",
+   "name": "Malignant neoplasm of ovary and other uterine adnexa",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "184",
+   "name": "Malignant neoplasm of other and unspecified female genital organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "185",
+   "name": "Malignant neoplasm of prostate",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "186",
+   "name": "Malignant neoplasm of testis",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "187",
+   "name": "Malignant neoplasm of penis and other male genital organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "188",
+   "name": "Malignant neoplasm of bladder",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "189",
+   "name": "Malignant neoplasm of kidney and other and unspecified urinary organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "191",
+   "name": "Malignant neoplasm of brain",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "192",
+   "name": "Malignant neoplasm of other and unspecified parts of nervous system",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "193",
+   "name": "Malignant neoplasm of thyroid gland",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "194",
+   "name": "Malignant neoplasm of other endocrine glands and related structures",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "195",
+   "name": "Malignant neoplasm of other and ill-defined sites",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "196",
+   "name": "Secondary and unspecified malignant neoplasm of lymph nodes",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "197",
+   "name": "Secondary malignant neoplasm of respiratory and digestive systems",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "198",
+   "name": "Secondary malignant neoplasm of other specified sites",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "199",
+   "name": "Malignant neoplasms, without specification of site",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "23",
+   "name": "Brucellosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "27",
+   "name": "Other zoonotic bacterial diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "200",
+   "name": "Lymphosarcoma and reticulosarcoma and other specified malignant tumors of lymphatic tissue",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "201",
+   "name": "Hodgkin's disease",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "202",
+   "name": "Other malignant neoplasms of lymphoid and histiocytic tissue",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "203",
+   "name": "Multiple myeloma and immunoproliferative neoplasms",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "204",
+   "name": "Lymphoid leukemia",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "205",
+   "name": "Myeloid leukemia",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "207",
+   "name": "Other specified leukemia",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "208",
+   "name": "Leukemia of unspecified cell type",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "210",
+   "name": "Benign neoplasm of lip, oral cavity, and pharynx",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "211",
+   "name": "Benign neoplasm of other parts of digestive system",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "212",
+   "name": "Benign neoplasm of respiratory and intrathoracic organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "214",
+   "name": "Lipoma",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "215",
+   "name": "Other benign neoplasm of connective and other soft tissue",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "216",
+   "name": "Benign neoplasm of skin",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "217",
+   "name": "Benign neoplasm of breast",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "218",
+   "name": "Uterine leiomyoma",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "219",
+   "name": "Other benign neoplasm of uterus",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "220",
+   "name": "Benign neoplasm of ovary",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "223",
+   "name": "Benign neoplasm of kidney and other urinary organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "225",
+   "name": "Benign neoplasm of brain and other parts of nervous system",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "226",
+   "name": "Benign neoplasm of thyroid glands",
+   "source": "cms",
+   "group": "neoplasms"
+  },
+  {
+   "code": "227",
+   "name": "Benign neoplasm of other endocrine glands and related structures",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "228",
+   "name": "Hemangioma and lymphangioma, any site",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "229",
+   "name": "Benign neoplasm of other and unspecified sites",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "230",
+   "name": "Carcinoma in situ of digestive organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "233",
+   "name": "Carcinoma in situ of breast and genitourinary system",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "235",
+   "name": "Neoplasm of uncertain behavior of digestive and respiratory systems",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "236",
+   "name": "Neoplasm of uncertain behavior of genitourinary organs",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "237",
+   "name": "Neoplasm of uncertain behavior of endocrine glands and nervous system",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "238",
+   "name": "Neoplasm of uncertain behavior of other and unspecified sites and tissues",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "239",
+   "name": "Neoplasms of unspecified nature",
+   "source": "nchs",
+   "group": "neoplasms"
+  },
+  {
+   "code": "240",
+   "name": "Simple and unspecified goiter",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "241",
+   "name": "Nontoxic nodular goiter",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "242",
+   "name": "Thyrotoxicosis with or without goiter",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "244",
+   "name": "Acquired hypothyroidism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "245",
+   "name": "Thyroiditis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "246",
+   "name": "Other disorders of thyroid",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "250",
+   "name": "Diabetes mellitus",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.01",
+   "name": "Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.02",
+   "name": "Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.03",
+   "name": "Diabetes mellitus without mention of complication, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.1",
+   "name": "Diabetes with ketoacidosis",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.11",
+   "name": "Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.12",
+   "name": "Diabetes with ketoacidosis, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.13",
+   "name": "Diabetes with ketoacidosis, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.2",
+   "name": "Diabetes with hyperosmolarity",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.21",
+   "name": "Diabetes with hyperosmolarity, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.22",
+   "name": "Diabetes with hyperosmolarity, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.23",
+   "name": "Diabetes with hyperosmolarity, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.3",
+   "name": "Diabetes with other coma",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.31",
+   "name": "Diabetes with other coma, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.32",
+   "name": "Diabetes with other coma, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.33",
+   "name": "Diabetes with other coma, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.4",
+   "name": "Diabetes with renal manifestations",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.41",
+   "name": "Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.42",
+   "name": "Diabetes with renal manifestations, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.43",
+   "name": "Diabetes with renal manifestations, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.5",
+   "name": "Diabetes with ophthalmic manifestations",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.51",
+   "name": "Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.52",
+   "name": "Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.53",
+   "name": "Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.6",
+   "name": "Diabetes with neurological manifestations",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.7",
+   "name": "Diabetes with peripheral circulatory disorders",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.8",
+   "name": "Diabetes with other specified manifestations",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.81",
+   "name": "Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.82",
+   "name": "Diabetes with other specified manifestations, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.83",
+   "name": "Diabetes with other specified manifestations, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.9",
+   "name": "Diabetes with unspecified complication",
+   "source": "nchs",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.91",
+   "name": "Diabetes with unspecified complication, type I [juvenile type], not stated as uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.92",
+   "name": "Diabetes with unspecified complication, type II or unspecified type, uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "250.93",
+   "name": "Diabetes with unspecified complication, type I [juvenile type], uncontrolled",
+   "source": "cms",
+   "group": "diabetes"
+  },
+  {
+   "code": "251",
+   "name": "Other disorders of pancreatic internal secretion",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "252",
+   "name": "Disorders of parathyroid gland",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "253",
+   "name": "Disorders of the pituitary gland and its hypothalamic control",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "255",
+   "name": "Disorders of adrenal glands",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "256",
+   "name": "Ovarian dysfunction",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "258",
+   "name": "Polyglandular dysfunction and related disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "259",
+   "name": "Other endocrine disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "260",
+   "name": "Kwashiorkor",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "261",
+   "name": "Nutritional marasmus",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "262",
+   "name": "Other severe protein-calorie malnutrition",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "263",
+   "name": "Other and unspecified protein-calorie malnutrition",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "265",
+   "name": "Thiamine and niacin deficiency states",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "266",
+   "name": "Deficiency of B-complex components",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "268",
+   "name": "Vitamin D deficiency",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "269",
+   "name": "Other nutritional deficiencies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "270",
+   "name": "Disorders of amino-acid transport and metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "271",
+   "name": "Disorders of carbohydrate transport and metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "272",
+   "name": "Disorders of lipoid metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "273",
+   "name": "Disorders of plasma protein metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "274",
+   "name": "Gout",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "275",
+   "name": "Disorders of mineral metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "276",
+   "name": "Disorders of fluid, electrolyte, and acid-base balance",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "277",
+   "name": "Other and unspecified disorders of metabolism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "278",
+   "name": "Overweight, obesity and other hyperalimentation",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "279",
+   "name": "Disorders involving the immune mechanism",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "280",
+   "name": "Iron deficiency anemias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "281",
+   "name": "Other deficiency anemias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "282",
+   "name": "Hereditary hemolytic anemias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "283",
+   "name": "Acquired hemolytic anemias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "284",
+   "name": "Aplastic anemia and other bone marrow failure syndromes",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "285",
+   "name": "Other and unspecified anemias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "286",
+   "name": "Coagulation defects",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "287",
+   "name": "Purpura and other hemorrhagic conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "288",
+   "name": "Diseases of white blood cells",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "289",
+   "name": "Other diseases of blood and blood-forming organs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "290",
+   "name": "Dementias",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "291",
+   "name": "Alcohol-induced mental disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "292",
+   "name": "Drug-induced mental disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "293",
+   "name": "Transient mental disorders due to conditions classified elsewhere",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "294",
+   "name": "Persistent mental disorders due to conditions classified elsewhere",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "295",
+   "name": "Schizophrenic disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "296",
+   "name": "Episodic mood disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "297",
+   "name": "Delusional disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "298",
+   "name": "Other nonorganic psychoses",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "299",
+   "name": "Pervasive developmental disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "3",
+   "name": "Other salmonella infections",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "31",
+   "name": "Diseases due to other mycobacteria",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "34",
+   "name": "Streptococcal sore throat and scarlet fever",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "35",
+   "name": "Erysipelas",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "36",
+   "name": "Meningococcal infection",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "38",
+   "name": "Septicemia",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "39",
+   "name": "Actinomycotic infections",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "300",
+   "name": "Anxiety, dissociative and somatoform disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "301",
+   "name": "Personality disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "302",
+   "name": "Sexual and gender identity disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "303",
+   "name": "Alcohol dependence syndrome",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "304",
+   "name": "Drug dependence",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "305",
+   "name": "Nondependent abuse of drugs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "306",
+   "name": "Physiological malfunction arising from mental factors",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "307",
+   "name": "Special symptoms or syndromes, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "308",
+   "name": "Acute reaction to stress",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "309",
+   "name": "Adjustment reaction",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "310",
+   "name": "Specific nonpsychotic mental disorders due to brain damage",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "311",
+   "name": "Depressive disorder, not elsewhere classified",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "312",
+   "name": "Disturbance of conduct, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "313",
+   "name": "Disturbance of emotions specific to childhood and adolescence",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "314",
+   "name": "Hyperkinetic syndrome of childhood",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "316",
+   "name": "Psychic factors associated with diseases classified elsewhere",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "317",
+   "name": "Mild intellectual disabilities",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "318",
+   "name": "Other specified intellectual disabilities",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "319",
+   "name": "Unspecified intellectual disabilities",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "320",
+   "name": "Bacterial meningitis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "322",
+   "name": "Meningitis of unspecified cause",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "323",
+   "name": "Encephalitis, myelitis, and encephalomyelitis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "324",
+   "name": "Intracranial and intraspinal abscess",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "325",
+   "name": "Phlebitis and thrombophlebitis of intracranial venous sinuses",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "327",
+   "name": "Organic sleep disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "331",
+   "name": "Other cerebral degenerations",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "332",
+   "name": "Parkinson's disease",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "333",
+   "name": "Other extrapyramidal disease and abnormal movement disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "334",
+   "name": "Spinocerebellar disease",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "335",
+   "name": "Anterior horn cell disease",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "336",
+   "name": "Other diseases of spinal cord",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "337",
+   "name": "Disorders of the autonomic nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "338",
+   "name": "Pain",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "340",
+   "name": "Multiple sclerosis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "341",
+   "name": "Other demyelinating diseases of central nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "342",
+   "name": "Hemiplegia and hemiparesis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "343",
+   "name": "Infantile cerebral palsy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "344",
+   "name": "Other paralytic syndromes",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "345",
+   "name": "Epilepsy and recurrent seizures",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "346",
+   "name": "Migraine",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "347",
+   "name": "Cataplexy and narcolepsy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "348",
+   "name": "Other conditions of brain",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "349",
+   "name": "Other and unspecified disorders of the nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "350",
+   "name": "Trigeminal nerve disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "351",
+   "name": "Facial nerve disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "352",
+   "name": "Disorders of other cranial nerves",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "353",
+   "name": "Nerve root and plexus disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "354",
+   "name": "Mononeuritis of upper limb and mononeuritis multiplex",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "355",
+   "name": "Mononeuritis of lower limb",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "356",
+   "name": "Hereditary and idiopathic peripheral neuropathy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "357",
+   "name": "Inflammatory and toxic neuropathy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "358",
+   "name": "Myoneural disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "359",
+   "name": "Muscular dystrophies and other myopathies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "360",
+   "name": "Disorders of the globe",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "361",
+   "name": "Retinal detachments and defects",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "362",
+   "name": "Other retinal disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "363",
+   "name": "Chorioretinal inflammations, scars, and other disorders of choroid",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "365",
+   "name": "Glaucoma",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "365.44",
+   "name": "Glaucoma associated with systemic syndromes",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "366",
+   "name": "Cataract",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "368",
+   "name": "Visual disturbances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "369",
+   "name": "Blindness and low vision",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "370",
+   "name": "Keratitis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "372",
+   "name": "Disorders of conjunctiva",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "373",
+   "name": "Inflammation of eyelids",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "374",
+   "name": "Other disorders of eyelids",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "376",
+   "name": "Disorders of the orbit",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "377",
+   "name": "Disorders of optic nerve and visual pathways",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "378",
+   "name": "Strabismus and other disorders of binocular eye movements",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "379",
+   "name": "Other disorders of eye",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "380",
+   "name": "Disorders of external ear",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "381",
+   "name": "Nonsuppurative otitis media and Eustachian tube disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "382",
+   "name": "Suppurative and unspecified otitis media",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "383",
+   "name": "Mastoiditis and related conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "384",
+   "name": "Other disorders of tympanic membrane",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "385",
+   "name": "Other disorders of middle ear and mastoid",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "386",
+   "name": "Vertiginous syndromes and other disorders of vestibular system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "387",
+   "name": "Otosclerosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "388",
+   "name": "Other disorders of ear",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "389",
+   "name": "Hearing loss",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "391",
+   "name": "Rheumatic fever with heart involvement",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "394",
+   "name": "Diseases of mitral valve",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "395",
+   "name": "Diseases of aortic valve",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "396",
+   "name": "Diseases of mitral and aortic valves",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "397",
+   "name": "Diseases of other endocardial structures",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "398",
+   "name": "Other rheumatic heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "40",
+   "name": "Other bacterial diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "41",
+   "name": "Bacterial infection in conditions classified elsewhere and of unspecified site",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "42",
+   "name": "Human immunodeficiency virus [HIV] disease",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "47",
+   "name": "Meningitis due to enterovirus",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "49",
+   "name": "Other non-arthropod-borne viral diseases of central nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "401",
+   "name": "Essential hypertension",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "402",
+   "name": "Hypertensive heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "403",
+   "name": "Hypertensive chronic kidney disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "404",
+   "name": "Hypertensive heart and chronic kidney disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "405",
+   "name": "Secondary hypertension",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "410",
+   "name": "Acute myocardial infarction",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "411",
+   "name": "Other acute and subacute forms of ischemic heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "412",
+   "name": "Old myocardial infarction",
+   "source": "cms",
+   "group": "circulatory"
+  },
+  {
+   "code": "413",
+   "name": "Angina pectoris",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "414",
+   "name": "Other forms of chronic ischemic heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "415",
+   "name": "Acute pulmonary heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "416",
+   "name": "Chronic pulmonary heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "417",
+   "name": "Other diseases of pulmonary circulation",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "420",
+   "name": "Acute pericarditis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "421",
+   "name": "Acute and subacute endocarditis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "422",
+   "name": "Acute myocarditis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "423",
+   "name": "Other diseases of pericardium",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "424",
+   "name": "Other diseases of endocardium",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "425",
+   "name": "Cardiomyopathy",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "426",
+   "name": "Conduction disorders",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "427",
+   "name": "Cardiac dysrhythmias",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "428",
+   "name": "Heart failure",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "429",
+   "name": "Ill-defined descriptions and complications of heart disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "430",
+   "name": "Subarachnoid hemorrhage",
+   "source": "cms",
+   "group": "circulatory"
+  },
+  {
+   "code": "431",
+   "name": "Intracerebral hemorrhage",
+   "source": "cms",
+   "group": "circulatory"
+  },
+  {
+   "code": "432",
+   "name": "Other and unspecified intracranial hemorrhage",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "433",
+   "name": "Occlusion and stenosis of precerebral arteries",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "434",
+   "name": "Occlusion of cerebral arteries",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "435",
+   "name": "Transient cerebral ischemia",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "436",
+   "name": "Acute, but ill-defined, cerebrovascular disease",
+   "source": "cms",
+   "group": "circulatory"
+  },
+  {
+   "code": "437",
+   "name": "Other and ill-defined cerebrovascular disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "438",
+   "name": "Late effects of cerebrovascular disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "440",
+   "name": "Atherosclerosis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "441",
+   "name": "Aortic aneurysm and dissection",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "442",
+   "name": "Other aneurysm",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "443",
+   "name": "Other peripheral vascular disease",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "444",
+   "name": "Arterial embolism and thrombosis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "445",
+   "name": "Atheroembolism",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "446",
+   "name": "Polyarteritis nodosa and allied conditions",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "447",
+   "name": "Other disorders of arteries and arterioles",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "448",
+   "name": "Disease of capillaries",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "451",
+   "name": "Phlebitis and thrombophlebitis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "452",
+   "name": "Portal vein thrombosis",
+   "source": "cms",
+   "group": "circulatory"
+  },
+  {
+   "code": "453",
+   "name": "Other venous embolism and thrombosis",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "454",
+   "name": "Varicose veins of lower extremities",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "455",
+   "name": "Hemorrhoids",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "456",
+   "name": "Varicose veins of other sites",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "457",
+   "name": "Noninfectious disorders of lymphatic channels",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "458",
+   "name": "Hypotension",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "459",
+   "name": "Other disorders of circulatory system",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "460",
+   "name": "Acute nasopharyngitis [common cold]",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "461",
+   "name": "Acute sinusitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "462",
+   "name": "Acute pharyngitis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "463",
+   "name": "Acute tonsillitis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "464",
+   "name": "Acute laryngitis and tracheitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "465",
+   "name": "Acute upper respiratory infections of multiple or unspecified sites",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "466",
+   "name": "Acute bronchitis and bronchiolitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "470",
+   "name": "Deviated nasal septum",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "471",
+   "name": "Nasal polyps",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "472",
+   "name": "Chronic pharyngitis and nasopharyngitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "473",
+   "name": "Chronic sinusitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "474",
+   "name": "Chronic disease of tonsils and adenoids",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "475",
+   "name": "Peritonsillar abscess",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "477",
+   "name": "Allergic rhinitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "478",
+   "name": "Other diseases of upper respiratory tract",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "480",
+   "name": "Viral pneumonia",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "481",
+   "name": "Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "482",
+   "name": "Other bacterial pneumonia",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "483",
+   "name": "Pneumonia due to other specified organism",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "484",
+   "name": "Pneumonia in infectious diseases classified elsewhere",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "485",
+   "name": "Bronchopneumonia, organism unspecified",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "486",
+   "name": "Pneumonia, organism unspecified",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "487",
+   "name": "Influenza",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "490",
+   "name": "Bronchitis, not specified as acute or chronic",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "491",
+   "name": "Chronic bronchitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "492",
+   "name": "Emphysema",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "493",
+   "name": "Asthma",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "494",
+   "name": "Bronchiectasis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "495",
+   "name": "Extrinsic allergic alveolitis",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "496",
+   "name": "Chronic airway obstruction, not elsewhere classified",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "5",
+   "name": "Other food poisoning (bacterial)",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "52",
+   "name": "Chickenpox",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "53",
+   "name": "Herpes zoster",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "54",
+   "name": "Herpes simplex",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "57",
+   "name": "Other viral exanthemata",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "58",
+   "name": "Other human herpesvirus",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "500",
+   "name": "Coal workers' pneumoconiosis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "501",
+   "name": "Asbestosis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "506",
+   "name": "Respiratory conditions due to chemical fumes and vapors",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "507",
+   "name": "Pneumonitis due to solids and liquids",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "508",
+   "name": "Respiratory conditions due to other and unspecified external agents",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "510",
+   "name": "Empyema",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "511",
+   "name": "Pleurisy",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "512",
+   "name": "Pneumothorax and air leak",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "513",
+   "name": "Abscess of lung and mediastinum",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "514",
+   "name": "Pulmonary congestion and hypostasis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "515",
+   "name": "Postinflammatory pulmonary fibrosis",
+   "source": "cms",
+   "group": "respiratory"
+  },
+  {
+   "code": "516",
+   "name": "Other alveolar and parietoalveolar pneumonopathy",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "517",
+   "name": "Lung involvement in conditions classified elsewhere",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "518",
+   "name": "Other diseases of lung",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "519",
+   "name": "Other diseases of respiratory system",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "520",
+   "name": "Disorders of tooth development and eruption",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "521",
+   "name": "Diseases of hard tissues of teeth",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "522",
+   "name": "Diseases of pulp and periapical tissues",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "523",
+   "name": "Gingival and periodontal diseases",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "524",
+   "name": "Dentofacial anomalies, including malocclusion",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "525",
+   "name": "Other diseases and conditions of the teeth and supporting structures",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "526",
+   "name": "Diseases of the jaws",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "527",
+   "name": "Diseases of the salivary glands",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "528",
+   "name": "Diseases of the oral soft tissues, excluding lesions specific for gingiva and tongue",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "529",
+   "name": "Diseases and other conditions of the tongue",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "530",
+   "name": "Diseases of esophagus",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "531",
+   "name": "Gastric ulcer",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "532",
+   "name": "Duodenal ulcer",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "533",
+   "name": "Peptic ulcer, site unspecified",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "534",
+   "name": "Gastrojejunal ulcer",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "535",
+   "name": "Gastritis and duodenitis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "536",
+   "name": "Disorders of function of stomach",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "537",
+   "name": "Other disorders of stomach and duodenum",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "538",
+   "name": "Gastrointestinal mucositis (ulcerative)",
+   "source": "cms",
+   "group": "digestive"
+  },
+  {
+   "code": "540",
+   "name": "Acute appendicitis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "541",
+   "name": "Appendicitis, unqualified",
+   "source": "cms",
+   "group": "digestive"
+  },
+  {
+   "code": "542",
+   "name": "Other appendicitis",
+   "source": "cms",
+   "group": "digestive"
+  },
+  {
+   "code": "543",
+   "name": "Other diseases of appendix",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "550",
+   "name": "Inguinal hernia",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "551",
+   "name": "Other hernia of abdominal cavity, with gangrene",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "552",
+   "name": "Other hernia of abdominal cavity, with obstruction, but without mention of gangrene",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "553",
+   "name": "Other hernia of abdominal cavity without mention of obstruction or gangrene",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "555",
+   "name": "Regional enteritis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "556",
+   "name": "Ulcerative colitis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "557",
+   "name": "Vascular insufficiency of intestine",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "558",
+   "name": "Other and unspecified noninfectious gastroenteritis and colitis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "560",
+   "name": "Intestinal obstruction without mention of hernia",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "562",
+   "name": "Diverticula of intestine",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "564",
+   "name": "Functional digestive disorders, not elsewhere classified",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "565",
+   "name": "Anal fissure and fistula",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "566",
+   "name": "Abscess of anal and rectal regions",
+   "source": "cms",
+   "group": "digestive"
+  },
+  {
+   "code": "567",
+   "name": "Peritonitis and retroperitoneal infections",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "568",
+   "name": "Other disorders of peritoneum",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "569",
+   "name": "Other disorders of intestine",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "570",
+   "name": "Acute and subacute necrosis of liver",
+   "source": "cms",
+   "group": "digestive"
+  },
+  {
+   "code": "571",
+   "name": "Chronic liver disease and cirrhosis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "572",
+   "name": "Liver abscess and sequelae of chronic liver disease",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "573",
+   "name": "Other disorders of liver",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "574",
+   "name": "Cholelithiasis",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "575",
+   "name": "Other disorders of gallbladder",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "576",
+   "name": "Other disorders of biliary tract",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "577",
+   "name": "Diseases of pancreas",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "578",
+   "name": "Gastrointestinal hemorrhage",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "579",
+   "name": "Intestinal malabsorption",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "580",
+   "name": "Acute glomerulonephritis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "581",
+   "name": "Nephrotic syndrome",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "582",
+   "name": "Chronic glomerulonephritis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "583",
+   "name": "Nephritis and nephropathy, not specified as acute or chronic",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "584",
+   "name": "Acute kidney failure",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "585",
+   "name": "Chronic kidney disease (CKD)",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "586",
+   "name": "Renal failure, unspecified",
+   "source": "cms",
+   "group": "genitourinary"
+  },
+  {
+   "code": "588",
+   "name": "Disorders resulting from impaired renal function",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "590",
+   "name": "Infections of kidney",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "591",
+   "name": "Hydronephrosis",
+   "source": "cms",
+   "group": "genitourinary"
+  },
+  {
+   "code": "592",
+   "name": "Calculus of kidney and ureter",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "593",
+   "name": "Other disorders of kidney and ureter",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "594",
+   "name": "Calculus of lower urinary tract",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "595",
+   "name": "Cystitis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "596",
+   "name": "Other disorders of bladder",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "598",
+   "name": "Urethral stricture",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "599",
+   "name": "Other disorders of urethra and urinary tract",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "66",
+   "name": "Other arthropod-borne viral diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "600",
+   "name": "Hyperplasia of prostate",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "601",
+   "name": "Inflammatory diseases of prostate",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "602",
+   "name": "Other disorders of prostate",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "603",
+   "name": "Hydrocele",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "604",
+   "name": "Orchitis and epididymitis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "605",
+   "name": "Redundant prepuce and phimosis",
+   "source": "cms",
+   "group": "genitourinary"
+  },
+  {
+   "code": "607",
+   "name": "Disorders of penis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "608",
+   "name": "Other disorders of male genital organs",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "610",
+   "name": "Benign mammary dysplasias",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "611",
+   "name": "Other disorders of breast",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "614",
+   "name": "Inflammatory disease of ovary, fallopian tube, pelvic cellular tissue, and peritoneum",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "615",
+   "name": "Inflammatory diseases of uterus, except cervix",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "616",
+   "name": "Inflammatory disease of cervix, vagina, and vulva",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "617",
+   "name": "Endometriosis",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "618",
+   "name": "Genital prolapse",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "619",
+   "name": "Fistula involving female genital tract",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "620",
+   "name": "Noninflammatory disorders of ovary, fallopian tube, and broad ligament",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "621",
+   "name": "Disorders of uterus, not elsewhere classified",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "622",
+   "name": "Noninflammatory disorders of cervix",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "623",
+   "name": "Noninflammatory disorders of vagina",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "624",
+   "name": "Noninflammatory disorders of vulva and perineum",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "625",
+   "name": "Pain and other symptoms associated with female genital organs",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "626",
+   "name": "Disorders of menstruation and other abnormal bleeding from female genital tract",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "627",
+   "name": "Menopausal and postmenopausal disorders",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "632",
+   "name": "Missed abortion",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "633",
+   "name": "Ectopic pregnancy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "634",
+   "name": "Spontaneous abortion",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "637",
+   "name": "Unspecified abortion",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "640",
+   "name": "Hemorrhage in early pregnancy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "641",
+   "name": "Antepartum hemorrhage, abruptio placentae, and placenta previa",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "642",
+   "name": "Hypertension complicating pregnancy, childbirth, and the puerperium",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "643",
+   "name": "Excessive vomiting in pregnancy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "644",
+   "name": "Early or threatened labor",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "645",
+   "name": "Late pregnancy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "646",
+   "name": "Other complications of pregnancy, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "647",
+   "name": "Infectious and parasitic conditions in the mother classifiable elsewhere, but complicating pregnancy, childbirth, or the puerperium",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "648",
+   "name": "Other current conditions in the mother classifiable elsewhere, but complicating pregnancy, childbirth, or the puerperium",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "649",
+   "name": "Other conditions or status of the mother complicating pregnancy, childbirth, or the puerperium",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "652",
+   "name": "Malposition and malpresentation of fetus",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "653",
+   "name": "Disproportion",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "654",
+   "name": "Abnormality of organs and soft tissues of pelvis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "655",
+   "name": "Known or suspected fetal abnormality affecting management of mother",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "656",
+   "name": "Other known or suspected fetal and placental problems affecting management of mother",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "657",
+   "name": "Polyhydramnios",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "658",
+   "name": "Other problems associated with amniotic cavity and membranes",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "659",
+   "name": "Other indications for care or intervention related to labor and delivery, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "660",
+   "name": "Obstructed labor",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "661",
+   "name": "Abnormality of forces of labor",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "663",
+   "name": "Umbilical cord complications",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "664",
+   "name": "Trauma to perineum and vulva during delivery",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "665",
+   "name": "Other obstetrical trauma",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "669",
+   "name": "Other complications of labor and delivery, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "670",
+   "name": "Major puerperal infection",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "671",
+   "name": "Venous complications in pregnancy and the puerperium",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "674",
+   "name": "Other and unspecified complications of the puerperium, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "680",
+   "name": "Carbuncle and furuncle",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "681",
+   "name": "Cellulitis and abscess of finger and toe",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "682",
+   "name": "Other cellulitis and abscess",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "683",
+   "name": "Acute lymphadenitis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "684",
+   "name": "Impetigo",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "685",
+   "name": "Pilonidal cyst",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "686",
+   "name": "Other local infections of skin and subcutaneous tissue",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "690",
+   "name": "Erythematosquamous dermatosis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "691",
+   "name": "Atopic dermatitis and related conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "692",
+   "name": "Contact dermatitis and other eczema",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "693",
+   "name": "Dermatitis due to substances taken internally",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "694",
+   "name": "Bullous dermatoses",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "695",
+   "name": "Erythematous conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "696",
+   "name": "Psoriasis and similar disorders",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "697",
+   "name": "Lichen",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "698",
+   "name": "Pruritus and related conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "7",
+   "name": "Other protozoal intestinal diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "70",
+   "name": "Viral hepatitis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "75",
+   "name": "Infectious mononucleosis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "78",
+   "name": "Other diseases due to viruses and Chlamydiae",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "79",
+   "name": "Viral and chlamydial infection in conditions classified elsewhere and of unspecified site",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "700",
+   "name": "Corns and callosities",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "701",
+   "name": "Other hypertrophic and atrophic conditions of skin",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "702",
+   "name": "Other dermatoses",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "703",
+   "name": "Diseases of nail",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "704",
+   "name": "Diseases of hair and hair follicles",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "705",
+   "name": "Disorders of sweat glands",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "706",
+   "name": "Diseases of sebaceous glands",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "707",
+   "name": "Chronic ulcer of skin",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "708",
+   "name": "Urticaria",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "709",
+   "name": "Other disorders of skin and subcutaneous tissue",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "710",
+   "name": "Diffuse diseases of connective tissue",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "711",
+   "name": "Arthropathy associated with infections",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "712",
+   "name": "Crystal arthropathies",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "713",
+   "name": "Arthropathy associated with other disorders classified elsewhere",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "714",
+   "name": "Rheumatoid arthritis and other inflammatory polyarthropathies",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "715",
+   "name": "Osteoarthrosis and allied disorders",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "716",
+   "name": "Other and unspecified arthropathies",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "717",
+   "name": "Internal derangement of knee",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "718",
+   "name": "Other derangement of joint",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "719",
+   "name": "Other and unspecified disorders of joint",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "720",
+   "name": "Ankylosing spondylitis and other inflammatory spondylopathies",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "721",
+   "name": "Spondylosis and allied disorders",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "722",
+   "name": "Intervertebral disc disorders",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "723",
+   "name": "Other disorders of cervical region",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "724",
+   "name": "Other and unspecified disorders of back",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "725",
+   "name": "Polymyalgia rheumatica",
+   "source": "cms",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "726",
+   "name": "Peripheral enthesopathies and allied syndromes",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "727",
+   "name": "Other disorders of synovium, tendon, and bursa",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "728",
+   "name": "Disorders of muscle, ligament, and fascia",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "729",
+   "name": "Other disorders of soft tissues",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "730",
+   "name": "Osteomyelitis, periostitis, and other infections involving bone",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "731",
+   "name": "Osteitis deformans and osteopathies associated with other disorders classified elsewhere",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "732",
+   "name": "Osteochondropathies",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "733",
+   "name": "Other disorders of bone and cartilage",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "734",
+   "name": "Flat foot",
+   "source": "cms",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "735",
+   "name": "Acquired deformities of toe",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "736",
+   "name": "Other acquired deformities of limbs",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "737",
+   "name": "Curvature of spine",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "738",
+   "name": "Other acquired deformity",
+   "source": "nchs",
+   "group": "musculoskeletal"
+  },
+  {
+   "code": "741",
+   "name": "Spina bifida",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "742",
+   "name": "Other congenital anomalies of nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "744",
+   "name": "Congenital anomalies of ear, face, and neck",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "745",
+   "name": "Bulbus cordis anomalies and anomalies of cardiac septal closure",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "746",
+   "name": "Other congenital anomalies of heart",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "747",
+   "name": "Other congenital anomalies of circulatory system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "750",
+   "name": "Other congenital anomalies of upper alimentary tract",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "751",
+   "name": "Other congenital anomalies of digestive system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "752",
+   "name": "Congenital anomalies of genital organs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "753",
+   "name": "Congenital anomalies of urinary system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "754",
+   "name": "Certain congenital musculoskeletal deformities",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "755",
+   "name": "Other congenital anomalies of limbs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "756",
+   "name": "Other congenital musculoskeletal anomalies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "758",
+   "name": "Chromosomal anomalies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "759",
+   "name": "Other and unspecified congenital anomalies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "780",
+   "name": "General symptoms",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "781",
+   "name": "Symptoms involving nervous and musculoskeletal systems",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "782",
+   "name": "Symptoms involving skin and other integumentary tissue",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "783",
+   "name": "Symptoms concerning nutrition, metabolism, and development",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "784",
+   "name": "Symptoms involving head and neck",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "785",
+   "name": "Symptoms involving cardiovascular system",
+   "source": "nchs",
+   "group": "circulatory"
+  },
+  {
+   "code": "786",
+   "name": "Symptoms involving respiratory system and other chest symptoms",
+   "source": "nchs",
+   "group": "respiratory"
+  },
+  {
+   "code": "787",
+   "name": "Symptoms involving digestive system",
+   "source": "nchs",
+   "group": "digestive"
+  },
+  {
+   "code": "788",
+   "name": "Symptoms involving urinary system",
+   "source": "nchs",
+   "group": "genitourinary"
+  },
+  {
+   "code": "789",
+   "name": "Other symptoms involving abdomen and pelvis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "790",
+   "name": "Nonspecific findings on examination of blood",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "791",
+   "name": "Nonspecific findings on examination of urine",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "792",
+   "name": "Nonspecific abnormal findings in other body substances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "793",
+   "name": "Nonspecific (abnormal) findings on radiological and other examination of body structure",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "794",
+   "name": "Nonspecific abnormal results of function studies",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "795",
+   "name": "Other and nonspecific abnormal cytological, histological, immunological and DNA test findings",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "796",
+   "name": "Other nonspecific abnormal findings",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "797",
+   "name": "Senility without mention of psychosis",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "799",
+   "name": "Other ill-defined and unknown causes of morbidity and mortality",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "8",
+   "name": "Intestinal infections due to other organisms",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "82",
+   "name": "Tick-borne rickettsioses",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "88",
+   "name": "Other arthropod-borne diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "800",
+   "name": "Fracture of vault of skull",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "801",
+   "name": "Fracture of base of skull",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "802",
+   "name": "Fracture of face bones",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "803",
+   "name": "Other and unqualified skull fractures",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "805",
+   "name": "Fracture of vertebral column without mention of spinal cord injury",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "806",
+   "name": "Fracture of vertebral column with spinal cord injury",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "807",
+   "name": "Fracture of rib(s), sternum, larynx, and trachea",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "808",
+   "name": "Fracture of pelvis",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "810",
+   "name": "Fracture of clavicle",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "811",
+   "name": "Fracture of scapula",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "812",
+   "name": "Fracture of humerus",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "813",
+   "name": "Fracture of radius and ulna",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "814",
+   "name": "Fracture of carpal bone(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "815",
+   "name": "Fracture of metacarpal bone(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "816",
+   "name": "Fracture of one or more phalanges of hand",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "817",
+   "name": "Multiple fractures of hand bones",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "820",
+   "name": "Fracture of neck of femur",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "821",
+   "name": "Fracture of other and unspecified parts of femur",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "822",
+   "name": "Fracture of patella",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "823",
+   "name": "Fracture of tibia and fibula",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "824",
+   "name": "Fracture of ankle",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "825",
+   "name": "Fracture of one or more tarsal and metatarsal bones",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "826",
+   "name": "Fracture of one or more phalanges of foot",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "827",
+   "name": "Other, multiple, and ill-defined fractures of lower limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "831",
+   "name": "Dislocation of shoulder",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "832",
+   "name": "Dislocation of elbow",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "833",
+   "name": "Dislocation of wrist",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "834",
+   "name": "Dislocation of finger",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "835",
+   "name": "Dislocation of hip",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "836",
+   "name": "Dislocation of knee",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "837",
+   "name": "Dislocation of ankle",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "838",
+   "name": "Dislocation of foot",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "839",
+   "name": "Other, multiple, and ill-defined dislocations",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "840",
+   "name": "Sprains and strains of shoulder and upper arm",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "841",
+   "name": "Sprains and strains of elbow and forearm",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "842",
+   "name": "Sprains and strains of wrist and hand",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "843",
+   "name": "Sprains and strains of hip and thigh",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "844",
+   "name": "Sprains and strains of knee and leg",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "845",
+   "name": "Sprains and strains of ankle and foot",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "846",
+   "name": "Sprains and strains of sacroiliac region",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "847",
+   "name": "Sprains and strains of other and unspecified parts of back",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "848",
+   "name": "Other and ill-defined sprains and strains",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "850",
+   "name": "Concussion",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "851",
+   "name": "Cerebral laceration and contusion",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "852",
+   "name": "Subarachnoid, subdural, and extradural hemorrhage, following injury",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "853",
+   "name": "Other and unspecified intracranial hemorrhage following injury",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "854",
+   "name": "Intracranial injury of other and unspecified nature",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "860",
+   "name": "Traumatic pneumothorax and hemothorax",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "861",
+   "name": "Injury to heart and lung",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "862",
+   "name": "Injury to other and unspecified intrathoracic organs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "863",
+   "name": "Injury to gastrointestinal tract",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "864",
+   "name": "Injury to liver",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "865",
+   "name": "Injury to spleen",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "866",
+   "name": "Injury to kidney",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "867",
+   "name": "Injury to pelvic organs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "868",
+   "name": "Injury to other intra-abdominal organs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "869",
+   "name": "Internal injury to unspecified or ill-defined organs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "870",
+   "name": "Open wound of ocular adnexa",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "871",
+   "name": "Open wound of eyeball",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "872",
+   "name": "Open wound of ear",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "873",
+   "name": "Other open wound of head",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "875",
+   "name": "Open wound of chest (wall)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "876",
+   "name": "Open wound of back",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "878",
+   "name": "Open wound of genital organs (external), including traumatic amputation",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "879",
+   "name": "Open wound of other and unspecified sites, except limbs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "880",
+   "name": "Open wound of shoulder and upper arm",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "881",
+   "name": "Open wound of elbow, forearm, and wrist",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "882",
+   "name": "Open wound of hand except finger(s) alone",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "883",
+   "name": "Open wound of finger(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "884",
+   "name": "Multiple and unspecified open wound of upper limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "885",
+   "name": "Traumatic amputation of thumb (complete) (partial)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "886",
+   "name": "Traumatic amputation of other finger(s) (complete) (partial)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "890",
+   "name": "Open wound of hip and thigh",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "891",
+   "name": "Open wound of knee, leg [except thigh], and ankle",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "892",
+   "name": "Open wound of foot except toe(s) alone",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "893",
+   "name": "Open wound of toe(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "895",
+   "name": "Traumatic amputation of toe(s) (complete) (partial)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "897",
+   "name": "Traumatic amputation of leg(s) (complete) (partial)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "9",
+   "name": "Ill-defined intestinal infections",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "94",
+   "name": "Neurosyphilis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "97",
+   "name": "Other and unspecified syphilis",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "904",
+   "name": "Injury to blood vessels of lower extremity and unspecified sites",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "905",
+   "name": "Late effects of musculoskeletal and connective tissue injuries",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "906",
+   "name": "Late effects of injuries to skin and subcutaneous tissues",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "907",
+   "name": "Late effects of injuries to the nervous system",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "908",
+   "name": "Late effects of other and unspecified injuries",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "909",
+   "name": "Late effects of other and unspecified external causes",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "910",
+   "name": "Superficial injury of face, neck, and scalp except eye",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "911",
+   "name": "Superficial injury of trunk",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "912",
+   "name": "Superficial injury of shoulder and upper arm",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "913",
+   "name": "Superficial injury of elbow, forearm, and wrist",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "914",
+   "name": "Superficial injury of hand(s) except finger(s) alone",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "915",
+   "name": "Superficial injury of finger(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "916",
+   "name": "Superficial injury of hip, thigh, leg, and ankle",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "917",
+   "name": "Superficial injury of foot and toe(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "918",
+   "name": "Superficial injury of eye and adnexa",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "919",
+   "name": "Superficial injury of other, multiple, and unspecified sites",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "920",
+   "name": "Contusion of face, scalp, and neck except eye(s)",
+   "source": "cms",
+   "group": "injury"
+  },
+  {
+   "code": "921",
+   "name": "Contusion of eye and adnexa",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "922",
+   "name": "Contusion of trunk",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "923",
+   "name": "Contusion of upper limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "924",
+   "name": "Contusion of lower limb and of other and unspecified sites",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "927",
+   "name": "Crushing injury of upper limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "928",
+   "name": "Crushing injury of lower limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "933",
+   "name": "Foreign body in pharynx and larynx",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "934",
+   "name": "Foreign body in trachea, bronchus, and lung",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "935",
+   "name": "Foreign body in mouth, esophagus, and stomach",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "936",
+   "name": "Foreign body in intestine and colon",
+   "source": "cms",
+   "group": "injury"
+  },
+  {
+   "code": "939",
+   "name": "Foreign body in genitourinary tract",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "942",
+   "name": "Burn of trunk",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "944",
+   "name": "Burn of wrist(s) and hand(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "945",
+   "name": "Burn of lower limb(s)",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "948",
+   "name": "Burns classified according to extent of body surface involved",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "952",
+   "name": "Spinal cord injury without evidence of spinal bone injury",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "953",
+   "name": "Injury to nerve roots and spinal plexus",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "955",
+   "name": "Injury to peripheral nerve(s) of shoulder girdle and upper limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "956",
+   "name": "Injury to peripheral nerve(s) of pelvic girdle and lower limb",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "957",
+   "name": "Injury to other and unspecified nerves",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "958",
+   "name": "Certain early complications of trauma",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "959",
+   "name": "Injury, other and unspecified",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "962",
+   "name": "Poisoning by hormones and synthetic substitutes",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "963",
+   "name": "Poisoning by primarily systemic agents",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "964",
+   "name": "Poisoning by agents primarily affecting blood constituents",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "965",
+   "name": "Poisoning by analgesics, antipyretics, and antirheumatics",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "966",
+   "name": "Poisoning by anticonvulsants and anti-Parkinsonism drugs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "967",
+   "name": "Poisoning by sedatives and hypnotics",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "968",
+   "name": "Poisoning by other central nervous system depressants and anesthetics",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "969",
+   "name": "Poisoning by psychotropic agents",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "970",
+   "name": "Poisoning by central nervous system stimulants",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "971",
+   "name": "Poisoning by drugs primarily affecting the autonomic nervous system",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "972",
+   "name": "Poisoning by agents primarily affecting the cardiovascular system",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "973",
+   "name": "Poisoning by agents primarily affecting the gastrointestinal system",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "974",
+   "name": "Poisoning by water, mineral, and uric acid metabolism drugs",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "975",
+   "name": "Poisoning by agents primarily acting on the smooth and skeletal muscles and respiratory system",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "977",
+   "name": "Poisoning by other and unspecified drugs and medicinal substances",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "980",
+   "name": "Toxic effect of alcohol",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "982",
+   "name": "Toxic effect of solvents other than petroleum based",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "983",
+   "name": "Toxic effect of corrosive aromatics, acids, and caustic alkalis",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "986",
+   "name": "Toxic effect of carbon monoxide",
+   "source": "cms",
+   "group": "injury"
+  },
+  {
+   "code": "987",
+   "name": "Toxic effect of other gases, fumes, or vapors",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "989",
+   "name": "Toxic effect of other substances, chiefly nonmedicinal as to source",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "990",
+   "name": "Effects of radiation, unspecified",
+   "source": "cms",
+   "group": "injury"
+  },
+  {
+   "code": "991",
+   "name": "Effects of reduced temperature",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "992",
+   "name": "Effects of heat and light",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "994",
+   "name": "Effects of other external causes",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "995",
+   "name": "Certain adverse effects not elsewhere classified",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "996",
+   "name": "Complications peculiar to certain specified procedures",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "997",
+   "name": "Complications affecting specified body systems, not elsewhere classified",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "998",
+   "name": "Other complications of procedures, NEC",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "999",
+   "name": "Complications of medical care, not elsewhere classified",
+   "source": "nchs",
+   "group": "injury"
+  },
+  {
+   "code": "E812",
+   "name": "Other motor vehicle traffic accident involving collision with motor vehicle",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E813",
+   "name": "Motor vehicle traffic accident involving collision with other vehicle",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E814",
+   "name": "Motor vehicle traffic accident involving collision with pedestrian",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E816",
+   "name": "Motor vehicle traffic accident due to loss of control, without collision on the highway",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E817",
+   "name": "Noncollision motor vehicle traffic accident while boarding or alighting",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E818",
+   "name": "Other noncollision motor vehicle traffic accident",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E819",
+   "name": "Motor vehicle traffic accident of unspecified nature",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E821",
+   "name": "Nontraffic accident involving other off-road motor vehicle",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E825",
+   "name": "Other motor vehicle nontraffic accident of other and unspecified nature",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E828",
+   "name": "Accident involving animal being ridden",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E829",
+   "name": "Other road vehicle accidents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E849",
+   "name": "Place of occurrence",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E850",
+   "name": "Accidental poisoning by analgesics, antipyretics, and antirheumatics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E852",
+   "name": "Accidental poisoning by other sedatives and hypnotics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E853",
+   "name": "Accidental poisoning by tranquilizers",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E854",
+   "name": "Accidental poisoning by other psychotropic agents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E855",
+   "name": "Accidental poisoning by other drugs acting on central and autonomic nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E858",
+   "name": "Accidental poisoning by other drugs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E864",
+   "name": "Accidental poisoning by corrosives and caustics, not elsewhere classified",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E865",
+   "name": "Accidental poisoning from poisonous foodstuffs and poisonous plants",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E868",
+   "name": "Accidental poisoning by other utility gas and other carbon monoxide",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E870",
+   "name": "Accidental cut, puncture, perforation, or hemorrhage during medical care",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E878",
+   "name": "Surgical operation and other surgical procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at the time of operation",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E879",
+   "name": "Other procedures, without mention of misadventure at the time of procedure, as the cause of abnormal reaction of patient, or of later complication",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E880",
+   "name": "Fall on or from stairs or steps",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E881",
+   "name": "Fall on or from ladders or scaffolding",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E882",
+   "name": "Accidental fall from or out of building or other structure",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E883",
+   "name": "Fall into hole or other opening in surface",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E884",
+   "name": "Other fall from one level to another",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E885",
+   "name": "Fall on same level from slipping, tripping, or stumbling",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E886",
+   "name": "Fall on same level from collision, pushing, or shoving, by or with other person",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E887",
+   "name": "Fracture, cause unspecified",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E888",
+   "name": "Other and unspecified fall",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E890",
+   "name": "Conflagration in private dwelling",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E894",
+   "name": "Ignition of highly inflammable material",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E900",
+   "name": "Excessive heat",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E901",
+   "name": "Excessive cold",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E904",
+   "name": "Hunger, thirst, exposure, and neglect",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E905",
+   "name": "Venomous animals and plants as the cause of poisoning and toxic reactions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E906",
+   "name": "Other injury caused by animals",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E909",
+   "name": "Cataclysmic earth surface movements and eruptions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E912",
+   "name": "Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E915",
+   "name": "Foreign body accidentally entering other orifice",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E916",
+   "name": "Struck accidentally by falling object",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E917",
+   "name": "Striking against or struck accidentally by objects or persons",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E918",
+   "name": "Caught accidentally in or between objects",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E919",
+   "name": "Accidents caused by machinery",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E920",
+   "name": "Accidents caused by cutting and piercing instruments or objects",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E922",
+   "name": "Accident caused by firearm and air gun missile",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E924",
+   "name": "Accident caused by hot substance or object, caustic or corrosive material, and steam",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E927",
+   "name": "Overexertion and strenuous and repetitive movements or loads",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E928",
+   "name": "Other and unspecified environmental and accidental causes",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E929",
+   "name": "Late effects of accidental injury",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E930",
+   "name": "Antibiotics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E931",
+   "name": "Other anti-infectives",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E932",
+   "name": "Hormones and synthetic substitutes",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E933",
+   "name": "Primarily systemic agents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E934",
+   "name": "Agents primarily affecting blood constituents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E935",
+   "name": "Analgesics, antipyretics, and antirheumatics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E936",
+   "name": "Anticonvulsants and anti-Parkinsonism drugs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E937",
+   "name": "Sedatives and hypnotics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E938",
+   "name": "Other central nervous system depressants and anesthetics",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E939",
+   "name": "Psychotropic agents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E941",
+   "name": "Drugs primarily affecting the autonomic nervous system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E942",
+   "name": "Agents primarily affecting the cardiovascular system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E943",
+   "name": "Agents primarily affecting gastrointestinal system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E944",
+   "name": "Water, mineral, and uric acid metabolism drugs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E945",
+   "name": "Agents primarily acting on the smooth and skeletal muscles and respiratory system",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E946",
+   "name": "Agents primarily affecting skin and mucous membrane, ophthalmological, otorhinolaryngological, and dental drugs",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E947",
+   "name": "Other and unspecified drugs and medicinal substances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E949",
+   "name": "Other vaccines and biological substances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E950",
+   "name": "Suicide and self-inflicted poisoning by solid or liquid substances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E956",
+   "name": "Suicide and self-inflicted injury by cutting and piercing instrument",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E965",
+   "name": "Assault by firearms and explosives",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E966",
+   "name": "Assault by cutting and piercing instrument",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "E968",
+   "name": "Assault by other and unspecified means",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "E980",
+   "name": "Poisoning by solid or liquid substances, undetermined whether accidentally or purposely inflicted",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V01",
+   "name": "Contact with or exposure to communicable diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V02",
+   "name": "Carrier or suspected carrier of infectious diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V03",
+   "name": "Need for prophylactic vaccination and inoculation against bacterial diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V06",
+   "name": "Need for prophylactic vaccination and inoculation against combinations of diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V07",
+   "name": "Need for isolation and other prophylactic or treatment measures",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V08",
+   "name": "Asymptomatic human immunodeficiency virus [HIV] infection status",
+   "source": "cms",
+   "group": "other"
+  },
+  {
+   "code": "V09",
+   "name": "Infection with drug-resistant microorganisms",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V10",
+   "name": "Personal history of malignant neoplasm",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V11",
+   "name": "Personal history of mental disorder",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V12",
+   "name": "Personal history of certain other diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V13",
+   "name": "Personal history of other diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V14",
+   "name": "Personal history of allergy to medicinal agents",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V15",
+   "name": "Other personal history presenting hazards to health",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V16",
+   "name": "Family history of malignant neoplasm",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V17",
+   "name": "Family history of certain chronic disabling diseases",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V18",
+   "name": "Family history of certain other specific conditions",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V23",
+   "name": "Supervision of high-risk pregnancy",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V25",
+   "name": "Encounter for contraceptive management",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V26",
+   "name": "Procreative management",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V27",
+   "name": "Outcome of delivery",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V42",
+   "name": "Organ or tissue replaced by transplant",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V43",
+   "name": "Organ or tissue replaced by other means",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V44",
+   "name": "Artificial opening status",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V45",
+   "name": "Other postprocedural states",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V46",
+   "name": "Other dependence on machines and devices",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V49",
+   "name": "Other conditions influencing health status",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V50",
+   "name": "Elective surgery for purposes other than remedying health states",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V53",
+   "name": "Fitting and adjustment of other device",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V54",
+   "name": "Other orthopedic aftercare",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V55",
+   "name": "Attention to artificial openings",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V56",
+   "name": "Encounter for dialysis and dialysis catheter care",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V57",
+   "name": "Care involving use of rehabilitation procedures",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V58",
+   "name": "Encounter for other and unspecified procedures and aftercare",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V60",
+   "name": "Housing, household, and economic circumstances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V61",
+   "name": "Other family circumstances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V62",
+   "name": "Other psychosocial circumstances",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V63",
+   "name": "Unavailability of other medical facilities for care",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V64",
+   "name": "Persons encountering health services for specific procedures, not carried out",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V65",
+   "name": "Other persons seeking consultation",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V66",
+   "name": "Convalescence and palliative care",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V67",
+   "name": "Follow-up examination",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V69",
+   "name": "Problems related to lifestyle",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V70",
+   "name": "General medical examination",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V71",
+   "name": "Observation and evaluation for suspected conditions not found",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V72",
+   "name": "Special investigations and examinations",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V85",
+   "name": "Body mass index",
+   "source": "nchs",
+   "group": "other"
+  },
+  {
+   "code": "V86",
+   "name": "Estrogen receptor status",
+   "source": "nchs",
+   "group": "other"
+  }
+ ]
+}

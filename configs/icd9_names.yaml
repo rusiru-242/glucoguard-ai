@@ -1,0 +1,26 @@
+# Readable names for the ICD-9-CM diagnosis codes of the Module C TRAIN split (form picker).
+#
+# Built by: python scripts/build_icd9_codes.py  (downloads both files, checks the SHA-256 below,
+# reads the TRAIN encounters' diag_1/2/3 codes and writes the committed
+# modules/hospital_outcome/prediction/icd9_codes.json). The downloads go to the git-ignored
+# target_dir. Both sources are US federal government publications (see DATA_LICENSES.md).
+#
+# Names: CMS long description of the exact billable code first (e.g. 250.83, 496), otherwise
+# the NCHS tabular-list title of the category / subcategory (e.g. 428 "Heart failure",
+# 250.1 "Diabetes with ketoacidosis"). The training group of each code comes from the
+# Phase 03 grouping (preprocessing/build.py icd9_group), not from these files.
+target_dir: datasets/readmission/external/icd9
+sources:
+  cms:
+    label: "CMS ICD-9-CM v32 (FY2015) diagnosis and procedure code titles"
+    url: "https://www.cms.gov/medicare/coding/icd9providerdiagnosticcodes/downloads/icd-9-cm-v32-master-descriptions.zip"
+    file: icd-9-cm-v32-master-descriptions.zip
+    sha256: 45a7d05ddcadf124af88375b64cdf068bb1e3f999ce7fdacb91f65f4e6d55f08
+    member: CMS32_DESC_LONG_DX.txt
+  nchs:
+    label: "NCHS ICD-9-CM 2011 tabular list of diseases (Dtab12)"
+    url: "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD9-CM/2011/Dtab12.zip"
+    file: Dtab12.zip
+    sha256: e163792f5b20b9df056635b572ec700b50e0084377d94d001f44833dea00e32a
+    member: Dtab12.rtf
+output: modules/hospital_outcome/prediction/icd9_codes.json

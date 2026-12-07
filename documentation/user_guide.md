@@ -27,30 +27,38 @@ A module never guesses: if it cannot score, it says why.
 
 ## 2. Individual assessment (Assessment page)
 
-1. **Start.** Open **Assessment**. To try it, click **Load an example**: *Undiagnosed adult*,
-   *Diagnosed patient* or *Hospital discharge*. These examples are fictional.
-2. **Fill the steps.** Demographics, Measurements, Labs, Diabetes, History and, for Module C,
-   the hospital encounter. Each step has three parts:
-   - **Required** comes first. Fields marked `*` are needed by a module: without them that
-     module (or, for Module B, that complication) returns `insufficient_data`. The questions
-     that decide which modules apply (diagnosed diabetes, pregnancy, diabetes medication) are
-     here too.
-   - **Computed from your answers** shows values the form works out for you, read-only: BMI
-     (from height and weight), waist-to-height ratio, non-HDL cholesterol, age group, years
-     since diagnosis, high blood pressure (measured or treated) and, for the encounter, the age
-     band, gender and race taken from Demographics.
-   - **More details — improves accuracy** is collapsed. These inputs are optional; a missing
+1. **Start.** Open **Assessment**. To try it, click **Load an example**: *P1 Healthy adult*,
+   *P2 High-risk adult*, *P3 Diagnosed patient*, *P4 Hospital discharge* or *P5 Low-risk
+   discharge*. These examples are fictional; their expected outputs are listed in the
+   [manual test sheet](testing/manual_test_sheet.md).
+2. **Fill the steps, in this order.** Patient & demographics, Body measurements, Blood
+   pressure, Lab results, Lifestyle & history, Diabetes and Hospital encounter.
+   - Fields marked `*` are needed by a module: without them that module (or, for Module B,
+     that complication) returns `insufficient_data`. Other fields improve accuracy; a missing
      value is filled in by the model from its training data, so the estimate is less certain.
+   - Computed values appear read-only where they belong: BMI and waist-to-height ratio (Body
+     measurements), high blood pressure, measured or treated (Blood pressure), non-HDL
+     cholesterol (Lab results), years since diagnosis (Diabetes) and, for the hospital
+     encounter, the age band (from age) and "diabetes medication" (from the drug list).
+   - Some questions appear only when they apply: pregnancy for women; age at diagnosis and
+     HbA1c only for people diagnosed with diabetes (HbA1c is never sent otherwise, because it
+     defines the Module A screening label).
+   - **Research view** (switch at the top) also asks for the inputs only research models use
+     (BUN, history of cardiovascular disease) and adds those models to the report.
+   - **Hospital encounter** appears when **Patient is being discharged from hospital** is
+     switched on. It has five parts: Admission, This stay, Prior visits (past year), Diagnoses
+     and Labs & medications during the stay. Each diagnosis is one search box: type an ICD-9
+     code or part of its name (the list shows the official names of the codes in the training
+     data), or enter an ICD-10 code (mapped at chapter level, an approximation). The 23
+     diabetes drugs are collapsed, each "No" until you change it (Steady, Up or Down).
 
-   For the hospital encounter, the primary diagnosis can be given as an ICD-9 code, an ICD-10
-   code or a diagnosis group (one of the three). **Diabetes medications (optional)** is
-   collapsed and lists the 23 diabetes drugs of the training data, each set to "No" until you
-   change it (Steady, Up or Down). Units are shown next to each field, and values outside
-   plausible ranges are rejected with a message. Every field and the models that use it are
-   listed in [form_fields.md](form_fields.md).
+   Units are shown next to each field, and values outside plausible ranges are rejected with a
+   message. Every field, its place on the form and the models that use it are listed in
+   [form_fields.md](form_fields.md).
 3. **Review.** The step buttons show how many required fields are missing. The Review step
-   lists, per module, "will run", "missing: …" or why it does not apply. The API's answer is
-   what the report shows.
+   lists, per module, "will run", "missing: …" or why it does not apply, then everything you
+   entered in form order. The API's answer is what the report shows; the report ends with the
+   same list ("Information provided", printed on its own page).
 4. **Submit.** The report opens.
 
 Your entries stay in this browser tab's memory only. They are lost when you close or reload the
