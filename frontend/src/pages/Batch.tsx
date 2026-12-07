@@ -17,10 +17,11 @@ import {
   useJob,
   useJobResults,
   useJobSummary,
+  useLimits,
   type BatchModule,
   type ExplainMode,
 } from "@/api/hooks";
-import type { Status } from "@/api/types";
+import type { Limits, Status } from "@/api/types";
 import { CountBars, type CountDatum } from "@/components/charts/CountBars";
 import { ProblemAlert } from "@/components/ProblemAlert";
 import { DEMO_TEXT } from "@/components/ResearchBanner";
@@ -55,11 +56,31 @@ const MODULE_LABEL: Record<BatchModule, string> = {
   complications: "Module B · Complications",
   readmission: "Module C · Readmission",
 };
-const EXPLAIN_LABEL: Record<ExplainMode, string> = {
-  high_risk: "High-risk rows only (default)",
-  none: "None (fastest)",
-  all: "All rows (Module C: at most 1,000 rows)",
-};
+const EXPLAIN_ORDER: ExplainMode[] = ["high_risk", "none", "all"];
+const C_MODULES: BatchModule[] = ["readmission", "combined"];
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+/** Option text, from the deployment's limits (GET /limits) when they have loaded. */
+function explainLabel(mode: ExplainMode, limits: Limits | undefined): string {
+  const fallbackDefault = "high_risk";
+  const isDefault = mode === (limits?.batch_explain_default ?? fallbackDefault);
+  const base =
+    mode === "none"
+      ? "None (fastest)"
+      : mode === "high_risk"
+        ? limits?.explain_high_risk_max_rows != null
+          ? `High-risk rows only (files up to ${fmt(limits.explain_high_risk_max_rows)} rows)`
+          : "High-risk rows only"
+        : limits && !limits.explain_all_c_enabled
+          ? "All rows (not for readmission rows on this server)"
+          : `All rows (Module C: at most ${fmt(limits?.explain_all_max_rows_c ?? 1000)} rows)`;
+  return isDefault ? `${base} (default)` : base;
+}
+
+/** "all" is refused for files with Module C rows when the server disables it. */
+function explainAllowed(mode: ExplainMode, module: BatchModule, limits: Limits | undefined) {
+  return !(mode === "all" && limits && !limits.explain_all_c_enabled && C_MODULES.includes(module));
+}
 
 function Dropzone({ onFile, file }: { onFile: (f: File) => void; file: File | null }) {
   const input = useRef<HTMLInputElement>(null);
@@ -500,7 +521,12 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
 
 export function BatchPage() {
   const [module, setModule] = useState<BatchModule>("combined");
-  const [explain, setExplain] = useState<ExplainMode>("high_risk");
+  const limits = useLimits().data;
+  // null: the server's default (GET /limits), "high_risk" until it has answered
+  const [explainChoice, setExplain] = useState<ExplainMode | null>(null);
+  const serverDefault = limits?.batch_explain_default ?? "high_risk";
+  const explain =
+    explainChoice && explainAllowed(explainChoice, module, limits) ? explainChoice : serverDefault;
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [jobId, setJobId] = useState<string | null>(null);
@@ -609,12 +635,18 @@ export function BatchPage() {
                 value={explain}
                 onChange={(e) => setExplain(e.target.value as ExplainMode)}
               >
-                {(Object.keys(EXPLAIN_LABEL) as ExplainMode[]).map((k) => (
-                  <option key={k} value={k}>
-                    {EXPLAIN_LABEL[k]}
+                {EXPLAIN_ORDER.map((k) => (
+                  <option key={k} value={k} disabled={!explainAllowed(k, module, limits)}>
+                    {explainLabel(k, limits)}
                   </option>
                 ))}
               </Select>
+              {limits ? (
+                <p className="text-body-sm text-muted" data-testid="batch-limits">
+                  This server accepts files of up to {fmt(limits.max_batch_rows)} rows and{" "}
+                  {fmt(limits.max_upload_mb)} MB.
+                </p>
+              ) : null}
             </div>
             {fileError ? (
               <Alert tone="error" title="This file cannot be uploaded">

@@ -32,7 +32,8 @@
         "tags": [
           "system"
         ],
-        "summary": "Readiness: every model is loaded and hash-checked",
+        "summary": "Readiness: every served model is loaded and hash-checked",
+        "description": "With RUNTIME_PROFILE=render-free the research and exploratory Module B models are checked for their files here and loaded (with their hash checks) on first use.",
         "operationId": "ready_api_v1_ready_get",
         "responses": {
           "200": {
@@ -51,6 +52,27 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Ready"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/limits": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Batch limits of this deployment (rows, upload size, explanation modes)",
+        "operationId": "limits_api_v1_limits_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Limits"
                 }
               }
             }
@@ -5618,17 +5640,23 @@
             "in": "query",
             "required": false,
             "schema": {
-              "enum": [
-                "none",
-                "high_risk",
-                "all"
+              "anyOf": [
+                {
+                  "enum": [
+                    "none",
+                    "high_risk",
+                    "all"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
               ],
-              "type": "string",
-              "description": "Top-3 explanation columns: none, only high-risk rows (default), or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows)",
-              "default": "high_risk",
+              "description": "Top-3 explanation columns: none, only high-risk rows, or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows). Default: BATCH_EXPLAIN_DEFAULT (high_risk; none with RUNTIME_PROFILE=render-free). GET /limits lists the caps.",
               "title": "Explain"
             },
-            "description": "Top-3 explanation columns: none, only high-risk rows (default), or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows)"
+            "description": "Top-3 explanation columns: none, only high-risk rows, or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows). Default: BATCH_EXPLAIN_DEFAULT (high_risk; none with RUNTIME_PROFILE=render-free). GET /limits lists the caps."
           },
           {
             "name": "include_exploratory",
@@ -8023,6 +8051,61 @@
         "type": "object",
         "title": "Labs",
         "description": "Laboratory values (non-fasting)"
+      },
+      "Limits": {
+        "properties": {
+          "runtime_profile": {
+            "type": "string",
+            "title": "Runtime Profile"
+          },
+          "max_upload_mb": {
+            "type": "number",
+            "title": "Max Upload Mb"
+          },
+          "max_batch_rows": {
+            "type": "integer",
+            "title": "Max Batch Rows"
+          },
+          "batch_explain_default": {
+            "type": "string",
+            "enum": [
+              "none",
+              "high_risk",
+              "all"
+            ],
+            "title": "Batch Explain Default"
+          },
+          "explain_high_risk_max_rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explain High Risk Max Rows"
+          },
+          "explain_all_c_enabled": {
+            "type": "boolean",
+            "title": "Explain All C Enabled"
+          },
+          "explain_all_max_rows_c": {
+            "type": "integer",
+            "title": "Explain All Max Rows C"
+          }
+        },
+        "type": "object",
+        "required": [
+          "runtime_profile",
+          "max_upload_mb",
+          "max_batch_rows",
+          "batch_explain_default",
+          "explain_high_risk_max_rows",
+          "explain_all_c_enabled",
+          "explain_all_max_rows_c"
+        ],
+        "title": "Limits"
       },
       "Measurements": {
         "properties": {

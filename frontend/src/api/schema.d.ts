@@ -28,8 +28,28 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Readiness: every model is loaded and hash-checked */
+        /**
+         * Readiness: every served model is loaded and hash-checked
+         * @description With RUNTIME_PROFILE=render-free the research and exploratory Module B models are checked for their files here and loaded (with their hash checks) on first use.
+         */
         get: operations["ready_api_v1_ready_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Batch limits of this deployment (rows, upload size, explanation modes) */
+        get: operations["limits_api_v1_limits_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1002,6 +1022,26 @@ export interface components {
              */
             bun?: number | null;
         };
+        /** Limits */
+        Limits: {
+            /** Runtime Profile */
+            runtime_profile: string;
+            /** Max Upload Mb */
+            max_upload_mb: number;
+            /** Max Batch Rows */
+            max_batch_rows: number;
+            /**
+             * Batch Explain Default
+             * @enum {string}
+             */
+            batch_explain_default: "none" | "high_risk" | "all";
+            /** Explain High Risk Max Rows */
+            explain_high_risk_max_rows: number | null;
+            /** Explain All C Enabled */
+            explain_all_c_enabled: boolean;
+            /** Explain All Max Rows C */
+            explain_all_max_rows_c: number;
+        };
         /**
          * Measurements
          * @description Body measures and mean blood pressure
@@ -1645,6 +1685,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Ready"];
+                };
+            };
+        };
+    };
+    limits_api_v1_limits_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Limits"];
                 };
             };
         };
@@ -6746,8 +6806,8 @@ export interface operations {
     upload_api_v1_batch__module__post: {
         parameters: {
             query?: {
-                /** @description Top-3 explanation columns: none, only high-risk rows (default), or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows) */
-                explain?: "none" | "high_risk" | "all";
+                /** @description Top-3 explanation columns: none, only high-risk rows, or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows). Default: BATCH_EXPLAIN_DEFAULT (high_risk; none with RUNTIME_PROFILE=render-free). GET /limits lists the caps. */
+                explain?: ("none" | "high_risk" | "all") | null;
                 /** @description Module B only */
                 include_exploratory?: boolean;
                 /** @description Module B only */

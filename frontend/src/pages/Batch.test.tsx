@@ -4,7 +4,7 @@ import { http } from "msw";
 import { describe, expect, it } from "vitest";
 import { checkFile } from "@/lib/upload";
 import { renderAt } from "@/test/render";
-import { problem, server, url } from "@/test/server";
+import { fixtures, JOB_ID, problem, server, url } from "@/test/server";
 
 const csv = (name = "people.csv", body = "patient_id,age_years\ndemo,50\n") =>
   new File([body], name, { type: "text/csv" });
@@ -120,5 +120,44 @@ describe("batch page", () => {
     expect(ids()[0]).toBe("demo-001");
     await user.click(screen.getByRole("button", { name: /Patient ID/ }));
     expect(ids()[0]).toBe("demo-005");
+  });
+});
+
+describe("deployment limits (GET /limits)", () => {
+  it("uses the server's defaults and caps on the free plan", async () => {
+    let sent = "";
+    server.use(
+      http.get(url("/limits"), () => Response.json(fixtures.limitsRenderFree)),
+      http.post(url("/batch/:module"), ({ request }) => {
+        sent = new URL(request.url).searchParams.get("explain") ?? "";
+        return Response.json(
+          { job_id: JOB_ID, module: "combined", status: "queued", rows: 1, links: {} },
+          { status: 202 },
+        );
+      }),
+    );
+    const { user } = await setup();
+    expect(await screen.findByTestId("batch-limits")).toHaveTextContent(
+      "This server accepts files of up to 1,000 rows and 10 MB.",
+    );
+    const select = screen.getByLabelText(/Explanations/) as HTMLSelectElement;
+    await waitFor(() => expect(select.value).toBe("none"));
+    const option = (v: string) => within(select).getByRole("option", { name: new RegExp(v) });
+    expect(option("None").textContent).toBe("None (fastest) (default)");
+    expect(option("High-risk").textContent).toBe("High-risk rows only (files up to 200 rows)");
+    // combined files carry readmission rows: explain=all is refused by this server
+    expect((option("All rows") as HTMLOptionElement).disabled).toBe(true);
+    await upload(user, csv());
+    await waitFor(() => expect(sent).toBe("none"));
+  });
+
+  it("keeps high-risk explanations as the default elsewhere", async () => {
+    await setup();
+    const select = screen.getByLabelText(/Explanations/) as HTMLSelectElement;
+    await screen.findByTestId("batch-limits");
+    expect(select.value).toBe("high_risk");
+    const all = within(select).getByRole("option", { name: /All rows/ }) as HTMLOptionElement;
+    expect(all.disabled).toBe(false);
+    expect(all.textContent).toBe("All rows (Module C: at most 1,000 rows)");
   });
 });

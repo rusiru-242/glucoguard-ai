@@ -4,12 +4,17 @@
  * a gateway instead of embedding a key in a public bundle).
  */
 import type { components } from "./schema";
+import { watchSlow, wakeStore } from "./wake";
 
 export type Problem = components["schemas"]["Problem"];
 
 export const API_BASE_URL: string = (
   import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1"
 ).replace(/\/+$/, "");
+
+export const WAKING_MESSAGE =
+  "Waking up the server — this can take up to a minute on the free plan. Please try again in " +
+  "a moment.";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -46,17 +51,27 @@ export async function request<T>(
   const { params, ...rest } = init;
   let res: Response;
   try {
-    res = await fetch(apiUrl(path, params), {
-      ...rest,
-      // never cache prediction traffic in the HTTP cache
-      cache: "no-store",
-      headers: { Accept: "application/json", ...(rest.headers ?? {}) },
-    });
+    // a sleeping free-plan API answers late: after a few seconds the app shows "waking up"
+    res = await watchSlow(
+      fetch(apiUrl(path, params), {
+        ...rest,
+        // never cache prediction traffic in the HTTP cache
+        cache: "no-store",
+        headers: { Accept: "application/json", ...(rest.headers ?? {}) },
+      }),
+    );
   } catch {
-    throw new ApiError(0, null, "The API could not be reached. Is it running?");
+    wakeStore.suspect();
+    throw new ApiError(0, null, WAKING_MESSAGE);
   }
   if (!res.ok) {
-    throw new ApiError(res.status, await parseProblem(res), `Request failed (HTTP ${res.status})`);
+    const problem = await parseProblem(res);
+    // the host's own gateway error while the API starts (not an API problem response)
+    if (!problem && [502, 503, 504].includes(res.status)) {
+      wakeStore.suspect();
+      throw new ApiError(res.status, null, WAKING_MESSAGE);
+    }
+    throw new ApiError(res.status, problem, `Request failed (HTTP ${res.status})`);
   }
   return (await res.json()) as T;
 }

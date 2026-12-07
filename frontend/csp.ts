@@ -14,6 +14,7 @@
  * (VITE_API_BASE_URL=/api/v1, the Docker image) connects to 'self' only. The API sends the
  * header form of the same-origin policy (FRONTEND_CSP in backend/app/security.py).
  */
+import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
 
 const DEFAULT_API = "http://127.0.0.1:8000/api/v1";
@@ -67,6 +68,49 @@ export function cspPlugin(apiBase: string | undefined): Plugin {
           injectTo: "head-prepend",
         },
       ];
+    },
+  };
+}
+
+interface VercelConfig {
+  headers?: { source: string; headers: { key: string; value: string }[] }[];
+}
+
+/**
+ * Problems with a Vercel deployment's configuration, empty when it is consistent: the API base
+ * must be an absolute https URL, and vercel.json's Content-Security-Policy header (all paths)
+ * must equal the header form of this file's policy for that API, so the header and the
+ * <meta> policy the build writes allow the same API origin and nothing else.
+ */
+export function vercelProblems(config: VercelConfig, apiBase: string | undefined): string[] {
+  if (!apiBase || !apiBase.startsWith("https://")) {
+    return [
+      "VITE_API_BASE_URL must be set in the Vercel project to the API's https URL, e.g. " +
+        "https://<service>.onrender.com/api/v1",
+    ];
+  }
+  const all = (config.headers ?? []).find((h) => h.source === "/(.*)");
+  const csp = all?.headers.find((h) => h.key === "Content-Security-Policy")?.value;
+  const expected = contentSecurityPolicy(apiBase, true);
+  if (csp !== expected) {
+    return [
+      `frontend/vercel.json's Content-Security-Policy does not allow exactly the API at ` +
+        `${apiOrigin(apiBase)}. Set its value to:\n${expected}`,
+    ];
+  }
+  return [];
+}
+
+/** On Vercel (VERCEL=1), fails the build when vercel.json and VITE_API_BASE_URL disagree. */
+export function vercelCheckPlugin(apiBase: string | undefined, configPath: string): Plugin {
+  return {
+    name: "glucoguard-vercel-check",
+    apply: "build",
+    buildStart() {
+      if (process.env.VERCEL !== "1") return;
+      const config = JSON.parse(readFileSync(configPath, "utf-8")) as VercelConfig;
+      const problems = vercelProblems(config, apiBase);
+      if (problems.length) this.error(problems.join("\n"));
     },
   };
 }
