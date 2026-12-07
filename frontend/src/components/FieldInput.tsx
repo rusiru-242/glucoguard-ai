@@ -9,7 +9,19 @@ function rangeText(f: FieldDef): string | null {
   return `Valid range ${f.min ?? "…"}–${f.max ?? "…"}${unit}`;
 }
 
-export function FieldInput({ field, need }: { field: FieldDef; need: string | null }) {
+export function FieldInput({
+  field,
+  need,
+  required = false,
+  note,
+}: {
+  field: FieldDef;
+  need: string | null;
+  /** core for a module that will run if given: marked with * */
+  required?: boolean;
+  /** extra line under the field, e.g. why a value is set automatically */
+  note?: string;
+}) {
   const {
     register,
     formState: { errors },
@@ -32,13 +44,20 @@ export function FieldInput({ field, need }: { field: FieldDef; need: string | nu
         <Label htmlFor={key}>
           {field.label}
           {field.unit ? <span className="font-normal text-muted"> ({field.unit})</span> : null}
+          {required ? (
+            <span className="ml-0.5 text-critical" aria-hidden>
+              *
+            </span>
+          ) : null}
         </Label>
-        <span
-          className={need ? "text-xs font-semibold text-primary" : "text-xs text-muted"}
-          data-testid={`need-${field.id}`}
-        >
-          {need ?? "Optional"}
-        </span>
+        {field.form === "medication" ? null : (
+          <span
+            className={need ? "text-xs font-semibold text-primary" : "text-xs text-muted"}
+            data-testid={`need-${field.id}`}
+          >
+            {need ?? "Optional"}
+          </span>
+        )}
       </div>
       {field.kind === "boolean" ? (
         <Select {...common}>
@@ -48,7 +67,7 @@ export function FieldInput({ field, need }: { field: FieldDef; need: string | nu
         </Select>
       ) : field.kind === "enum" || field.kind === "coded" ? (
         <Select {...common}>
-          <option value="">Not provided</option>
+          {field.form === "medication" ? null : <option value="">Not provided</option>}
           {field.options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -69,6 +88,7 @@ export function FieldInput({ field, need }: { field: FieldDef; need: string | nu
           .filter(Boolean)
           .join(" · ") || "\u00a0"}
       </p>
+      {note ? <p className="text-xs font-medium text-primary">{note}</p> : null}
       {err ? (
         <p id={errId} className="text-xs font-medium text-critical" role="alert">
           {err}

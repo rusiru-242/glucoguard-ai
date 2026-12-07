@@ -35,18 +35,38 @@ describe("module routing preview", () => {
     expect(labels).toMatch(/bmi|waist/);
   });
 
-  it("accepts the age at diagnosis or the duration for Module B", () => {
+  it("asks for the age at diagnosis for Module B (years since diagnosis is computed)", () => {
     const v = example("diagnosed");
     const missing = (vals: Record<string, string>) =>
       previewModules(vals)
         .find((p) => p.module === "B")!
         .missing.map((m) => m.label.toLowerCase())
         .join(" | ");
-    expect(missing(v)).not.toMatch(/diagnosis|duration/);
-    expect(missing({ ...v, "diabetes.age_at_diagnosis": "" })).toMatch(/diagnosis|duration/);
-    expect(
-      missing({ ...v, "diabetes.age_at_diagnosis": "", "diabetes.diabetes_duration_years": "12" }),
-    ).not.toMatch(/diagnosis|duration/);
+    expect(missing(v)).not.toMatch(/diabetes/);
+    expect(missing({ ...v, "diabetes.age_at_diagnosis": "" })).toMatch(/told they had diabetes/);
+  });
+
+  it("asks for height + weight or waist for Module A, not BMI (computed)", () => {
+    const a = previewModules(emptyValues()).find((p) => p.module === "A")!;
+    const body = a.missing.map((m) => m.label).join(" | ");
+    expect(body).not.toMatch(/BMI/);
+    expect(body).toMatch(/height/i);
+  });
+
+  it("names the Module C core fields, with age taken from demographics", () => {
+    const v = { ...emptyValues(), "hospital_encounter.time_in_hospital": "3" };
+    const c = previewModules(v).find((p) => p.module === "C")!;
+    expect(c.willRun).toBe(true);
+    const labels = c.missing.map((m) => m.ids.join("+")).join(" | ");
+    expect(labels).toMatch(/number_inpatient/);
+    expect(labels).toMatch(/diag_1/);
+    expect(labels).toMatch(/demographics\.age_years/);
+    expect(labels).not.toMatch(/time_in_hospital/);
+  });
+
+  it("does not run Module C for the default medication list alone", () => {
+    expect(runs(emptyValues()).C).toBe(false);
+    expect(runs({ ...emptyValues(), "hospital_encounter.med_insulin": "Up" }).C).toBe(true);
   });
 });
 
@@ -68,8 +88,16 @@ describe("form validation", () => {
     expect(r.error!.issues[0]!.message).toMatch(/at most 120/);
   });
 
+  it("rejects an age at diagnosis above the age", () => {
+    const r = formSchema.safeParse(
+      values({ "demographics.age_years": "40", "diabetes.age_at_diagnosis": "45" }),
+    );
+    expect(r.success).toBe(false);
+    expect(r.error!.issues[0]!.message).toMatch(/greater than the age/);
+  });
+
   it("rejects text in number fields", () => {
-    const r = formSchema.safeParse(values({ "measurements.bmi": "abc" }));
+    const r = formSchema.safeParse(values({ "measurements.height_cm": "abc" }));
     expect(r.success).toBe(false);
   });
 

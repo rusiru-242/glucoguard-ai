@@ -81,6 +81,10 @@ for (const theme of ["light", "dark"] as const) {
       const n = await steps.count();
       for (let i = 0; i < n; i++) {
         await steps.nth(i).click();
+        // open the collapsed parts (More details, drug list) so axe checks them too
+        for (const summary of await page.locator("form details > summary").all()) {
+          await summary.click();
+        }
         await audit(page, `/assess step ${i + 1} of ${n} (${theme})`);
       }
       await page.getByRole("button", { name: /Get report/ }).click();

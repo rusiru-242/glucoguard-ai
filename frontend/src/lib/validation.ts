@@ -1,6 +1,6 @@
 /** Client-side checks built from the API schema ranges (the API re-validates everything). */
 import { z } from "zod";
-import { ALL_FIELDS, type FieldDef } from "./fields";
+import { ALL_FORM_FIELDS, type FieldDef } from "./fields";
 import { PATIENT_ID } from "./payload";
 
 // No runtime code generation: zod 4's JIT probes `new Function`, which the production CSP
@@ -48,9 +48,25 @@ export const SEP = "__";
 export const toKey = (id: string) => id.replace(".", SEP);
 export const fromKey = (key: string) => key.replace(SEP, ".");
 
-export const formSchema = z.object({
-  [PATIENT_ID]: z.string().max(100, "At most 100 characters"),
-  ...Object.fromEntries(ALL_FIELDS.map((f) => [toKey(f.id), fieldSchema(f)])),
-});
+const AGE = toKey("demographics.age_years");
+const AGE_AT_DIAGNOSIS = toKey("diabetes.age_at_diagnosis");
+
+export const formSchema = z
+  .object({
+    [PATIENT_ID]: z.string().max(100, "At most 100 characters"),
+    ...Object.fromEntries(ALL_FORM_FIELDS.map((f) => [toKey(f.id), fieldSchema(f)])),
+  })
+  .superRefine((v, ctx) => {
+    // the API rejects an age at diagnosis above the age (Module B input check)
+    const age = Number((v as Record<string, string>)[AGE] || NaN);
+    const at = Number((v as Record<string, string>)[AGE_AT_DIAGNOSIS] || NaN);
+    if (Number.isFinite(age) && Number.isFinite(at) && at > age) {
+      ctx.addIssue({
+        code: "custom",
+        path: [AGE_AT_DIAGNOSIS],
+        message: "Cannot be greater than the age",
+      });
+    }
+  });
 
 export type FormShape = Record<string, string>;
