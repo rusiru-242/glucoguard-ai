@@ -381,6 +381,7 @@ function AutoValue({ item, values }: { item: LayoutItem; values: FormValues }) {
       <p className="flex items-center gap-1.5 text-label-lg">
         <Calculator className="size-3.5 shrink-0" aria-hidden />
         {row.label}
+        {row.unit ? ` (${row.unit})` : ""}
         <span className="font-normal">(computed)</span>
       </p>
       <p className="text-body-md">
