@@ -39,6 +39,7 @@ DEFAULT_DOCS = (
     "documentation/final_report.md",
     "documentation/demo_guide.md",
     "documentation/user_guide.md",
+    "documentation/deployment_render_vercel.md",
 )
 MARKER = re.compile(r"<!--\s*numbers:\s*(.*?)\s*-->")
 NUMBER = re.compile(r"(?<![\w.,])(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?![\w])(\s?%)?")

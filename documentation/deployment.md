@@ -116,10 +116,13 @@ so they can use Neon. Facts from their documentation (read 2026-12-06):
 | Port | `PORT` is set by the platform (default 10000); the image binds `$PORT` | detects a root `Dockerfile`; how it sets `PORT` was not confirmed, so set `PORT=7860` explicitly |
 | Health check | Settings → Health Check Path `/api/v1/health` | service settings, `/api/v1/health` |
 
-**Memory.** The measured idle RSS with the real models is 366 MiB, and 750-792 MiB once a batch
-job has started the batch worker (section 7). That does not fit 512 MB. On a 512 MB instance,
-set `JOB_EXECUTOR=thread`, which runs batch jobs inside the API process. Even then it was not
-measured and may run out of memory. Use an instance with at least 1 GB.
+**Memory.** With the default settings the measured idle RSS with the real models is 366 MiB,
+and 750-792 MiB once a batch job has started the batch worker (section 7). That does not fit
+512 MB. For Render's free plan use `RUNTIME_PROFILE=render-free` (batch jobs in a thread,
+smaller batches, lazy research models): the step-by-step guide with its Blueprint
+(`render.yaml`), the Vercel frontend, the measured memory and the CI memory ceiling is
+[deployment_render_vercel.md](deployment_render_vercel.md). On other 512 MB instances
+(Railway) the same profile applies.
 
 **Steps (either platform).**
 

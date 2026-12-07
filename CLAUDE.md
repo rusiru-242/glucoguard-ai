@@ -848,3 +848,39 @@ GlucoGuard-AI/
     uric acid, BUN, CVD history, diag_3 "719"), so no example has a "not provided" value. All
     outputs unchanged except P5 readmission 0.0281 -> 0.0296 (third diagnosis now given; still
     "Lower risk").
+- **2026-12-07 – Free deployment: Render (API) + Vercel (frontend) + Neon (branch
+  feat/deploy-render-vercel).** Models, thresholds and predictions unchanged (golden tests pass;
+  a test compares the profile's outputs with the default's).
+  - **Render.** `render.yaml` Blueprint: one Docker web service, free plan, health check
+    `/api/v1/health`, secrets (`DATABASE_URL`, `DATABASE_URL_DIRECT`, CORS values) as
+    `sync: false` placeholders. Models are fetched and verified at **build** time
+    (`FETCH_MODELS_AT_BUILD=true`; Render passes env vars as build args). A private release uses
+    `MODELS_RELEASE_URL` = the asset's API URL and a Render secret file `MODELS_RELEASE_TOKEN`
+    (BuildKit secret; sent only to the asset host, never on the redirect).
+  - **`RUNTIME_PROFILE=render-free`** (backend/app/config.py `RENDER_FREE`; explicit env values
+    win): thread batch jobs, in-process explanations, 1,000-row files, explain default `none`,
+    `high_risk` only for files up to 200 rows, `explain=all` refused for files with Module C
+    rows (422 `explain-disabled`), research / exploratory Module B models loaded on first use
+    (files checked at startup; versions and descriptions from metadata.json), gc +
+    `malloc_trim` after jobs. `GET /api/v1/limits` reports the values; the Batch page uses it.
+    The image no longer sets `JOB_EXECUTOR` (it would override the profile).
+  - **Memory.** Real models, profile on, Windows RSS: peak 403.8 MiB over the smoke prediction,
+    a 1,000-row batch and the worst case (200 x P4, every row explained);
+    reports/deploy/runtime_render_free.json. The CI job "Render free profile" runs the image
+    with `--memory=512m` and fails above 450 MiB working set or on an OOM kill. It uses the
+    real models only once the v1.0.0 release asset is published (it was 404 on 2026-12-07);
+    until then it measures the fixture models and warns.
+  - **CORS.** `CORS_ORIGINS` (production URL) plus optional `CORS_ORIGIN_REGEX` for previews,
+    which must be anchored `^https://...$`. Production on Render: `AUTO_MIGRATE=false` (one-off
+    `alembic upgrade head` from the developer's machine), `STORE_INPUTS=false`, rate limits on,
+    `TRUST_PROXY_HEADERS=true` with 1 hop (Render does not document X-Forwarded-For; checked
+    after deploying with the two-network test).
+  - **Vercel.** `frontend/vercel.json` (Root Directory `frontend`): SPA rewrite except
+    `/assets/`, header CSP whose `connect-src` allows only the Render API, security headers,
+    immutable caching for `/assets/`. On Vercel the build fails unless that header equals
+    csp.ts's policy for `VITE_API_BASE_URL`.
+  - **Waking.** A request without an answer after 3 s, a network error or a host 502/503/504
+    shows "Waking up the server — this can take up to a minute on the free plan" with elapsed
+    time, polling `/api/v1/ready`, instead of an error.
+  - **Demo notice.** Placement unchanged (form, batch card, report, exports), by the user's
+    decision; the request's "banner on every page" was not restored.

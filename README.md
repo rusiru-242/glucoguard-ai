@@ -7,9 +7,20 @@
 > It is **not** a clinical diagnosis tool, has not been clinically validated, and must not be used
 > to make diagnostic or treatment decisions. Always consult a qualified healthcare professional.
 
-**Live demo:** *not yet deployed. The link will be added here after deployment
-([documentation/deployment.md](documentation/deployment.md)).* The public demo is for fictional
-data only: do not enter real patient information.
+## Live demo
+
+<!-- numbers: off -->
+| Part | URL |
+|---|---|
+| Web app (Vercel) | *`https://<project>.vercel.app` — added after deployment* |
+| API (Render) | *`https://<service>.onrender.com/api/v1/docs` — added after deployment* |
+
+The public demo is for **fictional data only: do not enter real patient information.** It runs on
+free plans: after 15 minutes without visitors the API sleeps, and the first visit then shows
+"Waking up the server" for up to about a minute. Batch files are limited to 1,000 rows there
+(`GET /api/v1/limits`). How it is deployed:
+[documentation/deployment_render_vercel.md](documentation/deployment_render_vercel.md) (Render +
+Vercel + Neon); other targets in [documentation/deployment.md](documentation/deployment.md).
 
 ## Overview
 
