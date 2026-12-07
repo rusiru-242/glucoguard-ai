@@ -6,7 +6,7 @@ export function Switch({ className, ...props }: React.ComponentProps<typeof Swit
   return (
     <SwitchPrimitive.Root
       className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent bg-neutral/40 data-[state=checked]:bg-primary",
+        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent bg-neutral/50 data-[state=checked]:bg-primary",
         className,
       )}
       {...props}
