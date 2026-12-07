@@ -94,7 +94,10 @@ class FeatureDisplay:
     def member_text(self, feature: str, value: Any) -> str:
         """A group member as shown in the group's phrase, e.g. "systolic 142 mmHg"."""
         group = self.groups[self.group_of[feature]]
-        label = (group.get("labels") or {}).get(feature)
+        labels = group.get("labels") or {}
+        label = labels.get(feature)
+        if label == "":  # an empty label shows the value alone, e.g. "52 years"
+            return self.value_text(feature, value)
         name = str(label) if label else lower_first(self.name(feature))
         sep = " " if self.entry(feature)["kind"] == "numeric" else ": "
         return f"{name}{sep}{self.value_text(feature, value)}"

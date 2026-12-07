@@ -28,6 +28,10 @@ missing_note_min_share: 0.05
 # Per-feature contributions stay in `details`. Members missing from a model
 # are skipped; a feature belongs to at most one group.
 groups:
+  age:
+    name: Age
+    members: [RIDAGEYR, age_group]
+    labels: {RIDAGEYR: "", age_group: ""}   # "" = value only: "age (52 years, age group 40-59)"
   blood_pressure:
     name: Blood pressure
     members: [sbp_mean, dbp_mean, told_high_bp, on_bp_meds, hypertension]

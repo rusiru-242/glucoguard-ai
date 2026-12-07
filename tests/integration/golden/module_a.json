@@ -46,9 +46,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       25.6
+       28.4
       ],
       [
        "non_hdl",
@@ -82,9 +82,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       21.6
+       25.0
       ],
       [
        "LBXSCR",
@@ -128,9 +128,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       50.6
+       53.9
       ],
       [
        "RIDRETH3",
@@ -164,9 +164,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       38.6
+       42.2
       ],
       [
        "RIDRETH3",
@@ -193,72 +193,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       46.1
+       46.0
       ],
       [
        "alcohol_use",
        "higher",
-       4.6
+       4.7
       ],
       [
        "DMDEDUC2",
        "higher",
-       1.7
+       1.8
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       15.7
+       16.2
       ],
       [
        "LBDHDD",
        "lower",
-       9.5
+       9.7
       ],
       [
        "blood_pressure",
        "lower",
-       8.3
+       8.6
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       37.9
+       36.8
       ],
       [
        "RIAGENDR",
        "higher",
-       3.4
+       3.8
       ],
       [
        "alcohol_use",
        "higher",
-       2.7
+       3.0
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       17.1
+       18.7
       ],
       [
        "LBDHDD",
        "lower",
-       14.7
+       16.0
       ],
       [
        "LBXSCR",
        "lower",
-       6.0
+       6.5
       ]
      ]
     }
@@ -292,14 +292,14 @@
      ],
      "top_decreasing": [
       [
+       "age",
+       "lower",
+       27.7
+      ],
+      [
        "alcohol_use",
        "lower",
        24.9
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       24.6
       ],
       [
        "blood_pressure",
@@ -333,9 +333,9 @@
        34.6
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       16.3
+       19.5
       ],
       [
        "LBXSCR",
@@ -357,72 +357,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       39.5
+       39.2
       ],
       [
        "body_size",
        "higher",
-       18.1
+       18.6
       ],
       [
        "LBDHDD",
        "higher",
-       4.9
+       5.1
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       14.0
+       14.3
       ],
       [
        "blood_pressure",
        "lower",
-       3.4
+       3.5
       ],
       [
        "smoking_status",
        "lower",
-       2.0
+       2.1
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
-       "higher",
-       25.4
-      ],
-      [
        "body_size",
        "higher",
-       23.6
+       25.0
+      ],
+      [
+       "age",
+       "higher",
+       23.9
       ],
       [
        "LBDHDD",
        "higher",
-       6.0
+       6.4
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       11.9
+       12.6
       ],
       [
        "blood_pressure",
        "lower",
-       6.4
+       6.8
       ],
       [
        "LBXSCR",
        "lower",
-       2.9
+       3.1
       ]
      ]
     }
@@ -441,34 +441,34 @@
       [
        "RIDRETH3",
        "higher",
-       23.3
+       26.4
       ],
       [
        "LBDHDD",
        "higher",
-       8.7
+       9.8
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       5.8
+       6.0
       ]
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
-       "lower",
-       17.8
-      ],
-      [
        "body_size",
        "lower",
-       16.8
+       19.0
+      ],
+      [
+       "age",
+       "lower",
+       13.6
       ],
       [
        "blood_pressure",
        "lower",
-       4.4
+       5.0
       ]
      ]
     },
@@ -477,34 +477,34 @@
       [
        "RIDRETH3",
        "higher",
-       25.4
+       29.4
       ],
       [
        "LBDHDD",
        "higher",
-       9.2
+       10.7
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       6.9
+       4.7
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       19.1
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       10.0
+       22.2
       ],
       [
        "blood_pressure",
        "lower",
-       8.9
+       10.3
+      ],
+      [
+       "RIAGENDR",
+       "lower",
+       4.0
       ]
      ]
     }
@@ -533,9 +533,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       24.5
+       27.0
       ],
       [
        "body_size",
@@ -574,9 +574,9 @@
        24.6
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       16.6
+       19.0
       ],
       [
        "RIDRETH3",
@@ -598,36 +598,36 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       35.9
+       35.4
       ],
       [
        "body_size",
        "higher",
-       28.9
+       30.0
       ],
       [
        "LBDHDD",
        "higher",
-       7.3
+       7.6
       ]
      ],
      "top_decreasing": [
       [
        "smoking_status",
        "lower",
-       2.6
+       2.7
       ],
       [
        "LBXSUA",
        "lower",
-       2.3
+       2.4
       ],
       [
        "DMDEDUC2",
        "lower",
-       2.3
+       2.4
       ]
      ]
     },
@@ -636,34 +636,34 @@
       [
        "body_size",
        "higher",
-       28.0
+       30.7
       ],
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       26.2
+       23.9
       ],
       [
        "blood_pressure",
        "higher",
-       11.8
+       13.0
       ]
      ],
      "top_decreasing": [
       [
-       "age_group",
-       "lower",
-       4.4
-      ],
-      [
        "RIAGENDR",
        "lower",
-       3.5
+       3.8
       ],
       [
        "non_hdl",
        "lower",
-       1.4
+       1.6
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       0.4
       ]
      ]
     }
@@ -680,14 +680,14 @@
     "explanation": {
      "top_increasing": [
       [
+       "age",
+       "higher",
+       18.2
+      ],
+      [
        "non_hdl",
        "higher",
        17.4
-      ],
-      [
-       "RIDAGEYR",
-       "higher",
-       11.7
       ],
       [
        "alcohol_use",
@@ -716,14 +716,14 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
+       "age",
+       "higher",
+       18.6
+      ],
+      [
        "non_hdl",
        "higher",
        16.9
-      ],
-      [
-       "age_group",
-       "higher",
-       10.1
       ],
       [
        "INDFMPIR",
@@ -764,34 +764,34 @@
       [
        "RIDRETH3",
        "higher",
-       16.2
-      ],
-      [
-       "age_group",
-       "higher",
-       4.0
+       17.6
       ],
       [
        "PAD680",
        "higher",
-       2.8
+       3.1
+      ],
+      [
+       "LBXSCR",
+       "higher",
+       0.5
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       25.7
+       27.9
       ],
       [
        "LBDHDD",
        "lower",
-       9.2
+       10.0
       ],
       [
        "non_hdl",
        "lower",
-       7.9
+       8.6
       ]
      ]
     },
@@ -800,34 +800,34 @@
       [
        "RIDRETH3",
        "higher",
-       11.5
-      ],
-      [
-       "age_group",
-       "higher",
-       3.1
+       12.1
       ],
       [
        "PAD680",
        "higher",
-       1.6
+       1.7
+      ],
+      [
+       "LBXSCR",
+       "higher",
+       1.4
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       15.1
+       15.9
       ],
       [
        "LBDHDD",
        "lower",
-       6.4
+       6.7
       ],
       [
        "blood_pressure",
        "lower",
-       3.9
+       4.1
       ]
      ]
     }
@@ -844,72 +844,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       26.9
+       26.2
       ],
       [
        "non_hdl",
        "higher",
-       13.8
+       14.2
       ],
       [
        "body_size",
        "higher",
-       11.8
+       12.1
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       17.1
+       17.7
       ],
       [
        "alcohol_use",
        "lower",
-       4.4
+       4.5
       ],
       [
        "smoking_status",
        "lower",
-       2.5
+       2.6
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
-       "higher",
-       19.1
-      ],
-      [
        "body_size",
        "higher",
-       18.3
+       19.8
+      ],
+      [
+       "age",
+       "higher",
+       16.6
       ],
       [
        "non_hdl",
        "higher",
-       13.0
+       14.1
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       16.1
+       17.5
       ],
       [
        "alcohol_use",
        "lower",
-       5.0
+       5.4
       ],
       [
        "blood_pressure",
        "lower",
-       4.2
+       4.5
       ]
      ]
     }
@@ -943,9 +943,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       28.6
+       31.2
       ],
       [
        "body_size",
@@ -979,9 +979,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       19.6
+       22.3
       ],
       [
        "body_size",
@@ -1025,9 +1025,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       31.1
+       33.3
       ],
       [
        "DMDEDUC2",
@@ -1061,9 +1061,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       19.8
+       21.9
       ],
       [
        "blood_pressure",
@@ -1117,9 +1117,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       45.7
+       48.3
       ],
       [
        "blood_pressure",
@@ -1153,9 +1153,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       34.4
+       37.2
       ],
       [
        "blood_pressure",
@@ -1199,9 +1199,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       27.4
+       30.6
       ],
       [
        "RIDRETH3",
@@ -1235,14 +1235,14 @@
      ],
      "top_decreasing": [
       [
+       "age",
+       "lower",
+       21.5
+      ],
+      [
        "RIDRETH3",
        "lower",
        21.3
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       18.3
       ],
       [
        "body_size",
@@ -1264,72 +1264,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       38.5
+       38.0
       ],
       [
        "told_high_chol",
        "higher",
-       6.1
+       6.4
       ],
       [
        "blood_pressure",
        "higher",
-       5.6
+       5.9
       ]
      ],
      "top_decreasing": [
       [
        "LBDHDD",
        "lower",
-       15.0
+       15.7
       ],
       [
        "smoking_status",
        "lower",
-       3.7
+       3.8
       ],
       [
        "RIDRETH3",
        "lower",
-       2.9
+       3.0
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       26.4
+       23.4
       ],
       [
        "blood_pressure",
        "higher",
-       11.6
+       13.0
       ],
       [
        "PAD680",
        "higher",
-       6.2
+       6.9
       ]
      ],
      "top_decreasing": [
       [
        "LBDHDD",
        "lower",
-       19.4
-      ],
-      [
-       "age_group",
-       "lower",
-       5.7
+       21.9
       ],
       [
        "RIAGENDR",
        "lower",
-       4.5
+       5.1
+      ],
+      [
+       "INDFMPIR",
+       "lower",
+       2.4
       ]
      ]
     }
@@ -1348,12 +1348,48 @@
       [
        "RIDRETH3",
        "higher",
-       27.9
+       30.9
       ],
       [
        "LBDHDD",
        "higher",
-       12.7
+       14.1
+      ],
+      [
+       "non_hdl",
+       "higher",
+       10.0
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "alcohol_use",
+       "lower",
+       5.9
+      ],
+      [
+       "age",
+       "lower",
+       4.1
+      ],
+      [
+       "smoking_status",
+       "lower",
+       3.4
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "RIDRETH3",
+       "higher",
+       20.0
+      ],
+      [
+       "LBDHDD",
+       "higher",
+       18.1
       ],
       [
        "non_hdl",
@@ -1363,53 +1399,17 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
-       "lower",
-       8.6
-      ],
-      [
        "alcohol_use",
        "lower",
-       5.3
-      ],
-      [
-       "smoking_status",
-       "lower",
-       3.1
-      ]
-     ]
-    },
-    "lab_test_explanation": {
-     "top_increasing": [
-      [
-       "RIDRETH3",
-       "higher",
-       17.7
-      ],
-      [
-       "LBDHDD",
-       "higher",
-       16.0
-      ],
-      [
-       "non_hdl",
-       "higher",
-       7.9
-      ]
-     ],
-     "top_decreasing": [
-      [
-       "alcohol_use",
-       "lower",
-       5.7
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       5.7
+       6.5
       ],
       [
        "LBXSCR",
+       "lower",
+       5.9
+      ],
+      [
+       "blood_pressure",
        "lower",
        5.2
       ]
@@ -1430,34 +1430,34 @@
       [
        "body_size",
        "higher",
-       17.2
+       19.1
       ],
       [
        "LBDHDD",
        "higher",
-       13.1
+       14.5
       ],
       [
        "alcohol_use",
        "higher",
-       6.3
+       7.0
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       21.5
+       23.9
       ],
       [
        "blood_pressure",
        "lower",
-       8.7
+       9.6
       ],
       [
-       "RIDAGEYR",
+       "smoking_status",
        "lower",
-       6.6
+       3.5
       ]
      ]
     },
@@ -1466,34 +1466,34 @@
       [
        "body_size",
        "higher",
-       24.2
+       26.5
       ],
       [
        "LBDHDD",
        "higher",
-       16.5
+       18.1
       ],
       [
-       "age_group",
+       "bmi_category",
        "higher",
-       7.2
+       4.2
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       19.0
+       20.8
       ],
       [
        "LBXSCR",
        "lower",
-       4.9
+       5.4
       ],
       [
        "smoking_status",
        "lower",
-       4.5
+       4.9
       ]
      ]
     }
@@ -1515,14 +1515,14 @@
        29.3
       ],
       [
+       "age",
+       "higher",
+       10.7
+      ],
+      [
        "non_hdl",
        "higher",
        9.8
-      ],
-      [
-       "LBDHDD",
-       "higher",
-       9.3
       ]
      ],
      "top_decreasing": [
@@ -1556,9 +1556,9 @@
        13.1
       ],
       [
-       "non_hdl",
+       "age",
        "higher",
-       9.7
+       11.1
       ]
      ],
      "top_decreasing": [
@@ -1592,17 +1592,53 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       44.5
+       44.4
       ],
       [
        "body_size",
        "higher",
-       16.1
+       16.5
       ],
       [
        "alcohol_use",
+       "higher",
+       3.9
+      ]
+     ],
+     "top_decreasing": [
+      [
+       "RIDRETH3",
+       "lower",
+       13.2
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       6.3
+      ],
+      [
+       "non_hdl",
+       "lower",
+       2.2
+      ]
+     ]
+    },
+    "lab_test_explanation": {
+     "top_increasing": [
+      [
+       "age",
+       "higher",
+       36.3
+      ],
+      [
+       "body_size",
+       "higher",
+       17.2
+      ],
+      [
+       "INDFMPIR",
        "higher",
        3.8
       ]
@@ -1611,53 +1647,17 @@
       [
        "RIDRETH3",
        "lower",
-       12.9
+       15.3
       ],
       [
        "LBDHDD",
        "lower",
-       6.1
+       10.4
       ],
       [
-       "non_hdl",
+       "RIAGENDR",
        "lower",
-       2.1
-      ]
-     ]
-    },
-    "lab_test_explanation": {
-     "top_increasing": [
-      [
-       "RIDAGEYR",
-       "higher",
-       37.2
-      ],
-      [
-       "body_size",
-       "higher",
-       16.0
-      ],
-      [
-       "INDFMPIR",
-       "higher",
-       3.5
-      ]
-     ],
-     "top_decreasing": [
-      [
-       "RIDRETH3",
-       "lower",
-       14.3
-      ],
-      [
-       "LBDHDD",
-       "lower",
-       9.7
-      ],
-      [
-       "age_group",
-       "lower",
-       3.4
+       2.9
       ]
      ]
     }
@@ -1674,9 +1674,9 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       29.4
+       36.7
       ],
       [
        "alcohol_use",
@@ -1684,9 +1684,9 @@
        9.1
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       7.3
+       4.3
       ]
      ],
      "top_decreasing": [
@@ -1710,19 +1710,19 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       19.4
-      ],
-      [
-       "age_group",
-       "higher",
-       10.3
+       29.7
       ],
       [
        "INDFMPIR",
        "higher",
        7.8
+      ],
+      [
+       "alcohol_use",
+       "higher",
+       4.3
       ]
      ],
      "top_decreasing": [
@@ -1756,9 +1756,9 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       15.9
+       20.4
       ],
       [
        "smoking_status",
@@ -1792,9 +1792,9 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       11.9
+       18.9
       ],
       [
        "LBDHDD",
@@ -1802,9 +1802,9 @@
        10.3
       ],
       [
-       "age_group",
+       "INDFMPIR",
        "higher",
-       7.1
+       5.5
       ]
      ],
      "top_decreasing": [
@@ -1840,34 +1840,34 @@
       [
        "RIDRETH3",
        "higher",
-       36.4
+       41.8
       ],
       [
        "body_size",
        "higher",
-       10.4
+       12.0
       ],
       [
-       "age_group",
+       "bmi_category",
        "higher",
-       6.4
+       1.9
       ]
      ],
      "top_decreasing": [
       [
        "LBXSUA",
        "lower",
-       8.7
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       8.4
+       10.0
       ],
       [
        "LBDHDD",
        "lower",
-       6.9
+       7.9
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       5.8
       ]
      ]
     },
@@ -1876,34 +1876,34 @@
       [
        "RIDRETH3",
        "higher",
-       25.8
-      ],
-      [
-       "age_group",
-       "higher",
-       10.1
+       29.5
       ],
       [
        "body_size",
        "higher",
-       6.1
+       7.0
+      ],
+      [
+       "LBXSUA",
+       "higher",
+       6.4
       ]
      ],
      "top_decreasing": [
       [
        "blood_pressure",
        "lower",
-       13.9
+       15.9
       ],
       [
        "LBDHDD",
        "lower",
-       9.6
+       11.0
       ],
       [
-       "RIDAGEYR",
+       "RIAGENDR",
        "lower",
-       6.2
+       5.8
       ]
      ]
     }
@@ -1920,70 +1920,70 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       47.0
+       46.9
       ],
       [
        "smoking_status",
        "higher",
-       10.7
+       11.1
       ],
       [
        "non_hdl",
        "higher",
-       8.1
+       8.4
       ]
      ],
      "top_decreasing": [
       [
        "DMDEDUC2",
        "lower",
-       3.3
+       3.5
       ],
       [
        "RIDRETH3",
        "lower",
-       2.2
+       2.3
       ],
       [
-       "age_group",
+       "RIAGENDR",
        "lower",
-       1.8
+       1.0
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       45.7
+       45.1
       ],
       [
        "non_hdl",
        "higher",
-       10.5
+       12.0
       ],
       [
        "LBDHDD",
        "higher",
-       4.9
+       5.6
       ]
      ],
      "top_decreasing": [
       [
-       "age_group",
-       "lower",
-       6.3
-      ],
-      [
        "RIAGENDR",
        "lower",
-       5.0
+       5.7
       ],
       [
        "DMDEDUC2",
+       "lower",
+       5.4
+      ],
+      [
+       "bmi_category",
        "lower",
        4.7
       ]
@@ -2002,31 +2002,31 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       27.4
+       26.7
       ],
       [
        "smoking_status",
        "higher",
-       8.0
+       8.3
       ],
       [
        "LBDHDD",
        "higher",
-       6.9
+       7.1
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       15.3
+       15.8
       ],
       [
        "body_size",
        "lower",
-       10.0
+       10.3
       ],
       [
        "alcohol_use",
@@ -2038,36 +2038,36 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       23.8
+       21.3
       ],
       [
        "LBDHDD",
        "higher",
-       11.4
+       12.4
       ],
       [
        "non_hdl",
        "higher",
-       7.1
+       7.7
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       17.7
+       19.3
       ],
       [
        "body_size",
        "lower",
-       6.7
+       7.4
       ],
       [
-       "age_group",
+       "DMDEDUC2",
        "lower",
-       4.2
+       3.1
       ]
      ]
     }
@@ -2086,34 +2086,34 @@
       [
        "body_size",
        "higher",
-       31.8
+       35.5
       ],
       [
        "LBDHDD",
        "higher",
-       5.7
+       6.4
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       5.2
+       2.9
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       22.2
+       24.7
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       11.4
+       7.0
       ],
       [
        "PAD680",
        "lower",
-       6.0
+       6.7
       ]
      ]
     },
@@ -2122,34 +2122,34 @@
       [
        "body_size",
        "higher",
-       18.1
-      ],
-      [
-       "age_group",
-       "higher",
-       8.5
+       21.8
       ],
       [
        "LBDHDD",
        "higher",
-       8.3
+       10.1
+      ],
+      [
+       "bmi_category",
+       "higher",
+       5.5
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       22.6
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       8.8
+       27.2
       ],
       [
        "PAD680",
        "lower",
-       7.7
+       9.3
+      ],
+      [
+       "blood_pressure",
+       "lower",
+       7.3
       ]
      ]
     }
@@ -2176,9 +2176,9 @@
        26.4
       ],
       [
-       "age_group",
+       "age",
        "higher",
-       6.5
+       9.6
       ]
      ],
      "top_decreasing": [
@@ -2212,9 +2212,9 @@
        25.7
       ],
       [
-       "age_group",
+       "age",
        "higher",
-       7.4
+       9.1
       ]
      ],
      "top_decreasing": [
@@ -2248,72 +2248,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       39.0
+       38.6
       ],
       [
        "smoking_status",
        "higher",
-       9.3
+       9.6
       ],
       [
        "blood_pressure",
        "higher",
-       8.0
+       8.3
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       17.7
+       18.3
       ],
       [
        "body_size",
        "lower",
-       6.8
+       7.0
       ],
       [
        "LBXSUA",
        "lower",
-       2.4
+       2.5
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       32.0
+       30.2
       ],
       [
        "blood_pressure",
        "higher",
-       9.1
+       10.0
       ],
       [
        "INDFMPIR",
        "higher",
-       4.5
+       5.0
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       19.3
-      ],
-      [
-       "age_group",
-       "lower",
-       4.6
+       21.3
       ],
       [
        "body_size",
        "lower",
-       4.6
+       5.0
+      ],
+      [
+       "LBXSCR",
+       "lower",
+       4.8
       ]
      ]
     }
@@ -2330,72 +2330,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       50.7
+       50.8
       ],
       [
        "RIDRETH3",
        "higher",
-       16.4
+       17.0
       ],
       [
        "alcohol_use",
        "higher",
-       5.1
+       5.2
       ]
      ],
      "top_decreasing": [
       [
        "non_hdl",
        "lower",
-       3.3
+       3.4
       ],
       [
        "DMDEDUC2",
        "lower",
-       2.8
+       2.9
       ],
       [
        "LBXSUA",
        "lower",
-       2.8
+       2.9
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       37.2
+       36.1
       ],
       [
        "RIDRETH3",
        "higher",
-       23.3
+       25.4
       ],
       [
        "PAD680",
        "higher",
-       4.3
+       4.7
       ]
      ],
      "top_decreasing": [
       [
        "INDFMPIR",
        "lower",
-       4.4
-      ],
-      [
-       "age_group",
-       "lower",
-       4.0
+       4.8
       ],
       [
        "non_hdl",
        "lower",
-       3.2
+       3.4
+      ],
+      [
+       "DMDEDUC2",
+       "lower",
+       3.3
       ]
      ]
     }
@@ -2429,9 +2429,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       37.8
+       39.8
       ],
       [
        "body_size",
@@ -2470,9 +2470,9 @@
        29.7
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       26.3
+       28.3
       ],
       [
        "RIDRETH3",
@@ -2494,9 +2494,9 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       12.8
+       19.9
       ],
       [
        "body_size",
@@ -2504,9 +2504,9 @@
        8.7
       ],
       [
-       "age_group",
+       "told_high_chol",
        "higher",
-       7.1
+       7.0
       ]
      ],
      "top_decreasing": [
@@ -2530,19 +2530,19 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "age_group",
+       "age",
        "higher",
-       10.4
-      ],
-      [
-       "RIDAGEYR",
-       "higher",
-       8.8
+       19.1
       ],
       [
        "blood_pressure",
        "higher",
        6.0
+      ],
+      [
+       "bmi_category",
+       "higher",
+       5.5
       ]
      ],
      "top_decreasing": [
@@ -2576,72 +2576,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       44.8
+       44.6
       ],
       [
        "blood_pressure",
        "higher",
-       6.5
+       6.7
       ],
       [
        "told_high_chol",
        "higher",
-       3.0
+       3.1
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       13.0
+       13.3
       ],
       [
        "body_size",
        "lower",
-       10.5
+       10.7
       ],
       [
        "LBDHDD",
        "lower",
-       9.5
+       9.7
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       32.2
+       31.1
       ],
       [
        "blood_pressure",
        "higher",
-       8.3
+       8.8
       ],
       [
        "alcohol_use",
        "higher",
-       2.4
+       2.5
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       15.7
+       16.7
       ],
       [
        "LBDHDD",
        "lower",
-       12.9
+       13.7
       ],
       [
        "RIDRETH3",
        "lower",
-       12.4
+       13.1
       ]
      ]
     }
@@ -2675,9 +2675,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       30.9
+       33.4
       ],
       [
        "body_size",
@@ -2711,9 +2711,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       22.5
+       25.2
       ],
       [
        "body_size",
@@ -2757,9 +2757,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       46.9
+       49.2
       ],
       [
        "body_size",
@@ -2793,9 +2793,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       33.1
+       35.5
       ],
       [
        "body_size",
@@ -2822,72 +2822,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       23.5
+       22.7
       ],
       [
        "smoking_status",
        "higher",
-       8.4
+       8.6
       ],
       [
        "DMDEDUC2",
        "higher",
-       8.2
+       8.4
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       16.1
+       16.5
       ],
       [
        "RIDRETH3",
        "lower",
-       16.0
+       16.5
       ],
       [
        "non_hdl",
        "lower",
-       4.2
+       4.3
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       18.9
+       16.1
       ],
       [
        "blood_pressure",
        "higher",
-       11.5
+       12.5
       ],
       [
        "LBDHDD",
        "higher",
-       9.4
+       10.2
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       17.0
+       18.5
       ],
       [
        "body_size",
        "lower",
-       13.9
+       15.1
       ],
       [
        "non_hdl",
        "lower",
-       4.4
+       4.8
       ]
      ]
     }
@@ -2906,34 +2906,34 @@
       [
        "LBDHDD",
        "higher",
-       20.3
+       24.4
       ],
       [
        "non_hdl",
        "higher",
-       8.8
+       10.5
       ],
       [
-       "age_group",
+       "told_high_chol",
        "higher",
-       8.3
+       9.8
       ]
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       14.5
+       7.5
       ],
       [
        "alcohol_use",
        "lower",
-       5.5
+       6.5
       ],
       [
        "smoking_status",
        "lower",
-       5.2
+       6.2
       ]
      ]
     },
@@ -2942,34 +2942,34 @@
       [
        "LBDHDD",
        "higher",
-       21.2
-      ],
-      [
-       "age_group",
-       "higher",
-       9.7
+       25.3
       ],
       [
        "INDFMPIR",
        "higher",
-       6.6
+       7.8
+      ],
+      [
+       "non_hdl",
+       "higher",
+       7.7
       ]
      ],
      "top_decreasing": [
       [
        "blood_pressure",
        "lower",
-       11.3
+       13.4
       ],
       [
        "body_size",
        "lower",
-       8.1
+       9.7
       ],
       [
-       "RIDAGEYR",
+       "smoking_status",
        "lower",
-       8.0
+       7.3
       ]
      ]
     }
@@ -2986,31 +2986,31 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       40.8
+       40.6
       ],
       [
        "RIDRETH3",
        "higher",
-       11.2
+       11.5
       ],
       [
        "blood_pressure",
        "higher",
-       8.6
+       8.8
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       4.5
+       4.6
       ],
       [
        "smoking_status",
        "lower",
-       1.6
+       1.7
       ],
       [
        "LBXSCR",
@@ -3022,36 +3022,36 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       30.1
+       29.0
       ],
       [
        "RIDRETH3",
        "higher",
-       16.1
+       17.0
       ],
       [
        "blood_pressure",
        "higher",
-       13.8
+       14.6
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       5.9
+       6.2
       ],
       [
        "LBXSCR",
        "lower",
-       4.1
+       4.4
       ],
       [
        "LBXSUA",
        "lower",
-       3.6
+       3.8
       ]
      ]
     }
@@ -3085,9 +3085,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       39.2
+       41.2
       ],
       [
        "RIDRETH3",
@@ -3121,9 +3121,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       27.4
+       29.5
       ],
       [
        "RIDRETH3",
@@ -3152,34 +3152,34 @@
       [
        "RIDRETH3",
        "higher",
-       24.6
+       28.0
       ],
       [
        "LBDHDD",
        "higher",
-       12.5
+       14.2
       ],
       [
        "alcohol_use",
        "higher",
-       7.6
+       8.7
       ]
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       13.4
+       8.3
       ],
       [
        "PAD680",
        "lower",
-       4.5
+       5.2
       ],
       [
        "smoking_status",
        "lower",
-       3.6
+       4.1
       ]
      ]
     },
@@ -3188,34 +3188,34 @@
       [
        "RIDRETH3",
        "higher",
-       28.2
+       33.3
       ],
       [
        "LBDHDD",
        "higher",
-       14.0
+       16.5
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       7.7
+       6.0
       ]
      ],
      "top_decreasing": [
       [
        "blood_pressure",
        "lower",
-       8.4
-      ],
-      [
-       "RIDAGEYR",
-       "lower",
-       7.9
+       9.9
       ],
       [
        "body_size",
        "lower",
-       5.4
+       6.3
+      ],
+      [
+       "PAD680",
+       "lower",
+       5.3
       ]
      ]
     }
@@ -3232,72 +3232,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       25.6
+       24.7
       ],
       [
        "alcohol_use",
        "higher",
-       5.5
+       5.7
       ],
       [
        "told_high_chol",
        "higher",
-       4.3
+       4.5
       ]
      ],
      "top_decreasing": [
       [
        "RIDRETH3",
        "lower",
-       18.8
+       19.4
       ],
       [
        "LBDHDD",
        "lower",
-       16.7
+       17.3
       ],
       [
        "blood_pressure",
        "lower",
-       9.8
+       10.1
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       18.2
+       15.3
       ],
       [
        "INDFMPIR",
        "higher",
-       4.5
+       4.9
       ],
       [
        "alcohol_use",
        "higher",
-       2.8
+       3.1
       ]
      ],
      "top_decreasing": [
       [
        "LBDHDD",
        "lower",
-       22.5
+       24.6
       ],
       [
        "RIDRETH3",
        "lower",
-       17.7
+       19.4
       ],
       [
        "body_size",
        "lower",
-       9.2
+       10.1
       ]
      ]
     }
@@ -3331,9 +3331,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       26.1
+       28.5
       ],
       [
        "body_size",
@@ -3367,9 +3367,9 @@
      ],
      "top_decreasing": [
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       19.1
+       21.6
       ],
       [
        "body_size",
@@ -3396,72 +3396,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       40.5
+       40.2
       ],
       [
        "DMDEDUC2",
        "higher",
-       9.4
+       9.7
       ],
       [
        "non_hdl",
        "higher",
-       8.2
+       8.5
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       3.5
+       3.6
       ],
       [
        "smoking_status",
        "lower",
-       2.6
+       2.7
       ],
       [
        "RIDRETH3",
        "lower",
-       2.0
+       2.1
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       30.5
+       28.6
       ],
       [
        "LBDHDD",
        "higher",
-       8.5
+       9.3
       ],
       [
        "non_hdl",
        "higher",
-       8.2
+       9.0
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       8.0
+       8.7
       ],
       [
        "blood_pressure",
        "lower",
-       5.4
+       5.9
       ],
       [
        "LBXSCR",
        "lower",
-       4.8
+       5.2
       ]
      ]
     }
@@ -3478,72 +3478,72 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       33.1
+       32.5
       ],
       [
        "body_size",
        "higher",
-       18.5
+       19.1
       ],
       [
        "non_hdl",
        "higher",
-       11.5
+       11.9
       ]
      ],
      "top_decreasing": [
       [
        "DMDEDUC2",
        "lower",
-       2.9
+       3.0
       ],
       [
        "smoking_status",
        "lower",
-       2.4
+       2.5
       ],
       [
        "RIDRETH3",
        "lower",
-       1.9
+       2.0
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       25.6
+       23.3
       ],
       [
        "body_size",
        "higher",
-       15.5
+       16.9
       ],
       [
        "blood_pressure",
        "higher",
-       12.2
+       13.3
       ]
      ],
      "top_decreasing": [
       [
-       "age_group",
-       "lower",
-       4.3
-      ],
-      [
        "RIAGENDR",
        "lower",
-       3.4
+       3.7
       ],
       [
        "DMDEDUC2",
        "lower",
-       3.2
+       3.5
+      ],
+      [
+       "LBDHDD",
+       "lower",
+       1.7
       ]
      ]
     }
@@ -3562,34 +3562,34 @@
       [
        "RIDRETH3",
        "higher",
-       28.6
+       30.4
       ],
       [
-       "age_group",
+       "age",
        "higher",
-       7.1
+       4.4
       ],
       [
        "LBXSUA",
        "higher",
-       1.7
+       1.8
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       21.0
+       22.3
       ],
       [
        "DMDEDUC2",
        "lower",
-       4.9
+       5.2
       ],
       [
        "alcohol_use",
        "lower",
-       4.7
+       5.0
       ]
      ]
     },
@@ -3598,34 +3598,34 @@
       [
        "RIDRETH3",
        "higher",
-       28.4
+       29.3
       ],
       [
-       "age_group",
+       "age",
        "higher",
-       7.7
+       6.4
       ],
       [
        "LBXSCR",
        "higher",
-       4.3
+       4.4
       ]
      ],
      "top_decreasing": [
       [
        "body_size",
        "lower",
-       22.7
+       23.5
       ],
       [
        "blood_pressure",
        "lower",
-       8.0
+       8.3
       ],
       [
        "INDFMPIR",
        "lower",
-       5.4
+       5.6
       ]
      ]
     }
@@ -3669,9 +3669,9 @@
        14.2
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       11.8
+       13.7
       ]
      ]
     },
@@ -3705,9 +3705,9 @@
        13.5
       ],
       [
-       "RIDAGEYR",
+       "age",
        "lower",
-       8.4
+       10.5
       ]
      ]
     }
@@ -3724,26 +3724,26 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       40.5
+       40.2
       ],
       [
        "RIDRETH3",
        "higher",
-       17.7
+       18.2
       ],
       [
        "body_size",
        "higher",
-       6.0
+       6.2
       ]
      ],
      "top_decreasing": [
       [
        "LBDHDD",
        "lower",
-       6.8
+       6.9
       ],
       [
        "smoking_status",
@@ -3753,43 +3753,43 @@
       [
        "DMDEDUC2",
        "lower",
-       1.6
+       1.7
       ]
      ]
     },
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       20.1
+       18.8
       ],
       [
        "RIDRETH3",
        "higher",
-       8.4
+       8.8
       ],
       [
        "blood_pressure",
        "higher",
-       5.0
+       5.2
       ]
      ],
      "top_decreasing": [
       [
        "LBDHDD",
        "lower",
-       6.3
+       6.6
       ],
       [
        "INDFMPIR",
        "lower",
-       2.3
+       2.4
       ],
       [
-       "age_group",
+       "RIAGENDR",
        "lower",
-       2.1
+       1.7
       ]
      ]
     }
@@ -3806,9 +3806,9 @@
     "explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       28.2
+       34.5
       ],
       [
        "blood_pressure",
@@ -3842,9 +3842,9 @@
     "lab_test_explanation": {
      "top_increasing": [
       [
-       "RIDAGEYR",
+       "age",
        "higher",
-       20.1
+       29.7
       ],
       [
        "blood_pressure",
@@ -3852,9 +3852,9 @@
        18.1
       ],
       [
-       "age_group",
+       "non_hdl",
        "higher",
-       9.6
+       6.8
       ]
      ],
      "top_decreasing": [
