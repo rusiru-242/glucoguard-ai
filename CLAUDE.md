@@ -736,3 +736,15 @@ GlucoGuard-AI/
   explanation texts print without their own copy of it (module-specific caveats kept).
   e2e/print.spec.ts prints the report to PDF and fails if a page other than the last carries
   less than 40 % of the median page's text (the old layout: a page with only a card header).
+- **2026-12-07 – UI restyle (branch feat/ui-restyle).** Presentation only: no API, model or wording
+  change. Tokens from the design/stitch design system (deep teal #0F766E on mint surfaces, Plus
+  Jakarta Sans, radii 6-24 px, soft teal shadow) are CSS variables (light and dark) + Tailwind
+  `@theme` in frontend/src/index.css; fonts self-hosted (@fontsource-variable, OFL). Design
+  placeholder text (clinical claims, other datasets, invented model names and metrics) and its
+  logo / illustration were not used; the logo is our own droplet mark. Palettes re-validated with
+  the dataviz validator: tiers teal ordinal ramp (light #4fbfae / #0f766e / #0b3d3a, dark
+  #115e59 / #14b8a6 / #99f6e4), directions orange #c2410c / teal #0d9488 (dark #ea580c / #0d9488),
+  series teal / orange / violet. Teal direction text uses the primary token (the #0d9488 mark is
+  below 4.5:1 as text). Statuses: ok teal, insufficient amber, not applicable slate, invalid
+  violet. Vitest must be started from a `C:` (upper-case) working directory on Windows; `c:` makes
+  it fail with "failed to find the runner".

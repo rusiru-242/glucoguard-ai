@@ -97,9 +97,16 @@ python ../scripts/export_frontend_fixtures.py   # test fixtures (runs the API in
 
 ## Design notes
 
-- **Colour.** Risk tiers use one ordinal blue ramp; explanation directions use orange (raised) and
-  blue (lowered); chart series use three colour-blind-safe slots. All were checked with a palette
-  validator for both light and dark surfaces. Colour is never the only cue: tiers carry a level
+- **Theme.** Tokens (colours, radii, spacing, type scale, shadow, motion) live in
+  `src/index.css` as CSS variables for light and dark plus Tailwind `@theme` entries; type-scale
+  classes such as `text-title-lg` are registered with tailwind-merge in `src/lib/utils.ts`. Fonts
+  (Plus Jakarta Sans, JetBrains Mono; OFL) are self-hosted through `@fontsource-variable`, so the
+  CSP keeps `font-src 'self'`. The logo is our own droplet mark (`src/components/Logo.tsx`,
+  `public/favicon.svg`).
+- **Colour.** Deep teal primary on mint surfaces. Risk tiers use one ordinal teal ramp; explanation
+  directions use orange (raised) and teal (lowered); chart series use three colour-blind-safe slots
+  (teal, orange, violet). All were checked with a palette validator for both light and dark
+  surfaces, and text tokens meet WCAG AA on the surfaces they are used on. Colour is never the only cue: tiers carry a level
   icon and text, directions carry arrows and words, statuses carry icons and labels, and every
   chart has a table view.
 - **Explanations** show each factor's direction and share of the explanation only, never raw SHAP
