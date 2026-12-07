@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Patient Report (A4 Print)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#0F766E',
+        'teal-brand': '#14B8A6',
+        'mint': '#CCFBF1',
+        'mint-light': '#F0FDFA',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#0F766E',
+        'light-secondary': '#14B8A6',
+        'light-on-secondary': '#3B3B3B',
+        'light-secondary-container': '#F0FDFA',
+        'light-on-secondary-container': '#0F766E',
+        'light-background': '#F0FDFA',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F0FDFA',
+        'light-surface-container': '#E6F8F5',
+        'light-surface-container-high': '#CCFBF1',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#D1FAE5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#042F2E',
+        'dark-primary-container': '#115E59',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#134E4A',
+        'dark-on-secondary-container': '#99F6E4',
+        'dark-background': '#0B1414',
+        'dark-on-background': '#F0FDFA',
+        'dark-surface': '#111D1D',
+        'dark-surface-container-low': '#152424',
+        'dark-surface-container': '#1A2C2C',
+        'dark-surface-container-high': '#213838',
+        'dark-on-surface': '#F0FDFA',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#5E7270',
+        'dark-outline-variant': '#1F3A38',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-3xl mx-auto flex flex-col gap-gutter-lg border border-light-outline-variant rounded-lg p-gutter-xl">
+
+    <!-- A4 Print Header -->
+    <header class="flex items-start justify-between border-b border-light-primary/25 pb-gutter-md">
+      <div class="flex items-center gap-gutter-sm text-light-primary">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+          <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+          <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+        </svg>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface">GlucoGuard AI — Patient Report</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Detect → Protect → Predict</p>
+        </div>
+      </div>
+      <div class="text-right font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        <p>Patient ID: GG-2026-04819</p>
+        <p>Date: 2026-12-06 · 18:30 UTC</p>
+      </div>
+    </header>
+
+    <!-- Print Disclaimer -->
+    <div class="rounded-md bg-warning-bg border border-warning-border px-3 py-2 flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-warning-icon text-title-md" aria-hidden="true">info</span>
+      <p class="font-body text-body-sm text-warning-text">Clinical decision support summary — interpret alongside laboratory confirmation and full patient history.</p>
+    </div>
+
+    <!-- Module A Summary -->
+    <section class="flex flex-col gap-gutter-sm border border-light-outline-variant rounded-md p-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-primary">MODULE A · DETECT — Early detection</h2>
+        <span class="font-label text-label-md text-light-primary bg-light-primary-container px-2.5 py-0.5 rounded-full">Estimate available · High risk (60.3%)</span>
+      </div>
+      <div class="grid grid-cols-4 gap-gutter-sm text-center py-gutter-xs border-y border-light-outline-variant tabular-nums">
+        <div><span class="font-body text-body-sm text-light-on-surface-variant block">Baseline</span><span class="font-label text-label-lg">14.2%</span></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant block">Threshold</span><span class="font-label text-label-lg">35.0%</span></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant block">Sensitivity</span><span class="font-label text-label-lg">84.6%</span></div>
+        <div><span class="font-body text-body-sm text-light-on-surface-variant block">PPV</span><span class="font-label text-label-lg">71.8%</span></div>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">
+        <strong>Key associations:</strong> Waist-to-height ratio 0.56 (+34%), Systolic BP 138 mmHg (+24%), BMI 28.4 kg/m² (+19%), offset by Physical activity (-14%) and Age 44y (-9%). Recommended follow-up: HbA1c or fasting plasma glucose test.
+      </p>
+    </section>
+
+    <!-- Module B Summary -->
+    <section class="flex flex-col gap-gutter-sm border border-light-outline-variant rounded-md p-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-primary">MODULE B · PROTECT — Complication risk</h2>
+        <span class="font-label text-label-md text-warning-text bg-warning-bg px-2.5 py-0.5 rounded-full">Insufficient data</span>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+        <div class="flex justify-between border-b border-light-outline-variant py-1"><span>Kidney (Nephropathy)</span><span class="font-label">Average risk</span></div>
+        <div class="flex justify-between border-b border-light-outline-variant py-1"><span>Cardiovascular</span><span class="font-label text-light-primary">Elevated risk</span></div>
+        <div class="flex justify-between py-1"><span>Eye (Retinopathy)</span><span class="font-label">Lower risk</span></div>
+        <div class="flex justify-between py-1"><span>Nerve (Neuropathy)</span><span class="font-label">Lower risk</span></div>
+      </div>
+    </section>
+
+    <!-- Module C Summary -->
+    <section class="flex flex-col gap-gutter-sm border border-light-outline-variant rounded-md p-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-primary">MODULE C · PREDICT — 30-day readmission</h2>
+        <span class="font-label text-label-md text-slate-muted bg-slate-bg px-2.5 py-0.5 rounded-full">Not applicable</span>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Hospital encounter section was not provided for this outpatient assessment.</p>
+    </section>
+
+    <!-- A4 Footer -->
+    <footer class="border-t border-light-outline-variant pt-gutter-md flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+      <span>Detect-XGBoost v1.4.2 · Protect-Suite v1.2.1 · Predict-Readmit-GBM v2.0.1</span>
+      <span>GlucoGuard AI · v1.0.0 · Page 1 of 1</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -7,7 +7,7 @@
 import layout from "@/generated/form_layout.json";
 import { autoRow, FORM_META, medId } from "./derived";
 import { FIELD_BY_ID, type FieldDef } from "./fields";
-import { describeCode } from "./icd9";
+import { codeSystem, ICD10_NOTE, icd9Entry } from "./icd9";
 
 export type ItemKind = "patient_id" | "field" | "auto" | "diagnosis" | "medications";
 
@@ -96,9 +96,12 @@ export function sentValues(values: Values, research: boolean): Record<string, st
 export interface ProvidedRow {
   id: string;
   label: string;
+  /** readable value without its unit */
   value: string;
-  /** computed from other answers (read-only on the form) */
+  unit: string | null;
+  /** computed from other answers (read-only on the form); `note` says how */
   computed?: boolean;
+  note?: string;
 }
 export interface ProvidedGroup {
   title: string | null;
@@ -110,66 +113,111 @@ export interface ProvidedStep {
   groups: ProvidedGroup[];
 }
 
+/** The readable text of a value, without its unit ("Home with home health service"). */
+export function valueText(f: FieldDef, raw: string): string {
+  if (f.kind === "boolean") return raw === "true" ? "Yes" : "No";
+  const label = f.options.find((o) => o.value === raw)?.label;
+  // coded options read "Description (6)": the description alone is the readable value
+  if (!label) return raw;
+  if (f.kind === "coded") return label.replace(/\s*\(\d+\)$/, "");
+  // option phrases read "Former smoking", "Male sex": next to the field's label the noun repeats
+  const noun = ` ${f.label.toLowerCase()}`;
+  return label.toLowerCase().endsWith(noun) ? label.slice(0, -noun.length) : label;
+}
+
 export function displayValue(f: FieldDef, raw: string): string {
-  const shown =
-    f.kind === "boolean"
-      ? raw === "true"
-        ? "Yes"
-        : "No"
-      : (f.options.find((o) => o.value === raw)?.label ?? raw);
+  const shown = valueText(f, raw);
   return f.unit ? `${shown} ${f.unit}` : shown;
+}
+
+/** "428 – Heart failure (circulatory)"; ICD-10 codes say how the API maps them. */
+export function diagnosisText(raw: string): string {
+  const v = raw.trim().toUpperCase();
+  if (codeSystem(v) === "icd9") {
+    const e = icd9Entry(v);
+    return e
+      ? `${v} – ${e.name} (${e.group})`
+      : `${v} – ICD-9 code not in the training data's list`;
+  }
+  if (codeSystem(v) === "icd10") return `${v} – ICD-10: ${ICD10_NOTE}`;
+  return v;
 }
 
 const has = (v: string | undefined): v is string => v !== undefined && v.trim() !== "";
 
 /**
  * Every provided input and computed value, step by step in form order (Review step and the
- * report's "Information provided" page). Hidden inputs are left out, as they are not sent.
+ * report's "Information provided" page). Hidden inputs are left out, as they are not sent;
+ * steps and sub-sections with nothing in them are left out too.
  */
 export function providedRows(values: Values, research: boolean): ProvidedStep[] {
-  return STEPS.filter((s) => !s.toggle || values[s.toggle.key] === "true").map((s) => ({
-    key: s.key,
-    title: s.title,
-    groups: s.groups
-      .map((g) => ({
-        title: g.title,
-        rows: g.items
-          .filter((it) => isVisible(it, values, research))
-          .flatMap((it): ProvidedRow[] => {
-            switch (it.kind) {
-              case "patient_id":
-                return has(values[it.id])
-                  ? [{ id: it.id, label: "Patient ID", value: values[it.id]!.trim() }]
-                  : [];
-              case "auto": {
-                const r = autoRow(it.id, values);
-                return r && r.value !== null
-                  ? [{ id: `auto.${it.id}`, label: r.label, value: r.value, computed: true }]
-                  : [];
-              }
-              case "diagnosis": {
-                const raw = values[it.id];
-                const f = FIELD_BY_ID[it.id]!;
-                return has(raw)
-                  ? [{ id: it.id, label: f.label, value: describeCode(raw) ?? raw.trim() }]
-                  : [];
-              }
-              case "medications":
-                return FORM_META.medications
-                  .filter((d) => (values[medId(d)] || FORM_META.medication_default) !== "No")
-                  .map((d) => ({
+  return STEPS.filter((s) => !s.toggle || values[s.toggle.key] === "true")
+    .map((s) => ({
+      key: s.key,
+      title: s.title,
+      groups: s.groups
+        .map((g) => ({
+          title: g.title,
+          rows: g.items
+            .filter((it) => isVisible(it, values, research))
+            .flatMap((it): ProvidedRow[] => {
+              switch (it.kind) {
+                case "patient_id":
+                  return has(values[it.id])
+                    ? [{ id: it.id, label: "Patient ID", value: values[it.id]!.trim(), unit: null }]
+                    : [];
+                case "auto": {
+                  const r = autoRow(it.id, values);
+                  return r && r.value !== null
+                    ? [
+                        {
+                          id: `auto.${it.id}`,
+                          label: r.label,
+                          value: r.value,
+                          unit: r.unit,
+                          computed: true,
+                          note: r.note,
+                        },
+                      ]
+                    : [];
+                }
+                case "diagnosis": {
+                  const raw = values[it.id];
+                  const f = FIELD_BY_ID[it.id]!;
+                  return has(raw)
+                    ? [{ id: it.id, label: f.label, value: diagnosisText(raw), unit: null }]
+                    : [];
+                }
+                case "medications": {
+                  const status = (d: string) => values[medId(d)] || FORM_META.medication_default;
+                  const used = FORM_META.medications.filter(
+                    (d) => status(d) !== FORM_META.medication_default,
+                  );
+                  const rows: ProvidedRow[] = used.map((d) => ({
                     id: medId(d),
                     label: FIELD_BY_ID[medId(d)]!.label,
-                    value: values[medId(d)]!,
+                    value: status(d),
+                    unit: null,
                   }));
-              default: {
-                const raw = values[it.id];
-                const f = FIELD_BY_ID[it.id]!;
-                return has(raw) ? [{ id: it.id, label: f.label, value: displayValue(f, raw) }] : [];
+                  rows.push({
+                    id: "medications.others",
+                    label: used.length ? "Other diabetes drugs" : "Diabetes drugs",
+                    value: FORM_META.medication_default,
+                    unit: null,
+                  });
+                  return rows;
+                }
+                default: {
+                  const raw = values[it.id];
+                  const f = FIELD_BY_ID[it.id]!;
+                  return has(raw)
+                    ? [{ id: it.id, label: f.label, value: valueText(f, raw), unit: f.unit }]
+                    : [];
+                }
               }
-            }
-          }),
-      }))
-      .filter((g) => g.rows.length > 0),
-  }));
+            }),
+        }))
+        .filter((g) => g.rows.length > 0),
+    }))
+    .filter((s) => s.groups.length > 0);
 }

@@ -18,26 +18,22 @@ export function ProvidedList({
       {providedRows(values, research).map((s) => (
         <div key={s.key} data-step={s.key}>
           <H className="text-label-lg text-primary">{s.title}</H>
-          {s.groups.length ? (
-            s.groups.map((g, i) => (
-              <div key={g.title ?? i} className="mt-1">
-                {g.title ? <G className="text-label-md text-muted">{g.title}</G> : null}
-                <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-0.5 text-body-md">
-                  {g.rows.map((r) => (
-                    <div key={r.id} className="contents" data-input={r.id}>
-                      <dt className="text-muted">
-                        {r.label}
-                        {r.computed ? " (computed)" : ""}
-                      </dt>
-                      <dd>{r.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-muted">Nothing entered.</p>
-          )}
+          {s.groups.map((g, i) => (
+            <div key={g.title ?? i} className="mt-1">
+              {g.title ? <G className="text-label-md text-muted">{g.title}</G> : null}
+              <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-0.5 text-body-md">
+                {g.rows.map((r) => (
+                  <div key={r.id} className="contents" data-input={r.id}>
+                    <dt className="text-muted">
+                      {r.label}
+                      {r.computed ? " (computed)" : ""}
+                    </dt>
+                    <dd>{r.unit ? `${r.value} ${r.unit}` : r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       ))}
     </div>

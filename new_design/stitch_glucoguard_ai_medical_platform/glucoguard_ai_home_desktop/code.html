@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Detect → Protect → Predict</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#1D4ED8',
+        'teal-brand': '#3B82F6',
+        'mint': '#DBEAFE',
+        'mint-light': '#EFF6FF',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#3B82F6',
+        'light-on-secondary': '#1E1E1E',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-background': '#EFF6FF',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#EFF6FF',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#DBEAFE',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#BFDBFE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EFF6FF',
+        'dark-surface': '#111827',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-on-surface': '#EFF6FF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A8A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-gradient-to-b from-mint-light via-mint/30 to-mint-light dark:from-dark-background dark:via-dark-surface dark:to-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Top Header Container (Rounded Teal-Gradient) -->
+    <header class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 items-center">
+        <!-- Left: Primary Assess Button -->
+        <div class="flex items-center justify-start">
+          <!-- COMPONENT: button-primary -->
+          <a href="#assess" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Assess</span>
+          </a>
+        </div>
+
+        <!-- Center: Original GlucoGuard AI Logo -->
+        <a href="#home" class="flex items-center justify-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-lg">GlucoGuard AI</span>
+        </a>
+
+        <!-- Right: GitHub Icon & Dark Theme Toggle -->
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <a href="#github" aria-label="View source on GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 dark:border-dark-outline-variant bg-light-surface/80 dark:bg-dark-surface-container text-light-primary dark:text-dark-primary hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle-header" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 dark:border-dark-outline-variant bg-light-surface/80 dark:bg-dark-surface-container text-light-primary dark:text-dark-primary hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Divider Line -->
+      <div class="h-px w-full bg-light-primary/15 dark:bg-dark-outline-variant"></div>
+
+      <!-- Centered Navigation Links -->
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary pb-1" data-design-text-token="label-lg">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary pb-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary pb-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary pb-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary pb-1 transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-gutter-xl">
+
+      <!-- Hero Section (Floating 24px Rounded Container) -->
+      <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-xl py-section flex flex-col items-center text-center gap-gutter-lg">
+        <div class="flex flex-col items-center gap-gutter-sm max-w-3xl">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Detect. Protect. Predict.
+            <span class="block text-light-primary dark:text-dark-primary mt-1">Diabetes intelligence, explained.</span>
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty mt-1" data-design-text-token="body-lg">
+            Clinical-grade AI screening with transparent explanations
+          </p>
+        </div>
+
+        <!-- Original 3D Illustration -->
+        <div class="w-full max-w-2xl rounded-2xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnh_0yIZeRoDLeI--D88mA_tXcIgYlBYcOCoR1UoigV0OLWJefdHPxP1VfrrI7G-kjPsKQ6Z-TLdJZzQG4nHszTcfaILwkMfsoIzX_EJYvRMgxCfqJUvkJ3mnahpzK_y1zyJYVSFH-V1Cz3coHqZc3AEtqnt2Uy9Hu84nzznm2IpTfItbB5ub4OBoDgkRI1HaLzd7XgCrihkWQKVTWlSlV5WdaMHKtp_VJDjnlHpHImJwzIHXTcDQqvY1W6mXk887evquk" alt="Original 3D abstract artwork of flowing translucent blue fibre strands forming a glowing droplet" class="w-full h-72 object-cover">
+        </div>
+
+        <!-- Hero Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#assess" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">clinical_notes</span>
+            <span data-design-text-token="label-lg">Start an assessment</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#batch" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md border border-light-primary dark:border-dark-primary bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-lg hover:bg-light-secondary-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload a batch</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section Title: Research Modules -->
+      <div class="flex items-center gap-gutter-md px-gutter-md">
+        <div class="h-px flex-1 bg-light-primary/20 dark:bg-dark-outline-variant"></div>
+        <h2 class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider" data-design-text-token="label-md">Research Modules</h2>
+        <div class="h-px flex-1 bg-light-primary/20 dark:bg-dark-outline-variant"></div>
+      </div>
+
+      <!-- Three Feature Cards in a Row -->
+      <section aria-label="Research modules" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Module A -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-md">MODULE A · DETECT</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">search_insights</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Early detection</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Screens undiagnosed diabetes risk from routine metabolic and demographic markers.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Data source: NHANES &amp; Pima Clinical Cohorts</span>
+          </footer>
+        </article>
+
+        <!-- Module B -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-md">MODULE B · PROTECT</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">shield_with_heart</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Complication risk</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Estimates microvascular and cardiovascular complication likelihood with clear feature weights.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Data source: UK Biobank &amp; DCCT/EDIC Benchmarks</span>
+          </footer>
+        </article>
+
+        <!-- Module C -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-md">MODULE C · PREDICT</span>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">monitoring</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">30-day readmission</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Predicts 30-day hospital readmission probability from inpatient discharge indicators.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Data source: UCI HealthFacts 130-Hospital Dataset</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Two Cards Side by Side: How to use it & Live API and model status -->
+      <section aria-label="Workflow and system status" class="grid grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Left Card: How to use it -->
+        <article class="h-full rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">How to use it</h2>
+            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">fact_check</span>
+          </header>
+          <ol class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-md">
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md tabular-nums">
+                <span data-design-text-token="label-md">1</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Choose a research module</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Select early detection, complication risk, or 30-day readmission screening.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md tabular-nums">
+                <span data-design-text-token="label-md">2</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Enter synthetic or anonymized data</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Input laboratory metrics manually or upload a de-identified CSV cohort.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md tabular-nums">
+                <span data-design-text-token="label-md">3</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Inspect calibrated explanations</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Review risk probabilities alongside transparent feature contribution bars.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md tabular-nums">
+                <span data-design-text-token="label-md">4</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Compare model benchmarks</span>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Evaluate AUROC, calibration curves, and subgroup fairness metrics.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Right Card: Live API and model status -->
+        <article class="h-full rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Live API and model status</h2>
+            <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="9 models loaded" class="inline-block w-2.5 h-2.5 rounded-full bg-status-online"></span>
+              <span class="font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums" data-design-text-token="label-md">9 models loaded</span>
+            </div>
+          </header>
+
+          <ul class="grid grid-cols-1 gap-gutter-sm">
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Detect-XGBoost</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.4.2</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Detect-LightGBM</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.3.0</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Detect-CalibratedLR</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.1.0</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Protect-Retinopathy</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.2.1</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Protect-Nephropathy</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.2.0</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Protect-Neuropathy</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.1.4</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Predict-Readmit-GBM</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v2.0.1</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Predict-Readmit-MLP</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.5.0</span>
+            </li>
+            <li class="flex items-center justify-between py-1.5">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">SHAP-Explainer-Core</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-surface-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">v1.0.0</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer in a Rounded Teal-Gradient Container -->
+    <footer class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Centered Logo & One-Sentence Mission -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">GlucoGuard AI</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+          Advancing transparent, reproducible diabetes risk research through explainable machine learning.
+        </p>
+      </div>
+
+      <!-- Quick Access Centered Between Two Thin Horizontal Lines -->
+      <div class="flex flex-col items-center gap-gutter-md">
+        <div class="w-full flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-light-primary/20 dark:bg-dark-outline-variant"></div>
+          <span class="font-label text-label-md text-light-primary dark:text-dark-primary uppercase tracking-wider" data-design-text-token="label-md">Quick Access</span>
+          <div class="h-px flex-1 bg-light-primary/20 dark:bg-dark-outline-variant"></div>
+        </div>
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#assess" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Assess</a>
+          <a href="#batch" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Batch</a>
+          <a href="#performance" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Model performance</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">About</a>
+        </nav>
+      </div>
+
+      <div class="h-px w-full bg-light-primary/15 dark:bg-dark-outline-variant"></div>
+
+      <!-- Bottom Row: Language Selector + Dark Theme Toggle on Left, Version Line on Right -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" class="rounded-md border border-light-primary/25 dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="en">English</option>
+            <option value="si">Sinhala (සිංහල)</option>
+          </select>
+
+          <button id="theme-toggle-footer" type="button" class="inline-flex items-center gap-gutter-xs rounded-md border border-light-primary/25 dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-3 py-1.5 hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-md">Dark Theme</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+          GlucoGuard AI · Clinical Intelligence · Version 1.0.0
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      function toggleTheme() {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('glucoguard-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+      var headerBtn = document.getElementById('theme-toggle-header');
+      var footerBtn = document.getElementById('theme-toggle-footer');
+      if (headerBtn) headerBtn.addEventListener('click', toggleTheme);
+      if (footerBtn) footerBtn.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+
+</body></html>

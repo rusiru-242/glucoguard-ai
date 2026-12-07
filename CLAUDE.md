@@ -771,3 +771,20 @@ GlucoGuard-AI/
     models' outputs, and a requires_models test re-checks them. Vitest checks the form sends
     exactly that request; Playwright checks the live outputs.
   - **Mobile.** Footer links got 24 px targets (axe target-size, seen only at phone width).
+- **2026-12-07 – Printable patient report (branch feat/print-report).** Presentation only: models,
+  thresholds, predictions and wording rules unchanged (golden tests pass).
+  - **Privacy.** Built only from the in-memory form values and the API response. The report ID
+    (`GG-XXXX-XXXX`) is made in the browser; the "Prepared for" label is printed only. Nothing
+    new is sent or stored (Vitest checks web storage and every request body).
+  - **Running header and footer.** CSS `@page` margin boxes (logo, notice, report ID, patient ID,
+    generated time; version, "Page X of Y", notice), injected as a `<style>` from
+    frontend/src/lib/printPage.ts. The notice prints in header and footer only.
+  - **Completeness and "Not provided".** From the field audit's roles (form_meta.json `roles`):
+    core and recommended inputs count, research-only ones only in Research view, eligibility
+    questions never; hidden inputs are not counted. The API's `missing_optional_fields` was not
+    used (it includes derived and research-only fields).
+  - **Baseline.** "Population baseline" = the model's validation prevalence from `/models`.
+  - **Samples and sheet.** `SCREENSHOTS=1` print test writes documentation/sample_reports/
+    (P1–P5). scripts/build_super_cases.py also writes the full responses
+    (frontend/src/test/fixtures/super_case_results.json); the manual test sheet lists per patient
+    every input and expected output and is cross-checked against the rendered report by Vitest.

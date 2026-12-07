@@ -1,6 +1,17 @@
-import { FilePlus2, FlaskConical, Printer, Stethoscope, TestTube2 } from "lucide-react";
+/**
+ * The patient report: on screen and as a printed A4 report (Download PDF -> the browser's print
+ * dialog). Built only from what is in memory: the form values the report was made from (the
+ * request) and the API response. Printing sends nothing; the "Prepared for" label and the report
+ * ID never leave the browser.
+ *
+ * Printed layout: running header / footer on every page (components/report/PrintPageStyle),
+ * page 1 summary (at a glance, data completeness), information provided, module details, and
+ * "How to read this report" last.
+ */
+import { Download, FilePlus2, FlaskConical, Stethoscope, TestTube2 } from "lucide-react";
+import { useEffect, useId } from "react";
 import { Link } from "react-router";
-import { useEvaluation, useResearchComplications } from "@/api/hooks";
+import { useEvaluation, useModels, useResearchComplications } from "@/api/hooks";
 import type {
   Complication,
   Complications,
@@ -10,56 +21,104 @@ import type {
   Status,
 } from "@/api/types";
 import { ExplanationPanel } from "@/components/ExplanationPanel";
+import { Logo } from "@/components/Logo";
 import { ModelContext } from "@/components/ModelContext";
 import { ProblemAlert } from "@/components/ProblemAlert";
-import { ProvidedList } from "@/components/ProvidedList";
 import { BANNER_TEXT, DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
-import { riskLevel } from "@/lib/risk";
 import { StatusBadge } from "@/components/StatusBadge";
+import { HowToRead } from "@/components/report/HowToRead";
+import { InformationProvided } from "@/components/report/InformationProvided";
+import { PrintPageStyle } from "@/components/report/PrintPageStyle";
+import { AtAGlance, Completeness } from "@/components/report/Summary";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { pct, withoutPrototypeNotice } from "@/lib/format";
 import { COMPLICATION_TITLE, modelIdFromVersion, outcomeText } from "@/lib/models";
 import { fromCombinedInput, toModuleBInput } from "@/lib/payload";
+import { baselineOf, COMPLICATIONS, generatedText, pdfFileName, reasonText } from "@/lib/report";
+import { riskLevel } from "@/lib/risk";
 import { useAssessment } from "@/state/assessment";
 
-function Reasons({ status, reasons }: { status: Status; reasons: string[] }) {
+function Reasons({
+  status,
+  reasons,
+  module,
+}: {
+  status: Status;
+  reasons: string[];
+  module?: "A" | "B" | "C";
+}) {
   if (status === "ok" || !reasons.length) return null;
   return (
     <ul className="list-disc space-y-1 pl-5 text-body-md text-muted" aria-label="Reasons">
       {reasons.map((r) => (
-        <li key={r}>{r}</li>
+        <li key={r} title={r}>
+          {reasonText(r, module)}
+        </li>
       ))}
     </ul>
   );
 }
 
-/** Probability on a 0-100 % track with the model's threshold marked (decorative: the numbers
- * are in the text next to it). */
-function Gauge({ probability, threshold }: { probability: number; threshold?: number | null }) {
+/**
+ * Probability on a 0-100 % track: the estimate as a filled bar, the threshold as a solid mark
+ * (label above) and the population baseline as a dashed mark (label below). Decorative: the
+ * numbers are written next to it and in the context grid.
+ */
+function Gauge({
+  probability,
+  threshold,
+  baseline,
+}: {
+  probability: number;
+  threshold?: number | null;
+  baseline?: number | null;
+}) {
   const pos = (v: number) => `${Math.max(0, Math.min(100, v * 100))}%`;
   return (
-    <div aria-hidden className="space-y-1" data-testid="gauge">
-      <div className="relative h-2.5 rounded-full bg-surface-container">
-        <div
-          className="absolute inset-y-0 left-0 rounded-full bg-primary"
-          style={{ width: pos(probability) }}
-        />
+    <div aria-hidden className="pt-5 pb-5" data-testid="gauge">
+      <div className="relative">
         {threshold != null ? (
-          <div
-            className="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-fg"
+          <span
+            className="absolute -top-5 -translate-x-1/2 text-label-sm whitespace-nowrap text-fg tabular-nums"
             style={{ left: pos(threshold) }}
-          />
+          >
+            Threshold {pct(threshold)}
+          </span>
         ) : null}
-      </div>
-      <div className="relative flex justify-between text-label-sm text-muted tabular-nums">
-        <span>0%</span>
-        {threshold != null ? <span>Threshold {pct(threshold)}</span> : null}
-        <span>100%</span>
+        <div className="relative h-3 rounded-full border border-border bg-surface-container">
+          <div
+            className="absolute inset-y-0 left-0 rounded-full bg-primary"
+            style={{ width: pos(probability) }}
+          />
+          {baseline != null ? (
+            <div
+              className="absolute -top-1.5 -bottom-1.5 w-0 border-l-2 border-dashed border-fg"
+              style={{ left: pos(baseline) }}
+              data-marker="baseline"
+            />
+          ) : null}
+          {threshold != null ? (
+            <div
+              className="absolute -top-1.5 -bottom-1.5 w-[3px] -translate-x-1/2 rounded-full bg-fg"
+              style={{ left: pos(threshold) }}
+              data-marker="threshold"
+            />
+          ) : null}
+        </div>
+        {baseline != null ? (
+          <span
+            className="absolute top-5 -translate-x-1/2 text-label-sm whitespace-nowrap text-muted tabular-nums"
+            style={{ left: pos(baseline) }}
+          >
+            Baseline {pct(baseline)}
+          </span>
+        ) : null}
       </div>
     </div>
   );
@@ -69,13 +128,17 @@ function Estimate({
   probability,
   category,
   threshold,
+  modelId,
 }: {
   probability: number;
   category: string;
   threshold?: number | null;
+  modelId: string | null;
 }) {
+  const models = useModels();
+  const baseline = modelId ? baselineOf(models.data?.models, modelId) : null;
   return (
-    <div className="space-y-3 rounded-xl bg-surface-muted p-4">
+    <div className="space-y-2 rounded-xl bg-surface-muted p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <RiskBadge category={category} size="lg" />
         <p className="text-body-md text-muted">
@@ -83,7 +146,7 @@ function Estimate({
           <strong className="text-headline-md text-fg tabular-nums">{pct(probability)}</strong>
         </p>
       </div>
-      <Gauge probability={probability} threshold={threshold} />
+      <Gauge probability={probability} threshold={threshold} baseline={baseline} />
     </div>
   );
 }
@@ -106,7 +169,11 @@ function ModuleCard({
   children?: React.ReactNode;
 }) {
   return (
-    <Card data-testid={`module-card-${code}`}>
+    // a card without an estimate is short: printed whole
+    <Card
+      data-testid={`module-card-${code}`}
+      className={status === "ok" ? "report-card" : "report-card print-avoid-break"}
+    >
       <CardHeader className="print-keep-with-next">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -115,7 +182,7 @@ function ModuleCard({
             </span>
             <div>
               <p className="eyebrow">{MODULE_STEP[code]}</p>
-              <CardTitle as="h2" className="text-headline-sm">
+              <CardTitle as="h3" className="text-headline-sm">
                 Module {code} · {title}
               </CardTitle>
             </div>
@@ -144,16 +211,19 @@ function EarlyDetectionCard({ r }: { r: EarlyDetection }) {
       disclaimer={r.disclaimer}
       icon={Stethoscope}
     >
-      <Reasons status={r.status} reasons={r.reasons} />
+      <Reasons status={r.status} reasons={r.reasons} module="A" />
       {r.status === "ok" && r.probability !== null && r.risk_category ? (
         <>
-          <Estimate
-            probability={r.probability}
-            category={r.risk_category}
-            threshold={r.threshold}
-          />
-          <p className="text-body-md">Estimated chance of {outcomeText("elevated_risk")}.</p>
-          <ModelContext modelId={modelId} label="elevated_risk" threshold={r.threshold} />
+          <div className="space-y-3 print-avoid-break">
+            <Estimate
+              probability={r.probability}
+              category={r.risk_category}
+              threshold={r.threshold}
+              modelId={modelId}
+            />
+            <p className="text-body-md">Estimated chance of {outcomeText("elevated_risk")}.</p>
+          </div>
+          <ModelContext modelId={modelId} threshold={r.threshold} />
           {r.recommend_lab_test ? (
             <Alert
               tone="info"
@@ -190,24 +260,24 @@ function ComplicationBlock({ name, c }: { name: string; c: Complication }) {
   const ok = c.status === "ok" && c.probability !== null && c.risk_category;
   return (
     <section
-      className="space-y-4 rounded-xl border border-outline-variant bg-surface p-4"
+      className="report-subcard space-y-4 rounded-xl border border-outline-variant bg-surface p-4"
       data-testid={`complication-${name}`}
       aria-label={COMPLICATION_TITLE[name] ?? name}
     >
       {/* printed together: the sub-card header and its first lines */}
-      <div className="space-y-4 print-avoid-break">
+      <div className="space-y-3 print-avoid-break">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-title-lg">
+          <h4 className="text-title-lg">
             {COMPLICATION_TITLE[name] ?? name}
             {c.research_model ? (
               <Badge className="ml-2 border-warning-border bg-warning-bg text-warning">
                 <FlaskConical aria-hidden /> Research model
               </Badge>
             ) : null}
-          </h3>
+          </h4>
           <StatusBadge status={c.status} />
         </div>
-        <Reasons status={c.status} reasons={c.reasons} />
+        <Reasons status={c.status} reasons={c.reasons} module="B" />
         {c.notes?.length ? <p className="text-body-sm text-muted">{c.notes.join(" ")}</p> : null}
         {ok ? (
           <>
@@ -215,6 +285,7 @@ function ComplicationBlock({ name, c }: { name: string; c: Complication }) {
               probability={c.probability!}
               category={c.risk_category!}
               threshold={c.threshold}
+              modelId={modelId}
             />
             <p className="text-body-md">
               Estimated chance of {outcomeText(c.label)} (an association at the survey visit, not a
@@ -223,16 +294,17 @@ function ComplicationBlock({ name, c }: { name: string; c: Complication }) {
           </>
         ) : null}
       </div>
-      {ok && modelId ? (
-        <ModelContext modelId={modelId} label={c.label} threshold={c.threshold} />
-      ) : null}
-      {ok && c.explanation ? <ExplanationPanel explanation={c.explanation} /> : null}
+      {ok && modelId ? <ModelContext modelId={modelId} threshold={c.threshold} /> : null}
+      {ok && c.explanation ? <ExplanationPanel explanation={c.explanation} compact /> : null}
     </section>
   );
 }
 
 function ComplicationsCard({ r, research }: { r: Complications; research: Complications | null }) {
-  const comps = Object.entries(r.complications);
+  const order = [...COMPLICATIONS] as string[];
+  const comps = Object.entries(r.complications).sort(
+    ([a], [b]) => order.indexOf(a) - order.indexOf(b),
+  );
   return (
     <ModuleCard
       code="B"
@@ -241,10 +313,14 @@ function ComplicationsCard({ r, research }: { r: Complications; research: Compli
       disclaimer={r.disclaimer}
       icon={TestTube2}
     >
-      <Reasons status={r.status} reasons={r.reasons} />
-      {comps.map(([name, c]) => (
-        <ComplicationBlock key={name} name={name} c={c} />
-      ))}
+      <Reasons status={r.status} reasons={r.reasons} module="B" />
+      {comps.length ? (
+        <div className="report-grid grid gap-4 xl:grid-cols-2">
+          {comps.map(([name, c]) => (
+            <ComplicationBlock key={name} name={name} c={c} />
+          ))}
+        </div>
+      ) : null}
       {research ? <ResearchBlock research={research} /> : null}
     </ModuleCard>
   );
@@ -270,12 +346,12 @@ function ResearchBlock({ research }: { research: Complications }) {
           data-testid="exploratory-mortality"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-title-lg">
+            <h4 className="text-title-lg">
               Cardiovascular death within {mortality.horizon_months / 12} years{" "}
               <Badge className="ml-1 border-warning-border bg-warning-bg text-warning">
                 EXPLORATORY
               </Badge>
-            </h3>
+            </h4>
             <StatusBadge status={mortality.status} />
           </div>
           {mortality.status === "ok" && mortality.probability !== null ? (
@@ -284,7 +360,7 @@ function ResearchBlock({ research }: { research: Complications }) {
               trained on {mortality.events.train} cardiovascular deaths).
             </p>
           ) : (
-            <Reasons status={mortality.status} reasons={mortality.reasons} />
+            <Reasons status={mortality.status} reasons={mortality.reasons} module="B" />
           )}
           {mortality.notes.map((n) => (
             <p key={n} className="text-body-sm text-muted">
@@ -311,63 +387,62 @@ function ReadmissionCard({ r }: { r: Readmission }) {
       disclaimer={r.disclaimer}
       icon={Stethoscope}
     >
-      <Reasons status={r.status} reasons={r.reasons} />
+      <Reasons status={r.status} reasons={r.reasons} module="C" />
       {r.status === "ok" && r.probability !== null && r.risk_category ? (
         <>
-          <Estimate
-            probability={r.probability}
-            category={r.risk_category}
-            threshold={r.primary_threshold}
-          />
-          <ol className="grid gap-2 sm:grid-cols-3" aria-label="Risk tiers">
-            {TIERS.map((t) => {
-              const current = t === r.risk_category;
-              const row = valTiers?.find((x) => x.name === t);
-              return (
-                <li
-                  key={t}
-                  aria-current={current ? "true" : undefined}
-                  className={`rounded-xl p-3 text-body-md ${current ? "border-2 border-primary bg-primary-container" : "border border-outline-variant bg-surface"}`}
-                >
-                  <RiskBadge category={t} />
-                  {current ? (
-                    <span className="ml-2 text-label-md text-on-primary-container">
-                      ← this patient
-                    </span>
-                  ) : null}
-                  <p
-                    className={`mt-2 text-body-sm ${current ? "text-on-primary-container" : "text-muted"}`}
+          <div className="space-y-3 print-avoid-break">
+            <Estimate
+              probability={r.probability}
+              category={r.risk_category}
+              threshold={r.primary_threshold}
+              modelId={modelId}
+            />
+            <ol className="grid gap-2 sm:grid-cols-3 print:grid-cols-3" aria-label="Risk tiers">
+              {TIERS.map((t) => {
+                const current = t === r.risk_category;
+                const row = valTiers?.find((x) => x.name === t);
+                return (
+                  <li
+                    key={t}
+                    aria-current={current ? "true" : undefined}
+                    data-current={current ? "true" : undefined}
+                    className={`rounded-xl p-3 text-body-md ${current ? "border-[3px] border-fg bg-primary-container" : "border border-dashed border-outline-variant bg-surface"}`}
                   >
-                    {row
-                      ? `${pct(row.share)} of validation encounters; ${pct(row.observed_rate)} were readmitted.`
-                      : riskLevel(t) === 1
-                        ? "Below the primary threshold."
-                        : riskLevel(t) === 2
-                          ? "Between the primary threshold and the top 20%."
-                          : "Top 20% of estimated risk."}
-                  </p>
-                </li>
-              );
-            })}
-          </ol>
+                    <RiskBadge category={t} />
+                    {current ? (
+                      <span className="ml-2 text-label-md text-on-primary-container">
+                        ← this patient
+                      </span>
+                    ) : null}
+                    <p
+                      className={`mt-2 text-body-sm ${current ? "text-on-primary-container" : "text-muted"}`}
+                    >
+                      {row
+                        ? `${pct(row.share)} of validation encounters; ${pct(row.observed_rate)} were readmitted.`
+                        : riskLevel(t) === 1
+                          ? "Below the primary threshold."
+                          : riskLevel(t) === 2
+                            ? "Between the primary threshold and the top 20%."
+                            : "Top 20% of estimated risk."}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
           <p className="text-body-md">
             <strong>Top 20% flag:</strong>{" "}
             {r.in_top_20_percent
               ? "Yes — this estimate is in the top 20% of estimated readmission risk."
               : "No — this estimate is not in the top 20%."}
           </p>
-          <ModelContext modelId={modelId} label="readmit_30d" threshold={r.primary_threshold} />
-          <details>
+          <ModelContext modelId={modelId} threshold={r.primary_threshold} />
+          <details className="no-print">
             <summary className="cursor-pointer text-label-lg text-primary">
               Top-20% (capacity) operating point
             </summary>
             <div className="mt-3">
-              <ModelContext
-                modelId={modelId}
-                label="readmit_30d"
-                threshold={r.capacity_threshold}
-                point="capacity"
-              />
+              <ModelContext modelId={modelId} threshold={r.capacity_threshold} point="capacity" />
             </div>
           </details>
           {r.notes?.length ? <p className="text-body-sm text-muted">{r.notes.join(" ")}</p> : null}
@@ -378,13 +453,50 @@ function ReadmissionCard({ r }: { r: Readmission }) {
   );
 }
 
+/** Download PDF: the browser's print dialog, with the document title as the suggested name. */
+function printReport(fileName: string) {
+  const previous = document.title;
+  const restore = () => {
+    document.title = previous;
+    window.removeEventListener("afterprint", restore);
+  };
+  window.addEventListener("afterprint", restore);
+  document.title = fileName;
+  window.print(); // blocks until the dialog closes in Chromium; afterprint covers the others
+  restore();
+}
+
 export function ReportPage() {
-  const { result, request, receivedAt, researchView, setResearchView } = useAssessment();
+  const {
+    result,
+    request,
+    receivedAt,
+    reportId,
+    preparedFor,
+    setPreparedFor,
+    researchView,
+    setResearchView,
+  } = useAssessment();
+  const preparedId = useId();
   const bDiagnosed = result?.modules.complications.status === "ok";
   const research = useResearchComplications(
     request ? toModuleBInput(request) : null,
     researchView && bDiagnosed,
   );
+  // the browser's print menu (Ctrl+P) gets the same suggested file name as the button
+  const fileName = pdfFileName(result?.patient_id, receivedAt ?? new Date());
+  useEffect(() => {
+    if (!result) return;
+    const onBefore = () => {
+      if (!document.title.startsWith("GlucoGuard_Report_")) {
+        const previous = document.title;
+        document.title = fileName;
+        window.addEventListener("afterprint", () => (document.title = previous), { once: true });
+      }
+    };
+    window.addEventListener("beforeprint", onBefore);
+    return () => window.removeEventListener("beforeprint", onBefore);
+  }, [result, fileName]);
 
   if (!result) {
     return (
@@ -402,100 +514,125 @@ export function ReportPage() {
   }
 
   const m = result.modules;
+  const generated = generatedText(receivedAt ?? new Date());
+  const values = request ? fromCombinedInput(request) : null;
+  const meta = [
+    ["Report ID", reportId ?? "—"],
+    ["Patient ID", result.patient_id ?? "not given"],
+    ["Generated", generated],
+  ] as const;
   return (
-    <article className="space-y-6" aria-labelledby="report-h">
-      <div className="print-only space-y-1 border-b border-border pb-2 text-sm">
-        <p className="font-semibold">
-          GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}
-        </p>
-        <p className="text-xs">{withoutPrototypeNotice(result.disclaimer)}</p>
-      </div>
-      <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft print:border-0 print:p-0">
-        <div className="space-y-2">
-          <h1 id="report-h" className="text-headline-md md:text-headline-lg">
-            Patient report
-          </h1>
-          <p className="flex flex-wrap items-center gap-2 text-body-md text-muted">
-            {result.patient_id ? (
-              <span className="rounded-md bg-surface-container px-2 py-0.5 font-mono text-mono-sm text-on-primary-container">
-                Patient ID {result.patient_id}
+    <article className="report space-y-6" aria-labelledby="report-h">
+      <PrintPageStyle
+        reportId={reportId ?? "—"}
+        patientId={result.patient_id ?? null}
+        generated={generated}
+      />
+      <header className="space-y-4 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft print:border-0 print:p-0">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Logo className="no-print" />
+            <div>
+              <h1 id="report-h" className="text-headline-md md:text-headline-lg">
+                Patient report
+              </h1>
+              <p className="text-body-md text-muted">
+                Early detection · complications · readmission
+              </p>
+            </div>
+          </div>
+          <div className="no-print flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2 text-label-lg" htmlFor="research-toggle">
+              <Switch
+                id="research-toggle"
+                checked={researchView}
+                onCheckedChange={setResearchView}
+              />
+              Research view
+            </label>
+            <Button variant="outline" onClick={() => printReport(fileName)}>
+              <Download aria-hidden /> Download PDF
+            </Button>
+            <Button asChild>
+              <Link to="/assess">
+                <FilePlus2 aria-hidden /> Back to the form
+              </Link>
+            </Button>
+          </div>
+        </div>
+        <dl className="grid gap-x-6 gap-y-1 text-body-md sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4">
+          {meta.map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-label-sm text-muted">{k}</dt>
+              <dd
+                className={
+                  k === "Generated" ? "text-body-md" : "font-mono text-mono-sm break-words"
+                }
+                data-testid={`meta-${k}`}
+              >
+                {v}
+              </dd>
+            </div>
+          ))}
+          <div>
+            <dt className="text-label-sm text-muted">
+              <label htmlFor={preparedId}>Prepared for</label>
+              <span className="no-print"> (printed only, never sent)</span>
+            </dt>
+            <dd>
+              <Input
+                id={preparedId}
+                className="no-print h-8"
+                value={preparedFor}
+                maxLength={80}
+                autoComplete="off"
+                placeholder="Optional label"
+                onChange={(e) => setPreparedFor(e.target.value)}
+              />
+              <span className="print-only-inline" data-testid="prepared-for-print">
+                {preparedFor.trim() || "—"}
               </span>
-            ) : null}
-            <span>Generated {receivedAt?.toLocaleString() ?? ""}</span>
-          </p>
-        </div>
-        <div className="no-print flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-label-lg" htmlFor="research-toggle">
-            <Switch id="research-toggle" checked={researchView} onCheckedChange={setResearchView} />
-            Research view
-          </label>
-          <Button variant="outline" onClick={() => window.print()}>
-            <Printer aria-hidden /> Print / Save as PDF
-          </Button>
-          <Button asChild>
-            <Link to="/assess">
-              <FilePlus2 aria-hidden /> Back to the form
-            </Link>
-          </Button>
-        </div>
+            </dd>
+          </div>
+        </dl>
+        <p className="text-body-sm text-warning" data-testid="report-demo-notice">
+          {DEMO_TEXT}
+        </p>
       </header>
 
       <Alert tone="warning" title={BANNER_TEXT} className="no-print">
         {result.disclaimer}
       </Alert>
 
-      {researchView && !bDiagnosed ? (
-        <p className="text-body-md text-muted no-print">
-          The research models (full kidney model, exploratory cardiovascular-mortality model) apply
-          only when Module B ran.
-        </p>
-      ) : null}
-      {researchView && research.isError ? <ProblemAlert error={research.error} /> : null}
+      <section aria-label="Summary" className="space-y-6" data-testid="report-summary">
+        <AtAGlance result={result} />
+        {values ? <Completeness result={result} values={values} research={researchView} /> : null}
+      </section>
 
-      <EarlyDetectionCard r={m.early_detection} />
-      <ComplicationsCard
-        r={m.complications}
-        research={researchView && research.data ? research.data : null}
-      />
-      <ReadmissionCard r={m.readmission} />
-
-      {request ? (
-        <section
-          aria-labelledby="provided-h"
-          className="print-page-before space-y-4 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft print:border-0 print:p-0 print:shadow-none"
-          data-testid="information-provided"
-        >
-          <div>
-            <h2 id="provided-h" className="text-headline-sm text-fg">
-              Information provided
-            </h2>
-            <p className="text-body-md text-muted">
-              What was sent for this report, in the order of the form. Computed values are worked
-              out from the other answers.
-            </p>
-          </div>
-          {/* the request holds only what was sent, so every input it contains is listed */}
-          <ProvidedList values={fromCombinedInput(request)} research headingLevel={3} />
-        </section>
+      {values ? (
+        <InformationProvided values={values} result={result} research={researchView} />
       ) : null}
 
-      <footer className="space-y-3 rounded-2xl border border-outline-variant bg-surface p-6 text-body-sm text-muted print-avoid-break print:border-0 print:border-t print:p-0 print:pt-4">
-        <p className="text-label-lg text-fg">Model versions</p>
-        <ul className="flex flex-wrap gap-2">
-          {Object.entries(result.model_versions).map(([k, v]) => (
-            <li
-              key={k}
-              className="rounded-md bg-surface-container px-2 py-0.5 font-mono text-mono-sm text-on-primary-container"
-            >
-              {k}: {v}
-            </li>
-          ))}
-        </ul>
-        <p>
-          Explanations show how much of each model’s estimate a factor accounts for (its share), not
-          a change in risk, and not the cause of any condition. {BANNER_TEXT}
-        </p>
-      </footer>
+      <section aria-labelledby="details-h" className="space-y-6">
+        <h2 id="details-h" className="text-headline-sm text-fg">
+          Module details
+        </h2>
+        {researchView && !bDiagnosed ? (
+          <p className="text-body-md text-muted no-print">
+            The research models (full kidney model, exploratory cardiovascular-mortality model)
+            apply only when Module B ran.
+          </p>
+        ) : null}
+        {researchView && research.isError ? <ProblemAlert error={research.error} /> : null}
+        <EarlyDetectionCard r={m.early_detection} />
+        <ComplicationsCard
+          r={m.complications}
+          research={researchView && research.data ? research.data : null}
+        />
+        <ReadmissionCard r={m.readmission} />
+      </section>
+
+      <HowToRead versions={result.model_versions} />
     </article>
   );
 }

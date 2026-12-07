@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Patient Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#1D4ED8',
+        'teal-brand': '#3B82F6',
+        'mint': '#DBEAFE',
+        'mint-light': '#EFF6FF',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#3B82F6',
+        'light-on-secondary': '#1E1E1E',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-background': '#EFF6FF',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#EFF6FF',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#DBEAFE',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#BFDBFE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EFF6FF',
+        'dark-surface': '#111827',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-on-surface': '#EFF6FF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A8A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-gradient-to-b from-mint-light via-mint/30 to-mint-light dark:from-dark-background dark:via-dark-surface dark:to-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Shared Header -->
+    <header class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 items-center">
+        <div class="flex items-center justify-start">
+          <a href="#assess" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-sm">
+            <span data-design-text-token="label-lg">Assess</span>
+          </a>
+        </div>
+        <a href="#home" class="flex items-center justify-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">GlucoGuard AI</span>
+        </a>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <a href="#github" aria-label="View source on GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 bg-light-surface/80 text-light-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+          <button id="theme-toggle-header" type="button" aria-label="Toggle dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 bg-light-surface/80 text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+      <div class="h-px w-full bg-light-primary/15 dark:bg-dark-outline-variant"></div>
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant pb-1">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface-variant pb-1">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-on-surface-variant pb-1">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant pb-1">About</a>
+      </nav>
+    </header>
+
+    <!-- Report Header Card -->
+    <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Patient report</h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant font-mono text-mono-sm tabular-nums">ID: GG-2026-04819</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Generated 2026-12-06 at 18:30 UTC · Example P2 High-risk adult</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" class="rounded border-light-primary text-light-primary focus:ring-light-primary">
+            <span class="font-label text-label-md text-light-on-surface">Research view</span>
+          </label>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2.5 rounded-md border border-light-primary bg-light-surface text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span>Print / Save PDF</span>
+          </button>
+          <a href="#assess" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>New assessment</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Amber Disclaimer Line -->
+      <div class="rounded-xl bg-warning-bg border border-warning-border px-gutter-md py-2 flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-warning-icon text-title-md" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-warning-text">Clinical decision support — interpret risk estimates alongside full clinical history and confirmatory laboratory testing.</p>
+      </div>
+    </section>
+
+    <!-- Main Report Modules -->
+    <main class="flex flex-col gap-gutter-lg">
+
+      <!-- Module A · Detect -->
+      <article class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary uppercase">MODULE A · DETECT</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Early diabetes detection</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span>Estimate available</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Risk Pill, Probability & Gauge + 2x2 Info Grid -->
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">signal_cellular_alt</span>
+                <span>High risk</span>
+              </span>
+              <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">60.3%</span>
+            </div>
+
+            <p class="font-label text-label-md text-light-on-surface-variant tabular-nums">Estimated probability 60.3%</p>
+
+            <!-- Gauge vs Baseline (14.2%) and Threshold (35.0%) -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <div class="relative h-3 w-full rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 60.3%;"></div>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                <span>0%</span>
+                <span>Baseline: 14.2%</span>
+                <span>Threshold: 35.0%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- 2x2 Info Grid -->
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <div class="rounded-xl bg-light-surface-container-low p-3 border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant block">Population baseline</span>
+                <span class="font-headline text-title-md text-light-on-surface tabular-nums">14.2%</span>
+              </div>
+              <div class="rounded-xl bg-light-surface-container-low p-3 border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant block">Threshold</span>
+                <span class="font-headline text-title-md text-light-on-surface tabular-nums">35.0%</span>
+              </div>
+              <div class="rounded-xl bg-light-surface-container-low p-3 border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant block">Sensitivity</span>
+                <span class="font-headline text-title-md text-light-on-surface tabular-nums">84.6%</span>
+              </div>
+              <div class="rounded-xl bg-light-surface-container-low p-3 border border-light-outline-variant">
+                <span class="font-body text-body-sm text-light-on-surface-variant block">PPV</span>
+                <span class="font-headline text-title-md text-light-on-surface tabular-nums">71.8%</span>
+              </div>
+            </div>
+
+            <!-- Info Callout -->
+            <div class="rounded-xl bg-light-secondary-container border border-light-outline-variant p-3 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">science</span>
+              <span class="font-label text-label-md text-light-on-secondary-container">Consider an HbA1c or fasting glucose test</span>
+            </div>
+          </div>
+
+          <!-- Right: Diverging Feature Attributions -->
+          <div class="col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">What the estimate was associated with</h3>
+              <div class="flex items-center gap-gutter-md font-label text-label-sm">
+                <span class="inline-flex items-center gap-1 text-warning-text"><span class="w-2.5 h-2.5 rounded-sm bg-warm-orange inline-block"></span>Raised estimate</span>
+                <span class="inline-flex items-center gap-1 text-light-primary"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary inline-block"></span>Lowered estimate</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-12 items-center gap-gutter-sm">
+                <span class="col-span-4 font-body text-body-sm text-light-on-surface">Waist-to-height ratio (0.56)</span>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2"></div>
+                  <div class="w-1/2"><div class="h-3 rounded-r bg-warm-orange" style="width: 78%;"></div></div>
+                </div>
+                <span class="col-span-3 text-right font-mono text-mono-sm text-warning-text tabular-nums">+34% of explanation</span>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-gutter-sm">
+                <span class="col-span-4 font-body text-body-sm text-light-on-surface">Systolic BP (138 mmHg)</span>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2"></div>
+                  <div class="w-1/2"><div class="h-3 rounded-r bg-warm-orange" style="width: 56%;"></div></div>
+                </div>
+                <span class="col-span-3 text-right font-mono text-mono-sm text-warning-text tabular-nums">+24% of explanation</span>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-gutter-sm">
+                <span class="col-span-4 font-body text-body-sm text-light-on-surface">BMI (28.4 kg/m²)</span>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2"></div>
+                  <div class="w-1/2"><div class="h-3 rounded-r bg-warm-orange" style="width: 44%;"></div></div>
+                </div>
+                <span class="col-span-3 text-right font-mono text-mono-sm text-warning-text tabular-nums">+19% of explanation</span>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-gutter-sm">
+                <span class="col-span-4 font-body text-body-sm text-light-on-surface">Physical activity (Moderate)</span>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2 flex justify-end"><div class="h-3 rounded-l bg-light-primary" style="width: 38%;"></div></div>
+                  <div class="w-1/2"></div>
+                </div>
+                <span class="col-span-3 text-right font-mono text-mono-sm text-light-primary tabular-nums">-14% of explanation</span>
+              </div>
+
+              <div class="grid grid-cols-12 items-center gap-gutter-sm">
+                <span class="col-span-4 font-body text-body-sm text-light-on-surface">Age (44 years)</span>
+                <div class="col-span-5 flex items-center">
+                  <div class="w-1/2 flex justify-end"><div class="h-3 rounded-l bg-light-primary" style="width: 24%;"></div></div>
+                  <div class="w-1/2"></div>
+                </div>
+                <span class="col-span-3 text-right font-mono text-mono-sm text-light-primary tabular-nums">-9% of explanation</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty pt-gutter-xs">
+              Elevated waist-to-height ratio (0.56) and systolic blood pressure (138 mmHg) contributed most strongly to the 60.3% screening estimate, partially offset by moderate physical activity and younger age.
+            </p>
+
+            <!-- Soft Amber Less Certain Note -->
+            <div class="rounded-xl bg-warning-bg border border-warning-border px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning-icon text-title-md" aria-hidden="true">warning</span>
+              <span class="font-body text-body-sm text-warning-text">Less certain: fasting triglycerides and HDL cholesterol were not provided and were imputed from cohort medians.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module B · Protect (2x2 Sub-cards) -->
+      <article class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary uppercase">MODULE B · PROTECT</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Complication risk profile</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-bg text-warning-text border border-warning-border font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md text-warning-icon" aria-hidden="true">info</span>
+            <span>Insufficient data</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">Kidney (Nephropathy)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Requires eGFR &amp; UACR</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-slate-bg text-slate-muted font-label text-label-sm">Average risk</span>
+          </div>
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">Cardiovascular</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">SBP &amp; lipid profile</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Elevated risk</span>
+          </div>
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">Eye (Retinopathy)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Diabetes duration &amp; HbA1c</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Lower risk</span>
+          </div>
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-headline text-title-md text-light-on-surface block">Nerve (Neuropathy)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Glycemic &amp; height markers</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Lower risk</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module C · Predict (3-step Tier Indicator) -->
+      <article class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary uppercase">MODULE C · PREDICT</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">30-day hospital readmission</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-bg text-slate-muted font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove_circle_outline</span>
+              <span>Not applicable</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-bg text-purple-invalid font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">error_outline</span>
+              <span>Invalid</span>
+            </span>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-3 text-center">
+            <span class="font-label text-label-md text-light-on-surface-variant">Lower</span>
+          </div>
+          <div class="rounded-xl border-2 border-light-primary bg-light-primary-container p-3 text-center">
+            <span class="font-label text-label-lg text-light-on-primary-container">Average</span>
+          </div>
+          <div class="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-3 text-center">
+            <span class="font-label text-label-md text-light-on-surface-variant">High</span>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Models: Detect-XGBoost v1.4.2 · Protect-Suite v1.2.1 · Predict-Readmit-GBM v2.0.1 · SHAP-Explainer-Core v1.0.0</span>
+        </footer>
+      </article>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">GlucoGuard AI</span>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Advancing transparent, reproducible diabetes risk intelligence through explainable machine learning.</p>
+      </div>
+      <div class="h-px w-full bg-light-primary/15"></div>
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Language" class="rounded-md border border-light-primary/25 bg-light-surface text-light-on-surface font-label text-label-md px-3 py-1.5">
+            <option value="en">English</option>
+            <option value="si">Sinhala (සිංහල)</option>
+          </select>
+          <button id="theme-toggle-footer" type="button" class="inline-flex items-center gap-gutter-xs rounded-md border border-light-primary/25 bg-light-surface text-light-on-surface font-label text-label-md px-3 py-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dark_mode</span>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">GlucoGuard AI · Clinical Intelligence · Version 1.0.0</p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+      var h = document.getElementById('theme-toggle-header');
+      var f = document.getElementById('theme-toggle-footer');
+      if (h) h.addEventListener('click', toggleTheme);
+      if (f) f.addEventListener('click', toggleTheme);
+    })();
+  </script>
+
+
+</body></html>

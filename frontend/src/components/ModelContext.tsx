@@ -1,76 +1,75 @@
 /**
- * Threshold and population context for one model, from /models and /models/{id}/evaluation.
- * Every number is read from the API (Phase 07 evaluation files); nothing is computed here
- * beyond formatting.
+ * Threshold and population context for one model as a 2x2 grid (population baseline,
+ * threshold, sensitivity, PPV), from /models and /models/{id}/evaluation. Every number is read
+ * from the API (Phase 07 evaluation files); nothing is computed here beyond formatting. The
+ * report's "How to read this report" page explains each term.
  */
 import { useEvaluation, useModels } from "@/api/hooks";
 import { pct, pctCi } from "@/lib/format";
-import { outcomeText } from "@/lib/models";
+import { baselineOf } from "@/lib/report";
+
+function Cell({ term, value, detail }: { term: string; value: string; detail: string }) {
+  return (
+    <div className="rounded-lg border border-outline-variant bg-surface px-3 py-2">
+      <dt className="text-label-sm text-muted">{term}</dt>
+      <dd>
+        <span className="text-title-md tabular-nums">{value}</span>
+        <span className="block text-body-sm text-muted">{detail}</span>
+      </dd>
+    </div>
+  );
+}
 
 export function ModelContext({
   modelId,
-  label,
   threshold,
   point = "primary",
 }: {
   modelId: string;
-  label: string;
   threshold: number | null;
   point?: "primary" | "capacity";
 }) {
   const models = useModels();
   const evaluation = useEvaluation(modelId);
-  const info = models.data?.models.find((m) => m.id === modelId);
-  const validation = (info?.validation ?? {}) as Record<string, unknown>;
-  const valPrev = typeof validation.prevalence === "number" ? validation.prevalence : null;
+  const baseline = baselineOf(models.data?.models, modelId);
   const ev = evaluation.data;
   const op = ev?.operating_points[point];
-  const vt = ev?.val_vs_test.metrics;
-  const outcome = outcomeText(label);
+  const vt = point === "primary" ? ev?.val_vs_test.metrics : undefined;
   return (
     <dl
-      className="grid gap-x-6 gap-y-2 text-body-md sm:grid-cols-2"
+      className="report-context grid grid-cols-2 gap-2 text-body-md"
       data-testid={`context-${modelId}`}
     >
-      <div>
-        <dt className="text-muted">Population baseline</dt>
-        <dd>
-          {valPrev !== null ? `${pct(valPrev)} of the validation sample` : "—"}
-          {ev ? ` · ${pct(ev.summary.prevalence)} of the test sample` : ""} had {outcome}.
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted">Threshold</dt>
-        <dd>
-          {threshold !== null ? pct(threshold) : "—"}
-          {point === "primary" ? (
-            <>
-              {" "}
-              — chosen on validation data to catch at least 80% of people with {outcome}, so many
-              people are flagged
-              {op ? ` (${pct(op.flagged_share)} of the test sample)` : ""}.
-            </>
-          ) : (
-            <> — the top 20% of estimated risk.</>
-          )}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted">Sensitivity at this threshold</dt>
-        <dd>
-          {point === "primary" && vt?.sensitivity
-            ? `validation ${pct(vt.sensitivity.validation)} · `
-            : ""}
-          test {op ? pctCi(op.ci.sensitivity) : "—"}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-muted">PPV (flagged who had {outcome})</dt>
-        <dd>
-          {point === "primary" && vt?.ppv ? `validation ${pct(vt.ppv.validation)} · ` : ""}
-          test {op ? pctCi(op.ci.ppv) : "—"}
-        </dd>
-      </div>
+      <Cell
+        term="Population baseline"
+        value={pct(baseline)}
+        detail={`validation; test ${ev ? pct(ev.summary.prevalence) : "—"}`}
+      />
+      <Cell
+        term={point === "primary" ? "Threshold" : "Top-20% threshold"}
+        value={pct(threshold)}
+        detail={
+          point === "primary"
+            ? `flags ${op ? pct(op.flagged_share) : "—"} of the test sample`
+            : "top 20% of estimated risk"
+        }
+      />
+      <Cell
+        term="Sensitivity"
+        value={
+          vt?.sensitivity
+            ? pct(vt.sensitivity.validation)
+            : op
+              ? pct(op.ci.sensitivity.estimate)
+              : "—"
+        }
+        detail={`${vt?.sensitivity ? "validation; " : ""}test ${op ? pctCi(op.ci.sensitivity) : "—"}`}
+      />
+      <Cell
+        term="PPV"
+        value={vt?.ppv ? pct(vt.ppv.validation) : op ? pct(op.ci.ppv.estimate) : "—"}
+        detail={`${vt?.ppv ? "validation; " : ""}test ${op ? pctCi(op.ci.ppv) : "—"}`}
+      />
     </dl>
   );
 }
