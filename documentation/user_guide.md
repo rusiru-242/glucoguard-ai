@@ -89,9 +89,9 @@ Other features:
 - **Download PDF** opens the browser's print dialog for an A4 report; choose "Save as PDF".
   The suggested file name is `GlucoGuard_Report_<PatientID>_<date>.pdf`. The printed report
   has:
-  - **On every page:** a header with the logo, the research-prototype notice, a report ID
-    (random, made in your browser), the patient ID and the time it was generated, and a
-    footer with "Page X of Y", the app version and the notice again.
+  - **On every page:** a header with the logo, a report ID (random, made in your browser),
+    the patient ID and the time it was generated, and a footer with the app version and
+    "Page X of Y".
   - **Page 1, Summary:** an "At a glance" table (one row per model: status, risk category,
     probability, population baseline, what it means, or why it did not run) and how many of
     each module's inputs were provided.

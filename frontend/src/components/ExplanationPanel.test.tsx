@@ -1,3 +1,4 @@
+import { withoutPrototypeNotice } from "@/lib/format";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CombinedResult, Explanation } from "@/api/types";
@@ -42,7 +43,11 @@ describe("explanation panel", () => {
 
   it("shows grouped display names and the plain-language text", () => {
     render(<ExplanationPanel explanation={explanation} />);
-    expect(screen.getByText(explanation.text, { exact: false })).toBeInTheDocument();
+    // the API text ends with the research-prototype sentence; the site footer carries it instead
+    expect(
+      screen.getByText(withoutPrototypeNotice(explanation.text), { exact: false }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Research prototype/i)).toBeNull();
     const group = [...explanation.top_increasing, ...explanation.top_decreasing].find(
       (i) => i.kind === "group",
     );

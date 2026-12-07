@@ -39,7 +39,18 @@ const MARKDOWN_COMPONENTS: Components = {
 import { ci, humanize, MODEL_TYPE, num, pct, pctCi } from "@/lib/format";
 import { GROUP_LABEL, modelTitle, outcomeText, VARIABLE_LABEL } from "@/lib/models";
 
-const MODEL_CARDS = (cards as { cards: Record<string, string> }).cards;
+/** The generated cards open and close with a research-prototype line; the site carries that statement
+ * in its footer, so the cards are shown without it. */
+const CARD_NOTICE = /^\*\*Research prototype - not for clinical diagnosis\.\*\*\s*$/gm;
+const MODEL_CARDS = Object.fromEntries(
+  Object.entries((cards as { cards: Record<string, string> }).cards).map(([id, md]) => [
+    id,
+    md
+      .replace(CARD_NOTICE, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim(),
+  ]),
+);
 
 const METRIC_LABEL: Record<string, string> = {
   roc_auc: "ROC-AUC",

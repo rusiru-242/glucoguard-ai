@@ -68,9 +68,9 @@ Use NVDA (Windows) or VoiceOver (macOS) for 10-15 minutes.
 
 - [ ] From the Report page, type a "Prepared for" label, then **Download PDF** → "Save as PDF"
       (A4). The suggested name is `GlucoGuard_Report_<PatientID>_<date>.pdf`.
-- [ ] Every page has the header (logo, "Research prototype — not for clinical diagnosis.",
-      report ID, patient ID, generated time) and the footer ("Page X of Y", version, notice).
-      The notice appears nowhere else in the printout; the demo notice prints once on page 1.
+- [ ] Every page has the header (logo, report ID, patient ID, generated time) and the footer
+      (version, "Page X of Y"). "Research prototype — not for clinical diagnosis." appears
+      nowhere in the printout; the demo notice prints once on page 1.
 - [ ] Page 1 holds the "At a glance" table and data completeness; "Information provided"
       starts a new page and lists the inputs in form order; "How to read this report" is last.
 - [ ] No blank or nearly blank pages; table rows and sub-card headings are not split.

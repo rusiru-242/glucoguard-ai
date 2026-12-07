@@ -34,9 +34,10 @@ export const MODEL_TYPE: Record<string, string> = {
 };
 
 /**
- * Print / PDF: the research-prototype notice is printed once at the top and once in the
- * footer, so module disclaimers and explanation texts are printed without their own copy
- * of it (the rest of the text, e.g. "associations, not forecasts", is kept).
+ * Module disclaimers and explanation texts from the API start or end with the
+ * research-prototype notice; the app and the printed report show them without it (by the
+ * user's decision; the site footer states it). The rest, e.g. "associations, not forecasts",
+ * is kept.
  */
 export function withoutPrototypeNotice(text: string): string {
   return text
