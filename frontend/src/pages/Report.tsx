@@ -21,7 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
-import { pct } from "@/lib/format";
+import { pct, withoutPrototypeNotice } from "@/lib/format";
 import { COMPLICATION_TITLE, modelIdFromVersion, outcomeText } from "@/lib/models";
 import { toModuleBInput } from "@/lib/payload";
 import { useAssessment } from "@/state/assessment";
@@ -65,8 +65,8 @@ function ModuleCard({
   children?: React.ReactNode;
 }) {
   return (
-    <Card data-testid={`module-card-${code}`} className="print:break-inside-avoid-page">
-      <CardHeader>
+    <Card data-testid={`module-card-${code}`}>
+      <CardHeader className="print-keep-with-next">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-2">
             <Icon className="size-5 text-primary" aria-hidden />
@@ -76,7 +76,12 @@ function ModuleCard({
           </div>
           <StatusBadge status={status} />
         </div>
-        {disclaimer ? <CardDescription>{disclaimer}</CardDescription> : null}
+        {disclaimer ? (
+          <CardDescription>
+            <span className="no-print">{disclaimer}</span>
+            <span className="print-only-inline">{withoutPrototypeNotice(disclaimer)}</span>
+          </CardDescription>
+        ) : null}
       </CardHeader>
       <CardContent className="space-y-5">{children}</CardContent>
     </Card>
@@ -132,38 +137,42 @@ function EarlyDetectionCard({ r }: { r: EarlyDetection }) {
 
 function ComplicationBlock({ name, c }: { name: string; c: Complication }) {
   const modelId = modelIdFromVersion(c.model_version);
+  const ok = c.status === "ok" && c.probability !== null && c.risk_category;
   return (
     <section
-      className="space-y-4 rounded-md border border-border p-4 print-avoid-break"
+      className="space-y-4 rounded-md border border-border p-4"
       data-testid={`complication-${name}`}
       aria-label={COMPLICATION_TITLE[name] ?? name}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-semibold">
-          {COMPLICATION_TITLE[name] ?? name}
-          {c.research_model ? (
-            <Badge className="ml-2 border-warning/60 text-warning">
-              <FlaskConical aria-hidden /> Research model
-            </Badge>
-          ) : null}
-        </h3>
-        <StatusBadge status={c.status} />
+      {/* printed together: the sub-card header and its first lines */}
+      <div className="space-y-4 print-avoid-break">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">
+            {COMPLICATION_TITLE[name] ?? name}
+            {c.research_model ? (
+              <Badge className="ml-2 border-warning/60 text-warning">
+                <FlaskConical aria-hidden /> Research model
+              </Badge>
+            ) : null}
+          </h3>
+          <StatusBadge status={c.status} />
+        </div>
+        <Reasons status={c.status} reasons={c.reasons} />
+        {c.notes?.length ? <p className="text-xs text-muted">{c.notes.join(" ")}</p> : null}
+        {ok ? (
+          <>
+            <Estimate probability={c.probability!} category={c.risk_category!} />
+            <p className="text-sm">
+              Estimated chance of {outcomeText(c.label)} (an association at the survey visit, not a
+              forecast).
+            </p>
+          </>
+        ) : null}
       </div>
-      <Reasons status={c.status} reasons={c.reasons} />
-      {c.notes?.length ? <p className="text-xs text-muted">{c.notes.join(" ")}</p> : null}
-      {c.status === "ok" && c.probability !== null && c.risk_category ? (
-        <>
-          <Estimate probability={c.probability} category={c.risk_category} />
-          <p className="text-sm">
-            Estimated chance of {outcomeText(c.label)} (an association at the survey visit, not a
-            forecast).
-          </p>
-          {modelId ? (
-            <ModelContext modelId={modelId} label={c.label} threshold={c.threshold} />
-          ) : null}
-          {c.explanation ? <ExplanationPanel explanation={c.explanation} /> : null}
-        </>
+      {ok && modelId ? (
+        <ModelContext modelId={modelId} label={c.label} threshold={c.threshold} />
       ) : null}
+      {ok && c.explanation ? <ExplanationPanel explanation={c.explanation} /> : null}
     </section>
   );
 }
@@ -332,8 +341,11 @@ export function ReportPage() {
   const m = result.modules;
   return (
     <article className="space-y-6" aria-labelledby="report-h">
-      <div className="print-only text-sm font-semibold">
-        GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}
+      <div className="print-only space-y-1 border-b border-border pb-2 text-sm">
+        <p className="font-semibold">
+          GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}
+        </p>
+        <p className="text-xs">{withoutPrototypeNotice(result.disclaimer)}</p>
       </div>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -356,7 +368,7 @@ export function ReportPage() {
         </div>
       </header>
 
-      <Alert tone="warning" title={BANNER_TEXT}>
+      <Alert tone="warning" title={BANNER_TEXT} className="no-print">
         {result.disclaimer}
       </Alert>
 

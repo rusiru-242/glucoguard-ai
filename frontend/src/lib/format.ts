@@ -32,3 +32,15 @@ export const MODEL_TYPE: Record<string, string> = {
   catboost: "CatBoost",
   cox_ph_ridge: "Cox proportional hazards (ridge)",
 };
+
+/**
+ * Print / PDF: the research-prototype notice is printed once at the top and once in the
+ * footer, so module disclaimers and explanation texts are printed without their own copy
+ * of it (the rest of the text, e.g. "associations, not forecasts", is kept).
+ */
+export function withoutPrototypeNotice(text: string): string {
+  return text
+    .replace(/^Research prototype\s*[-—]\s*not a clinical [a-z]+ tool\.\s*/i, "")
+    .replace(/\s*Research prototype\s*[-—]\s*not for clinical diagnosis\.\s*$/i, "")
+    .trim();
+}

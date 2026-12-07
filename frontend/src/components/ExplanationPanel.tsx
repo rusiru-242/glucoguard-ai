@@ -4,6 +4,7 @@
  * read here: their scales differ between models (documentation/api/explanation_schema.md,
  * "UI-safe fields").
  */
+import { withoutPrototypeNotice } from "@/lib/format";
 import { ArrowDown, ArrowUp, CircleHelp } from "lucide-react";
 import type { Explanation, ExplanationItem } from "@/api/types";
 import { cn } from "@/lib/utils";
@@ -86,9 +87,9 @@ export function ExplanationPanel({
   const lessCertain =
     explanation.notes.includes(LESS_CERTAIN) || explanation.text.includes(LESS_CERTAIN);
   return (
-    <section aria-label={title} className="space-y-3 print-avoid-break">
-      <h4 className="text-sm font-semibold">{title}</h4>
-      <div className="flex flex-wrap gap-4 text-xs text-muted" aria-hidden>
+    <section aria-label={title} className="space-y-3">
+      <h4 className="print-keep-with-next text-sm font-semibold">{title}</h4>
+      <div className="print-keep-with-next flex flex-wrap gap-4 text-xs text-muted" aria-hidden>
         <span className="flex items-center gap-1">
           <span
             className="inline-block h-3 w-5 rounded-sm"
@@ -128,7 +129,10 @@ export function ExplanationPanel({
           <strong>Less certain:</strong> {LESS_CERTAIN}
         </p>
       ) : null}
-      <p className="text-sm leading-relaxed">{explanation.text}</p>
+      <p className="text-sm leading-relaxed">
+        <span className="no-print">{explanation.text}</span>
+        <span className="print-only-inline">{withoutPrototypeNotice(explanation.text)}</span>
+      </p>
     </section>
   );
 }
