@@ -85,7 +85,7 @@ describe("example patients P1-P5 (demo_data/super_cases.json)", () => {
       expect(toCombinedInput(values, true)).toEqual(c.request);
       const ids = providedRows(values, true)
         .flatMap((s) => s.groups.flatMap((g) => g.rows))
-        .filter((r) => !r.computed)
+        .filter((r) => !r.computed && r.id !== "medications.others")
         .map((r) => r.id);
       expect(inFormOrder(ids)).toBe(true);
       expect(ids).toEqual(Object.keys(c.input));

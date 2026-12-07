@@ -20,6 +20,8 @@ export interface FormMeta {
   age_group: { bins: number[]; labels: string[] };
   hypertension: { sbp_min: number; dbp_min: number };
   form: Record<string, "asked" | "research" | "derived" | "removed" | "unused">;
+  /** field -> module -> role from the field audit (core…, optional = research only, eligibility, …) */
+  roles: Record<string, Partial<Record<"A" | "B" | "C", string>>>;
 }
 export const FORM_META = meta as unknown as FormMeta;
 
@@ -168,6 +170,9 @@ export interface DerivedRow {
   id: string;
   label: string;
   value: string | null;
+  /** unit of the value, if any (shown after it; a separate column in the report) */
+  unit: string | null;
+  /** how it is worked out (the report prints it as a footnote) */
   note: string;
 }
 
@@ -181,12 +186,19 @@ const fixed = (n: number | null, d: number) => (n === null ? null : n.toFixed(d)
 export function autoRow(key: string, v: Values): DerivedRow | null {
   switch (key) {
     case "bmi":
-      return { id: key, label: "BMI (kg/m²)", value: fixed(bmi(v), 1), note: "Weight ÷ height²" };
+      return {
+        id: key,
+        label: "BMI",
+        value: fixed(bmi(v), 1),
+        unit: "kg/m²",
+        note: "Weight ÷ height²",
+      };
     case "waist_height_ratio":
       return {
         id: key,
         label: "Waist-to-height ratio",
         value: fixed(waistHeightRatio(v), 2),
+        unit: null,
         note: "Waist ÷ height",
       };
     case "hypertension":
@@ -194,13 +206,15 @@ export function autoRow(key: string, v: Values): DerivedRow | null {
         id: key,
         label: "High blood pressure, measured or treated",
         value: yn(hypertension(v)),
+        unit: null,
         note: `Systolic ≥ ${FORM_META.hypertension.sbp_min} or diastolic ≥ ${FORM_META.hypertension.dbp_min} mmHg, told of high blood pressure, or on medication`,
       };
     case "non_hdl":
       return {
         id: key,
-        label: "Non-HDL cholesterol (mg/dL)",
+        label: "Non-HDL cholesterol",
         value: fixed(nonHdl(v), 0),
+        unit: "mg/dL",
         note: "Total − HDL cholesterol",
       };
     case "diabetes_duration_years":
@@ -208,6 +222,7 @@ export function autoRow(key: string, v: Values): DerivedRow | null {
         id: key,
         label: "Years since diagnosis",
         value: fixed(yearsSinceDiagnosis(v), 0),
+        unit: "years",
         note: "Age − age at diagnosis",
       };
     case "age_band":
@@ -215,6 +230,7 @@ export function autoRow(key: string, v: Values): DerivedRow | null {
         id: key,
         label: "Age band",
         value: encounterAgeBand(v),
+        unit: null,
         note: "From the age in Patient & demographics",
       };
     case "on_diabetes_medication":
@@ -222,6 +238,7 @@ export function autoRow(key: string, v: Values): DerivedRow | null {
         id: key,
         label: "Diabetes medication",
         value: yn(medicationSummary(v).on_diabetes_medication),
+        unit: null,
         note: "Yes when a drug in the medication list is not “No”",
       };
     default:

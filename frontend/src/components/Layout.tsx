@@ -1,5 +1,6 @@
 import { ClipboardList, Moon, Sun } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router";
+import { APP_VERSION } from "@/lib/version";
 import { Logo } from "@/components/Logo";
 import { ResearchBanner } from "@/components/ResearchBanner";
 import { buttonVariants } from "@/components/ui/button";
@@ -14,8 +15,6 @@ const NAV = [
   { to: "/models", label: "Model performance" },
   { to: "/about", label: "Methods & limitations" },
 ];
-
-const APP_VERSION = "1.0.0";
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme();
