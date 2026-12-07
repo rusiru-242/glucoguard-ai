@@ -1,6 +1,6 @@
 """Download, verify and install the trained models before the API starts (Phase 12).
 
-    python scripts/fetch_models.py                 # what the container runs at start
+    python scripts/fetch_models.py                 # what the image build and the container run
     python scripts/fetch_models.py --url file:///path/to/glucoguard-models-v1.0.0.zip
 
 1. If every model in ``models/`` is present and passes its checks (model hash = metadata, SHAP
@@ -11,9 +11,17 @@
    its contents must match its manifest, its JSON files must equal the committed ones, and every
    model must match its metadata (shared/utilities/model_bundle.py). Only then is it installed.
 
-Exit 0 when the models are installed and verified, 1 on any failure: the container then stops
-instead of serving unverified models. Only the URL's scheme and host are printed (a mirror URL
-may carry a token).
+Private repository: set ``MODELS_RELEASE_URL`` to the release asset's API URL
+(``https://api.github.com/repos/<owner>/<repo>/releases/assets/<id>``) and give a token with read
+access to the repository's contents in ``MODELS_RELEASE_TOKEN``, or in a file named by
+``MODELS_RELEASE_TOKEN_FILE`` (default ``/run/secrets/MODELS_RELEASE_TOKEN``: a Docker BuildKit
+secret, e.g. a Render secret file). The token is sent only to the URL's own host
+(``Authorization`` is not forwarded on GitHub's redirect to its download storage) and is never
+printed. Public repository: no token needed.
+
+Exit 0 when the models are installed and verified, 1 on any failure: the image build or the
+container then stops instead of serving unverified models. Only the URL's scheme and host are
+printed (a mirror URL may carry a token).
 """
 
 import sys
@@ -38,6 +46,31 @@ RELEASE = ROOT / "configs" / "release.yaml"
 MAX_BYTES = 512 * 1024 * 1024
 TIMEOUT_S = 60
 ATTEMPTS = 3
+TOKEN_FILE = "/run/secrets/MODELS_RELEASE_TOKEN"
+
+
+def release_token() -> str | None:
+    """MODELS_RELEASE_TOKEN, else the secret file (MODELS_RELEASE_TOKEN_FILE); None if neither."""
+    token = os.environ.get("MODELS_RELEASE_TOKEN", "").strip()
+    if token:
+        return token
+    path = Path(os.environ.get("MODELS_RELEASE_TOKEN_FILE") or TOKEN_FILE)
+    try:
+        token = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return token or None
+
+
+def make_request(url: str, token: str | None) -> urllib.request.Request:
+    req = urllib.request.Request(url, headers={"User-Agent": "glucoguard-fetch-models"})
+    if token and urlsplit(url).scheme == "https":
+        # not forwarded on redirects: GitHub sends asset downloads on to signed storage URLs,
+        # which reject (and must never see) the token
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
+        if urlsplit(url).hostname == "api.github.com":
+            req.add_header("Accept", "application/octet-stream")
+    return req
 
 
 def where(url: str) -> str:
@@ -45,14 +78,14 @@ def where(url: str) -> str:
     return f"{parts.scheme}://{parts.hostname or ''}" if parts.scheme != "file" else "file://"
 
 
-def download(url: str, target: Path) -> int:
+def download(url: str, target: Path, token: str | None = None) -> int:
     """Stream ``url`` to ``target``; retried, size-capped. Returns the byte count."""
     if urlsplit(url).scheme not in ("https", "http", "file"):
         raise ValueError("MODELS_RELEASE_URL must be an https, http or file URL")
     last: Exception | None = None
     for attempt in range(1, ATTEMPTS + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "glucoguard-fetch-models"})
+            req = make_request(url, token)
             with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r, target.open("wb") as out:
                 total = 0
                 while chunk := r.read(1 << 20):
@@ -66,6 +99,7 @@ def download(url: str, target: Path) -> int:
             if isinstance(exc, ValueError) or attempt == ATTEMPTS:
                 break
             time.sleep(2**attempt)
+    # the message never includes the token (urllib errors carry the status and reason only)
     raise RuntimeError(f"download failed ({type(last).__name__}: {last})")
 
 
@@ -81,12 +115,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"models present and verified ({release['version']}); nothing to download")
         return 0
     url = args.url or os.environ.get("MODELS_RELEASE_URL") or release["url"]
-    print(f"fetching models {release['version']} from {where(url)}", flush=True)
+    token = release_token()
+    auth = " with a token" if token else ""
+    print(f"fetching models {release['version']} from {where(url)}{auth}", flush=True)
     start = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="glucoguard_fetch_", ignore_cleanup_errors=True) as tmp:
         zip_path = Path(tmp) / release["file"]
         try:
-            size = download(url, zip_path)
+            size = download(url, zip_path, token)
             installed = install(zip_path, release["sha256"], dest)
         except (BundleError, RuntimeError, ValueError) as exc:
             print(f"ERROR: models not installed: {exc}", file=sys.stderr)

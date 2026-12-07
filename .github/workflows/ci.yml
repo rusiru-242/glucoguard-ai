@@ -222,3 +222,86 @@ jobs:
       - name: Stop
         if: always()
         run: docker compose -f docker-compose.yml -f deploy/ci/compose.ci.yml down -v
+
+  render-free:
+    # Render's free web service has 512 MB. The image runs with that limit and
+    # RUNTIME_PROFILE=render-free through the smoke test, a 1,000-row batch and the profile's
+    # heaviest allowed batch (200 high-risk rows, every explanation); the job fails if the
+    # working-set peak exceeds MEMORY_CEILING_MIB or the container is OOM-killed.
+    name: Render free profile (512 MB container, memory ceiling)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MEMORY_CEILING_MIB: "450"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Models (the published release, else the fixture models)
+        id: models
+        run: |
+          url=$(python -c "import yaml; print(yaml.safe_load(open('configs/release.yaml'))['models']['url'])")
+          if curl -sfIL -o /dev/null "$url"; then
+            echo "real=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Models::measured with the published release (the real models)"
+          else
+            python deploy/ci/prepare_fixture_bundle.py
+            echo "real=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Models::the release asset is not published, so this job measures the synthetic FIXTURE models; the number says nothing about the real models (publish the release, see documentation/deployment_render_vercel.md)"
+          fi
+      - name: Build image (models fetched and verified at build time when the release exists)
+        run: |
+          docker build --build-arg FETCH_MODELS_AT_BUILD=${{ steps.models.outputs.real }} \
+            -t glucoguard-ai:render .
+      - name: Run with --memory=512m and RUNTIME_PROFILE=render-free
+        run: |
+          extra=()
+          if [ "${{ steps.models.outputs.real }}" != "true" ]; then
+            extra=(-v "$PWD/ci-build/models:/home/user/app/models"
+                   -v "$PWD/ci-build/release.yaml:/home/user/app/configs/release.yaml:ro"
+                   -v "$PWD/dist:/bundle:ro"
+                   -e MODELS_RELEASE_URL=file:///bundle/glucoguard-models-ci.zip)
+          fi
+          # SQLite in the container's own disk, migrated at start: a throwaway CI database
+          # (production keeps AUTO_MIGRATE=false and uses Neon)
+          docker run -d --name api --memory=512m --memory-swap=512m \
+            -p 127.0.0.1:10000:10000 \
+            -e RUNTIME_PROFILE=render-free -e PORT=10000 -e WEB_CONCURRENCY=1 \
+            -e EXPLAIN_WORKERS=1 -e GUNICORN_TIMEOUT=300 -e FRONTEND_DIST= \
+            -e CORS_ORIGINS=https://ci.example.invalid \
+            -e DATABASE_URL=sqlite:////home/user/app/var/ci.db -e AUTO_MIGRATE=true \
+            -e PUBLIC_DEMO=true -e STORE_INPUTS=false -e RATE_LIMIT_ENABLED=true \
+            "${extra[@]}" glucoguard-ai:render
+          python deploy/ci/memory_check.py sample api mem.json > /dev/null 2>&1 &
+      - name: Smoke test, 1,000-row batch and the worst-case batch
+        run: |
+          set -o pipefail
+          python scripts/smoke_test_deploy.py http://127.0.0.1:10000 --wait-ready 300 \
+            --api-only --expect-demo-notice --batch-rows 1000 --skip-burst | tee smoke.txt
+          python deploy/ci/worst_case_batch.py http://127.0.0.1:10000 --rows 200 | tee -a smoke.txt
+          sleep 3 # one more sample after the jobs
+      - name: Memory ceiling
+        if: always()
+        run: |
+          set -o pipefail
+          touch mem.json.stop
+          sleep 2
+          status=0
+          python deploy/ci/memory_check.py report api mem.json --limit-mib "$MEMORY_CEILING_MIB"             | tee mem.txt || status=$?
+          real="${{ steps.models.outputs.real }}"
+          [ "$real" = "true" ] && models="real models" || models="FIXTURE models, release not published"
+          echo "::notice title=Render free memory (${models})::$(head -1 mem.txt)"
+          if [ -f smoke.txt ]; then
+            while read -r line; do echo "::notice title=Smoke test::${line}"; done < smoke.txt
+          fi
+          exit "$status"
+      - name: App logs on failure
+        if: failure()
+        run: docker logs api 2>&1 | tail -200
+      - name: Stop
+        if: always()
+        run: docker rm -f api || true

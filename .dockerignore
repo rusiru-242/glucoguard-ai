@@ -1,6 +1,7 @@
 # Whitelist: the build context holds only what the image needs. Everything else stays out,
 # in particular datasets/, .env files, model binaries (fetched and verified at start, never
-# copied from the working tree), virtual environments, node_modules, .git and scratch folders.
+# copied from the working tree), virtual environments, node_modules, .git and scratch folders,
+# and the secret files Render copies into the build context root (e.g. MODELS_RELEASE_TOKEN).
 *
 
 !backend/

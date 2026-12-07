@@ -5,9 +5,17 @@
 #   docker build -t glucoguard-ai .
 #   docker run -p 7860:7860 --env-file .env glucoguard-ai
 #
-# Model binaries are not in the image: at start, scripts/fetch_models.py downloads the release
-# bundle (configs/release.yaml, or MODELS_RELEASE_URL), verifies every hash and refuses to start
-# on any mismatch. Only committed text files (metadata, SHAP background records) are copied.
+# Model binaries are never copied from the working tree. scripts/fetch_models.py downloads the
+# release bundle (configs/release.yaml, or MODELS_RELEASE_URL), verifies every hash and refuses
+# on any mismatch:
+#   - at BUILD time with --build-arg FETCH_MODELS_AT_BUILD=true (Render sets it: cold starts then
+#     only re-check the installed files). A private release needs a token, given as the BuildKit
+#     secret MODELS_RELEASE_TOKEN (a Render secret file of that name), never as a build arg:
+#       docker build --build-arg FETCH_MODELS_AT_BUILD=true \
+#         --secret id=MODELS_RELEASE_TOKEN,src=token.txt -t glucoguard-ai .
+#   - otherwise at container start (the entrypoint), as before.
+# The entrypoint always re-verifies the installed models before serving.
+# Only committed text files (metadata, SHAP background records) are copied.
 
 ARG PYTHON_VERSION=3.11
 ARG NODE_VERSION=22
@@ -61,12 +69,23 @@ RUN mkdir -p var/jobs && chown user:user var var/jobs
 
 USER user
 
+# Build-time model fetch (see the header). Hosts that pass their environment as build args
+# (Render) set FETCH_MODELS_AT_BUILD and, for a mirror or a private asset, MODELS_RELEASE_URL.
+ARG FETCH_MODELS_AT_BUILD=false
+ARG MODELS_RELEASE_URL=""
+RUN --mount=type=secret,id=MODELS_RELEASE_TOKEN,uid=1000,required=false \
+    if [ "$FETCH_MODELS_AT_BUILD" = "true" ]; then \
+        python scripts/fetch_models.py; \
+    else \
+        echo "models are fetched when the container starts (FETCH_MODELS_AT_BUILD=false)"; \
+    fi
+
 # Production defaults (documentation/deployment.md); secrets such as DATABASE_URL come from the
 # host's environment, never from the image.
 ENV GLUCOGUARD_ENV=production \
+    RUNTIME_PROFILE=default \
     PORT=7860 \
     WEB_CONCURRENCY=1 \
-    JOB_EXECUTOR=process \
     JOB_WORKERS=1 \
     EXPLAIN_WORKERS=1 \
     FRONTEND_DIST=/home/user/app/frontend/dist \
