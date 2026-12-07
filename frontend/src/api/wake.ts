@@ -70,6 +70,8 @@ export async function probeReady(readyUrl: string): Promise<boolean> {
   const timer = setTimeout(() => ctrl.abort(), wakeStore.afterMs);
   try {
     const res = await fetch(readyUrl, { cache: "no-store", signal: ctrl.signal });
+    // read the (small) body: an unread body keeps the request open in the browser
+    await res.text();
     return res.ok;
   } catch {
     return false;
