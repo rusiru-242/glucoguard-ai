@@ -16,8 +16,6 @@ import json
 import re
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_SRC = ROOT / "frontend" / "src"
 
@@ -105,28 +103,14 @@ def test_explanation_examples_use_associated_with() -> None:
         assert "not for clinical diagnosis" in t.lower()
 
 
-@pytest.mark.parametrize(
-    "needle",
-    [
-        '<Alert tone="warning" title={BANNER_TEXT} className="no-print">',  # on screen
-        "{DEMO_TEXT}",  # printed once below the report header
-        "<PrintPageStyle",  # running header and footer of every printed page
-    ],
-)
-def test_report_and_print_view_carry_the_disclaimer(needle: str) -> None:
+def test_every_page_carries_the_research_prototype_statement_in_the_footer() -> None:
+    # By the user's decision (2026-12-07) the notice box on the report and the notice in the printed
+    # header and footer were removed; the statement stays in the site footer on every page.
+    layout = (FRONTEND_SRC / "components" / "Layout.tsx").read_text(encoding="utf-8")
+    assert "GlucoGuard AI is a research prototype. It is not a medical device" in layout
     report = (FRONTEND_SRC / "pages" / "Report.tsx").read_text(encoding="utf-8")
-    assert needle in report
-    banner = (FRONTEND_SRC / "components" / "ResearchBanner.tsx").read_text(encoding="utf-8")
-    assert "Research prototype — not for clinical diagnosis." in banner
-
-
-def test_printed_pages_carry_the_disclaimer_in_header_and_footer() -> None:
-    css = (FRONTEND_SRC / "lib" / "printPage.ts").read_text(encoding="utf-8")
-    assert "export const FOOTER_DISCLAIMER = BANNER_TEXT;" in css
-    header = css.split("@top-center")[1].split("}")[0]
-    footer = css.split("@bottom-right")[1].split("}")[0]
-    assert "cssString(BANNER_TEXT)" in header
-    assert "cssString(FOOTER_DISCLAIMER)" in footer
+    assert "{DEMO_TEXT}" in report  # the public-demo notice stays on the report
+    assert "<PrintPageStyle" in report  # running header and footer of every printed page
 
 
 def test_batch_downloads_carry_the_disclaimer() -> None:

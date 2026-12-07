@@ -206,10 +206,7 @@ export function ExplanationPanel({
           <strong>Less certain:</strong> {LESS_CERTAIN}
         </p>
       ) : null}
-      <p className="text-body-md">
-        <span className="no-print">{explanation.text}</span>
-        <span className="print-only-inline">{withoutPrototypeNotice(explanation.text)}</span>
-      </p>
+      <p className="text-body-md">{withoutPrototypeNotice(explanation.text)}</p>
     </section>
   );
 }

@@ -1,10 +1,9 @@
 /**
  * CSS for the printed report's running header and footer, drawn by the browser in the @page margin
- * boxes on every page: logo, name and the research-prototype notice; report ID, patient ID and
- * generated time; app version, "Page X of Y" and one short disclaimer line. The values are
+ * boxes on every page: logo and name; report ID, patient ID and generated time; app version and
+ * "Page X of Y". The values are
  * already in memory (the report ID is made in the browser); nothing is sent anywhere.
  */
-import { BANNER_TEXT } from "@/components/ResearchBanner";
 import { APP_VERSION } from "@/lib/version";
 
 /** The droplet mark (components/Logo.tsx) in the light theme's colours, as an image. */
@@ -17,9 +16,6 @@ const LOGO =
       '<path d="M12.5 19.5a3.5 3.5 0 0 0 3.5 3.5" fill="none" stroke="#1d4ed8" ' +
       'stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/></svg>',
   );
-
-/** The one disclaimer line printed in the footer (and once in the header). */
-export const FOOTER_DISCLAIMER = BANNER_TEXT;
 
 /** A CSS string literal: quotes and backslashes escaped, control characters dropped. */
 export function cssString(text: string): string {
@@ -55,11 +51,6 @@ export function pageCss({
     ${box} font-size: 10pt; font-weight: 700; color: #1d4ed8; vertical-align: bottom;
     padding-bottom: 3mm;
   }
-  @top-center {
-    content: ${cssString(BANNER_TEXT)};
-    ${box} font-size: 8pt; font-weight: 600; color: #92400e; vertical-align: bottom;
-    padding-bottom: 3mm;
-  }
   @top-right {
     content: ${right};
     white-space: pre-wrap; text-align: right;
@@ -72,10 +63,6 @@ export function pageCss({
   @bottom-center {
     content: "Page " counter(page) " of " counter(pages);
     ${box} font-size: 8pt; color: #1f2937; vertical-align: top; padding-top: 3mm;
-  }
-  @bottom-right {
-    content: ${cssString(FOOTER_DISCLAIMER)};
-    ${box} font-size: 7pt; color: #4b5563; vertical-align: top; padding-top: 3mm;
   }
 }`;
 }

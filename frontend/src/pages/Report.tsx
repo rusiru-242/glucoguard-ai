@@ -24,7 +24,7 @@ import { ExplanationPanel } from "@/components/ExplanationPanel";
 import { Logo } from "@/components/Logo";
 import { ModelContext } from "@/components/ModelContext";
 import { ProblemAlert } from "@/components/ProblemAlert";
-import { BANNER_TEXT, DEMO_TEXT } from "@/components/ResearchBanner";
+import { DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
 import { StatusBadge } from "@/components/StatusBadge";
 import { HowToRead } from "@/components/report/HowToRead";
@@ -190,10 +190,7 @@ function ModuleCard({
           <StatusBadge status={status} />
         </div>
         {disclaimer ? (
-          <CardDescription>
-            <span className="no-print">{disclaimer}</span>
-            <span className="print-only-inline">{withoutPrototypeNotice(disclaimer)}</span>
-          </CardDescription>
+          <CardDescription>{withoutPrototypeNotice(disclaimer)}</CardDescription>
         ) : null}
       </CardHeader>
       <CardContent className="space-y-5">{children}</CardContent>
@@ -599,10 +596,6 @@ export function ReportPage() {
           {DEMO_TEXT}
         </p>
       </header>
-
-      <Alert tone="warning" title={BANNER_TEXT} className="no-print">
-        {result.disclaimer}
-      </Alert>
 
       <section aria-label="Summary" className="space-y-6" data-testid="report-summary">
         <AtAGlance result={result} />

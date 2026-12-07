@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BANNER_TEXT } from "@/components/ResearchBanner";
 import { cssString, pageCss } from "./printPage";
 import { generatedText, newReportId, pdfFileName, reasonText } from "./report";
 import { APP_VERSION } from "./version";
@@ -37,10 +36,11 @@ describe("running header and footer", () => {
     expect(cssString("z".repeat(500))).toHaveLength(122);
   });
 
-  it("prints the notice in the header and footer, page numbers and the version", () => {
+  it("prints page numbers and the version, and no research-prototype notice", () => {
     const css = pageCss({ reportId: "GG-AAAA-BBBB", patientId: "p1", generated: "now" });
     expect(css).toMatch(/@page\s*\{[^@]*size:\s*A4/);
-    expect(css.split(BANNER_TEXT)).toHaveLength(3);
+    expect(css).not.toMatch(/Research prototype/i);
+    expect(css).not.toMatch(/@top-center|@bottom-right/);
     expect(css).toContain("counter(page)");
     expect(css).toContain("counter(pages)");
     expect(css).toContain(APP_VERSION);

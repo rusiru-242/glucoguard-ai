@@ -4,7 +4,6 @@ import { http } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import type { CombinedInput, CombinedResult } from "@/api/types";
 import { EXAMPLES, SUPER_CASES, toCombinedInput } from "@/lib/payload";
-import { BANNER_TEXT } from "@/components/ResearchBanner";
 import { STATUS_LABEL } from "@/lib/status";
 import undiagnosed from "@/test/fixtures/combined_undiagnosed.json";
 import { renderAt } from "@/test/render";
@@ -128,20 +127,17 @@ describe("report", () => {
     expect(await screen.findByText("No report yet")).toBeInTheDocument();
   });
 
-  it("prints the research-prototype notice once in the page header and once in the footer", async () => {
-    const { container } = renderReport(combined);
+  it("shows and prints the report without the research-prototype notice box", async () => {
+    renderReport(combined);
     await screen.findByRole("heading", { name: "Patient report" });
-    // the running header and footer are @page margin boxes of the report's own style element
+    // neither the running header and footer (@page margin boxes) nor the report itself
     const css = screen.getByTestId("print-page-style").textContent ?? "";
-    expect(css.split(BANNER_TEXT)).toHaveLength(3);
-    expect(css).toMatch(/@top-center\s*\{[^}]*Research prototype/);
-    expect(css).toMatch(/@bottom-right\s*\{[^}]*Research prototype/);
-    // what the print stylesheet shows of the page itself: everything except .no-print
-    const printed = container.cloneNode(true) as HTMLElement;
-    printed.querySelectorAll(".no-print, style").forEach((el) => el.remove());
-    const text = printed.textContent ?? "";
+    expect(css).not.toMatch(/Research prototype/i);
+    const report = screen.getByRole("article");
+    const text = report.textContent ?? "";
     expect(text).not.toMatch(/Research prototype/i);
-    // module-specific caveats are still printed
+    // the limitations page still says it is not a medical device; module caveats are still printed
+    expect(text).toMatch(/not a medical device and has not been clinically validated/);
     expect(text).toMatch(/not a forecast|predict whether one will develop/);
     expect(text).toMatch(/1999-2008 US hospital data/);
   });

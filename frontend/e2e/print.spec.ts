@@ -26,13 +26,11 @@ const cases = (
   ) as { cases: { key: string; label: string; input: Record<string, unknown> }[] }
 ).cases;
 
-const BANNER = "Research prototype — not for clinical diagnosis.";
 /**
  * Margin-box text is drawn glyph by glyph: compare without whitespace. The font's contextual
  * forms draw some hyphens with the minus glyph (U+2212): compare those as hyphens.
  */
 const squash = (s: string) => s.replace(/\s+/g, "").replace(/−/g, "-");
-const count = (hay: string, needle: string) => hay.split(squash(needle)).length - 1;
 
 async function openReport(page: Page, key: string) {
   await page.goto("/assess");
@@ -69,14 +67,14 @@ for (const c of cases) {
     // the running header and footer alone (their text is the same on every page but the counter)
     const chrome =
       squash(
-        `GlucoGuard AI ${BANNER} Report ${reportId} Patient ID ${patientId} Generated ` +
-          `${BANNER} Page 1 of ${pages.length} GlucoGuard AI v1.0.0`,
+        `GlucoGuard AI Report ${reportId} Patient ID ${patientId} Generated ` +
+          `Page 1 of ${pages.length} GlucoGuard AI v1.0.0`,
       ).length + 40;
     pages.forEach((text, i) => {
       const where = `page ${i + 1} of ${pages.length}`;
       expect(text, where).toContain(squash(`Page ${i + 1} of ${pages.length}`));
       expect(text, where).toContain("GlucoGuardAI");
-      expect(count(text, BANNER), `${where}: notice in header and footer only`).toBe(2);
+      expect(text, `${where}: no research-prototype notice`).not.toMatch(/researchprototype/i);
       expect(text, where).toContain(squash(`Report ${reportId}`));
       expect(text, where).toContain(squash(`Patient ID ${patientId}`));
       expect(text, where).toContain("Generated");
