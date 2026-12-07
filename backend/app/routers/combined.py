@@ -8,7 +8,7 @@ from fastapi import APIRouter, Body, Query, Request
 from pydantic import BaseModel, Field
 
 from backend.app.deps import RegistryDep
-from backend.app.routers.predict import ERRORS
+from backend.app.routers.predict import ERRORS, Strict
 from backend.app.schemas import examples as ex
 from backend.app.schemas.combined import CombinedInput
 from backend.app.schemas.predictions import (
@@ -17,6 +17,7 @@ from backend.app.schemas.predictions import (
     InvalidModuleResult,
     ReadmissionResult,
 )
+from backend.app.services import strict as strict_svc
 from backend.app.services.combined import run_combined
 from backend.app.services.jsonsafe import PredictionResponse
 from backend.app.services.records import record_combined
@@ -70,12 +71,19 @@ def combined(
         ),
     ],
     explain: Annotated[bool, Query(description="Add explanation blocks (default true)")] = True,
+    strict: Strict = False,
 ) -> PredictionResponse:
     """**Routing.** Module A (early detection) applies unless the patient is diagnosed or
     treated for diabetes; Module B (complications) applies to diagnosed patients; Module C
     (readmission) runs only if `hospital_encounter` is given. Every module returns its own
     `status` (`ok`, `not_applicable`, `insufficient_data` or `invalid`); one module's invalid
-    input never blocks another. Encounter age, gender and race default to the demographics."""
-    out = run_combined(reg, patient.flat(), explain)
+    input never blocks another. Encounter age, gender and race default to the demographics.
+
+    **strict=true** returns 422 (`required-fields-missing`) when a module that would run lacks
+    an input its models use; the default scores with missing values imputed."""
+    flat = patient.flat()
+    if strict:
+        strict_svc.check_combined(reg, patient.model_dump(), flat)
+    out = run_combined(reg, flat, explain)
     record_combined(request, out, patient.model_dump())
     return PredictionResponse(out)
