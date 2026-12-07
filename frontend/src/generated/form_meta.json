@@ -166,6 +166,234 @@
     "hospital_encounter.diag_2_group": "removed",
     "hospital_encounter.diag_3_group": "removed"
   },
+  "roles": {
+    "demographics.age_years": {
+      "A": "core",
+      "B": "core for kidney, cardiovascular, eye, neuropathy",
+      "C": "core: age_band or age_years (from demographics)"
+    },
+    "demographics.sex": {
+      "A": "core",
+      "B": "core for kidney, cardiovascular, neuropathy",
+      "C": "recommended"
+    },
+    "demographics.race_ethnicity": {
+      "A": "recommended",
+      "B": "recommended",
+      "C": "recommended"
+    },
+    "demographics.pregnant": {
+      "A": "eligibility"
+    },
+    "demographics.education": {
+      "A": "recommended"
+    },
+    "demographics.income_poverty_ratio": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "measurements.height_cm": {
+      "A": "core: bmi, or height_cm + weight_kg, or waist_cm",
+      "B": "recommended"
+    },
+    "measurements.weight_kg": {
+      "A": "core: bmi, or height_cm + weight_kg, or waist_cm",
+      "B": "recommended"
+    },
+    "measurements.waist_cm": {
+      "A": "core: bmi, or height_cm + weight_kg, or waist_cm",
+      "B": "recommended"
+    },
+    "measurements.systolic_bp": {
+      "A": "core",
+      "B": "core for kidney, cardiovascular"
+    },
+    "measurements.diastolic_bp": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "history.told_high_bp": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "history.on_bp_medication": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "labs.total_cholesterol": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "labs.hdl_cholesterol": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "labs.creatinine": {
+      "A": "recommended"
+    },
+    "labs.uric_acid": {
+      "A": "recommended",
+      "B": "optional"
+    },
+    "labs.bun": {
+      "B": "optional"
+    },
+    "history.smoking_status": {
+      "A": "recommended",
+      "B": "recommended"
+    },
+    "history.drank_alcohol_past_year": {
+      "A": "recommended"
+    },
+    "history.drinks_per_day": {
+      "A": "recommended"
+    },
+    "history.sedentary_minutes_per_day": {
+      "A": "recommended"
+    },
+    "history.told_high_cholesterol": {
+      "A": "recommended"
+    },
+    "history.history_of_cvd": {
+      "B": "optional"
+    },
+    "diabetes.diagnosed_diabetes": {
+      "A": "eligibility",
+      "B": "eligibility"
+    },
+    "diabetes.age_at_diagnosis": {
+      "B": "core for eye, neuropathy"
+    },
+    "diabetes.taking_insulin": {
+      "A": "eligibility",
+      "B": "recommended"
+    },
+    "diabetes.taking_diabetes_pills": {
+      "A": "eligibility",
+      "B": "recommended"
+    },
+    "labs.hba1c": {
+      "B": "core for kidney, eye, neuropathy"
+    },
+    "hospital_encounter.admission_type": {
+      "C": "core"
+    },
+    "hospital_encounter.admission_source": {
+      "C": "recommended"
+    },
+    "hospital_encounter.discharge_disposition": {
+      "C": "core"
+    },
+    "hospital_encounter.payer_code": {
+      "C": "recommended"
+    },
+    "hospital_encounter.medical_specialty": {
+      "C": "recommended"
+    },
+    "hospital_encounter.time_in_hospital": {
+      "C": "core"
+    },
+    "hospital_encounter.num_lab_procedures": {
+      "C": "recommended"
+    },
+    "hospital_encounter.num_procedures": {
+      "C": "recommended"
+    },
+    "hospital_encounter.num_medications": {
+      "C": "core"
+    },
+    "hospital_encounter.number_diagnoses": {
+      "C": "recommended"
+    },
+    "hospital_encounter.number_inpatient": {
+      "C": "core"
+    },
+    "hospital_encounter.number_emergency": {
+      "C": "recommended"
+    },
+    "hospital_encounter.number_outpatient": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_1": {
+      "C": "core: one of diag_1, diag_1_icd10, diag_1_group"
+    },
+    "hospital_encounter.diag_1_icd10": {
+      "C": "core: one of diag_1, diag_1_icd10, diag_1_group"
+    },
+    "hospital_encounter.diag_2": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_2_icd10": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_3": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_3_icd10": {
+      "C": "recommended"
+    },
+    "hospital_encounter.A1Cresult": {
+      "C": "recommended"
+    },
+    "hospital_encounter.max_glu_serum": {
+      "C": "recommended"
+    },
+    "hospital_encounter.medication_changed": {
+      "C": "recommended"
+    },
+    "measurements.bmi": {
+      "A": "core: bmi, or height_cm + weight_kg, or waist_cm",
+      "B": "recommended"
+    },
+    "diabetes.diabetes_duration_years": {
+      "B": "core for eye, neuropathy"
+    },
+    "diabetes.taking_diabetes_medication": {
+      "A": "eligibility"
+    },
+    "hospital_encounter.age_band": {
+      "C": "core: age_band or age_years"
+    },
+    "hospital_encounter.age_years": {
+      "C": "core: age_band or age_years"
+    },
+    "hospital_encounter.gender": {
+      "C": "recommended"
+    },
+    "hospital_encounter.race": {
+      "C": "recommended"
+    },
+    "hospital_encounter.insulin": {
+      "C": "recommended"
+    },
+    "hospital_encounter.metformin": {
+      "C": "recommended"
+    },
+    "hospital_encounter.n_meds_used": {
+      "C": "recommended"
+    },
+    "hospital_encounter.n_meds_changed": {
+      "C": "recommended"
+    },
+    "hospital_encounter.n_meds_up": {
+      "C": "recommended"
+    },
+    "hospital_encounter.n_meds_down": {
+      "C": "recommended"
+    },
+    "hospital_encounter.on_diabetes_medication": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_1_group": {
+      "C": "core: one of diag_1, diag_1_icd10, diag_1_group"
+    },
+    "hospital_encounter.diag_2_group": {
+      "C": "recommended"
+    },
+    "hospital_encounter.diag_3_group": {
+      "C": "recommended"
+    }
+  },
   "examples": {
     "patients": [
       {

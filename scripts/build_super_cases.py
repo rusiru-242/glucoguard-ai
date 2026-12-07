@@ -13,6 +13,9 @@ Reads the fictional inputs in demo_data/super_cases.yaml and, per case:
 - ``expected``: the projected outputs of ``POST /api/v1/predict/combined?explain=true`` with the
   real models (status, probability, category, flags, top factors), run in-process on SQLite.
 
+The full responses go to frontend/src/test/fixtures/super_case_results.json, so the report's
+Vitest tests render exactly what the API returns for P1-P5 (fictional inputs only).
+
 Needs the real models. Nothing is written to a database outside a temporary folder.
 """
 
@@ -39,6 +42,7 @@ from tests.integration.inputs import project  # noqa: E402
 
 SOURCE = Path("demo_data") / "super_cases.yaml"
 OUT = Path("demo_data") / "super_cases.json"
+RESULTS = Path("frontend") / "src" / "test" / "fixtures" / "super_case_results.json"
 ENC = form_layout.ENC
 
 
@@ -101,10 +105,12 @@ def request(layout: form_layout.Layout, values: dict[str, Any]) -> dict[str, Any
     return body
 
 
-def build(root: Path) -> dict[str, Any]:
+def build(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    """``(super_cases.json, full responses per case)``."""
     layout = form_layout.load(root)
     src = yaml.safe_load((root / SOURCE).read_text(encoding="utf-8"))
     cases = []
+    responses: dict[str, Any] = {}
     with tempfile.TemporaryDirectory() as tmp:
         settings = Settings(
             database_url=f"sqlite:///{Path(tmp, 'cases.db').as_posix()}",
@@ -122,6 +128,7 @@ def build(root: Path) -> dict[str, Any]:
                 r = client.post("/api/v1/predict/combined", json=body, params={"explain": True})
                 r.raise_for_status()
                 res = r.json()
+                responses[case["key"]] = res
                 cases.append(
                     {
                         "key": case["key"],
@@ -133,6 +140,11 @@ def build(root: Path) -> dict[str, Any]:
                     }
                 )
             versions = res["model_versions"]
+    full = {
+        "generated_by": "scripts/build_super_cases.py",
+        "about": "Full POST /predict/combined?explain=true responses for the fictional P1-P5.",
+        "cases": responses,
+    }
     return {
         "generated_by": "scripts/build_super_cases.py",
         "about": (
@@ -144,7 +156,7 @@ def build(root: Path) -> dict[str, Any]:
         "source": SOURCE.as_posix(),
         "model_versions": versions,
         "cases": cases,
-    }
+    }, full
 
 
 def _render(data: dict[str, Any]) -> str:
@@ -153,17 +165,23 @@ def _render(data: dict[str, Any]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    text = _render(build(ROOT))
-    path = ROOT / OUT
+    cases, full = build(ROOT)
+    outputs = {OUT: _render(cases), RESULTS: _render(full)}
     if "--check" in args:
-        current = path.read_text(encoding="utf-8") if path.exists() else ""
-        if current.replace("\r\n", "\n") != text:
-            print(f"{OUT.as_posix()} differs (run python scripts/build_super_cases.py)")
+        stale = []
+        for rel, text in outputs.items():
+            path = ROOT / rel
+            current = path.read_text(encoding="utf-8") if path.exists() else ""
+            if current.replace("\r\n", "\n") != text:
+                stale.append(rel.as_posix())
+        if stale:
+            print(f"{', '.join(stale)} differ (run python scripts/build_super_cases.py)")
             return 1
-        print(f"{OUT.as_posix()} matches the models")
+        print(f"{OUT.as_posix()} and {RESULTS.as_posix()} match the models")
         return 0
-    path.write_text(text, encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.as_posix()}")
+    for rel, text in outputs.items():
+        (ROOT / rel).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {rel.as_posix()}")
     return 0
 
 

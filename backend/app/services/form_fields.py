@@ -373,6 +373,7 @@ def form_meta(root: Path) -> dict[str, Any]:
         (root / "configs" / "nhanes_harmonisation.yaml").read_text(encoding="utf-8")
     )
     d = harm["derived"]
+    rows = audit(root)
     return {
         "routing": layout["routing"],
         "eligibility": layout["eligibility"],
@@ -391,7 +392,10 @@ def form_meta(root: Path) -> dict[str, Any]:
             "sbp_min": d["hypertension"]["sbp_min"],
             "dbp_min": d["hypertension"]["dbp_min"],
         },
-        "form": {r["id"]: r["form"] for r in audit(root)},
+        "form": {r["id"]: r["form"] for r in rows},
+        # per-module role of each field (core..., recommended, optional = research models
+        # only, eligibility): the report's data completeness and "Not provided" lists
+        "roles": {r["id"]: r["roles"] for r in rows if r["roles"]},
         "examples": derived_examples(root),
     }
 

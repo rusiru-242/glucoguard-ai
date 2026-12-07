@@ -7,3 +7,4 @@ openapi.json
 src/api/schema.d.ts
 src/generated
 package-lock.json
+src/test/fixtures/super_case_results.json
