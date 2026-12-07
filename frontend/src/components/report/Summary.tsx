@@ -51,14 +51,56 @@ export function AtAGlance({ result }: { result: CombinedResult }) {
       <h2 id="glance-h" className="text-title-lg text-fg">
         At a glance
       </h2>
+      {/* phones: one card per model; tablets, desktops and print: the table */}
+      <ul className="space-y-3 md:hidden print:hidden" aria-labelledby="glance-h">
+        {rows.map((r) => (
+          <li
+            key={r.key}
+            className="space-y-2 rounded-xl border border-border bg-surface p-4"
+            data-testid={`glance-card-${r.key}`}
+          >
+            <p className="text-label-lg text-fg">
+              <span className="text-muted">Module {r.module} · </span>
+              {r.title}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge status={r.status} />
+              <Result row={r} />
+            </div>
+            {r.status === "ok" ? (
+              <dl className="grid grid-cols-2 gap-2 text-body-sm">
+                <div>
+                  <dt className="text-label-sm text-muted">Probability</dt>
+                  <dd className="text-title-md tabular-nums">{pct(r.probability)}</dd>
+                </div>
+                <div>
+                  <dt className="text-label-sm text-muted">Baseline</dt>
+                  <dd className="text-title-md tabular-nums text-muted">
+                    {pct(baselineOf(models.data?.models, r.modelId))}
+                  </dd>
+                </div>
+              </dl>
+            ) : null}
+            {r.status === "ok" ? (
+              <p className="text-body-sm text-muted">{r.meaning}</p>
+            ) : (
+              <ul className="space-y-0.5 text-body-sm text-muted" aria-label="Reasons">
+                {r.reasons.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
       <div
-        className="overflow-x-auto rounded-xl border border-border"
+        className="relative hidden overflow-x-auto rounded-xl border border-border md:block print:block"
         tabIndex={0}
         role="region"
         aria-labelledby="glance-h"
       >
         <table
-          className="report-table w-full table-fixed border-collapse text-body-sm max-md:table-auto"
+          className="report-table w-full table-fixed border-collapse text-body-sm"
           data-testid="at-a-glance"
         >
           <colgroup>

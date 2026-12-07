@@ -5,7 +5,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
   return (
     // focusable so keyboard users can scroll a wide table (WCAG 2.1.1, axe scrollable-region)
     <div
-      className="w-full overflow-x-auto rounded-xl border border-border bg-surface"
+      className="relative w-full overflow-x-auto rounded-xl border border-border bg-surface"
       tabIndex={0}
       role="region"
       aria-label="Scrollable table"
