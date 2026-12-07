@@ -218,14 +218,14 @@ def audit(root: Path) -> list[dict[str, Any]]:
             form = "required"
         else:
             form = "more"
-        models = {m: used.get(fid, {}).get(m, []) + research.get(fid, {}).get(m, []) for m in "ABC"}
+        labels = {m: used.get(fid, {}).get(m, []) + research.get(fid, {}).get(m, []) for m in "ABC"}
         rows.append(
             {
                 "id": fid,
                 "section": section,
                 "name": name,
                 "roles": roles,
-                "models": {m: v for m, v in models.items() if v},
+                "models": {m: v for m, v in labels.items() if v},
                 "form": form,
                 "derived_from": layout["derived"].get(fid),
             }
@@ -322,9 +322,10 @@ def derived_examples(root: Path) -> dict[str, Any]:
             for d in layout["medications"]
         }
         counts = medication_counts(pd.DataFrame([drugs]), layout["medications"]).iloc[0]
-        visits = [
+        visits: list[int | None] = [
             case.get(k) for k in ("number_outpatient", "number_emergency", "number_inpatient")
         ]
+        provided = [v for v in visits if v is not None]
         encounters.append(
             {
                 "input": case,
@@ -333,7 +334,7 @@ def derived_examples(root: Path) -> dict[str, Any]:
                     "insulin": drugs["insulin"],
                     "metformin": drugs["metformin"],
                     "on_diabetes_medication": bool(counts["n_meds_used"] > 0),
-                    "total_prior_visits": None if None in visits else sum(visits),
+                    "total_prior_visits": sum(provided) if len(provided) == len(visits) else None,
                 },
             }
         )
