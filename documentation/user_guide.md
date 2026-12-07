@@ -86,9 +86,25 @@ Other features:
   - the exploratory cardiovascular-mortality model.
 
   Neither supports any claim.
-- **Print / Save as PDF** prints the report with the research and public-demo notices once at
-  the top and the research notice once in the footer. Module cards continue across pages; each
-  card's heading stays with its first lines.
+- **Download PDF** opens the browser's print dialog for an A4 report; choose "Save as PDF".
+  The suggested file name is `GlucoGuard_Report_<PatientID>_<date>.pdf`. The printed report
+  has:
+  - **On every page:** a header with the logo, the research-prototype notice, a report ID
+    (random, made in your browser), the patient ID and the time it was generated, and a
+    footer with "Page X of Y", the app version and the notice again.
+  - **Page 1, Summary:** an "At a glance" table (one row per model: status, risk category,
+    probability, population baseline, what it means, or why it did not run) and how many of
+    each module's inputs were provided.
+  - **Information provided:** every input in the form's order, with units; calculated values
+    are marked and their formulas are footnotes. A "Not provided" list per module says which
+    inputs the model had to fill in from its training data.
+  - **Module details:** each estimate with a gauge (baseline and threshold marks), the
+    baseline / threshold / sensitivity / PPV grid and the top factors.
+  - **How to read this report:** the terms, methods and limitations, and the model versions.
+
+  The optional **Prepared for** label next to the report ID is printed only: it is never sent
+  to the server or stored. The report is built from what is already in the tab's memory; the
+  printout is always light, also in dark mode.
 
 ## 4. Batch predictions (Batch page)
 

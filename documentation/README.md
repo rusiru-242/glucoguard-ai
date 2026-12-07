@@ -20,5 +20,6 @@ GlucoGuard AI is a research prototype, not a clinical diagnosis tool.
 | [contributing.md](contributing.md) | Workflow, running CI locally, branch protection for `main` |
 | [references.md](references.md) | References (also shown in the app) |
 | [screenshots/](screenshots/) | App screenshots |
+| [sample_reports/](sample_reports/) | Printed patient reports (PDF) of the fictional example patients P1–P5 |
 
 Data terms: [DATA_LICENSES.md](../DATA_LICENSES.md). Changes: [CHANGELOG.md](../CHANGELOG.md).

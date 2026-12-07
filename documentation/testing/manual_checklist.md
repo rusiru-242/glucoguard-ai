@@ -40,7 +40,8 @@ patients (the "Load an example" buttons on Assess) or the API's upload templates
 - [ ] **Example patients:** for P1–P5, check the values and expected outputs in
       [manual_test_sheet.md](manual_test_sheet.md) (generated from configs/form_layout.yaml and
       demo_data/super_cases.json).
-- [ ] **Report:** reach every module card, the explanation details and "Print / Save as PDF".
+- [ ] **Report:** reach every module card, the explanation details, "Prepared for" and
+      "Download PDF".
 - [ ] **Batch:** the file chooser opens from the keyboard; upload the combined template; the
       results table scrolls horizontally with the arrow keys once focused; "Details for row N"
       opens the row dialog; `Esc` closes it and focus returns to the same button.
@@ -65,13 +66,20 @@ Use NVDA (Windows) or VoiceOver (macOS) for 10-15 minutes.
 
 ## 3. Print to PDF
 
-- [ ] From the Report page, "Print / Save as PDF" → "Save as PDF" (A4 and Letter).
-- [ ] The printed header line "GlucoGuard AI · Research prototype — not for clinical diagnosis."
-      appears at the top; the warning alert and footer disclaimer are printed.
-- [ ] Navigation, theme toggle, buttons and research-view controls are not printed.
-- [ ] Module cards are not split across pages; risk-tier colours print (background graphics on);
-      text stays legible in greyscale.
+- [ ] From the Report page, type a "Prepared for" label, then **Download PDF** → "Save as PDF"
+      (A4). The suggested name is `GlucoGuard_Report_<PatientID>_<date>.pdf`.
+- [ ] Every page has the header (logo, "Research prototype — not for clinical diagnosis.",
+      report ID, patient ID, generated time) and the footer ("Page X of Y", version, notice).
+      The notice appears nowhere else in the printout; the demo notice prints once on page 1.
+- [ ] Page 1 holds the "At a glance" table and data completeness; "Information provided"
+      starts a new page and lists the inputs in form order; "How to read this report" is last.
+- [ ] No blank or nearly blank pages; table rows and sub-card headings are not split.
+- [ ] Navigation, banner, theme toggle, buttons and research-view controls are not printed;
+      the "Prepared for" label is.
+- [ ] Text, chips and tiers stay legible in greyscale (icons, borders and patterns, not colour
+      alone).
 - [ ] Repeat once with the dark theme active: the printout is still light-on-white.
+- [ ] Compare with the sample PDFs in [documentation/sample_reports/](../sample_reports/).
 
 ## 4. Dark mode
 
