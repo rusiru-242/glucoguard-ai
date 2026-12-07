@@ -736,6 +736,7 @@ GlucoGuard-AI/
   explanation texts print without their own copy of it (module-specific caveats kept).
   e2e/print.spec.ts prints the report to PDF and fails if a page other than the last carries
   less than 40 % of the median page's text (the old layout: a page with only a card header).
+  *(Notice placement superseded by "Research-prototype notice box removed" below.)*
 - **2026-12-07 – UI restyle (branch feat/ui-restyle).** Presentation only: no API, model or wording
   change. Tokens from the design/stitch design system (deep teal #0F766E on mint surfaces, Plus
   Jakarta Sans, radii 6-24 px, soft teal shadow) are CSS variables (light and dark) + Tailwind
@@ -778,7 +779,8 @@ GlucoGuard-AI/
     new is sent or stored (Vitest checks web storage and every request body).
   - **Running header and footer.** CSS `@page` margin boxes (logo, notice, report ID, patient ID,
     generated time; version, "Page X of Y", notice), injected as a `<style>` from
-    frontend/src/lib/printPage.ts. The notice prints in header and footer only.
+    frontend/src/lib/printPage.ts. The notice prints in header and footer only. *(Notice later
+    removed from header and footer; see "Research-prototype notice box removed" below.)*
   - **Completeness and "Not provided".** From the field audit's roles (form_meta.json `roles`):
     core and recommended inputs count, research-only ones only in Research view, eligibility
     questions never; hidden inputs are not counted. The API's `missing_optional_fields` was not
@@ -813,3 +815,14 @@ GlucoGuard-AI/
   footer; the demo notice stays on the assessment form, the batch upload card, the report and
   the batch exports. The app opens in light mode whatever the OS setting; dark mode only by the
   header toggle (still in memory only). Tests: DemoWarning.test.tsx, theme.test.tsx.
+- **2026-12-07 – Research-prototype notice box removed (by the user's decision, branch
+  UI_New_design).** The report's warning box ("Research prototype — not for clinical diagnosis."
+  with the overall disclaimer) is gone, and the printed page header and footer no longer carry
+  the notice (header: logo, report ID, patient ID, generated time; footer: version, "Page X of
+  Y"). The trailing notice sentence of module disclaimers and explanation texts is not shown
+  (`withoutPrototypeNotice`), and the Models page hides the cards' opening and closing notice
+  line; API responses, model cards and batch exports are unchanged. What stays: the footer of
+  every screen ("GlucoGuard AI is a research prototype. It is not a medical device…"), the
+  printed limitations page ("not a medical device and has not been clinically validated"),
+  module-specific caveats and the demo notice. tests/test_wording.py now pins the footer
+  statement; Report.test.tsx, report.test.ts and e2e/print.spec.ts check the notice is absent.
