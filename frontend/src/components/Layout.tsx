@@ -1,8 +1,8 @@
-import { ClipboardList, Moon, Sun } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router";
+import { ClipboardList, Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { APP_VERSION } from "@/lib/version";
 import { Logo } from "@/components/Logo";
-import { ResearchBanner } from "@/components/ResearchBanner";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/state/theme";
@@ -42,13 +42,30 @@ function Brand() {
   );
 }
 
+/** Below md the main navigation is a drawer behind a menu button (new_design mobile header). */
+function useMenu() {
+  const { pathname } = useLocation();
+  // open on the page it was opened on: navigating closes it
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenAt(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  return { open, toggle: () => setOpenAt(open ? null : pathname) };
+}
+
 export function Layout() {
+  const menu = useMenu();
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <ResearchBanner />
       <header className="no-print mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
         <div className="chrome-panel px-4 py-3 md:px-6">
           <div className="grid grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
@@ -61,14 +78,34 @@ export function Layout() {
             <div className="justify-self-start md:justify-self-center">
               <Brand />
             </div>
-            <div className="justify-self-end">
+            <div className="flex items-center gap-2 justify-self-end">
               <ThemeToggle />
+              <button
+                type="button"
+                onClick={menu.toggle}
+                aria-expanded={menu.open}
+                aria-controls="main-nav"
+                aria-label={menu.open ? "Close navigation menu" : "Open navigation menu"}
+                className="inline-flex size-10 items-center justify-center rounded-md border border-primary/20 bg-surface/70 text-primary transition-colors duration-150 ease-out hover:bg-primary-container md:hidden"
+              >
+                {menu.open ? (
+                  <X className="size-5" aria-hidden />
+                ) : (
+                  <Menu className="size-5" aria-hidden />
+                )}
+              </button>
             </div>
           </div>
-          <div className="mt-3 border-t border-primary/15 pt-2">
+          <div
+            className={cn(
+              "mt-3 border-t border-primary/15 pt-2 md:block",
+              menu.open ? "block" : "hidden",
+            )}
+          >
             <nav
+              id="main-nav"
               aria-label="Main"
-              className="flex flex-wrap justify-center gap-x-1 gap-y-1 md:gap-x-4"
+              className="flex flex-col gap-1 md:flex-row md:flex-wrap md:justify-center md:gap-x-4"
             >
               {NAV.map((n) => (
                 <NavLink
@@ -77,10 +114,10 @@ export function Layout() {
                   end={n.end}
                   className={({ isActive }) =>
                     cn(
-                      "border-b-2 px-2 py-1.5 text-label-lg transition-colors duration-150 ease-out",
+                      "rounded-md px-3 py-2.5 text-label-lg transition-colors duration-150 ease-out md:rounded-none md:border-b-2 md:px-2 md:py-1.5",
                       isActive
-                        ? "border-primary text-primary"
-                        : "border-transparent text-muted hover:text-primary",
+                        ? "bg-primary-container text-on-primary-container md:border-primary md:bg-transparent md:text-primary"
+                        : "text-muted hover:text-primary md:border-transparent",
                     )
                   }
                 >

@@ -8,9 +8,9 @@ const API = `http://127.0.0.1:${process.env.E2E_API_PORT ?? 8765}/api/v1`;
 
 test("diagnosed patient with a hospital encounter gets three module cards", async ({ page }) => {
   await page.goto("/assess");
-  await expect(
-    page.getByText("Research prototype — not for clinical diagnosis.").first(),
-  ).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toContainText(
+    "GlucoGuard AI is a research prototype",
+  );
   await page.getByRole("button", { name: /Hospital discharge/ }).click();
   await expect(page.getByTestId("preview-B")).toHaveAttribute("data-will-run", "true");
   await expect(page.getByTestId("preview-C")).toHaveAttribute("data-will-run", "true");

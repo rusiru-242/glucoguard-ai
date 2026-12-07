@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { useModels, useReady } from "@/api/hooks";
+import heroLarge from "@/assets/home-hero-1600.webp";
+import heroSmall from "@/assets/home-hero-800.webp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ci, MODEL_TYPE } from "@/lib/format";
@@ -42,7 +44,7 @@ function ApiStatus() {
       </p>
       {models.data ? (
         <div
-          className="overflow-x-auto"
+          className="relative overflow-x-auto"
           tabIndex={0}
           role="region"
           aria-label="Models served by the API"
@@ -73,7 +75,7 @@ function ApiStatus() {
                       {MODEL_TYPE[m.model_type ?? ""] ?? m.model_type}
                     </td>
                     <td className="py-1.5 pr-4">{m.role}</td>
-                    <td className="py-1.5">{auc ? ci(auc) : "—"}</td>
+                    <td className="py-1.5 whitespace-nowrap">{auc ? ci(auc) : "—"}</td>
                   </tr>
                 );
               })}
@@ -106,90 +108,50 @@ const STEPS = [
   },
 ];
 
-/** Decorative drawing of the three modules (our own artwork, no external image). */
-function HeroArt() {
-  return (
-    <svg viewBox="0 0 320 240" aria-hidden className="h-auto w-full max-w-sm" focusable="false">
-      <rect x="8" y="8" width="304" height="224" rx="28" fill="var(--surface-container)" />
-      <circle cx="252" cy="58" r="60" fill="var(--surface-container-high)" />
-      <path
-        d="M70 168 C 110 110, 150 190, 190 128 S 260 96, 276 118"
-        fill="none"
-        stroke="var(--secondary)"
-        strokeWidth="3"
-        strokeDasharray="2 8"
-        strokeLinecap="round"
-      />
-      {[
-        { x: 70, y: 168, l: "A" },
-        { x: 168, y: 150, l: "B" },
-        { x: 262, y: 108, l: "C" },
-      ].map((n) => (
-        <g key={n.l}>
-          <circle
-            cx={n.x}
-            cy={n.y}
-            r="24"
-            fill="var(--surface)"
-            stroke="var(--primary)"
-            strokeWidth="2"
-          />
-          <text
-            x={n.x}
-            y={n.y + 6}
-            textAnchor="middle"
-            fontSize="17"
-            fontWeight="700"
-            fill="var(--primary)"
-          >
-            {n.l}
-          </text>
-        </g>
-      ))}
-      <path d="M118 36c11 14 19 25 19 36a19 19 0 0 1-38 0c0-11 8-22 19-36z" fill="var(--primary)" />
-      <path
-        d="M109 74a9 9 0 0 0 9 9"
-        fill="none"
-        stroke="var(--primary-fg)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function HomePage() {
   return (
     <div className="space-y-section">
-      <section className="grid items-center gap-8 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft md:grid-cols-[1.4fr_1fr] md:p-10">
-        <div className="space-y-5">
+      <section className="flex flex-col items-center gap-gutter-lg rounded-2xl border border-outline-variant bg-surface px-gutter-md py-gutter-lg text-center shadow-soft sm:px-gutter-xl md:py-section">
+        <div className="flex max-w-3xl flex-col items-center gap-gutter-sm">
           <p className="eyebrow">Detect → Protect → Predict</p>
-          <h1 className="text-display-sm text-fg md:text-display-lg">
+          <h1 className="text-display-sm text-balance text-fg md:text-display-lg">
             GlucoGuard AI
-            <span className="block text-primary">Three models, one report</span>
+            <span className="mt-1 block text-primary">Three models, one report</span>
           </h1>
-          <p className="max-w-2xl text-body-lg text-muted">
+          <p className="max-w-prose text-body-md text-pretty text-muted md:text-body-lg">
             A research prototype that brings three diabetes prediction models together: early
             detection for people without a diagnosis, complication risk for people with diabetes,
             and 30-day readmission after a hospital stay. It shows estimates with their uncertainty
             and the factors each model associated with them.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/assess">
-                Start an individual assessment <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/batch">Analyse a file (batch)</Link>
-            </Button>
-            <Button asChild variant="ghost" size="lg">
-              <Link to="/about">Methods &amp; limitations</Link>
-            </Button>
-          </div>
         </div>
-        <div className="hidden justify-center md:flex">
-          <HeroArt />
+        <div className="w-full max-w-2xl overflow-hidden rounded-xl border border-outline-variant bg-surface-muted md:rounded-2xl">
+          {/* decorative artwork: a droplet of flowing blue strands */}
+          <img
+            src={heroLarge}
+            srcSet={`${heroSmall} 800w, ${heroLarge} 1600w`}
+            sizes="(min-width: 768px) 672px, 100vw"
+            alt=""
+            width={1600}
+            height={893}
+            decoding="async"
+            fetchPriority="high"
+            className="h-48 w-full object-cover sm:h-60 md:h-72"
+            data-testid="home-hero-image"
+          />
+        </div>
+        <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <Button asChild size="lg">
+            <Link to="/assess">
+              Start an individual assessment <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link to="/batch">Analyse a file (batch)</Link>
+          </Button>
+          <Button asChild variant="ghost" size="lg">
+            <Link to="/about">Methods &amp; limitations</Link>
+          </Button>
         </div>
       </section>
 
@@ -201,7 +163,7 @@ export function HomePage() {
           </h2>
           <span className="h-px flex-1 bg-primary/20" aria-hidden />
         </div>
-        <div className="grid gap-gutter-lg md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-3">
           {MODULE_INFO.map((m) => {
             const Icon = MODULE_ICON[m.code as keyof typeof MODULE_ICON] ?? ScanSearch;
             return (
@@ -230,7 +192,10 @@ export function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="how-h" className="grid items-start gap-gutter-lg md:grid-cols-2">
+      <section
+        aria-labelledby="how-h"
+        className="grid grid-cols-1 items-start gap-gutter-lg md:grid-cols-2"
+      >
         <Card>
           <CardHeader>
             <CardTitle as="h2" id="how-h">

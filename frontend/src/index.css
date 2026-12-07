@@ -3,59 +3,59 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens (design/stitch "GlucoGuard AI" design system: deep teal, mint surfaces,
+ * Design tokens (new_design/stitch "GlucoGuard AI" design system: clinical blue, ice-blue surfaces,
  * Plus Jakarta Sans). Colours for data come from palettes checked with the dataviz validator:
- * - chart series: categorical slots 1-3 (teal, orange, violet; all pairs CVD-safe, light and dark);
- * - risk tiers: one-hue teal ordinal ramp (monotone lightness, light end >= 2:1 vs surface),
+ * - chart series: categorical slots 1-3 (blue, orange, violet; all pairs CVD-safe, light and dark);
+ * - risk tiers: one-hue blue ordinal ramp (monotone lightness, light end >= 2:1 vs surface),
  *   always with a level icon + text;
- * - explanation direction: orange (raised) <-> teal (lowered), always with arrow + word;
- * - status: teal ok, amber warning, slate not applicable, violet invalid, red errors; always
+ * - explanation direction: orange (raised) <-> blue (lowered), always with arrow + word;
+ * - status: blue ok, amber warning, slate not applicable, violet invalid, red errors; always
  *   with icon + label.
  * Text tokens meet WCAG AA (4.5:1) on every surface they are used on.
  */
 :root {
-  --background: #f0fdfa;
+  --background: #eff6ff;
   --surface: #ffffff;
-  --surface-muted: #f0fdfa; /* surface-container-low */
-  --surface-container: #e6f8f5;
-  --surface-container-high: #ccfbf1;
-  --border: #c9e9e2;
-  --outline-variant: #d1fae5;
+  --surface-muted: #eff6ff; /* surface-container-low */
+  --surface-container: #e0f2fe;
+  --surface-container-high: #dbeafe;
+  --border: #c7dbf5;
+  --outline-variant: #bfdbfe;
   --text: #1f2937;
   --text-muted: #4b5563;
-  --primary: #0f766e;
-  --primary-hover: #115e59;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-fg: #ffffff;
-  --primary-container: #ccfbf1;
-  --on-primary-container: #0f5e57;
-  --secondary: #14b8a6;
-  --secondary-container: #f0fdfa;
-  --mint: #ccfbf1;
-  --mint-light: #f0fdfa;
-  --focus: #0f766e;
+  --primary-container: #dbeafe;
+  --on-primary-container: #1e40af;
+  --secondary: #3b82f6;
+  --secondary-container: #eff6ff;
+  --mint: #dbeafe;
+  --mint-light: #eff6ff;
+  --focus: #1d4ed8;
 
-  --series-1: #0d9488;
+  --series-1: #2563eb;
   --series-2: #ea580c;
   --series-3: #7c3aed;
-  --grid: #dbeee9;
+  --grid: #dbe5f3;
   --neutral-mark: #94a3b8;
 
-  --tier-1: #4fbfae; /* lower */
-  --tier-2: #0f766e; /* average */
-  --tier-3: #0b3d3a; /* elevated / high */
-  --tier-fg-1: #042f2e;
+  --tier-1: #7fb0f5; /* lower */
+  --tier-2: #1d4ed8; /* average */
+  --tier-3: #172554; /* elevated / high */
+  --tier-fg-1: #0b1f4d;
   --tier-fg-2: #ffffff;
   --tier-fg-3: #ffffff;
 
   --dir-higher: #c2410c; /* orange pole, with an up arrow and the word "raised" */
-  --dir-lower: #0d9488; /* teal pole, with a down arrow and the word "lowered" */
+  --dir-lower: #2563eb; /* blue pole, with a down arrow and the word "lowered" */
 
-  --status-ok: #0f766e;
+  --status-ok: #1d4ed8;
   --status-warning: #92400e;
   --status-critical: #b91c1c;
   --status-neutral: #475569;
   --status-invalid: #6d28d9;
-  --ok-bg: #ccfbf1;
+  --ok-bg: #dbeafe;
   --warning-bg: #fffbeb;
   --warning-border: #fde68a;
   --warning-icon: #b45309;
@@ -67,60 +67,60 @@
   --banner-fg: #92400e;
   --banner-border: #fde68a;
 
-  --chrome-from: rgb(204 251 241 / 0.8);
-  --chrome-via: #f0fdfa;
+  --chrome-from: rgb(219 234 254 / 0.8);
+  --chrome-via: #eff6ff;
   --chrome-border: #ffffff;
-  --page-gradient: linear-gradient(180deg, #f0fdfa 0%, rgb(204 251 241 / 0.3) 100%);
-  --shadow-soft: 0 10px 30px -10px rgb(15 118 110 / 0.08);
+  --page-gradient: linear-gradient(180deg, #eff6ff 0%, rgb(219 234 254 / 0.3) 100%);
+  --shadow-soft: 0 10px 30px -10px rgb(29 78 216 / 0.08);
 }
 
 .dark {
-  --background: #0b1414;
-  --surface: #111d1d;
-  --surface-muted: #152424;
-  --surface-container: #1a2c2c;
-  --surface-container-high: #213838;
-  --border: #2a4644;
-  --outline-variant: #1f3a38;
-  --text: #f0fdfa;
-  --text-muted: #b3c2c0;
-  --primary: #5eead4;
-  --primary-hover: #99f6e4;
-  --primary-fg: #042f2e;
-  --primary-container: #115e59;
-  --on-primary-container: #ccfbf1;
-  --secondary: #2dd4bf;
-  --secondary-container: #134e4a;
-  --mint: #134e4a;
-  --mint-light: #111d1d;
-  --focus: #5eead4;
+  --background: #0b1120;
+  --surface: #111827;
+  --surface-muted: #162032;
+  --surface-container: #1e293b;
+  --surface-container-high: #273549;
+  --border: #2b3b55;
+  --outline-variant: #1e3a8a;
+  --text: #eff6ff;
+  --text-muted: #a5b4c8;
+  --primary: #93c5fd;
+  --primary-hover: #bfdbfe;
+  --primary-fg: #0f172a;
+  --primary-container: #1e3a8a;
+  --on-primary-container: #dbeafe;
+  --secondary: #60a5fa;
+  --secondary-container: #1e293b;
+  --mint: #1e293b;
+  --mint-light: #111827;
+  --focus: #93c5fd;
 
-  --series-1: #0d9488;
+  --series-1: #3b82f6;
   --series-2: #ea580c;
   --series-3: #8b5cf6;
-  --grid: #223634;
-  --neutral-mark: #6b7f7d;
+  --grid: #22304a;
+  --neutral-mark: #64748b;
 
-  --tier-1: #115e59;
-  --tier-2: #14b8a6;
-  --tier-3: #99f6e4;
+  --tier-1: #1d4ed8;
+  --tier-2: #60a5fa;
+  --tier-3: #bfdbfe;
   --tier-fg-1: #ffffff;
-  --tier-fg-2: #042f2e;
-  --tier-fg-3: #042f2e;
+  --tier-fg-2: #0f172a;
+  --tier-fg-3: #0f172a;
 
   --dir-higher: #ea580c;
-  --dir-lower: #0d9488;
+  --dir-lower: #3b82f6;
 
-  --status-ok: #5eead4;
+  --status-ok: #93c5fd;
   --status-warning: #fbbf24;
   --status-critical: #fca5a5;
-  --status-neutral: #b3c2c0;
+  --status-neutral: #a5b4c8;
   --status-invalid: #c4b5fd;
-  --ok-bg: #134e4a;
+  --ok-bg: #1e3a8a;
   --warning-bg: #2b2108;
   --warning-border: #6b5212;
   --warning-icon: #fbbf24;
-  --neutral-bg: #1e2a2a;
+  --neutral-bg: #1e293b;
   --invalid-bg: #241b3d;
   --critical-bg: #3a1717;
 
@@ -128,10 +128,10 @@
   --banner-fg: #fde68a;
   --banner-border: #6b5212;
 
-  --chrome-from: #152424;
-  --chrome-via: #111d1d;
-  --chrome-border: #1f3a38;
-  --page-gradient: linear-gradient(180deg, #0b1414 0%, #0e1a1a 100%);
+  --chrome-from: #162032;
+  --chrome-via: #111827;
+  --chrome-border: #1e3a8a;
+  --page-gradient: linear-gradient(180deg, #0b1120 0%, #0e1628 100%);
   --shadow-soft: 0 10px 30px -10px rgb(0 0 0 / 0.5);
 }
 
@@ -254,6 +254,12 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+/* Grid children may shrink below their content's width (a wide table or a long word
+   then scrolls or wraps inside its card instead of widening the page on a phone). Zero
+   specificity, so any utility class still wins. */
+:where(.grid) > * {
+  min-width: 0;
+}
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -270,7 +276,7 @@ body {
   padding: 0.5rem 1rem;
   border-radius: 0.375rem;
 }
-/* Header and footer chrome: rounded mint gradient panels */
+/* Header and footer chrome: rounded ice-blue gradient panels */
 .chrome-panel {
   background: linear-gradient(90deg, var(--chrome-from), var(--chrome-via), var(--chrome-from));
   border: 1px solid var(--chrome-border);
@@ -334,42 +340,42 @@ body {
     /* the light theme (:root), so a report printed in dark mode prints light */
     --background: #ffffff;
     --surface: #ffffff;
-    --surface-muted: #f0fdfa;
-    --surface-container: #e6f8f5;
-    --surface-container-high: #ccfbf1;
-    --border: #c9e9e2;
-    --outline-variant: #d1fae5;
+    --surface-muted: #eff6ff;
+    --surface-container: #e0f2fe;
+    --surface-container-high: #dbeafe;
+    --border: #c7dbf5;
+    --outline-variant: #bfdbfe;
     --text: #1f2937;
     --text-muted: #4b5563;
-    --primary: #0f766e;
-    --primary-hover: #115e59;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
     --primary-fg: #ffffff;
-    --primary-container: #ccfbf1;
-    --on-primary-container: #0f5e57;
-    --secondary: #14b8a6;
-    --secondary-container: #f0fdfa;
-    --mint: #ccfbf1;
-    --mint-light: #f0fdfa;
-    --focus: #0f766e;
-    --series-1: #0d9488;
+    --primary-container: #dbeafe;
+    --on-primary-container: #1e40af;
+    --secondary: #3b82f6;
+    --secondary-container: #eff6ff;
+    --mint: #dbeafe;
+    --mint-light: #eff6ff;
+    --focus: #1d4ed8;
+    --series-1: #2563eb;
     --series-2: #ea580c;
     --series-3: #7c3aed;
-    --grid: #dbeee9;
+    --grid: #dbe5f3;
     --neutral-mark: #94a3b8;
-    --tier-1: #4fbfae;
-    --tier-2: #0f766e;
-    --tier-3: #0b3d3a;
-    --tier-fg-1: #042f2e;
+    --tier-1: #7fb0f5;
+    --tier-2: #1d4ed8;
+    --tier-3: #172554;
+    --tier-fg-1: #0b1f4d;
     --tier-fg-2: #ffffff;
     --tier-fg-3: #ffffff;
     --dir-higher: #c2410c;
-    --dir-lower: #0d9488;
-    --status-ok: #0f766e;
+    --dir-lower: #2563eb;
+    --status-ok: #1d4ed8;
     --status-warning: #92400e;
     --status-critical: #b91c1c;
     --status-neutral: #475569;
     --status-invalid: #6d28d9;
-    --ok-bg: #ccfbf1;
+    --ok-bg: #dbeafe;
     --warning-bg: #fffbeb;
     --warning-border: #fde68a;
     --warning-icon: #b45309;
@@ -379,11 +385,11 @@ body {
     --banner-bg: #fffbeb;
     --banner-fg: #92400e;
     --banner-border: #fde68a;
-    --chrome-from: rgb(204 251 241 / 0.8);
-    --chrome-via: #f0fdfa;
+    --chrome-from: rgb(219 234 254 / 0.8);
+    --chrome-via: #eff6ff;
     --chrome-border: #ffffff;
-    --page-gradient: linear-gradient(180deg, #f0fdfa 0%, rgb(204 251 241 / 0.3) 100%);
-    --shadow-soft: 0 10px 30px -10px rgb(15 118 110 / 0.08);
+    --page-gradient: linear-gradient(180deg, #eff6ff 0%, rgb(219 234 254 / 0.3) 100%);
+    --shadow-soft: 0 10px 30px -10px rgb(29 78 216 / 0.08);
   }
   body {
     background: #fff;
@@ -450,6 +456,9 @@ body {
 }
 
 /* Model cards (generated markdown) */
+.prose-card :where(p, li, a, code) {
+  overflow-wrap: anywhere; /* long file names wrap on a phone */
+}
 .prose-card h1 {
   font-size: 1.125rem;
   font-weight: 700;

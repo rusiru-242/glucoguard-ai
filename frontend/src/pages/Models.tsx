@@ -3,7 +3,7 @@
  * dashboard JSON it serves); model cards are the generated markdown files bundled at build time.
  */
 import { AlertTriangle, Flag } from "lucide-react";
-import Markdown from "react-markdown";
+import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useMemo, useState } from "react";
 import { useEvaluation, useGlobalExplanation, useModels } from "@/api/hooks";
@@ -21,6 +21,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, Td, Th } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import cards from "@/generated/model_cards.json";
+
+/** Markdown tables scroll inside their own focusable region on narrow screens. */
+const MARKDOWN_COMPONENTS: Components = {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the hast node is not a DOM prop
+  table: ({ node, ...props }) => (
+    <div
+      className="relative overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label="Scrollable table"
+    >
+      <table {...props} />
+    </div>
+  ),
+};
 import { ci, humanize, MODEL_TYPE, num, pct, pctCi } from "@/lib/format";
 import { GROUP_LABEL, modelTitle, outcomeText, VARIABLE_LABEL } from "@/lib/models";
 
@@ -463,7 +478,9 @@ function ModelPanel({ model, models }: { model: ModelInfo; models: ModelInfo[] }
             <details>
               <summary className="cursor-pointer text-label-lg">Show the model card</summary>
               <div className="prose-card mt-3 space-y-2 text-body-md" data-testid="model-card">
-                <Markdown remarkPlugins={[remarkGfm]}>{card}</Markdown>
+                <Markdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
+                  {card}
+                </Markdown>
               </div>
             </details>
           </CardContent>

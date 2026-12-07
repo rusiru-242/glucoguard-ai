@@ -30,11 +30,26 @@ data, and each estimate comes with an explanation (SHAP).
 
 ## Screenshots
 
-| Assessment form | Combined report | Batch results | Model performance |
-|---|---|---|---|
-| ![Assessment form](documentation/screenshots/02-assess.png) | ![Combined report](documentation/screenshots/03-report-light.png) | ![Batch results](documentation/screenshots/06-batch.png) | ![Model performance](documentation/screenshots/08-models.png) |
+Fictional example patients only (demo_data/super_cases.json). Light theme by default, with a
+dark theme; the layout adapts to phones, tablets and desktops.
 
-All screenshots: [documentation/screenshots/](documentation/screenshots/).
+![Home page](documentation/screenshots/01-home.png)
+
+| Assessment form | Combined report | Report (dark theme) |
+|---|---|---|
+| ![Assessment form](documentation/screenshots/02-assess.png) | ![Combined report](documentation/screenshots/03-report-light.png) | ![Combined report in the dark theme](documentation/screenshots/04-report-dark.png) |
+
+| Batch results | Model performance | Methods & limitations |
+|---|---|---|
+| ![Batch results](documentation/screenshots/06-batch.png) | ![Model performance](documentation/screenshots/08-models.png) | ![Methods and limitations](documentation/screenshots/10-about.png) |
+
+| Phone: navigation menu | Phone: report at a glance | Phone: assessment form | Tablet: home |
+|---|---|---|---|
+| ![Phone navigation menu](documentation/screenshots/13-home-mobile-menu.png) | ![Phone report cards](documentation/screenshots/14-report-mobile.png) | ![Phone assessment form](documentation/screenshots/12-assess-mobile.png) | ![Tablet home page](documentation/screenshots/15-home-tablet.png) |
+
+Printed A4 reports of P1–P5: [documentation/sample_reports/](documentation/sample_reports/).
+All screenshots: [documentation/screenshots/](documentation/screenshots/) (refresh with
+`SCREENSHOTS=1 npx playwright test e2e/screenshots.spec.ts` in `frontend/`).
 
 ## Results
 
