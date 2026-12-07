@@ -15,6 +15,7 @@ from backend.app.schemas.predictions import (
     ReadmissionResponse,
 )
 from backend.app.services import predict as svc
+from backend.app.services import strict as strict_svc
 from backend.app.services.jsonsafe import PredictionResponse as JSONResponse
 from backend.app.services.records import record_individual
 from modules.complication_intelligence.prediction.schema import ModuleBInput
@@ -22,13 +23,25 @@ from modules.early_detection.prediction.schema import ModuleAInput
 from modules.hospital_outcome.prediction.schema import ModuleCInput
 
 router = APIRouter(prefix="/predict")
+Strict = Annotated[
+    bool,
+    Query(
+        description="Return 422 (`required-fields-missing`, field_errors) when an input that a "
+        "model of a module that would run uses is missing (configs/required_fields.yaml). "
+        "Default false: missing values are imputed and the estimate is less certain."
+    ),
+]
 Explain = Annotated[
     bool,
     Query(description="Add patient-level explanation blocks to `ok` results (default true)"),
 ]
 ERRORS: dict[int | str, dict[str, Any]] = {
     401: {"model": Problem, "description": "Missing or wrong X-API-Key (when API_KEY is set)"},
-    422: {"model": Problem, "description": "Input failed validation (field_errors lists why)"},
+    422: {
+        "model": Problem,
+        "description": "Input failed validation, or with strict=true a required field of a "
+        "module that would run is missing (field_errors lists why)",
+    },
     503: {"model": Problem, "description": "Models not loaded"},
 }
 
@@ -60,10 +73,13 @@ def early_detection(
         ),
     ],
     explain: Explain = True,
+    strict: Strict = False,
 ) -> JSONResponse:
     """Returns `ok` (estimate, risk category, lab-test prompt), `not_applicable` (under 20,
     pregnant, diagnosed or treated) or `insufficient_data` (core field missing). Not a
     diagnosis."""
+    if strict:
+        strict_svc.check_early_detection(record)
     out = svc.early_detection(reg, record, explain)
     record_individual(request, "A", out, record.model_dump())
     return JSONResponse(out)
@@ -98,9 +114,12 @@ def complications(
             "uric acid); the default kidney result is the reduced model"
         ),
     ] = False,
+    strict: Strict = False,
 ) -> JSONResponse:
     """Kidney (reduced model), cardiovascular, eye and neuropathy, each with its own status.
     Cross-sectional associations, not forecasts of future complications."""
+    if strict:
+        strict_svc.check_complications(record, include_research_models, include_exploratory)
     out = svc.complications(reg, record, explain, include_exploratory, include_research_models)
     record_individual(request, "B", out, record.model_dump())
     return JSONResponse(out)
@@ -125,10 +144,13 @@ def readmission(
         ),
     ],
     explain: Explain = True,
+    strict: Strict = False,
 ) -> JSONResponse:
     """Risk tier (Lower / Average / High), probability and both operating points. Admission
     type, discharge and source accept an IDS_mapping ID or description. Unknown categories
     return 422."""
+    if strict:
+        strict_svc.check_readmission(reg, record)
     out = svc.readmission(reg, record, explain)
     record_individual(request, "C", out, record.model_dump())
     return JSONResponse(out)

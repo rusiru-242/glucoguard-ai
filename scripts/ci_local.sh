@@ -108,6 +108,7 @@ fi
 
 if want contract; then
   step contract "Frontend metadata up to date" . "$PY" scripts/export_frontend_meta.py --check
+  step contract "Required fields up to date" . "$PY" scripts/build_required_fields.py --check
   step contract "Generated API types up to date" frontend \
     sh -c 'npm run gen:api && git diff --exit-code -- src/api/schema.d.ts'
 fi

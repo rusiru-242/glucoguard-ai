@@ -63,7 +63,7 @@ export function FieldInput({
 }: {
   field: FieldDef;
   need: string | null;
-  /** a core field the module needs (configs/form_layout.yaml `required`): marked with * */
+  /** required now for a module that will run (configs/required_fields.yaml): marked with * */
   required?: boolean;
   /** asked only with Research view on */
   research?: boolean;
@@ -92,13 +92,15 @@ export function FieldInput({
       <FieldLabel field={field} htmlFor={key} required={required} need={need} research={research} />
       {field.kind === "boolean" ? (
         <Select {...common}>
-          <option value="">Not provided</option>
+          <option value="">{required ? "Select…" : "Not provided"}</option>
           <option value="true">Yes</option>
           <option value="false">No</option>
         </Select>
       ) : field.kind === "enum" || field.kind === "coded" ? (
         <Select {...common}>
-          {field.form === "medication" ? null : <option value="">Not provided</option>}
+          {field.form === "medication" ? null : (
+            <option value="">{required ? "Select…" : "Not provided"}</option>
+          )}
           {field.options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}

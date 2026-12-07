@@ -1,38 +1,37 @@
 /**
  * Live preview of which modules will run, mirroring the routing documented in
- * documentation/api/combined.md and the predictors' eligibility rules. It is a preview only:
- * the API's response is what the report shows.
+ * documentation/api/combined.md and the predictors' eligibility rules, and of the required
+ * inputs each still lacks (required.ts). It is a preview only: the API's response is what the
+ * report shows.
  */
-import { FIELD_BY_ID, REQUIREMENTS, type ModuleCode } from "./fields";
+import type { ModuleCode } from "./fields";
 import { sentValues } from "./layout";
 import { encounterEntered, isProvided, type FormValues } from "./payload";
+import { missingRequired, type RequiredField } from "./required";
 
 export interface ModulePreview {
   module: ModuleCode;
   title: string;
   willRun: boolean;
   reason: string;
-  /** requirement descriptions not satisfied -> insufficient_data (Module B: per complication) */
+  /** required inputs still empty (configs/required_fields.yaml); Module B: per complication */
   missing: { label: string; scope: string[]; ids: string[] }[];
 }
 
 const yes = (v: string | undefined) => v === "true";
 
-function unmet(values: FormValues, module: ModuleCode) {
-  return REQUIREMENTS.filter((r) => r.module === module).filter(
-    (r) => !r.alternatives.some((alt) => alt.every((id) => isProvided(values[id]))),
-  );
+/** Which modules will run (the same rules as the API's routing and the predictors). */
+export function moduleRuns(shown: FormValues, research = false): Record<ModuleCode, boolean> {
+  return Object.fromEntries(
+    previewModules(shown, research).map((p) => [p.module, p.willRun]),
+  ) as Record<ModuleCode, boolean>;
 }
 
-function missingFor(values: FormValues, module: ModuleCode) {
-  return unmet(values, module).map((r) => ({
-    scope: r.scope,
-    ids: r.alternatives.flat(),
-    label: r.alternatives
-      .map((alt) => alt.map((id) => FIELD_BY_ID[id]?.label ?? id).join(" + "))
-      .join(" or "),
-  }));
-}
+const asMissing = (f: RequiredField, module: ModuleCode) => ({
+  label: f.label,
+  scope: module === "B" ? f.models : [],
+  ids: [f.id],
+});
 
 /** Judged on what the API will receive: inputs the form hides are not sent. */
 export function previewModules(shown: FormValues, research = false): ModulePreview[] {
@@ -55,13 +54,17 @@ export function previewModules(shown: FormValues, research = false): ModulePrevi
   else if (pregnant) [aRuns, aReason] = [false, "Pregnant: screening does not apply."];
 
   const bRuns = diagnosed && !under20;
+  const runs = { A: aRuns, B: bRuns, C: encounter };
+  const gaps = missingRequired(shown, research, runs);
+  const missingFor = (m: ModuleCode) =>
+    runs[m] ? gaps.filter((f) => f.for.includes(m)).map((f) => asMissing(f, m)) : [];
   return [
     {
       module: "A",
       title: "Early detection",
       willRun: aRuns,
       reason: aReason,
-      missing: aRuns ? missingFor(values, "A") : [],
+      missing: missingFor("A"),
     },
     {
       module: "B",
@@ -72,7 +75,7 @@ export function previewModules(shown: FormValues, research = false): ModulePrevi
         : diagnosed
           ? "Under 20: complication models cover adults."
           : "Only for people diagnosed with diabetes.",
-      missing: bRuns ? missingFor(values, "B") : [],
+      missing: missingFor("B"),
     },
     {
       module: "C",
@@ -81,7 +84,7 @@ export function previewModules(shown: FormValues, research = false): ModulePrevi
       reason: encounter
         ? "A hospital encounter was entered."
         : "Runs only when hospital encounter details are entered.",
-      missing: encounter ? missingFor(values, "C") : [],
+      missing: missingFor("C"),
     },
   ];
 }

@@ -33,9 +33,22 @@ A module never guesses: if it cannot score, it says why.
    [manual test sheet](testing/manual_test_sheet.md).
 2. **Fill the steps, in this order.** Patient & demographics, Body measurements, Blood
    pressure, Lab results, Lifestyle & history, Diabetes and Hospital encounter.
-   - Fields marked `*` are needed by a module: without them that module (or, for Module B,
-     that complication) returns `insufficient_data`. Other fields improve accuracy; a missing
-     value is filled in by the model from its training data, so the estimate is less certain.
+   - Fields marked `*` are **required for the modules that will run**: every input that a
+     model of such a module uses (BMI, waist-to-height ratio and the other computed values
+     count through the inputs they come from). Which modules run follows your answers, so
+     the stars change live: Module A's inputs while the person is not diagnosed, not treated,
+     20 or over and not pregnant; Module B's four complication models once "diagnosed" is
+     yes; Module C's inputs while **Patient is being discharged from hospital** is on. The
+     questions that decide this (age, sex, diagnosis, insulin, pills, and pregnancy for a
+     woman not diagnosed) are always required. Research view adds the research models'
+     inputs (BUN, uric acid, history of cardiovascular disease) when Module B runs. Skip
+     rules apply: no drinks per day after "no alcohol in the past year", no blood-pressure
+     medication after "never told of high blood pressure". The 23 diabetes drugs keep their
+     default "No", which counts as an answer.
+   - Every choice list starts empty ("Select…"), so nothing is chosen for you. An empty
+     required field shows "Required for Module …" under it once you leave it; it does not stop
+     you moving to the next step. Per-module counts are in
+     [form_fields.md](form_fields.md#required-per-module).
    - Computed values appear read-only where they belong: BMI and waist-to-height ratio (Body
      measurements), high blood pressure, measured or treated (Blood pressure), non-HDL
      cholesterol (Lab results), years since diagnosis (Diabetes) and, for the hospital
@@ -55,11 +68,15 @@ A module never guesses: if it cannot score, it says why.
    Units are shown next to each field, and values outside plausible ranges are rejected with a
    message. Every field, its place on the form and the models that use it are listed in
    [form_fields.md](form_fields.md).
-3. **Review.** The step buttons show how many required fields are missing. The Review step
-   lists, per module, "will run", "missing: …" or why it does not apply, then everything you
-   entered in form order. The API's answer is what the report shows; the report ends with the
-   same list ("Information provided", printed on its own page).
-4. **Submit.** The report opens.
+3. **Review.** Each step button shows "*n* missing" or "Complete". The **Modules that will
+   run** panel and the Review step list, per module, the required fields still missing, each
+   a link that opens its step and puts the cursor in it. Then everything you entered, in form
+   order. The API's answer is what the report shows; the report ends with the same list
+   ("Information provided", printed on its own page).
+4. **Submit.** **Get report** stays disabled until every required field is filled in and every
+   value is in range; the summary above it ("3 required fields missing") links to each one.
+   The form sends the request with `strict=true`, so the API checks the same rule again. The
+   report opens.
 
 Your entries stay in this browser tab's memory only. They are lost when you close or reload the
 tab, and are never written to browser storage.
@@ -85,7 +102,9 @@ Other features:
   - the full kidney model (with BUN and uric acid);
   - the exploratory cardiovascular-mortality model.
 
-  Neither supports any claim.
+  Neither supports any claim. Both need BUN, uric acid and history of cardiovascular
+  disease, which the form asks only in Research view: if they were not entered, the report
+  says so and does not run them.
 - **Download PDF** opens the browser's print dialog for an A4 report; choose "Save as PDF".
   The suggested file name is `GlucoGuard_Report_<PatientID>_<date>.pdf`. The printed report
   has:
@@ -110,7 +129,9 @@ Other features:
 
 1. **Choose a module** (A, B, C or combined) and download its **CSV or Excel template**. The
    Excel template has a data-dictionary sheet. Keep the column names; extra columns are
-   ignored.
+   ignored. Columns the models of a module use carry a `*` (`age_years*`; the dictionary's
+   `required_for` column says which module). The mark may stay in your file: it is dropped
+   when the file is read.
 2. **Fill one row per patient.** Use `patient_id` for your own pseudonymous identifier. Never
    enter names or record numbers.
 3. **Upload the file and choose explanations:**
@@ -119,6 +140,9 @@ Other features:
    - `all`: every scored row. For Module C this is capped at 1,000 rows per file, because forest
      explanations are slow.
 4. **Wait for the job.** Progress updates as chunks finish. Each row has its own status.
+   Batch files stay lenient: an empty `*` cell is allowed, the row is scored and its estimate
+   is less certain. The summary counts, per module, the rows scored with a required input
+   missing ("Rows missing required inputs").
 5. **Open a row** to see its details, then download **CSV** or **Excel**.
    - Text cells that start with `=`, `+`, `-` or `@` are prefixed with `'`, so that
      spreadsheets do not run them as formulas.
@@ -156,6 +180,7 @@ Interactive documentation: `/api/v1/docs` (OpenAPI at `/api/v1/openapi.json`). M
 |---|---|
 | `POST /api/v1/predict/early-detection`, `/complications`, `/readmission` | One module, one patient |
 | `POST /api/v1/predict/combined` | A + B + C report for one patient |
+| `...?strict=true` on the four above | 422 (`required-fields-missing`, `field_errors`) if an input a model of a module that would run uses is missing; default `false` scores as before |
 | `POST /api/v1/batch/{module}?explain=high_risk` | Upload a CSV / XLSX file (module: `early-detection`, `complications`, `readmission`, `combined`) |
 | `GET /api/v1/batch/jobs/{job_id}` | Job status and counts |
 | `GET /api/v1/batch/jobs/{job_id}/results?format=csv` | Download results (`csv` or `xlsx`) |

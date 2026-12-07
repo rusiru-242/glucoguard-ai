@@ -11,6 +11,11 @@ Explanation modes:
   positive / high category read from model metadata: A ``risk_category`` positive (primary
   explanation) and ``recommend_lab_test`` (lab-test explanation); B each complication whose
   ``risk_category`` is positive; C the "High risk" tier. Other cells are empty.
+
+Uploads stay lenient: an empty required input is imputed and that estimate is less certain.
+The job summary counts, per module, the rows the module scored (``ok`` or
+``insufficient_data``) that lacked at least one required input (configs/required_fields.yaml;
+served models only).
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from backend.app.services import required_fields as rf
 from backend.app.services.combined import (
     NO_ENCOUNTER_REASON,
     module_a_record,
@@ -30,6 +36,7 @@ from backend.app.services.combined import (
 )
 from backend.app.services.registry import ModelRegistry
 from backend.app.services.templates import ENCOUNTER_PREFIX
+from shared.utilities.paths import get_project_root
 
 EXPLAIN_MODES = ("none", "high_risk", "all")
 MODULE_CODES = {
@@ -45,6 +52,11 @@ COMBINED_PREFIX = {"A": "a_", "B": "b_", "C": "c_"}
 class ChunkResult:
     results: pd.DataFrame
     errors: list[dict[str, Any]] = field(default_factory=list)
+    #: module code -> rows scored without every required input (job summary)
+    missing_required: dict[str, int] = field(default_factory=dict)
+
+
+SCORED = ("ok", "insufficient_data")
 
 
 def _none(v: Any) -> Any:
@@ -192,6 +204,36 @@ def run_combined(
     return ChunkResult(out, errors)
 
 
+def _section_of() -> dict[str, str]:
+    from backend.app.schemas.combined import SECTIONS
+
+    return {f: s for s, fields in SECTIONS.items() for f in fields}
+
+
+def _missing_rows(code: str, df: pd.DataFrame, res: pd.DataFrame) -> dict[str, int]:
+    """Rows each module scored although a required input was empty."""
+    data = rf.load(get_project_root())
+    out: dict[str, int] = {}
+    if code != "combined":
+        status = res["status"].to_numpy()
+        n = 0
+        for i, raw in enumerate(df.to_dict(orient="records")):
+            if status[i] in SCORED:
+                rec = {k: _none(v) for k, v in raw.items()}
+                n += bool(rf.missing_api(data, code, rec))
+        return {code: n}
+    sections = _section_of()
+    for i, flat in enumerate(combined_flats(df)):
+        ids = {f"{sections[k]}.{k}": v for k, v in flat.items() if k in sections}
+        ids |= {f"hospital_encounter.{k}": v for k, v in (flat["encounter"] or {}).items()}
+        for m, p in COMBINED_PREFIX.items():
+            if res[f"{p}status"].iloc[i] in SCORED:
+                out[m] = out.get(m, 0) + bool(rf.missing_combined(data, m, ids))
+            else:
+                out.setdefault(m, 0)
+    return out
+
+
 def run_chunk(
     reg: ModelRegistry,
     module: str,
@@ -208,6 +250,7 @@ def run_chunk(
         if code == "combined"
         else run_module(reg, code, df, explain, options)
     )
+    res.missing_required = _missing_rows(code, df, res.results)
     res.results["row"] = res.results["row"].astype(int) + offset
     for e in res.errors:
         e["row"] = int(e["row"]) + offset
@@ -250,16 +293,23 @@ def _module_summary(code: str, res: pd.DataFrame, p: str = "") -> dict[str, Any]
     return out
 
 
-def summary(module: str, res: pd.DataFrame) -> dict[str, Any]:
-    """Counts per module, status and risk tier (for charts)."""
+def summary(
+    module: str, res: pd.DataFrame, missing_required: dict[str, int] | None = None
+) -> dict[str, Any]:
+    """Counts per module, status and risk tier (for charts); ``rows_missing_required`` = rows
+    the module scored without every required input (their estimates are less certain)."""
     code = MODULE_CODES[module]
     names = {"A": "early_detection", "B": "complications", "C": "readmission"}
-    if code != "combined":
-        return {"rows": len(res), "modules": {names[code]: _module_summary(code, res)}}
-    return {
-        "rows": len(res),
-        "modules": {names[m]: _module_summary(m, res, p) for m, p in COMBINED_PREFIX.items()},
+    missing = missing_required or {}
+    codes = [code] if code != "combined" else list(COMBINED_PREFIX)
+    mods = {
+        names[m]: {
+            **_module_summary(m, res, "" if code != "combined" else COMBINED_PREFIX[m]),
+            "rows_missing_required": int(missing.get(m, 0)),
+        }
+        for m in codes
     }
+    return {"rows": len(res), "modules": mods}
 
 
 def errors_summary(errors: list[dict[str, Any]], limit: int = 20) -> dict[str, Any]:

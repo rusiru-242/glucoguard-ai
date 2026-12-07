@@ -29,6 +29,8 @@ describe("no patient data in web storage", () => {
     const { router } = renderAt("/assess");
     await screen.findByRole("heading", { name: "Individual assessment" });
     await user.click(screen.getByRole("button", { name: /Hospital discharge/ }));
+    // Research view on the form asks the research models' inputs, so the report can run them
+    await user.click(screen.getByRole("switch", { name: /Research view/ }));
     const steps = screen.getByRole("navigation", { name: "Form steps" });
     await user.click(within(steps).getByRole("button", { name: /Review/ }));
     await user.click(screen.getByRole("button", { name: /Get report/ }));
@@ -38,7 +40,6 @@ describe("no patient data in web storage", () => {
     await user.click(screen.getByRole("button", { name: /Download PDF/ }));
     expect(print).toHaveBeenCalledTimes(1);
     print.mockRestore();
-    await user.click(screen.getByRole("switch", { name: /Research view/ }));
     await screen.findByTestId("research-view");
 
     expect(setItem).not.toHaveBeenCalled();
@@ -79,6 +80,8 @@ describe("no patient data in web storage", () => {
     renderAt("/assess");
     await screen.findByRole("heading", { name: "Individual assessment" });
     await user.click(screen.getByRole("button", { name: /Hospital discharge/ }));
+    // Research view on the form asks the research models' inputs, so the report can run them
+    await user.click(screen.getByRole("switch", { name: /Research view/ }));
     const steps = screen.getByRole("navigation", { name: "Form steps" });
     await user.click(within(steps).getByRole("button", { name: /Review/ }));
     await user.click(screen.getByRole("button", { name: /Get report/ }));
@@ -88,8 +91,7 @@ describe("no patient data in web storage", () => {
     const print = vi.spyOn(window, "print").mockImplementation(() => {});
     await user.click(screen.getByRole("button", { name: /Download PDF/ }));
     print.mockRestore();
-    // the research call is the one request the report itself makes
-    await user.click(screen.getByRole("switch", { name: /Research view/ }));
+    // the research call (Research view is on) is the one request the report itself makes
     await screen.findByTestId("research-view");
     await waitFor(() => expect(sent.some((x) => x.includes("/predict/complications"))).toBe(true));
     await new Promise((r) => setTimeout(r, 50));

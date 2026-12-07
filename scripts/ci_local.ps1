@@ -114,6 +114,7 @@ try {
 
     if (Test-Job contract) {
         Invoke-Step contract "Frontend metadata up to date" "." { & $py scripts/export_frontend_meta.py --check }
+        Invoke-Step contract "Required fields up to date" "." { & $py scripts/build_required_fields.py --check }
         Invoke-Step contract "Generated API types up to date" "frontend" {
             npm run gen:api
             if ($LASTEXITCODE -eq 0) { git diff --exit-code -- src/api/schema.d.ts }

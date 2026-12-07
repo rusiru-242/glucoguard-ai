@@ -40,6 +40,7 @@ import { Switch } from "@/components/ui/switch";
 import { pct, withoutPrototypeNotice } from "@/lib/format";
 import { COMPLICATION_TITLE, modelIdFromVersion, outcomeText } from "@/lib/models";
 import { fromCombinedInput, toModuleBInput } from "@/lib/payload";
+import { missingRequired, RESEARCH_REQUIRED, type RequiredField } from "@/lib/required";
 import { baselineOf, COMPLICATIONS, generatedText, pdfFileName, reasonText } from "@/lib/report";
 import { riskLevel } from "@/lib/risk";
 import { useAssessment } from "@/state/assessment";
@@ -476,9 +477,12 @@ export function ReportPage() {
   } = useAssessment();
   const preparedId = useId();
   const bDiagnosed = result?.modules.complications.status === "ok";
+  // the research models' own inputs are asked only in Research view on the form: without
+  // them the (strict) research call would be refused, so it is not made
+  const researchGaps = request && researchView && bDiagnosed ? researchMissing(request) : [];
   const research = useResearchComplications(
     request ? toModuleBInput(request) : null,
-    researchView && bDiagnosed,
+    researchView && bDiagnosed && researchGaps.length === 0,
   );
   // the browser's print menu (Ctrl+P) gets the same suggested file name as the button
   const fileName = pdfFileName(result?.patient_id, receivedAt ?? new Date());
@@ -616,6 +620,18 @@ export function ReportPage() {
             apply only when Module B ran.
           </p>
         ) : null}
+        {researchGaps.length ? (
+          <div className="no-print" data-testid="research-missing">
+            <Alert tone="warning" title="Research models not run">
+              They need {researchGaps.map((f) => f.label).join(", ")}, which were not entered. Turn
+              on Research view on the{" "}
+              <Link to="/assess" className="underline">
+                assessment form
+              </Link>
+              , fill them in and generate the report again.
+            </Alert>
+          </div>
+        ) : null}
         {researchView && research.isError ? <ProblemAlert error={research.error} /> : null}
         <EarlyDetectionCard r={m.early_detection} />
         <ComplicationsCard
@@ -627,5 +643,13 @@ export function ReportPage() {
 
       <HowToRead versions={result.model_versions} />
     </article>
+  );
+}
+
+/** Research-model inputs the report's request lacks (Module B research extras). */
+function researchMissing(request: Record<string, unknown>): RequiredField[] {
+  const extra = new Set((RESEARCH_REQUIRED.B?.inputs ?? []).map((i) => i.id));
+  return missingRequired(fromCombinedInput(request), true, { A: false, B: true, C: false }).filter(
+    (f) => extra.has(f.id),
   );
 }

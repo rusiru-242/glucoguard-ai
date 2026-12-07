@@ -135,6 +135,7 @@ def process_job(job_id: str) -> str:
         _update(sessions, job_id, rows_total=total)
         parts: list[pd.DataFrame] = []
         errors: list[dict[str, Any]] = []
+        missing_required: dict[str, int] = {}
         code = batch.MODULE_CODES[module]
         versions = (
             ctx.registry.versions(code)
@@ -158,6 +159,8 @@ def process_job(job_id: str) -> str:
             res = batch.run_chunk(ctx.registry, module, chunk, explain, options, offset=start)
             parts.append(res.results)
             errors += res.errors
+            for m, n in res.missing_required.items():
+                missing_required[m] = missing_required.get(m, 0) + n
             inputs = _row_dicts(chunk) if cfg.store_inputs else None
             store.save_batch_rows(job_id, module, _row_dicts(res.results), versions, inputs)
             done = start + len(chunk)
@@ -186,7 +189,9 @@ def process_job(job_id: str) -> str:
             finished_at=now,
             expires_at=now + timedelta(hours=cfg.results_ttl_hours),
             counts=batch.status_counts(module, results) if len(results) else {},
-            summary=batch.summary(module, results) if len(results) else {"rows": 0},
+            summary=(
+                batch.summary(module, results, missing_required) if len(results) else {"rows": 0}
+            ),
             errors_summary=batch.errors_summary(errors),
             model_versions=versions,
         )

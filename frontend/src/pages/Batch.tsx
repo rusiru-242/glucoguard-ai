@@ -156,6 +156,8 @@ type SummaryModule = {
   risk_category?: Record<string, number>;
   recommend_lab_test?: number;
   in_top_20_percent?: number;
+  /** rows the module scored although a required input was empty (less certain) */
+  rows_missing_required?: number;
   complications?: Record<
     string,
     { status: Record<string, number>; risk_category: Record<string, number> }
@@ -202,6 +204,14 @@ function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
             {typeof m.in_top_20_percent === "number" ? (
               <p className="text-body-md">
                 Top 20% flag: <strong>{m.in_top_20_percent}</strong> rows
+              </p>
+            ) : null}
+            {typeof m.rows_missing_required === "number" ? (
+              <p className="text-body-md" data-testid={`missing-required-${key}`}>
+                Rows missing required inputs: <strong>{m.rows_missing_required}</strong>
+                <span className="block text-body-sm text-muted">
+                  Scored anyway; those estimates are less certain.
+                </span>
               </p>
             ) : null}
           </CardContent>
@@ -573,6 +583,11 @@ export function BatchPage() {
                 </a>
               </Button>
             </div>
+            <p className="text-body-sm text-muted" data-testid="template-required-note">
+              Columns marked * are used by the models of the modules that run (“required_for” in the
+              Excel data dictionary). Uploads stay lenient: an empty one is allowed, the row is
+              scored and its estimate is less certain; the job summary counts those rows.
+            </p>
           </CardContent>
         </Card>
 

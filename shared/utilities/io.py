@@ -10,6 +10,9 @@ text in a ``keep_text`` column (default: ``patient_id``) as missing; empty cells
 strings there and the predictors turn them into ``None``. "None" / "NULL" / "null" are never
 blank markers: in a numeric field they now fail validation (row ``invalid``) instead of being
 silently treated as missing.
+
+A trailing ``*`` on a column name is dropped: the upload templates mark the columns the models
+need with it (``age_years*``), and files made from them read as the plain field names.
 """
 
 from __future__ import annotations
@@ -34,7 +37,7 @@ def read_table(path: str | Path, keep_text: Iterable[str] = ("patient_id",)) -> 
         raise ValueError(f"unsupported file type {suffix!r}; use .csv or .xlsx")
     reader = pd.read_csv if suffix == ".csv" else pd.read_excel
     header = reader(p, nrows=0)
-    protected = [str(c) for c in header.columns if str(c) in set(keep_text)]
+    protected = [str(c) for c in header.columns if str(plain_column(str(c))) in set(keep_text)]
     markers = {str(c): list(BLANK_MARKERS) for c in header.columns if str(c) not in protected}
     df = reader(
         p,
@@ -44,7 +47,15 @@ def read_table(path: str | Path, keep_text: Iterable[str] = ("patient_id",)) -> 
     )
     for c in protected:  # Excel blank cells still arrive as <NA>; normalise to ""
         df[c] = df[c].fillna("")
-    return df
+    return df.rename(columns=lambda c: plain_column(c))
 
 
-__all__ = ["BLANK_MARKERS", "TABLE_SUFFIXES", "read_table"]
+REQUIRED_MARK = "*"
+
+
+def plain_column(name: object) -> object:
+    """``"age_years*"`` -> ``"age_years"`` (template mark for a required column)."""
+    return name.rstrip().rstrip(REQUIRED_MARK).rstrip() if isinstance(name, str) else name
+
+
+__all__ = ["BLANK_MARKERS", "REQUIRED_MARK", "TABLE_SUFFIXES", "plain_column", "read_table"]

@@ -4,7 +4,9 @@
 # Values use the form's field ids (configs/form_layout.yaml); drugs of the Module C medication
 # list as hospital_encounter.med_<drug> (only those not "No"); diagnoses as the ICD-9 code.
 # scripts/build_super_cases.py puts the inputs in form order, builds the request the form sends
-# and records the outputs of the real models in demo_data/super_cases.json. The labels name the
+# and records the outputs of the real models in demo_data/super_cases.json.
+# Every input required for the modules that run (configs/required_fields.yaml) is filled, the
+# Research-view ones (BUN, history of CVD, uric acid for Module B) included; a test checks it. The labels name the
 # scenario the values were written for; the recorded outputs are whatever the models return.
 cases:
   - key: P1
@@ -89,10 +91,12 @@ cases:
       labs.hdl_cholesterol: 46
       labs.creatinine: 0.96
       labs.uric_acid: 5.8
+      labs.bun: 17
       history.smoking_status: former
       history.drank_alcohol_past_year: false
       history.sedentary_minutes_per_day: 420
       history.told_high_cholesterol: true
+      history.history_of_cvd: false
       diabetes.diagnosed_diabetes: true
       diabetes.age_at_diagnosis: 51
       diabetes.taking_insulin: false
@@ -117,8 +121,11 @@ cases:
       history.on_bp_medication: true
       labs.total_cholesterol: 162
       labs.hdl_cholesterol: 38
+      labs.uric_acid: 7.4
+      labs.bun: 31
       history.smoking_status: former
       history.told_high_cholesterol: true
+      history.history_of_cvd: true
       diabetes.diagnosed_diabetes: true
       diabetes.age_at_diagnosis: 52
       diabetes.taking_insulin: true
@@ -165,9 +172,12 @@ cases:
       history.on_bp_medication: false
       labs.total_cholesterol: 178
       labs.hdl_cholesterol: 58
+      labs.uric_acid: 4.6
+      labs.bun: 13
       history.smoking_status: never
       history.drank_alcohol_past_year: false
       history.told_high_cholesterol: false
+      history.history_of_cvd: false
       diabetes.diagnosed_diabetes: true
       diabetes.age_at_diagnosis: 42
       diabetes.taking_insulin: false
@@ -188,6 +198,7 @@ cases:
       hospital_encounter.number_outpatient: 0
       hospital_encounter.diag_1: "715"
       hospital_encounter.diag_2: "250"
+      hospital_encounter.diag_3: "719"
       hospital_encounter.A1Cresult: None
       hospital_encounter.max_glu_serum: None
       hospital_encounter.medication_changed: false

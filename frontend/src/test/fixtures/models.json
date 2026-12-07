@@ -351,30 +351,30 @@
       },
       "test": {
         "exploratory": {
-          "id": "module_b.cardiovascular_survival",
-          "status": "EXPLORATORY - not used for any claim",
-          "n": 830,
+          "c_index": {
+            "estimate": 0.8530512191975229,
+            "high": 0.9344511501995587,
+            "low": 0.7512483966650633,
+            "n": 1000
+          },
           "events": 12,
           "followup_months": {
-            "n": 830,
-            "missing_share": 0.0,
             "mean": 23.23855421686747,
-            "sd": 7.575018164935821,
-            "q25": 17.0,
             "median": 24.0,
-            "q75": 30.0
+            "missing_share": 0.0,
+            "n": 830,
+            "q25": 17.0,
+            "q75": 30.0,
+            "sd": 7.575018164935821
           },
+          "horizon_calibration": "not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the 60-month horizon",
+          "id": "module_b.cardiovascular_survival",
+          "n": 830,
+          "status": "EXPLORATORY - not used for any claim",
           "validation_c_index_stored": {
             "estimate": 0.7908706244390307,
             "high": 0.8666087964846958,
             "low": 0.7136184797416234,
-            "n": 1000
-          },
-          "horizon_calibration": "not evaluated: the 2017-2018 cycle's follow-up (to 2019-12-31) is shorter than the 60-month horizon",
-          "c_index": {
-            "estimate": 0.8530512191975229,
-            "low": 0.7512483966650633,
-            "high": 0.9344511501995587,
             "n": 1000
           }
         }

@@ -31,9 +31,12 @@ describe("assessment form", () => {
     const { container } = renderAt("/assess");
     await screen.findByRole("heading", { name: "Individual assessment" });
 
-    expect(screen.getByTestId("need-demographics.age_years")).toHaveTextContent(/Needed/);
+    // an empty form: not diagnosed, so Module A will run and needs every input its models use
+    expect(screen.getByTestId("need-demographics.age_years")).toHaveTextContent(
+      "Required for Module A",
+    );
     expect(screen.getByTestId("need-demographics.income_poverty_ratio")).toHaveTextContent(
-      "Optional",
+      "Required for Module A",
     );
     const age = container.querySelector<HTMLInputElement>("#demographics__age_years")!;
     await user.type(age, "300");
@@ -182,5 +185,109 @@ describe("assessment form", () => {
     expect(c).toHaveTextContent(/diagnosis/i);
     expect(screen.getByTestId("checklist-B")).toHaveAttribute("data-state", "ready");
     expect(screen.getByTestId("checklist-A")).toHaveAttribute("data-state", "not-applicable");
+  });
+});
+
+describe("required fields", () => {
+  it("marks required inputs with * and updates them when the diagnosis changes", async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt("/assess");
+    await screen.findByRole("heading", { name: "Individual assessment" });
+    expect(screen.getByTestId("required-legend")).toHaveTextContent(
+      "required for the modules that will run",
+    );
+    const education = container.querySelector("#demographics__education")!;
+    expect(education).toHaveAttribute("aria-required", "true");
+
+    const steps = screen.getByRole("navigation", { name: "Form steps" });
+    await user.click(within(steps).getByRole("button", { name: /Diabetes/ }));
+    await user.selectOptions(container.querySelector("#diabetes__diagnosed_diabetes")!, "true");
+    const hba1c = container.querySelector("#labs__hba1c")!;
+    expect(hba1c).toHaveAttribute("aria-required", "true");
+    expect(screen.getByTestId("need-labs.hba1c")).toHaveTextContent("Required for Module B");
+    await user.click(within(steps).getByRole("button", { name: /Patient & demographics/ }));
+    expect(container.querySelector("#demographics__education")).not.toHaveAttribute(
+      "aria-required",
+    );
+    expect(screen.getByTestId("need-demographics.education")).toHaveTextContent("Used by Module A");
+  });
+
+  it("shows an inline message on an empty required input, linked by aria-describedby", async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt("/assess");
+    await screen.findByRole("heading", { name: "Individual assessment" });
+    const age = container.querySelector<HTMLInputElement>("#demographics__age_years")!;
+    await user.click(age);
+    await user.tab();
+    await waitFor(() => expect(age).toHaveAttribute("aria-invalid", "true"));
+    const msg = container.querySelector("#demographics__age_years-err")!;
+    expect(msg).toHaveTextContent("Required for Module A");
+    expect(age.getAttribute("aria-describedby")).toContain(msg.id);
+    // an empty required input does not stop "Next"; a value out of range does
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    expect(screen.getByRole("heading", { name: "Body measurements" })).toBeInTheDocument();
+  });
+
+  it("keeps Get report disabled until every required field is filled, with linked gaps", async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt("/assess");
+    await screen.findByRole("heading", { name: "Individual assessment" });
+    await user.click(screen.getByRole("button", { name: /P3 Diagnosed patient/ }));
+    const steps = screen.getByRole("navigation", { name: "Form steps" });
+    await user.click(within(steps).getByRole("button", { name: /Blood pressure/ }));
+    await user.clear(container.querySelector("#measurements__diastolic_bp")!);
+    expect(screen.getByTestId("step-missing-blood_pressure")).toHaveTextContent("1 missing");
+    expect(screen.getByTestId("step-complete-patient")).toHaveTextContent("Complete");
+
+    await user.click(within(steps).getByRole("button", { name: /Review/ }));
+    const submit = screen.getByTestId("submit-report");
+    expect(submit).toBeDisabled();
+    const summary = screen.getByTestId("missing-summary");
+    expect(summary).toHaveTextContent("1 required field missing");
+    await user.click(within(summary).getByRole("button", { name: /Diastolic/ }));
+    const dbp = container.querySelector<HTMLInputElement>("#measurements__diastolic_bp")!;
+    await waitFor(() => expect(dbp).toHaveFocus());
+    await user.type(dbp, "78");
+    await user.click(within(steps).getByRole("button", { name: /Review/ }));
+    expect(screen.queryByTestId("missing-summary")).toBeNull();
+    expect(screen.getByTestId("submit-report")).toBeEnabled();
+  });
+
+  it("lists the missing fields per module in the preview, as links", async () => {
+    const user = userEvent.setup();
+    const { container } = renderAt("/assess");
+    await screen.findByRole("heading", { name: "Individual assessment" });
+    await user.click(screen.getByRole("button", { name: /P4 Hospital discharge/ }));
+    const steps = screen.getByRole("navigation", { name: "Form steps" });
+    await user.click(within(steps).getByRole("button", { name: /Hospital encounter/ }));
+    await user.selectOptions(container.querySelector("#hospital_encounter__payer_code")!, "");
+    const c = preview("C");
+    expect(c).toHaveTextContent("1 required field missing");
+    await user.click(within(c).getByRole("button", { name: /payer/i }));
+    await waitFor(() =>
+      expect(container.querySelector("#hospital_encounter__payer_code")).toHaveFocus(),
+    );
+  });
+
+  it("sends strict=true with the complete example", async () => {
+    const { server, url } = await import("@/test/server");
+    const { http, HttpResponse } = await import("msw");
+    const combined = (await import("@examples/combined.json")).default;
+    const seen: string[] = [];
+    server.use(
+      http.post(url("/predict/combined"), ({ request }) => {
+        seen.push(new URL(request.url).search);
+        return HttpResponse.json(combined);
+      }),
+    );
+    const user = userEvent.setup();
+    renderAt("/assess");
+    await screen.findByRole("heading", { name: "Individual assessment" });
+    await user.click(screen.getByRole("button", { name: /P2 High-risk adult/ }));
+    const steps = screen.getByRole("navigation", { name: "Form steps" });
+    await user.click(within(steps).getByRole("button", { name: /Review/ }));
+    await user.click(screen.getByTestId("submit-report"));
+    await waitFor(() => expect(seen).toHaveLength(1));
+    expect(new URLSearchParams(seen[0]).get("strict")).toBe("true");
   });
 });

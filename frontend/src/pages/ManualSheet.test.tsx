@@ -8,6 +8,7 @@ import { resolve } from "node:path";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { CombinedInput, CombinedResult } from "@/api/types";
+import { ITEM_OF } from "@/lib/layout";
 import { SUPER_CASES } from "@/lib/payload";
 import results from "@/test/fixtures/super_case_results.json";
 import { renderAt } from "@/test/render";
@@ -63,7 +64,9 @@ describe.each(SUPER_CASES.map((c) => c.key))("manual test sheet %s", (key) => {
         );
         return [r.dataset.input!, label!, value!, r.dataset.unit ?? ""];
       });
-    const sheet = tableAfter(`### ${key} inputs (${Object.keys(c.input).length}, in form order)`)
+    // Research-view-only inputs have their own table (the default report does not list them)
+    const sent = Object.keys(c.input).filter((id) => !ITEM_OF[id]?.research);
+    const sheet = tableAfter(`### ${key} inputs (${sent.length}, in form order)`)
       // | # | Section | Field | Id | * | Value | Unit | Actual | Pass? |
       .map((r) => [r[3]!.replace(/`/g, ""), r[2]!, r[5]!, r[6]!]);
     expect(sheet).toEqual(shown);

@@ -124,10 +124,19 @@ def test_manual_test_sheet_rows_follow_the_form() -> None:
     )
     for case in _cases():
         part = sheet.split(f"### {case['key']} inputs")[1].split("###")[0]
-        ids = re.findall(r"^\| \d+ \|[^`\n]*\| `([^`]+)` \|", part, flags=re.M)
-        # every input of the patient, in form order
-        assert ids == list(case["input"]), case["key"]
-        assert ids == [i for i in ORDER if i in case["input"]], case["key"]
+        row = r"^\| \d+ \|[^`\n]*\| `([^`]+)` \|"
+        ids = re.findall(row, part, flags=re.M)
+        research_heading = f"### {case['key']} Research view inputs"
+        research = (
+            re.findall(row, sheet.split(research_heading)[1].split("###")[0], flags=re.M)
+            if research_heading in sheet
+            else []
+        )
+        # every input of the patient, in form order (Research view inputs in their own table)
+        assert ids == [i for i in case["input"] if i not in research], case["key"]
+        assert ids == [i for i in ORDER if i in case["input"] and i not in research], case["key"]
+        assert research == [i for i in ORDER if i in research], case["key"]
+        assert sorted(ids + research) == sorted(case["input"]), case["key"]
         outputs = sheet.split(f"### {case['key']} expected outputs")[1].split("##")[0]
         assert len(re.findall(r"^\| [ABC] · ", outputs, flags=re.M)) == 7, case["key"]
     assert _script("build_manual_test_sheet").main(["--check"]) == 0

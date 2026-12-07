@@ -4,6 +4,11 @@ Columns are the predictors' input fields; types, units, ranges and allowed value
 from the Pydantic schemas and the model metadata, so the dictionary cannot drift from what the
 API accepts. Combined files use the section fields plus the encounter fields prefixed
 ``encounter_``.
+
+Columns the models need (configs/required_fields.yaml) carry a trailing ``*`` in the template
+header (``age_years*``) and a "required_for" entry in the dictionary. Uploads stay lenient: the
+mark is dropped when a file is read (shared/utilities/io.read_table), empty cells are allowed
+and those estimates are less certain.
 """
 
 from __future__ import annotations
@@ -16,12 +21,15 @@ from pydantic import BaseModel
 
 from backend.app.schemas import examples as ex
 from backend.app.schemas.combined import ENCOUNTER_FIELDS, SECTIONS
+from backend.app.services import required_fields as rf
 from backend.app.services.disclaimer import DISCLAIMER
 from backend.app.services.registry import ModelRegistry
 from modules.complication_intelligence.prediction.schema import ModuleBInput
 from modules.early_detection.prediction.schema import ModuleAInput
 from modules.hospital_outcome.prediction.schema import CORE_FIELDS as C_CORE
 from modules.hospital_outcome.prediction.schema import ModuleCInput
+from shared.utilities.io import REQUIRED_MARK
+from shared.utilities.paths import get_project_root
 
 MODULES = ("early-detection", "complications", "readmission", "combined")
 CODE = {"early-detection": "A", "complications": "B", "readmission": "C", "combined": "combined"}
@@ -73,8 +81,46 @@ def example_row(module: str) -> dict[str, Any]:
     return {c: source.get(c) for c in columns(module)}
 
 
+def _column(code: str, field: str) -> str:
+    """Requirement field (module field, or combined id ``section.name``) -> template column."""
+    if code != "combined":
+        return field
+    section, name = field.split(".", 1)
+    return ENCOUNTER_PREFIX + name if section == "hospital_encounter" else name
+
+
+def required_columns(module: str) -> dict[str, list[str]]:
+    """Template column -> the modules (A, B, C) whose served models need it. An alternative
+    (BMI or height + weight) is marked only when no alternative is already required on its
+    own; then its first alternative is marked."""
+    code = CODE[module]
+    data = rf.load(get_project_root())
+    key = "combined" if code == "combined" else "api"
+    out: dict[str, list[str]] = {}
+    modules = ("A", "B", "C") if code == "combined" else (code,)
+    singles = {
+        r[key][0][0]
+        for m in modules
+        for r in data["modules"][m]["requirements"]
+        if len(r[key]) == 1 and len(r[key][0]) == 1
+    }
+    for m in modules:
+        for r in data["modules"][m]["requirements"]:
+            alts = r[key]
+            covered = [a for a in alts if set(a) <= singles] if len(alts) > 1 else []
+            for f in covered[0] if covered else alts[0]:
+                col = _column(code, f)
+                if m not in out.setdefault(col, []):
+                    out[col].append(m)
+    return out
+
+
 def template_frame(module: str) -> pd.DataFrame:
-    return pd.DataFrame([example_row(module)], columns=columns(module))
+    """Header (required columns marked ``*``) + one example row."""
+    marked = required_columns(module)
+    row = example_row(module)
+    cols = [c + REQUIRED_MARK if c in marked else c for c in columns(module)]
+    return pd.DataFrame([list(row.values())], columns=cols)
 
 
 def _prop_info(prop: dict[str, Any]) -> dict[str, Any]:
@@ -145,6 +191,7 @@ def dictionary(module: str, reg: ModelRegistry) -> pd.DataFrame:
     else:
         parts = [(f, f, SCHEMAS[code], "") for f in columns(module) if f != "patient_id"]
     core = {"A": A_CORE, "B": _b_core(reg), "C": _c_core()}
+    marked = required_columns(module)
     rows: list[dict[str, Any]] = [
         {
             "column": "patient_id",
@@ -155,6 +202,7 @@ def dictionary(module: str, reg: ModelRegistry) -> pd.DataFrame:
             "min": None,
             "max": None,
             "used_for": "",
+            "required_for": "",
             "description": "Your pseudonymous identifier (stored; no names)",
         }
     ]
@@ -179,6 +227,7 @@ def dictionary(module: str, reg: ModelRegistry) -> pd.DataFrame:
                 "min": info["min"],
                 "max": info["max"],
                 "used_for": used,
+                "required_for": ", ".join(marked.get(col, [])),
                 "description": props.get("description", ""),
             }
         )
@@ -199,8 +248,10 @@ def xlsx_bytes(module: str, reg: ModelRegistry) -> bytes:
                 "note": [
                     DISCLAIMER,
                     "Fill one row per person (encounter for Module C). "
-                    "Leave unknown values empty. Upload the 'data' sheet only; "
-                    "other sheets are ignored.",
+                    "Columns marked * are used by the models of the modules that run "
+                    "(data_dictionary: required_for); an empty one is allowed, but that "
+                    "estimate is less certain. Leave unknown values empty. Upload the 'data' "
+                    "sheet only; other sheets are ignored.",
                 ]
             }
         ).to_excel(xw, sheet_name="about", index=False)
@@ -215,5 +266,6 @@ __all__ = [
     "dictionary",
     "example_row",
     "flatten_combined",
+    "required_columns",
     "xlsx_bytes",
 ]
