@@ -108,10 +108,9 @@ def test_explanation_examples_use_associated_with() -> None:
 @pytest.mark.parametrize(
     "needle",
     [
-        'className="print-only',  # printed header: research + demo notice and the disclaimer
-        "GlucoGuard AI · {BANNER_TEXT} {DEMO_TEXT}",
         '<Alert tone="warning" title={BANNER_TEXT} className="no-print">',  # on screen
-        "not the cause of any condition. {BANNER_TEXT}",  # footer, printed too
+        "{DEMO_TEXT}",  # printed once below the report header
+        "<PrintPageStyle",  # running header and footer of every printed page
     ],
 )
 def test_report_and_print_view_carry_the_disclaimer(needle: str) -> None:
@@ -119,6 +118,15 @@ def test_report_and_print_view_carry_the_disclaimer(needle: str) -> None:
     assert needle in report
     banner = (FRONTEND_SRC / "components" / "ResearchBanner.tsx").read_text(encoding="utf-8")
     assert "Research prototype — not for clinical diagnosis." in banner
+
+
+def test_printed_pages_carry_the_disclaimer_in_header_and_footer() -> None:
+    css = (FRONTEND_SRC / "lib" / "printPage.ts").read_text(encoding="utf-8")
+    assert "export const FOOTER_DISCLAIMER = BANNER_TEXT;" in css
+    header = css.split("@top-center")[1].split("}")[0]
+    footer = css.split("@bottom-right")[1].split("}")[0]
+    assert "cssString(BANNER_TEXT)" in header
+    assert "cssString(FOOTER_DISCLAIMER)" in footer
 
 
 def test_batch_downloads_carry_the_disclaimer() -> None:

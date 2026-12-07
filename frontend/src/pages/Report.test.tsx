@@ -4,6 +4,7 @@ import { http } from "msw";
 import { describe, expect, it, vi } from "vitest";
 import type { CombinedInput, CombinedResult } from "@/api/types";
 import { EXAMPLES, SUPER_CASES, toCombinedInput } from "@/lib/payload";
+import { BANNER_TEXT } from "@/components/ResearchBanner";
 import { STATUS_LABEL } from "@/lib/status";
 import undiagnosed from "@/test/fixtures/combined_undiagnosed.json";
 import { renderAt } from "@/test/render";
@@ -26,7 +27,7 @@ describe("report", () => {
     await screen.findByRole("heading", { name: "Patient report" });
     expect(statusOf(card("A"))).toBe("not_applicable");
     expect(within(card("A")).getByText(STATUS_LABEL.not_applicable)).toBeInTheDocument();
-    expect(within(card("A")).getByText(/already diagnosed with diabetes/)).toBeInTheDocument();
+    expect(within(card("A")).getByText(/already diagnosed with diabetes/i)).toBeInTheDocument();
     expect(statusOf(card("B"))).toBe("ok");
     expect(statusOf(card("C"))).toBe("ok");
   });
@@ -39,7 +40,7 @@ describe("report", () => {
       within(card("A")).getAllByText(/Consider an HbA1c or fasting glucose test/).length,
     ).toBeGreaterThan(0);
     expect(statusOf(card("B"))).toBe("not_applicable");
-    expect(within(card("C")).getByText(/no hospital_encounter given/)).toBeInTheDocument();
+    expect(within(card("C")).getByText(/no hospital_encounter given/i)).toBeInTheDocument();
   });
 
   it("renders insufficient_data and invalid statuses with their reasons", async () => {
@@ -63,9 +64,11 @@ describe("report", () => {
     renderReport(r);
     await screen.findByRole("heading", { name: "Patient report" });
     expect(statusOf(card("A"))).toBe("insufficient_data");
-    expect(within(card("A")).getByText(/missing core field: systolic_bp/)).toBeInTheDocument();
+    // API reasons are shown in words; the raw reason stays in the title attribute
+    const reason = within(card("A")).getByText(/Missing required input: Systolic blood pressure/);
+    expect(reason.closest("[title]")).toHaveAttribute("title", "missing core field: systolic_bp");
     expect(statusOf(card("B"))).toBe("invalid");
-    expect(within(card("B")).getByText(/invalid input/)).toBeInTheDocument();
+    expect(within(card("B")).getAllByText(/invalid input/i).length).toBeGreaterThan(0);
   });
 
   it("shows Module C's three tiers and the top-20% flag", async () => {
@@ -81,7 +84,8 @@ describe("report", () => {
     renderReport(combined);
     await screen.findByRole("heading", { name: "Patient report" });
     const ctx = await screen.findByTestId("context-module_b.kidney_reduced");
-    await waitFor(() => expect(ctx).toHaveTextContent(/catch at least 80%/));
+    await waitFor(() => expect(ctx).toHaveTextContent(/Population baseline\d+\.\d%/));
+    expect(ctx).toHaveTextContent(/Threshold31\.\d%/);
     expect(ctx).toHaveTextContent(/Sensitivity/i);
     expect(ctx).toHaveTextContent(/PPV/);
   });
@@ -124,16 +128,19 @@ describe("report", () => {
     expect(await screen.findByText("No report yet")).toBeInTheDocument();
   });
 
-  it("prints the research-prototype notice once at the top and once in the footer", async () => {
+  it("prints the research-prototype notice once in the page header and once in the footer", async () => {
     const { container } = renderReport(combined);
     await screen.findByRole("heading", { name: "Patient report" });
-    // what the print stylesheet shows: everything except .no-print
+    // the running header and footer are @page margin boxes of the report's own style element
+    const css = screen.getByTestId("print-page-style").textContent ?? "";
+    expect(css.split(BANNER_TEXT)).toHaveLength(3);
+    expect(css).toMatch(/@top-center\s*\{[^}]*Research prototype/);
+    expect(css).toMatch(/@bottom-right\s*\{[^}]*Research prototype/);
+    // what the print stylesheet shows of the page itself: everything except .no-print
     const printed = container.cloneNode(true) as HTMLElement;
-    printed.querySelectorAll(".no-print").forEach((el) => el.remove());
+    printed.querySelectorAll(".no-print, style").forEach((el) => el.remove());
     const text = printed.textContent ?? "";
-    expect(text.match(/Research prototype/gi)).toHaveLength(2);
-    expect(printed.querySelector(".print-only")?.textContent).toMatch(/Research prototype/);
-    expect(printed.querySelector("footer")?.textContent).toMatch(/Research prototype/);
+    expect(text).not.toMatch(/Research prototype/i);
     // module-specific caveats are still printed
     expect(text).toMatch(/not a forecast|predict whether one will develop/);
     expect(text).toMatch(/1999-2008 US hospital data/);
@@ -156,10 +163,10 @@ describe("report", () => {
     expect(info).toHaveClass("print-page-before");
     const ids = [...info.querySelectorAll("[data-input]")]
       .map((el) => el.getAttribute("data-input")!)
-      .filter((id) => !id.startsWith("auto."));
+      .filter((id) => !id.startsWith("auto.") && id !== "medications.others");
     // the request of P4, so exactly P4's inputs in the order of demo_data/super_cases.json
     expect(ids).toEqual(Object.keys(SUPER_CASES.find((c) => c.key === "P4")!.input));
-    expect(within(info).getByText("Body measurements")).toBeInTheDocument();
-    expect(within(info).getByText(/ICD-9 428 · Heart failure/)).toBeInTheDocument();
+    expect(within(info).getByRole("heading", { name: /Body measurements/ })).toBeInTheDocument();
+    expect(within(info).getByText(/^428 – Heart failure \(circulatory\)$/)).toBeInTheDocument();
   });
 });

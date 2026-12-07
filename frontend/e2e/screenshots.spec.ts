@@ -26,7 +26,7 @@ async function makeReport(page: Page) {
     .click();
   await page.getByRole("button", { name: /Get report/ }).click();
   await expect(page.getByTestId("module-card-C")).toBeVisible();
-  await expect(page.getByTestId("context-module_c.readmit_30d").first()).toContainText("80%");
+  await expect(page.getByTestId("context-module_c.readmit_30d").first()).toContainText(/Sensitivity\d/);
 }
 
 test("home", async ({ page }) => {

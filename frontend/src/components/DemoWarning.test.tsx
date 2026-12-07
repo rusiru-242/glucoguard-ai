@@ -36,7 +36,8 @@ describe("public demo warning", () => {
     const request: CombinedInput = toCombinedInput(EXAMPLES.find((e) => e.key === "P4")!.values);
     renderAt("/report", { request, result: fixtures.combined as unknown as CombinedResult });
     await screen.findByRole("heading", { name: "Patient report" });
-    const printed = document.querySelector(".print-only");
-    expect(printed?.textContent).toContain(DEMO_TEXT);
+    const printed = screen.getByTestId("report-demo-notice");
+    expect(printed.closest(".no-print")).toBeNull();
+    expect(printed).toHaveTextContent(DEMO_TEXT);
   });
 });
