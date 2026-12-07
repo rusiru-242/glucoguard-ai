@@ -5,17 +5,33 @@ Every setting has a safe local-development default; see ``.env.example``.
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from backend.app.db.url import normalize_database_url
 from shared.utilities.paths import get_project_root
 
 API_PREFIX = "/api/v1"
+
+#: Settings of the ``render-free`` runtime profile (Render free web service: 512 MB, 0.1 CPU).
+#: A value set explicitly in the environment wins over the profile.
+RENDER_FREE: dict[str, Any] = {
+    "job_executor": "thread",  # batch jobs reuse the loaded models: no second copy in a pool
+    "job_workers": 1,
+    "max_batch_rows": 1_000,
+    "batch_explain_default": "none",
+    "explain_high_risk_max_rows": 200,
+    "explain_all_c_enabled": False,  # Module C forest SHAP over many rows: memory and CPU
+    "lazy_research_models": True,  # research / exploratory Module B models on first use
+    "explain_in_process": True,  # SHAP never in worker processes
+    "gc_after_jobs": True,
+}
+PROFILES: dict[str, dict[str, Any]] = {"default": {}, "render-free": RENDER_FREE}
 
 
 class Settings(BaseSettings):
@@ -25,6 +41,8 @@ class Settings(BaseSettings):
         "development", validation_alias="GLUCOGUARD_ENV"
     )
     log_level: str = Field("INFO", validation_alias="GLUCOGUARD_LOG_LEVEL")
+    # a named set of defaults for a small host (RENDER_FREE above); explicit values win
+    runtime_profile: Literal["default", "render-free"] = "default"
 
     # Models and reports
     project_root: Path = Field(default_factory=get_project_root)
@@ -61,6 +79,9 @@ class Settings(BaseSettings):
     # HTTP
     # comma-separated; empty = no CORS (same-origin deployment: the API serves the frontend)
     cors_origins: str = "http://localhost:5180"
+    # also allow origins matching this regular expression (e.g. a Vercel project's preview
+    # URLs); must be anchored with ^https:// ... $ so it cannot match a longer host
+    cors_origin_regex: str | None = None
     # the built React app (frontend/dist) to serve at / with SPA fallback; None = API only
     frontend_dist: Path | None = None
     api_key: str | None = None  # if set, every /api/v1 request needs X-API-Key
@@ -87,10 +108,36 @@ class Settings(BaseSettings):
     max_xlsx_unpacked_mb: float = 100.0  # zip-bomb guard: total uncompressed workbook size
     max_xlsx_cells: int = 5_000_000  # cells in the first sheet, counted before pandas reads it
     explain_all_max_rows_c: int = 1_000  # explain=all cap for Module C rows (forest SHAP is slow)
+    explain_all_c_enabled: bool = True  # False: explain=all refused for files with Module C rows
+    batch_explain_default: Literal["none", "high_risk", "all"] = "high_risk"  # upload default
+    explain_high_risk_max_rows: int | None = None  # explain=high_risk only up to this many rows
     batch_chunk_rows: int = 1_000  # progress is updated after each chunk
     job_executor: Literal["process", "thread"] = "process"
     job_workers: int = 2  # batch process-pool size (the container sets 1: memory)
     jobs_dir: Path = Path("./var/jobs")
+    gc_after_jobs: bool = False  # collect garbage (and trim the C heap on Linux) after each job
+
+    # Models
+    lazy_research_models: bool = False  # load research / exploratory Module B models on first use
+    explain_in_process: bool = False  # True: one explanation worker (EXPLAIN_WORKERS ignored)
+
+    @field_validator("cors_origin_regex")
+    @classmethod
+    def _anchored_regex(cls, v: str | None) -> str | None:
+        if v is None or not v.strip():
+            return None
+        v = v.strip()
+        if not (v.startswith("^https://") and v.endswith("$")):
+            raise ValueError("CORS_ORIGIN_REGEX must start with ^https:// and end with $")
+        re.compile(v)
+        return v
+
+    @model_validator(mode="after")
+    def _apply_profile(self) -> Settings:
+        for name, value in PROFILES[self.runtime_profile].items():
+            if name not in self.model_fields_set:
+                object.__setattr__(self, name, value)
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -110,4 +157,4 @@ def get_settings() -> Settings:
     return Settings()
 
 
-__all__ = ["API_PREFIX", "Settings", "get_settings"]
+__all__ = ["API_PREFIX", "PROFILES", "RENDER_FREE", "Settings", "get_settings"]

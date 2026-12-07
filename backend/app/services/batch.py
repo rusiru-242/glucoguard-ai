@@ -91,6 +91,9 @@ def _predict(
     if code == "A":
         return reg.a.predict_batch(df, explain=explain)
     if code == "B":
+        reg.ensure_research(
+            bool(options.get("include_research_models")), bool(options.get("include_exploratory"))
+        )
         return reg.b.predict_batch(
             df,
             explain=explain,

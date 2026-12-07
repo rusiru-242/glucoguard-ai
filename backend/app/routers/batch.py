@@ -79,12 +79,13 @@ async def upload(
     reg: RegistryDep,
     file: Annotated[UploadFile, File(description="CSV or XLSX in the template's format")],
     explain: Annotated[
-        Literal["none", "high_risk", "all"],
+        Literal["none", "high_risk", "all"] | None,
         Query(
-            description="Top-3 explanation columns: none, only high-risk rows (default), "
-            "or all rows (Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows)"
+            description="Top-3 explanation columns: none, only high-risk rows, or all rows "
+            "(Module C: at most EXPLAIN_ALL_MAX_ROWS_C rows). Default: BATCH_EXPLAIN_DEFAULT "
+            "(high_risk; none with RUNTIME_PROFILE=render-free). GET /limits lists the caps."
         ),
-    ] = "high_risk",
+    ] = None,
     include_exploratory: Annotated[bool, Query(description="Module B only")] = False,
     include_research_models: Annotated[bool, Query(description="Module B only")] = False,
 ) -> JSONResponse:
@@ -92,6 +93,7 @@ async def upload(
     Poll `GET /batch/jobs/{job_id}`; download results when `status` is `done`. Rows are
     scored independently: a bad row is `invalid` and never stops the batch."""
     store = request.app.state.records
+    explain = explain or settings.batch_explain_default
     kind = file_type(file.filename)
     job_id = uuid.uuid4().hex
     jobs_dir = request.app.state.jobs_dir
@@ -126,6 +128,25 @@ async def upload(
                 "row-limit",
             )
         c_rows = _module_rows(module, df)
+        cap = settings.explain_high_risk_max_rows
+        if explain == "high_risk" and cap is not None and len(df) > cap:
+            raise APIError(
+                422,
+                "Too many rows for explain=high_risk",
+                f"On this deployment explain=high_risk is limited to files of {cap} rows; this "
+                f"file has {len(df)}. Use explain=none, or split the file.",
+                "explain-cap",
+            )
+        if explain == "all" and c_rows and not settings.explain_all_c_enabled:
+            raise APIError(
+                422,
+                "explain=all is not available for readmission rows",
+                "On this deployment (free-plan memory) explain=all is disabled for files with "
+                "readmission (Module C) rows. Use explain=high_risk"
+                + (f" (files of up to {cap} rows)" if cap is not None else "")
+                + " or explain=none.",
+                "explain-disabled",
+            )
         if explain == "all" and c_rows > settings.explain_all_max_rows_c:
             raise APIError(
                 422,

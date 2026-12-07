@@ -5,6 +5,10 @@ they load; the registry also loads the research and exploratory Module B models 
 every explained model has its TRAIN background record (``xai_background.json``), so a missing
 or changed file fails at startup rather than on the first request.
 
+With ``lazy_research=True`` (RUNTIME_PROFILE=render-free) the research and exploratory models
+are only checked for their files at startup and loaded (with their hash checks) on first use;
+their descriptions and versions come from metadata.json meanwhile.
+
 The registry holds no ML logic: probabilities, categories and explanations come from the
 predictors; metrics come from model metadata and reports/evaluation/dashboard (Phase 07).
 """
@@ -13,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -67,11 +72,16 @@ class ModelRegistry:
         c: ModuleCPredictor,
         reports_dir: Path,
         paths: dict[str, ModulePaths],
+        explain_n_jobs: int | None = None,
     ) -> None:
         self.a, self.b, self.c = a, b, c
         self.reports_dir = reports_dir
         self.paths = paths
+        self.explain_n_jobs = explain_n_jobs
+        self._lock = threading.Lock()
+        self._meta: dict[str, dict[str, Any]] = {}
         self._dashboard = _read_json(reports_dir / "evaluation" / "dashboard" / "index.json")
+        self._set_n_jobs()
 
     # ------------------------------------------------------------------ loading
     @classmethod
@@ -81,28 +91,72 @@ class ModelRegistry:
         paths: dict[str, ModulePaths] | None = None,
         reports_dir: Path | None = None,
         check_backgrounds: bool = True,
+        lazy_research: bool = False,
+        explain_n_jobs: int | None = None,
     ) -> ModelRegistry:
         paths = paths or default_paths(project_root)
         try:
             a = ModuleAPredictor(paths["A"].models_dir, root=paths["A"].root)
             b = ModuleBPredictor(paths["B"].models_dir, root=paths["B"].root)
-            _ = b.research_models, b.survival  # load (and hash-check) on startup, not lazily
+            if lazy_research:  # files must exist now; loaded and hash-checked on first use
+                for d in [*RESEARCH_MODELS.values(), SURVIVAL]:
+                    if not any((paths["B"].models_dir / d).glob("*.joblib")):
+                        raise FileNotFoundError(f"no model file in {paths['B'].models_dir / d}")
+                    json.loads((paths["B"].models_dir / d / "metadata.json").read_text("utf-8"))
+            else:
+                _ = b.research_models, b.survival  # load (and hash-check) on startup
             c = ModuleCPredictor(paths["C"].models_dir, root=paths["C"].root)
         except (FileNotFoundError, KeyError, ValueError, RuntimeError) as exc:
             raise RegistryError(f"{type(exc).__name__}: {exc}") from exc
-        reg = cls(a, b, c, reports_dir or project_root / "reports", paths)
+        reg = cls(a, b, c, reports_dir or project_root / "reports", paths, explain_n_jobs)
         if check_backgrounds:
-            missing = [
-                str(e.model_dir / JSON_NAME)
-                for e in reg.explainers()
-                if not (e.model_dir / JSON_NAME).exists()
-            ]
+            dirs = [e.model_dir for e in reg.explainers()]
+            if lazy_research:
+                dirs += [paths["B"].models_dir / d for d in RESEARCH_MODELS.values()]
+            missing = [str(d / JSON_NAME) for d in dirs if not (d / JSON_NAME).exists()]
             if missing:
                 raise RegistryError(
                     f"explanation backgrounds missing (run scripts/explain_models.py "
                     f"--backgrounds): {missing}"
                 )
         return reg
+
+    def _set_n_jobs(self) -> None:
+        if self.explain_n_jobs is not None:
+            for e in self.explainers():
+                e.n_jobs = self.explain_n_jobs
+
+    def ensure_research(self, research: bool = False, exploratory: bool = False) -> None:
+        """Load (and hash-check) the research / exploratory Module B models if needed.
+
+        Called before a request or batch job that uses them; a lock keeps two concurrent
+        requests from loading them twice.
+        """
+        if not (research and not self.b.research_loaded) and not (
+            exploratory and not self.b.survival_loaded
+        ):
+            return
+        with self._lock:
+            if research and not self.b.research_loaded:
+                _ = self.b.research_models
+                self._set_n_jobs()
+            if exploratory and not self.b.survival_loaded:
+                _ = self.b.survival
+
+    def _research_meta(self, key: str) -> dict[str, Any]:
+        """Metadata of a research model (``kidney_full``) or of SURVIVAL, without loading it."""
+        if key == SURVIVAL:
+            if self.b.survival_loaded:
+                return self.b.survival.metadata
+            directory = SURVIVAL
+        else:
+            if self.b.research_loaded:
+                return self.b.research_models[key].metadata
+            directory = RESEARCH_MODELS[key]
+        if directory not in self._meta:
+            path = self.paths["B"].models_dir / directory / "metadata.json"
+            self._meta[directory] = json.loads(path.read_text(encoding="utf-8"))
+        return self._meta[directory]
 
     def warm(self) -> None:
         """Build every explainer now (backgrounds loaded once, before requests run in threads)."""
@@ -126,11 +180,11 @@ class ModelRegistry:
             out = {f"module_b.{MODEL_DIRS[n]}": self.b.models[n].version for n in COMPLICATIONS}
             if include_research:
                 out |= {
-                    f"module_b.{d}": self.b.research_models[k].version
+                    f"module_b.{d}": str(self._research_meta(k)["version"])
                     for k, d in RESEARCH_MODELS.items()
                 }
             if exploratory:
-                out[f"module_b.{SURVIVAL}"] = self.b.survival.version
+                out[f"module_b.{SURVIVAL}"] = str(self._research_meta(SURVIVAL)["version"])
             return out
         if module == "C":
             return {f"module_c.{LABEL}": self.c.m.version}
@@ -151,8 +205,10 @@ class ModelRegistry:
         category; C: the "high" risk tier (top 20 %, capacity threshold).
         """
         out = {"A": self.a.primary.categories["positive"]}
-        for n, m in {**self.b.models, **self.b.research_models}.items():
+        for n, m in self.b.models.items():
             out[f"B.{n}"] = m.categories["positive"]
+        for k in RESEARCH_MODELS:
+            out[f"B.{k}"] = str(self._research_meta(k)["threshold"]["categories"]["positive"])
         out["C"] = str(self.c.m.metadata["risk_tiers"]["names"]["high"])
         return out
 
@@ -243,15 +299,16 @@ class ModelRegistry:
                     {"primary": m.threshold},
                 )
             )
-        for _key, d in RESEARCH_MODELS.items():
-            m = b.research_models[_key]
+        for key, d in RESEARCH_MODELS.items():
+            meta = self._research_meta(key)
+            threshold = float(meta["threshold"]["value"])
             out.append(
-                self._entry(
-                    f"module_b.{d}", "B", m.metadata, "research", False, {"primary": m.threshold}
-                )
+                self._entry(f"module_b.{d}", "B", meta, "research", False, {"primary": threshold})
             )
         out.append(
-            self._entry(f"module_b.{SURVIVAL}", "B", b.survival.metadata, "exploratory", False, {})
+            self._entry(
+                f"module_b.{SURVIVAL}", "B", self._research_meta(SURVIVAL), "exploratory", False, {}
+            )
         )
         out.append(
             self._entry(
