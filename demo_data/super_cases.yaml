@@ -1,0 +1,194 @@
+# Example patients P1-P5 for the form's Load-example buttons, the demo and the manual test sheet.
+# FICTIONAL: made-up values, not real people and not taken from any dataset row.
+#
+# Values use the form's field ids (configs/form_layout.yaml); drugs of the Module C medication
+# list as hospital_encounter.med_<drug> (only those not "No"); diagnoses as the ICD-9 code.
+# scripts/build_super_cases.py puts the inputs in form order, builds the request the form sends
+# and records the outputs of the real models in demo_data/super_cases.json. The labels name the
+# scenario the values were written for; the recorded outputs are whatever the models return.
+cases:
+  - key: P1
+    label: Healthy adult
+    description: Not diagnosed, normal measurements (Module A)
+    input:
+      patient_id: demo-P1
+      demographics.age_years: 34
+      demographics.sex: female
+      demographics.race_ethnicity: nh_white
+      demographics.pregnant: false
+      demographics.education: college_grad
+      demographics.income_poverty_ratio: 4.1
+      measurements.height_cm: 166
+      measurements.weight_kg: 60.5
+      measurements.waist_cm: 76
+      measurements.systolic_bp: 112
+      measurements.diastolic_bp: 70
+      history.told_high_bp: false
+      history.on_bp_medication: false
+      labs.total_cholesterol: 172
+      labs.hdl_cholesterol: 64
+      labs.creatinine: 0.78
+      labs.uric_acid: 4.2
+      history.smoking_status: never
+      history.drank_alcohol_past_year: true
+      history.drinks_per_day: 1
+      history.sedentary_minutes_per_day: 300
+      history.told_high_cholesterol: false
+      diabetes.diagnosed_diabetes: false
+      diabetes.taking_insulin: false
+      diabetes.taking_diabetes_pills: false
+
+  - key: P2
+    label: High-risk adult
+    description: Not diagnosed, several risk factors (Module A)
+    input:
+      patient_id: demo-P2
+      demographics.age_years: 58
+      demographics.sex: male
+      demographics.race_ethnicity: nh_black
+      demographics.education: high_school
+      demographics.income_poverty_ratio: 1.3
+      measurements.height_cm: 175
+      measurements.weight_kg: 108
+      measurements.waist_cm: 121
+      measurements.systolic_bp: 152
+      measurements.diastolic_bp: 94
+      history.told_high_bp: true
+      history.on_bp_medication: true
+      labs.total_cholesterol: 236
+      labs.hdl_cholesterol: 34
+      labs.creatinine: 1.12
+      labs.uric_acid: 7.6
+      history.smoking_status: current
+      history.drank_alcohol_past_year: true
+      history.drinks_per_day: 3
+      history.sedentary_minutes_per_day: 600
+      history.told_high_cholesterol: true
+      diabetes.diagnosed_diabetes: false
+      diabetes.taking_insulin: false
+      diabetes.taking_diabetes_pills: false
+
+  - key: P3
+    label: Diagnosed patient
+    description: Diagnosed with diabetes, no hospital stay (Module B)
+    input:
+      patient_id: demo-P3
+      demographics.age_years: 63
+      demographics.sex: female
+      demographics.race_ethnicity: mexican_american
+      demographics.education: some_college
+      demographics.income_poverty_ratio: 2.2
+      measurements.height_cm: 158
+      measurements.weight_kg: 79
+      measurements.waist_cm: 102
+      measurements.systolic_bp: 141
+      measurements.diastolic_bp: 78
+      history.told_high_bp: true
+      history.on_bp_medication: true
+      labs.total_cholesterol: 188
+      labs.hdl_cholesterol: 46
+      labs.creatinine: 0.96
+      labs.uric_acid: 5.8
+      history.smoking_status: former
+      history.drank_alcohol_past_year: false
+      history.sedentary_minutes_per_day: 420
+      history.told_high_cholesterol: true
+      diabetes.diagnosed_diabetes: true
+      diabetes.age_at_diagnosis: 51
+      diabetes.taking_insulin: false
+      diabetes.taking_diabetes_pills: true
+      labs.hba1c: 8.2
+
+  - key: P4
+    label: Hospital discharge
+    description: Diagnosed, long emergency stay with prior admissions (Modules B and C)
+    input:
+      patient_id: demo-P4
+      demographics.age_years: 74
+      demographics.sex: male
+      demographics.race_ethnicity: nh_white
+      demographics.income_poverty_ratio: 1.8
+      measurements.height_cm: 172
+      measurements.weight_kg: 88
+      measurements.waist_cm: 109
+      measurements.systolic_bp: 148
+      measurements.diastolic_bp: 72
+      history.told_high_bp: true
+      history.on_bp_medication: true
+      labs.total_cholesterol: 162
+      labs.hdl_cholesterol: 38
+      history.smoking_status: former
+      history.told_high_cholesterol: true
+      diabetes.diagnosed_diabetes: true
+      diabetes.age_at_diagnosis: 52
+      diabetes.taking_insulin: true
+      diabetes.taking_diabetes_pills: true
+      labs.hba1c: 9.1
+      hospital_encounter.admission_type: 1
+      hospital_encounter.admission_source: 7
+      hospital_encounter.discharge_disposition: 6
+      hospital_encounter.payer_code: MC
+      hospital_encounter.medical_specialty: InternalMedicine
+      hospital_encounter.time_in_hospital: 8
+      hospital_encounter.num_lab_procedures: 62
+      hospital_encounter.num_procedures: 1
+      hospital_encounter.num_medications: 24
+      hospital_encounter.number_diagnoses: 9
+      hospital_encounter.number_inpatient: 3
+      hospital_encounter.number_emergency: 2
+      hospital_encounter.number_outpatient: 1
+      hospital_encounter.diag_1: "428"
+      hospital_encounter.diag_2: "250.02"
+      hospital_encounter.diag_3: "584"
+      hospital_encounter.A1Cresult: ">8"
+      hospital_encounter.max_glu_serum: None
+      hospital_encounter.medication_changed: true
+      hospital_encounter.med_insulin: Up
+      hospital_encounter.med_metformin: Steady
+
+  - key: P5
+    label: Low-risk discharge
+    description: Diagnosed, short planned stay, no prior admissions (Modules B and C)
+    input:
+      patient_id: demo-P5
+      demographics.age_years: 46
+      demographics.sex: female
+      demographics.race_ethnicity: nh_asian
+      demographics.education: college_grad
+      demographics.income_poverty_ratio: 3.6
+      measurements.height_cm: 160
+      measurements.weight_kg: 64
+      measurements.waist_cm: 84
+      measurements.systolic_bp: 124
+      measurements.diastolic_bp: 76
+      history.told_high_bp: false
+      history.on_bp_medication: false
+      labs.total_cholesterol: 178
+      labs.hdl_cholesterol: 58
+      history.smoking_status: never
+      history.drank_alcohol_past_year: false
+      history.told_high_cholesterol: false
+      diabetes.diagnosed_diabetes: true
+      diabetes.age_at_diagnosis: 42
+      diabetes.taking_insulin: false
+      diabetes.taking_diabetes_pills: true
+      labs.hba1c: 6.8
+      hospital_encounter.admission_type: 3
+      hospital_encounter.admission_source: 1
+      hospital_encounter.discharge_disposition: 1
+      hospital_encounter.payer_code: BC
+      hospital_encounter.medical_specialty: Orthopedics
+      hospital_encounter.time_in_hospital: 2
+      hospital_encounter.num_lab_procedures: 18
+      hospital_encounter.num_procedures: 2
+      hospital_encounter.num_medications: 9
+      hospital_encounter.number_diagnoses: 5
+      hospital_encounter.number_inpatient: 0
+      hospital_encounter.number_emergency: 0
+      hospital_encounter.number_outpatient: 0
+      hospital_encounter.diag_1: "715"
+      hospital_encounter.diag_2: "250"
+      hospital_encounter.A1Cresult: None
+      hospital_encounter.max_glu_serum: None
+      hospital_encounter.medication_changed: false
+      hospital_encounter.med_metformin: Steady

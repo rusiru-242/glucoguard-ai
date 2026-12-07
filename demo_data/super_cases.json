@@ -1,0 +1,1210 @@
+{
+ "generated_by": "scripts/build_super_cases.py",
+ "about": "Fictional example patients (made-up values, not real people or dataset rows). input = form values in form order; request = what the form sends; expected = the real models' outputs for that request. Research prototype, not a clinical diagnosis tool.",
+ "source": "demo_data/super_cases.yaml",
+ "model_versions": {
+  "module_a.elevated_risk": "module_a-elevated_risk-logistic_regression-a0a207135d",
+  "module_a.undiagnosed_diabetes": "module_a-undiagnosed_diabetes-logistic_regression-a0a207135d",
+  "module_b.kidney_reduced": "module_b-kidney_reduced-logistic_regression-bb00641fc1",
+  "module_b.cardiovascular": "module_b-cardiovascular-logistic_regression-4846af79f4",
+  "module_b.eye": "module_b-eye-logistic_regression-81e7af96f4",
+  "module_b.neuropathy": "module_b-neuropathy-logistic_regression-6d1f81cbde",
+  "module_c.readmit_30d": "module_c-readmit_30d-c48b492a58"
+ },
+ "cases": [
+  {
+   "key": "P1",
+   "label": "Healthy adult",
+   "description": "Not diagnosed, normal measurements (Module A)",
+   "input": {
+    "patient_id": "demo-P1",
+    "demographics.age_years": 34,
+    "demographics.sex": "female",
+    "demographics.race_ethnicity": "nh_white",
+    "demographics.pregnant": false,
+    "demographics.education": "college_grad",
+    "demographics.income_poverty_ratio": 4.1,
+    "measurements.height_cm": 166,
+    "measurements.weight_kg": 60.5,
+    "measurements.waist_cm": 76,
+    "measurements.systolic_bp": 112,
+    "measurements.diastolic_bp": 70,
+    "history.told_high_bp": false,
+    "history.on_bp_medication": false,
+    "labs.total_cholesterol": 172,
+    "labs.hdl_cholesterol": 64,
+    "labs.creatinine": 0.78,
+    "labs.uric_acid": 4.2,
+    "history.smoking_status": "never",
+    "history.drank_alcohol_past_year": true,
+    "history.drinks_per_day": 1,
+    "history.sedentary_minutes_per_day": 300,
+    "history.told_high_cholesterol": false,
+    "diabetes.diagnosed_diabetes": false,
+    "diabetes.taking_insulin": false,
+    "diabetes.taking_diabetes_pills": false
+   },
+   "request": {
+    "patient_id": "demo-P1",
+    "demographics": {
+     "age_years": 34,
+     "sex": "female",
+     "race_ethnicity": "nh_white",
+     "pregnant": false,
+     "education": "college_grad",
+     "income_poverty_ratio": 4.1
+    },
+    "measurements": {
+     "height_cm": 166,
+     "weight_kg": 60.5,
+     "waist_cm": 76,
+     "systolic_bp": 112,
+     "diastolic_bp": 70
+    },
+    "labs": {
+     "total_cholesterol": 172,
+     "hdl_cholesterol": 64,
+     "creatinine": 0.78,
+     "uric_acid": 4.2
+    },
+    "diabetes": {
+     "diagnosed_diabetes": false,
+     "taking_insulin": false,
+     "taking_diabetes_pills": false
+    },
+    "history": {
+     "told_high_bp": false,
+     "on_bp_medication": false,
+     "smoking_status": "never",
+     "drank_alcohol_past_year": true,
+     "drinks_per_day": 1,
+     "sedentary_minutes_per_day": 300,
+     "told_high_cholesterol": false
+    }
+   },
+   "expected": {
+    "early_detection": {
+     "status": "ok",
+     "probability": 0.0197,
+     "risk_category": "Lower risk",
+     "recommend_lab_test": false,
+     "undiagnosed_diabetes_probability": 0.0,
+     "explanation": {
+      "top_increasing": [
+       [
+        "PAD680",
+        "higher",
+        1.3
+       ],
+       [
+        "alcohol_use",
+        "higher",
+        0.9
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "age",
+        "lower",
+        29.0
+       ],
+       [
+        "body_size",
+        "lower",
+        20.1
+       ],
+       [
+        "RIDRETH3",
+        "lower",
+        19.5
+       ]
+      ]
+     },
+     "lab_test_explanation": {
+      "top_increasing": [
+       [
+        "alcohol_use",
+        "higher",
+        3.3
+       ],
+       [
+        "LBXSUA",
+        "higher",
+        2.0
+       ],
+       [
+        "PAD680",
+        "higher",
+        1.3
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "body_size",
+        "lower",
+        25.1
+       ],
+       [
+        "age",
+        "lower",
+        20.2
+       ],
+       [
+        "RIDRETH3",
+        "lower",
+        17.3
+       ]
+      ]
+     }
+    },
+    "complications": {
+     "status": "not_applicable",
+     "complications": {}
+    },
+    "readmission": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "key": "P2",
+   "label": "High-risk adult",
+   "description": "Not diagnosed, several risk factors (Module A)",
+   "input": {
+    "patient_id": "demo-P2",
+    "demographics.age_years": 58,
+    "demographics.sex": "male",
+    "demographics.race_ethnicity": "nh_black",
+    "demographics.education": "high_school",
+    "demographics.income_poverty_ratio": 1.3,
+    "measurements.height_cm": 175,
+    "measurements.weight_kg": 108,
+    "measurements.waist_cm": 121,
+    "measurements.systolic_bp": 152,
+    "measurements.diastolic_bp": 94,
+    "history.told_high_bp": true,
+    "history.on_bp_medication": true,
+    "labs.total_cholesterol": 236,
+    "labs.hdl_cholesterol": 34,
+    "labs.creatinine": 1.12,
+    "labs.uric_acid": 7.6,
+    "history.smoking_status": "current",
+    "history.drank_alcohol_past_year": true,
+    "history.drinks_per_day": 3,
+    "history.sedentary_minutes_per_day": 600,
+    "history.told_high_cholesterol": true,
+    "diabetes.diagnosed_diabetes": false,
+    "diabetes.taking_insulin": false,
+    "diabetes.taking_diabetes_pills": false
+   },
+   "request": {
+    "patient_id": "demo-P2",
+    "demographics": {
+     "age_years": 58,
+     "sex": "male",
+     "race_ethnicity": "nh_black",
+     "education": "high_school",
+     "income_poverty_ratio": 1.3
+    },
+    "measurements": {
+     "height_cm": 175,
+     "weight_kg": 108,
+     "waist_cm": 121,
+     "systolic_bp": 152,
+     "diastolic_bp": 94
+    },
+    "labs": {
+     "total_cholesterol": 236,
+     "hdl_cholesterol": 34,
+     "creatinine": 1.12,
+     "uric_acid": 7.6
+    },
+    "diabetes": {
+     "diagnosed_diabetes": false,
+     "taking_insulin": false,
+     "taking_diabetes_pills": false
+    },
+    "history": {
+     "told_high_bp": true,
+     "on_bp_medication": true,
+     "smoking_status": "current",
+     "drank_alcohol_past_year": true,
+     "drinks_per_day": 3,
+     "sedentary_minutes_per_day": 600,
+     "told_high_cholesterol": true
+    }
+   },
+   "expected": {
+    "early_detection": {
+     "status": "ok",
+     "probability": 0.8073,
+     "risk_category": "Elevated risk",
+     "recommend_lab_test": true,
+     "undiagnosed_diabetes_probability": 0.1964,
+     "explanation": {
+      "top_increasing": [
+       [
+        "age",
+        "higher",
+        19.6
+       ],
+       [
+        "RIDRETH3",
+        "higher",
+        18.8
+       ],
+       [
+        "body_size",
+        "higher",
+        11.7
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "PAD680",
+        "lower",
+        2.5
+       ],
+       [
+        "alcohol_use",
+        "lower",
+        2.2
+       ],
+       [
+        "LBXSCR",
+        "lower",
+        1.0
+       ]
+      ]
+     },
+     "lab_test_explanation": {
+      "top_increasing": [
+       [
+        "body_size",
+        "higher",
+        17.7
+       ],
+       [
+        "age",
+        "higher",
+        17.3
+       ],
+       [
+        "RIDRETH3",
+        "higher",
+        13.4
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "LBXSCR",
+        "lower",
+        3.2
+       ],
+       [
+        "PAD680",
+        "lower",
+        3.1
+       ],
+       [
+        "alcohol_use",
+        "lower",
+        2.0
+       ]
+      ]
+     }
+    },
+    "complications": {
+     "status": "not_applicable",
+     "complications": {}
+    },
+    "readmission": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "key": "P3",
+   "label": "Diagnosed patient",
+   "description": "Diagnosed with diabetes, no hospital stay (Module B)",
+   "input": {
+    "patient_id": "demo-P3",
+    "demographics.age_years": 63,
+    "demographics.sex": "female",
+    "demographics.race_ethnicity": "mexican_american",
+    "demographics.education": "some_college",
+    "demographics.income_poverty_ratio": 2.2,
+    "measurements.height_cm": 158,
+    "measurements.weight_kg": 79,
+    "measurements.waist_cm": 102,
+    "measurements.systolic_bp": 141,
+    "measurements.diastolic_bp": 78,
+    "history.told_high_bp": true,
+    "history.on_bp_medication": true,
+    "labs.total_cholesterol": 188,
+    "labs.hdl_cholesterol": 46,
+    "labs.creatinine": 0.96,
+    "labs.uric_acid": 5.8,
+    "history.smoking_status": "former",
+    "history.drank_alcohol_past_year": false,
+    "history.sedentary_minutes_per_day": 420,
+    "history.told_high_cholesterol": true,
+    "diabetes.diagnosed_diabetes": true,
+    "diabetes.age_at_diagnosis": 51,
+    "diabetes.taking_insulin": false,
+    "diabetes.taking_diabetes_pills": true,
+    "labs.hba1c": 8.2
+   },
+   "request": {
+    "patient_id": "demo-P3",
+    "demographics": {
+     "age_years": 63,
+     "sex": "female",
+     "race_ethnicity": "mexican_american",
+     "education": "some_college",
+     "income_poverty_ratio": 2.2
+    },
+    "measurements": {
+     "height_cm": 158,
+     "weight_kg": 79,
+     "waist_cm": 102,
+     "systolic_bp": 141,
+     "diastolic_bp": 78
+    },
+    "labs": {
+     "total_cholesterol": 188,
+     "hdl_cholesterol": 46,
+     "creatinine": 0.96,
+     "uric_acid": 5.8,
+     "hba1c": 8.2
+    },
+    "diabetes": {
+     "diagnosed_diabetes": true,
+     "age_at_diagnosis": 51,
+     "taking_insulin": false,
+     "taking_diabetes_pills": true
+    },
+    "history": {
+     "told_high_bp": true,
+     "on_bp_medication": true,
+     "smoking_status": "former",
+     "drank_alcohol_past_year": false,
+     "sedentary_minutes_per_day": 420,
+     "told_high_cholesterol": true
+    }
+   },
+   "expected": {
+    "early_detection": {
+     "status": "not_applicable",
+     "probability": null,
+     "risk_category": null,
+     "recommend_lab_test": null,
+     "undiagnosed_diabetes_probability": null
+    },
+    "complications": {
+     "status": "ok",
+     "complications": {
+      "cardiovascular": {
+       "status": "ok",
+       "probability": 0.1563,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "age",
+          "higher",
+          8.7
+         ],
+         [
+          "smoking_status",
+          "higher",
+          5.2
+         ],
+         [
+          "LBDHDD",
+          "higher",
+          2.3
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "RIDRETH3",
+          "lower",
+          36.8
+         ],
+         [
+          "diabetes_treatment",
+          "lower",
+          22.2
+         ],
+         [
+          "body_size",
+          "lower",
+          9.8
+         ]
+        ]
+       }
+      },
+      "eye": {
+       "status": "ok",
+       "probability": 0.1675,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "smoking_status",
+          "higher",
+          23.2
+         ],
+         [
+          "LBXTC",
+          "higher",
+          5.2
+         ],
+         [
+          "LBDHDD",
+          "higher",
+          3.2
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "diabetes_treatment",
+          "lower",
+          33.8
+         ],
+         [
+          "RIAGENDR",
+          "lower",
+          23.7
+         ],
+         [
+          "INDFMPIR",
+          "lower",
+          3.7
+         ]
+        ]
+       }
+      },
+      "kidney": {
+       "status": "ok",
+       "probability": 0.3805,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "blood_pressure",
+          "higher",
+          19.5
+         ],
+         [
+          "LBXGH",
+          "higher",
+          9.6
+         ],
+         [
+          "age",
+          "higher",
+          8.7
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "RIDRETH3",
+          "lower",
+          19.5
+         ],
+         [
+          "diabetes_treatment",
+          "lower",
+          14.0
+         ],
+         [
+          "body_size",
+          "lower",
+          11.9
+         ]
+        ]
+       }
+      },
+      "neuropathy": {
+       "status": "ok",
+       "probability": 0.245,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "RIDRETH1",
+          "higher",
+          21.4
+         ],
+         [
+          "blood_pressure",
+          "higher",
+          5.1
+         ],
+         [
+          "LBXGH",
+          "higher",
+          2.5
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "RIAGENDR",
+          "lower",
+          29.1
+         ],
+         [
+          "diabetes_treatment",
+          "lower",
+          19.0
+         ],
+         [
+          "body_size",
+          "lower",
+          14.1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "readmission": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  {
+   "key": "P4",
+   "label": "Hospital discharge",
+   "description": "Diagnosed, long emergency stay with prior admissions (Modules B and C)",
+   "input": {
+    "patient_id": "demo-P4",
+    "demographics.age_years": 74,
+    "demographics.sex": "male",
+    "demographics.race_ethnicity": "nh_white",
+    "demographics.income_poverty_ratio": 1.8,
+    "measurements.height_cm": 172,
+    "measurements.weight_kg": 88,
+    "measurements.waist_cm": 109,
+    "measurements.systolic_bp": 148,
+    "measurements.diastolic_bp": 72,
+    "history.told_high_bp": true,
+    "history.on_bp_medication": true,
+    "labs.total_cholesterol": 162,
+    "labs.hdl_cholesterol": 38,
+    "history.smoking_status": "former",
+    "history.told_high_cholesterol": true,
+    "diabetes.diagnosed_diabetes": true,
+    "diabetes.age_at_diagnosis": 52,
+    "diabetes.taking_insulin": true,
+    "diabetes.taking_diabetes_pills": true,
+    "labs.hba1c": 9.1,
+    "hospital_encounter.admission_type": 1,
+    "hospital_encounter.admission_source": 7,
+    "hospital_encounter.discharge_disposition": 6,
+    "hospital_encounter.payer_code": "MC",
+    "hospital_encounter.medical_specialty": "InternalMedicine",
+    "hospital_encounter.time_in_hospital": 8,
+    "hospital_encounter.num_lab_procedures": 62,
+    "hospital_encounter.num_procedures": 1,
+    "hospital_encounter.num_medications": 24,
+    "hospital_encounter.number_diagnoses": 9,
+    "hospital_encounter.number_inpatient": 3,
+    "hospital_encounter.number_emergency": 2,
+    "hospital_encounter.number_outpatient": 1,
+    "hospital_encounter.diag_1": "428",
+    "hospital_encounter.diag_2": "250.02",
+    "hospital_encounter.diag_3": "584",
+    "hospital_encounter.A1Cresult": ">8",
+    "hospital_encounter.max_glu_serum": "None",
+    "hospital_encounter.medication_changed": true,
+    "hospital_encounter.med_metformin": "Steady",
+    "hospital_encounter.med_insulin": "Up"
+   },
+   "request": {
+    "patient_id": "demo-P4",
+    "demographics": {
+     "age_years": 74,
+     "sex": "male",
+     "race_ethnicity": "nh_white",
+     "income_poverty_ratio": 1.8
+    },
+    "measurements": {
+     "height_cm": 172,
+     "weight_kg": 88,
+     "waist_cm": 109,
+     "systolic_bp": 148,
+     "diastolic_bp": 72
+    },
+    "labs": {
+     "total_cholesterol": 162,
+     "hdl_cholesterol": 38,
+     "hba1c": 9.1
+    },
+    "diabetes": {
+     "diagnosed_diabetes": true,
+     "age_at_diagnosis": 52,
+     "taking_insulin": true,
+     "taking_diabetes_pills": true
+    },
+    "history": {
+     "told_high_bp": true,
+     "on_bp_medication": true,
+     "smoking_status": "former",
+     "told_high_cholesterol": true
+    },
+    "hospital_encounter": {
+     "admission_type": 1,
+     "admission_source": 7,
+     "discharge_disposition": 6,
+     "payer_code": "MC",
+     "medical_specialty": "InternalMedicine",
+     "time_in_hospital": 8,
+     "num_lab_procedures": 62,
+     "num_procedures": 1,
+     "num_medications": 24,
+     "number_diagnoses": 9,
+     "number_inpatient": 3,
+     "number_emergency": 2,
+     "number_outpatient": 1,
+     "diag_1": "428",
+     "diag_2": "250.02",
+     "diag_3": "584",
+     "A1Cresult": ">8",
+     "max_glu_serum": "None",
+     "medication_changed": true,
+     "n_meds_used": 2,
+     "n_meds_changed": 1,
+     "n_meds_up": 1,
+     "n_meds_down": 0,
+     "insulin": "Up",
+     "metformin": "Steady",
+     "on_diabetes_medication": true
+    }
+   },
+   "expected": {
+    "early_detection": {
+     "status": "not_applicable",
+     "probability": null,
+     "risk_category": null,
+     "recommend_lab_test": null,
+     "undiagnosed_diabetes_probability": null
+    },
+    "complications": {
+     "status": "ok",
+     "complications": {
+      "cardiovascular": {
+       "status": "ok",
+       "probability": 0.5615,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "age",
+          "higher",
+          31.9
+         ],
+         [
+          "RIDRETH3",
+          "higher",
+          17.7
+         ],
+         [
+          "diabetes_treatment",
+          "higher",
+          13.2
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "body_size",
+          "lower",
+          6.7
+         ],
+         [
+          "LBXGH",
+          "lower",
+          1.3
+         ],
+         [
+          "blood_pressure",
+          "lower",
+          0.1
+         ]
+        ]
+       }
+      },
+      "eye": {
+       "status": "ok",
+       "probability": 0.3596,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "diabetes_treatment",
+          "higher",
+          30.6
+         ],
+         [
+          "diabetes_duration",
+          "higher",
+          20.8
+         ],
+         [
+          "smoking_status",
+          "higher",
+          13.0
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "age",
+          "lower",
+          5.3
+         ],
+         [
+          "RIDRETH3",
+          "lower",
+          4.4
+         ],
+         [
+          "body_size",
+          "lower",
+          3.5
+         ]
+        ]
+       }
+      },
+      "kidney": {
+       "status": "ok",
+       "probability": 0.7735,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "age",
+          "higher",
+          27.9
+         ],
+         [
+          "blood_pressure",
+          "higher",
+          21.8
+         ],
+         [
+          "LBXGH",
+          "higher",
+          13.0
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "LBXTC",
+          "lower",
+          2.3
+         ],
+         [
+          "body_size",
+          "lower",
+          0.3
+         ],
+         [
+          "RIAGENDR",
+          "lower",
+          0.2
+         ]
+        ]
+       }
+      },
+      "neuropathy": {
+       "status": "ok",
+       "probability": 0.5098,
+       "risk_category": "Elevated risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "diabetes_treatment",
+          "higher",
+          33.5
+         ],
+         [
+          "age",
+          "higher",
+          27.5
+         ],
+         [
+          "RIAGENDR",
+          "higher",
+          17.0
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "RIDRETH1",
+          "lower",
+          5.1
+         ],
+         [
+          "blood_pressure",
+          "lower",
+          2.5
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "readmission": {
+     "status": "ok",
+     "probability": 0.2338,
+     "risk_category": "High risk",
+     "in_top_20_percent": true,
+     "explanation": {
+      "top_increasing": [
+       [
+        "prior_hospital_use",
+        "higher",
+        68.8
+       ],
+       [
+        "discharge_disposition",
+        "higher",
+        3.9
+       ],
+       [
+        "number_diagnoses",
+        "higher",
+        3.3
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "A1Cresult",
+        "lower",
+        4.5
+       ],
+       [
+        "metformin",
+        "lower",
+        2.8
+       ],
+       [
+        "n_meds_used",
+        "lower",
+        0.5
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "P5",
+   "label": "Low-risk discharge",
+   "description": "Diagnosed, short planned stay, no prior admissions (Modules B and C)",
+   "input": {
+    "patient_id": "demo-P5",
+    "demographics.age_years": 46,
+    "demographics.sex": "female",
+    "demographics.race_ethnicity": "nh_asian",
+    "demographics.education": "college_grad",
+    "demographics.income_poverty_ratio": 3.6,
+    "measurements.height_cm": 160,
+    "measurements.weight_kg": 64,
+    "measurements.waist_cm": 84,
+    "measurements.systolic_bp": 124,
+    "measurements.diastolic_bp": 76,
+    "history.told_high_bp": false,
+    "history.on_bp_medication": false,
+    "labs.total_cholesterol": 178,
+    "labs.hdl_cholesterol": 58,
+    "history.smoking_status": "never",
+    "history.drank_alcohol_past_year": false,
+    "history.told_high_cholesterol": false,
+    "diabetes.diagnosed_diabetes": true,
+    "diabetes.age_at_diagnosis": 42,
+    "diabetes.taking_insulin": false,
+    "diabetes.taking_diabetes_pills": true,
+    "labs.hba1c": 6.8,
+    "hospital_encounter.admission_type": 3,
+    "hospital_encounter.admission_source": 1,
+    "hospital_encounter.discharge_disposition": 1,
+    "hospital_encounter.payer_code": "BC",
+    "hospital_encounter.medical_specialty": "Orthopedics",
+    "hospital_encounter.time_in_hospital": 2,
+    "hospital_encounter.num_lab_procedures": 18,
+    "hospital_encounter.num_procedures": 2,
+    "hospital_encounter.num_medications": 9,
+    "hospital_encounter.number_diagnoses": 5,
+    "hospital_encounter.number_inpatient": 0,
+    "hospital_encounter.number_emergency": 0,
+    "hospital_encounter.number_outpatient": 0,
+    "hospital_encounter.diag_1": "715",
+    "hospital_encounter.diag_2": "250",
+    "hospital_encounter.A1Cresult": "None",
+    "hospital_encounter.max_glu_serum": "None",
+    "hospital_encounter.medication_changed": false,
+    "hospital_encounter.med_metformin": "Steady"
+   },
+   "request": {
+    "patient_id": "demo-P5",
+    "demographics": {
+     "age_years": 46,
+     "sex": "female",
+     "race_ethnicity": "nh_asian",
+     "education": "college_grad",
+     "income_poverty_ratio": 3.6
+    },
+    "measurements": {
+     "height_cm": 160,
+     "weight_kg": 64,
+     "waist_cm": 84,
+     "systolic_bp": 124,
+     "diastolic_bp": 76
+    },
+    "labs": {
+     "total_cholesterol": 178,
+     "hdl_cholesterol": 58,
+     "hba1c": 6.8
+    },
+    "diabetes": {
+     "diagnosed_diabetes": true,
+     "age_at_diagnosis": 42,
+     "taking_insulin": false,
+     "taking_diabetes_pills": true
+    },
+    "history": {
+     "told_high_bp": false,
+     "on_bp_medication": false,
+     "smoking_status": "never",
+     "drank_alcohol_past_year": false,
+     "told_high_cholesterol": false
+    },
+    "hospital_encounter": {
+     "admission_type": 3,
+     "admission_source": 1,
+     "discharge_disposition": 1,
+     "payer_code": "BC",
+     "medical_specialty": "Orthopedics",
+     "time_in_hospital": 2,
+     "num_lab_procedures": 18,
+     "num_procedures": 2,
+     "num_medications": 9,
+     "number_diagnoses": 5,
+     "number_inpatient": 0,
+     "number_emergency": 0,
+     "number_outpatient": 0,
+     "diag_1": "715",
+     "diag_2": "250",
+     "A1Cresult": "None",
+     "max_glu_serum": "None",
+     "medication_changed": false,
+     "n_meds_used": 1,
+     "n_meds_changed": 0,
+     "n_meds_up": 0,
+     "n_meds_down": 0,
+     "insulin": "No",
+     "metformin": "Steady",
+     "on_diabetes_medication": true
+    }
+   },
+   "expected": {
+    "early_detection": {
+     "status": "not_applicable",
+     "probability": null,
+     "risk_category": null,
+     "recommend_lab_test": null,
+     "undiagnosed_diabetes_probability": null
+    },
+    "complications": {
+     "status": "ok",
+     "complications": {
+      "cardiovascular": {
+       "status": "ok",
+       "probability": 0.0324,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "LBXGH",
+          "higher",
+          1.4
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "age",
+          "lower",
+          26.4
+         ],
+         [
+          "blood_pressure",
+          "lower",
+          21.1
+         ],
+         [
+          "INDFMPIR",
+          "lower",
+          10.7
+         ]
+        ]
+       }
+      },
+      "eye": {
+       "status": "ok",
+       "probability": 0.1151,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "RIDRETH3",
+          "higher",
+          25.5
+         ],
+         [
+          "age",
+          "higher",
+          4.9
+         ],
+         [
+          "LBXTC",
+          "higher",
+          1.1
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "blood_pressure",
+          "lower",
+          22.5
+         ],
+         [
+          "diabetes_treatment",
+          "lower",
+          13.0
+         ],
+         [
+          "diabetes_duration",
+          "lower",
+          11.1
+         ]
+        ]
+       }
+      },
+      "kidney": {
+       "status": "ok",
+       "probability": 0.0533,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "RIAGENDR",
+          "higher",
+          0.1
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "blood_pressure",
+          "lower",
+          25.7
+         ],
+         [
+          "age",
+          "lower",
+          20.9
+         ],
+         [
+          "body_size",
+          "lower",
+          12.7
+         ]
+        ]
+       }
+      },
+      "neuropathy": {
+       "status": "ok",
+       "probability": 0.128,
+       "risk_category": "Lower risk",
+       "explanation": {
+        "top_increasing": [
+         [
+          "RIDRETH1",
+          "higher",
+          11.8
+         ],
+         [
+          "blood_pressure",
+          "higher",
+          5.7
+         ]
+        ],
+        "top_decreasing": [
+         [
+          "age",
+          "lower",
+          31.4
+         ],
+         [
+          "body_size",
+          "lower",
+          20.4
+         ],
+         [
+          "RIAGENDR",
+          "lower",
+          11.8
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "readmission": {
+     "status": "ok",
+     "probability": 0.0281,
+     "risk_category": "Lower risk",
+     "in_top_20_percent": false,
+     "explanation": {
+      "top_increasing": [
+       [
+        "diabetesMed",
+        "higher",
+        2.0
+       ],
+       [
+        "diag_2_group",
+        "higher",
+        1.8
+       ],
+       [
+        "n_meds_used",
+        "higher",
+        1.3
+       ]
+      ],
+      "top_decreasing": [
+       [
+        "discharge_disposition",
+        "lower",
+        20.1
+       ],
+       [
+        "prior_hospital_use",
+        "lower",
+        19.8
+       ],
+       [
+        "age_ordinal",
+        "lower",
+        8.4
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
