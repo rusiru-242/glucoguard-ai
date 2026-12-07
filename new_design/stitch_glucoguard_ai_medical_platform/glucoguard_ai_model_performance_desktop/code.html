@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Model Performance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#1D4ED8',
+        'teal-brand': '#3B82F6',
+        'mint': '#DBEAFE',
+        'mint-light': '#EFF6FF',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#3B82F6',
+        'light-on-secondary': '#1E1E1E',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-background': '#EFF6FF',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#EFF6FF',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#DBEAFE',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#BFDBFE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EFF6FF',
+        'dark-surface': '#111827',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-on-surface': '#EFF6FF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A8A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-gradient-to-b from-mint-light via-mint/30 to-mint-light dark:from-dark-background dark:via-dark-surface dark:to-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Shared Header -->
+    <header class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 border border-light-surface shadow-sm px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 items-center">
+        <div class="flex items-center justify-start">
+          <a href="#assess" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">Assess</a>
+        </div>
+        <a href="#home" class="flex items-center justify-center gap-gutter-sm text-light-primary">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface">GlucoGuard AI</span>
+        </a>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="theme-toggle-header" type="button" aria-label="Toggle dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 bg-light-surface/80 text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+      <div class="h-px w-full bg-light-primary/15"></div>
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant pb-1">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-on-surface-variant pb-1">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface-variant pb-1">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant pb-1">About</a>
+      </nav>
+    </header>
+
+    <!-- Dashboard Grid -->
+    <main class="grid grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: 8 Models Grouped by Module -->
+      <aside class="col-span-3 rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-label text-label-md text-light-primary uppercase tracking-wider">Models (8)</h2>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Module A · Detect</span>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl bg-light-primary-container text-light-on-primary-container font-label text-label-md text-left">
+            <span>Detect-XGBoost</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">primary</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">Detect-LightGBM</button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">Detect-CalibratedLR</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Module B · Protect</span>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">
+            <span>Protect-Cardio</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm">primary</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">Protect-Kidney</button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">Protect-Retinopathy</button>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Module C · Predict</span>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">
+            <span>Predict-Readmit-GBM</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm">primary</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded-xl text-light-on-surface font-body text-body-sm text-left hover:bg-light-surface-container-low">Predict-Readmit-MLP</button>
+        </div>
+      </aside>
+
+      <!-- Main Analytics Column -->
+      <div class="col-span-9 flex flex-col gap-gutter-lg">
+
+        <!-- KPI Tiles: Validation vs Test -->
+        <section class="grid grid-cols-5 gap-gutter-sm tabular-nums">
+          <div class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">ROC-AUC (95% CI)</span>
+            <span class="font-headline text-title-lg text-light-primary block mt-1">0.874</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Val: 0.881 · 0.86–0.89</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">PR-AUC</span>
+            <span class="font-headline text-title-lg text-light-primary block mt-1">0.742</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Val: 0.755</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">Sensitivity</span>
+            <span class="font-headline text-title-lg text-light-on-surface block mt-1">84.6%</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Val: 85.2%</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">PPV</span>
+            <span class="font-headline text-title-lg text-light-on-surface block mt-1">71.8%</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Val: 72.4%</span>
+          </div>
+          <div class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">Brier score</span>
+            <span class="font-headline text-title-lg text-light-on-surface block mt-1">0.094</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Val: 0.089</span>
+          </div>
+        </section>
+
+        <!-- Curves + Confusion Matrix Row -->
+        <section class="grid grid-cols-12 gap-gutter-lg">
+          <!-- Tabbed Curve Chart -->
+          <article class="col-span-7 rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-1.5 border-b border-light-outline-variant pb-gutter-sm">
+              <button type="button" class="px-2.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">ROC curve</button>
+              <button type="button" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Precision-Recall</button>
+              <button type="button" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Calibration</button>
+              <button type="button" class="px-2.5 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm whitespace-nowrap">Decision curve</button>
+            </div>
+            <svg viewBox="0 0 400 200" class="w-full h-48" aria-label="ROC and calibration curves in teal, slate, and amber">
+              <line x1="40" y1="170" x2="380" y2="170" stroke="#CBD5E1" stroke-width="1"></line>
+              <line x1="40" y1="20" x2="40" y2="170" stroke="#CBD5E1" stroke-width="1"></line>
+              <line x1="40" y1="170" x2="380" y2="20" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"></line>
+              <path d="M40 170 Q 85 45, 380 20" fill="none" stroke="#1D4ED8" stroke-width="3"></path>
+              <path d="M40 170 Q 110 65, 380 20" fill="none" stroke="#D97706" stroke-width="2"></path>
+            </svg>
+            <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+              <span class="text-light-primary font-label">● Test ROC-AUC 0.874</span>
+              <span class="text-warning-text font-label">● Validation ROC-AUC 0.881</span>
+              <span class="text-slate-muted">--- Reference diagonal</span>
+            </div>
+          </article>
+
+          <!-- Confusion Matrix Heatmap (Teal Shades) -->
+          <article class="col-span-5 rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <h3 class="font-headline text-title-md text-light-on-surface">Confusion matrix (Test)</h3>
+            <div class="grid grid-cols-2 gap-2 text-center tabular-nums">
+              <div class="rounded-xl bg-light-primary text-light-on-primary p-4">
+                <span class="font-label text-label-sm block">True Negative</span>
+                <span class="font-headline text-title-lg">1,842</span>
+              </div>
+              <div class="rounded-xl bg-light-surface-container p-4 text-light-on-surface">
+                <span class="font-label text-label-sm block">False Positive</span>
+                <span class="font-headline text-title-lg">164</span>
+              </div>
+              <div class="rounded-xl bg-light-surface-container p-4 text-light-on-surface">
+                <span class="font-label text-label-sm block">False Negative</span>
+                <span class="font-headline text-title-lg">76</span>
+              </div>
+              <div class="rounded-xl bg-light-primary-container text-light-on-primary-container p-4">
+                <span class="font-label text-label-sm block">True Positive</span>
+                <span class="font-headline text-title-lg">418</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Subgroup Fairness + Global Feature Importance + Model Card -->
+        <section class="grid grid-cols-12 gap-gutter-lg">
+          <div class="col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Subgroup Table -->
+            <article class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface">Subgroup performance &amp; fairness</h3>
+              <table class="w-full text-left border-collapse font-body text-body-sm tabular-nums">
+                <thead>
+                  <tr class="border-b border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+                    <th class="py-2">Subgroup</th>
+                    <th class="py-2">n</th>
+                    <th class="py-2">ROC-AUC</th>
+                    <th class="py-2">Sensitivity</th>
+                    <th class="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr><td class="py-2">Age 18–44</td><td class="py-2">820</td><td class="py-2">0.882</td><td class="py-2">85.1%</td><td class="py-2 text-light-primary">Within parity</td></tr>
+                  <tr class="bg-warning-bg/60"><td class="py-2 font-label">Age 75+</td><td class="py-2">214</td><td class="py-2">0.812</td><td class="py-2">76.4%</td><td class="py-2 text-warning-text inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-md text-warning-icon" aria-hidden="true">warning</span>Flagged (-6.2%)</td></tr>
+                  <tr><td class="py-2">Female</td><td class="py-2">1,290</td><td class="py-2">0.876</td><td class="py-2">84.9%</td><td class="py-2 text-light-primary">Within parity</td></tr>
+                </tbody>
+              </table>
+            </article>
+
+            <!-- All Candidates Comparison Table -->
+            <article class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-md text-light-on-surface">All candidates comparison</h3>
+              <table class="w-full text-left border-collapse font-body text-body-sm tabular-nums">
+                <thead>
+                  <tr class="border-b border-light-outline-variant font-label text-label-md text-light-on-surface-variant">
+                    <th class="py-2">Candidate</th>
+                    <th class="py-2">ROC-AUC</th>
+                    <th class="py-2">PR-AUC</th>
+                    <th class="py-2">Brier</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr><td class="py-2 font-label text-light-primary">Detect-XGBoost (Primary)</td><td class="py-2">0.874</td><td class="py-2">0.742</td><td class="py-2">0.094</td></tr>
+                  <tr><td class="py-2">Detect-LightGBM</td><td class="py-2">0.869</td><td class="py-2">0.736</td><td class="py-2">0.097</td></tr>
+                  <tr><td class="py-2">Detect-CalibratedLR</td><td class="py-2">0.841</td><td class="py-2">0.698</td><td class="py-2">0.108</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+
+          <!-- Model Card + Global Feature Importance -->
+          <aside class="col-span-4 rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-light-on-surface">Model card</h3>
+            <div class="font-body text-body-sm text-light-on-surface-variant flex flex-col gap-1">
+              <span><strong>Model:</strong> Detect-XGBoost v1.4.2</span>
+              <span><strong>Training cohort:</strong> NHANES (n=18,400)</span>
+              <span><strong>Calibration:</strong> Isotonic regression</span>
+            </div>
+            <div class="h-px bg-light-outline-variant"></div>
+            <h4 class="font-label text-label-md text-light-primary uppercase">Global feature importance</h4>
+            <div class="flex flex-col gap-2 font-body text-body-sm">
+              <div><div class="flex justify-between"><span>Waist-to-height</span><span class="tabular-nums">0.31</span></div><div class="h-2 rounded-full bg-light-surface-container"><div class="h-2 rounded-full bg-light-primary" style="width: 88%;"></div></div></div>
+              <div><div class="flex justify-between"><span>Age</span><span class="tabular-nums">0.24</span></div><div class="h-2 rounded-full bg-light-surface-container"><div class="h-2 rounded-full bg-light-primary" style="width: 68%;"></div></div></div>
+              <div><div class="flex justify-between"><span>Systolic BP</span><span class="tabular-nums">0.18</span></div><div class="h-2 rounded-full bg-light-surface-container"><div class="h-2 rounded-full bg-light-primary" style="width: 52%;"></div></div></div>
+              <div><div class="flex justify-between"><span>Family history</span><span class="tabular-nums">0.12</span></div><div class="h-2 rounded-full bg-light-surface-container"><div class="h-2 rounded-full bg-slate-muted" style="width: 34%;"></div></div></div>
+            </div>
+          </aside>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 border border-light-surface shadow-sm px-gutter-xl py-gutter-lg flex items-center justify-between">
+      <span class="font-headline text-title-md text-light-on-surface">GlucoGuard AI</span>
+      <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">GlucoGuard AI · Clinical Intelligence · Version 1.0.0</p>
+    </footer>
+
+  </div>
+
+
+</body></html>

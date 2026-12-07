@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Methods &amp; Limitations</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#1D4ED8',
+        'teal-brand': '#3B82F6',
+        'mint': '#DBEAFE',
+        'mint-light': '#EFF6FF',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#3B82F6',
+        'light-on-secondary': '#1E1E1E',
+        'light-secondary-container': '#EFF6FF',
+        'light-on-secondary-container': '#1E40AF',
+        'light-background': '#EFF6FF',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#EFF6FF',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#DBEAFE',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#BFDBFE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#BFDBFE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#EFF6FF',
+        'dark-surface': '#111827',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-on-surface': '#EFF6FF',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#1E3A8A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-gradient-to-b from-mint-light via-mint/30 to-mint-light dark:from-dark-background dark:via-dark-surface dark:to-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Shared Header -->
+    <header class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 border border-light-surface shadow-sm px-gutter-xl py-gutter-md flex flex-col gap-gutter-md">
+      <div class="grid grid-cols-3 items-center">
+        <div class="flex items-center justify-start">
+          <a href="#assess" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">Assess</a>
+        </div>
+        <a href="#home" class="flex items-center justify-center gap-gutter-sm text-light-primary">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-lg text-light-on-surface">GlucoGuard AI</span>
+        </a>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="theme-toggle-header" type="button" aria-label="Toggle dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 bg-light-surface/80 text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+      <div class="h-px w-full bg-light-primary/15"></div>
+      <nav aria-label="Primary navigation" class="flex items-center justify-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant pb-1">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-on-surface-variant pb-1">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface-variant pb-1">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-on-surface-variant pb-1">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1">About</a>
+      </nav>
+    </header>
+
+    <!-- Long-Read Layout: Sticky TOC Left + Section Cards Right -->
+    <main class="grid grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Sticky Table of Contents -->
+      <aside class="col-span-3 sticky top-6 rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-label text-label-md text-light-primary uppercase tracking-wider">Contents</h2>
+        <nav aria-label="Methods table of contents" class="flex flex-col gap-1.5 font-body text-body-md">
+          <a href="#data" class="text-light-primary font-label py-1">1. Data</a>
+          <a href="#methods" class="text-light-on-surface-variant hover:text-light-primary py-1">2. Methods</a>
+          <a href="#prereg" class="text-light-on-surface-variant hover:text-light-primary py-1">3. Pre-registration &amp; test lock</a>
+          <a href="#results" class="text-light-on-surface-variant hover:text-light-primary py-1">4. Results summary</a>
+          <a href="#fairness" class="text-light-on-surface-variant hover:text-light-primary py-1">5. Fairness findings</a>
+          <a href="#limitations" class="text-light-on-surface-variant hover:text-light-primary py-1">6. Limitations</a>
+          <a href="#privacy" class="text-light-on-surface-variant hover:text-light-primary py-1">7. Privacy</a>
+          <a href="#references" class="text-light-on-surface-variant hover:text-light-primary py-1">8. References</a>
+        </nav>
+      </aside>
+
+      <!-- Section Cards -->
+      <div class="col-span-9 flex flex-col gap-gutter-lg">
+        <section class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Methods &amp; limitations</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant mt-2 max-w-prose">Transparent documentation of cohort sources, model training, calibration, fairness audits, and operational boundaries across Modules A, B, and C.</p>
+        </section>
+
+        <article id="data" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">1. Data</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Models are trained and externally validated on harmonized public clinical cohorts including NHANES, UK Biobank, DCCT/EDIC benchmarks, and the UCI HealthFacts 130-Hospital inpatient dataset.</p>
+        </article>
+
+        <article id="methods" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">2. Methods</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Gradient-boosted decision trees (XGBoost, LightGBM) and regularized logistic baselines are calibrated via isotonic regression and paired with exact TreeSHAP explanations.</p>
+        </article>
+
+        <article id="prereg" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">3. Pre-registration &amp; test lock</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">All holdout test splits were cryptographically locked prior to hyperparameter tuning to prevent leakage across validation cycles.</p>
+        </article>
+
+        <article id="results" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">4. Results summary</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Primary models achieve ROC-AUC of 0.874 (Module A), 0.842 (Module B composite), and 0.791 (Module C) on locked external test cohorts.</p>
+        </article>
+
+        <article id="fairness" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">5. Fairness findings</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Subgroup audits evaluate equalized odds and calibration across age, sex, and regional cohorts, flagging subgroups with sensitivity gaps exceeding 5%.</p>
+        </article>
+
+        <article id="limitations" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-primary">6. Limitations</h2>
+          <div class="rounded-xl bg-warning-bg border border-warning-border p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning-icon text-title-md shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <p class="font-body text-body-md text-warning-text">Key limitation: Missing laboratory values (such as HbA1c or eGFR) trigger cohort-median imputation, which widens confidence intervals and lowers certainty in older adults (75+).</p>
+          </div>
+        </article>
+
+        <article id="privacy" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">7. Privacy</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Assessments execute ephemerally without storing personally identifiable information; batch uploads are processed in memory and purged after export.</p>
+        </article>
+
+        <article id="references" class="rounded-2xl bg-light-surface border border-light-surface shadow-sm p-gutter-xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-primary">8. References</h2>
+          <ol class="list-decimal pl-5 font-body text-body-sm text-light-on-surface-variant flex flex-col gap-1">
+            <li>Centers for Disease Control and Prevention (NHANES) Metabolic Screening Datasets.</li>
+            <li>Strack B, et al. Impact of HbA1c Measurement on Hospital Readmission Rates (UCI HealthFacts).</li>
+            <li>Lundberg SM, Lee SI. A Unified Approach to Interpreting Model Predictions (TreeSHAP).</li>
+          </ol>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Same Teal-Gradient Footer -->
+    <footer class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 border border-light-surface shadow-sm px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <span class="font-headline text-title-lg text-light-on-surface">GlucoGuard AI</span>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">Advancing transparent, reproducible diabetes risk intelligence through explainable machine learning.</p>
+      </div>
+      <div class="w-full flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-light-primary/20"></div>
+        <span class="font-label text-label-md text-light-primary uppercase tracking-wider">Quick Access</span>
+        <div class="h-px flex-1 bg-light-primary/20"></div>
+      </div>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-gutter-xl">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-on-surface">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-on-surface">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface">About</a>
+      </nav>
+      <div class="h-px w-full bg-light-primary/15"></div>
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Language" class="rounded-md border border-light-primary/25 bg-light-surface text-light-on-surface font-label text-label-md px-3 py-1.5">
+            <option value="en">English</option>
+            <option value="si">Sinhala (සිංහල)</option>
+          </select>
+          <button id="theme-toggle-footer" type="button" class="inline-flex items-center gap-gutter-xs rounded-md border border-light-primary/25 bg-light-surface text-light-on-surface font-label text-label-md px-3 py-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">dark_mode</span>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">GlucoGuard AI · Clinical Intelligence · Version 1.0.0</p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

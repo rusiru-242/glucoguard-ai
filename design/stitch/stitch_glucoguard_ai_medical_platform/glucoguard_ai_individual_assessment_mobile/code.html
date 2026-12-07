@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoGuard AI — Individual Assessment (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#0F766E',
+        'teal-brand': '#14B8A6',
+        'mint': '#CCFBF1',
+        'mint-light': '#F0FDFA',
+        'status-online': '#10B981',
+        'warm-orange': '#EA580C',
+        'warm-orange-bg': '#FFF7ED',
+        'slate-muted': '#475569',
+        'slate-bg': '#F1F5F9',
+        'purple-invalid': '#6D28D9',
+        'purple-bg': '#F5F3FF',
+        'warning-bg': '#FFFBEB',
+        'warning-border': '#FDE68A',
+        'warning-text': '#92400E',
+        'warning-icon': '#D97706',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#0F766E',
+        'light-secondary': '#14B8A6',
+        'light-on-secondary': '#3B3B3B',
+        'light-secondary-container': '#F0FDFA',
+        'light-on-secondary-container': '#0F766E',
+        'light-background': '#F0FDFA',
+        'light-on-background': '#1F2937',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F0FDFA',
+        'light-surface-container': '#E6F8F5',
+        'light-surface-container-high': '#CCFBF1',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#D1FAE5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#042F2E',
+        'dark-primary-container': '#115E59',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#2DD4BF',
+        'dark-on-secondary': '#042F2E',
+        'dark-secondary-container': '#134E4A',
+        'dark-on-secondary-container': '#99F6E4',
+        'dark-background': '#0B1414',
+        'dark-on-background': '#F0FDFA',
+        'dark-surface': '#111D1D',
+        'dark-surface-container-low': '#152424',
+        'dark-surface-container': '#1A2C2C',
+        'dark-surface-container-high': '#213838',
+        'dark-on-surface': '#F0FDFA',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#5E7270',
+        'dark-outline-variant': '#1F3A38',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[884px] bg-gradient-to-b from-mint-light via-mint/30 to-mint-light dark:from-dark-background dark:via-dark-surface dark:to-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+    <!-- Mobile Header -->
+    <header class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm px-gutter-md py-3 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="10" fill="currentColor" fill-opacity="0.12"></rect>
+            <path d="M23.5 13.2C22.1 11.5 19.9 10.5 17.5 10.5C13.1 10.5 9.5 14.1 9.5 18.5C9.5 22.9 13.1 26.5 17.5 26.5C21.6 26.5 24.9 23.5 25.4 19.5H18.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24.2 12.2C24.2 12.2 26.5 14.8 26.5 16.3C26.5 17.57 25.47 18.6 24.2 18.6C22.93 18.6 21.9 17.57 21.9 16.3C21.9 14.8 24.2 12.2 24.2 12.2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">GlucoGuard AI</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="mobile-theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 dark:border-dark-outline-variant bg-light-surface/80 dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-primary/20 dark:border-dark-outline-variant bg-light-surface/80 dark:bg-dark-surface-container text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden pt-gutter-sm border-t border-light-primary/15 dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface-variant py-1">Home</a>
+        <a href="#assess" class="font-label text-label-lg text-light-primary py-1">Assess</a>
+        <a href="#batch" class="font-label text-label-lg text-light-on-surface-variant py-1">Batch</a>
+        <a href="#performance" class="font-label text-label-lg text-light-on-surface-variant py-1">Model performance</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant py-1">About</a>
+      </nav>
+    </header>
+
+    <!-- Title & Example Chips -->
+    <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">Individual assessment</h1>
+        <span class="font-label text-label-md text-light-primary dark:text-dark-primary bg-light-primary-container dark:bg-dark-primary-container px-2.5 py-1 rounded-full tabular-nums">2 / 6</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface">P1 Healthy</button>
+        <button type="button" class="px-2.5 py-1 rounded-full border border-light-primary bg-light-primary-container font-label text-label-md text-light-on-primary-container">P2 High-risk</button>
+        <button type="button" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface">P3 Diagnosed</button>
+        <button type="button" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface">P4 Discharge</button>
+      </div>
+    </section>
+
+    <!-- Compact Stepper Card -->
+    <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Demographics</span>
+        </div>
+        <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Step 2: Measurements</span>
+      </div>
+      <div class="grid grid-cols-6 gap-1">
+        <div class="h-1.5 rounded-full bg-light-primary"></div>
+        <div class="h-1.5 rounded-full bg-light-primary"></div>
+        <div class="h-1.5 rounded-full bg-light-outline-variant"></div>
+        <div class="h-1.5 rounded-full bg-light-outline-variant"></div>
+        <div class="h-1.5 rounded-full bg-light-outline-variant"></div>
+        <div class="h-1.5 rounded-full bg-light-outline-variant"></div>
+      </div>
+    </section>
+
+    <!-- Form Card -->
+    <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Measurements</h2>
+        <span class="font-body text-body-sm text-light-primary dark:text-dark-primary">* Required</span>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-height" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Height <span class="text-light-primary">*</span></label>
+          <input id="m-height" type="number" value="172" class="rounded-md border border-light-outline/40 bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Height, cm, 120–230</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-weight" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Weight <span class="text-light-primary">*</span></label>
+          <input id="m-weight" type="number" value="84.0" class="rounded-md border border-light-outline/40 bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Weight, kg, 30–250</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-waist" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Waist circumference <span class="text-light-primary">*</span></label>
+          <input id="m-waist" type="number" value="96" class="rounded-md border border-light-outline/40 bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Waist, cm, 45–180</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-sbp" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Systolic BP <span class="text-light-primary">*</span></label>
+          <input id="m-sbp" type="number" value="138" class="rounded-md border border-light-outline/40 bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Systolic BP, mmHg, 60–260</span>
+        </div>
+      </div>
+
+      <!-- Auto-calculated Mint Pills -->
+      <div class="flex flex-wrap gap-gutter-xs">
+        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">BMI: 28.4 kg/m²</span>
+        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">WHtR: 0.56</span>
+      </div>
+
+      <!-- Accordion -->
+      <details class="rounded-xl border border-light-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-3 py-2.5">
+        <summary class="flex items-center justify-between cursor-pointer font-label text-label-md text-light-primary list-none">
+          <span>More details — improves accuracy</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+        </summary>
+      </details>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-md border border-light-primary bg-light-surface text-light-primary font-label text-label-lg">Back</button>
+          <button type="button" class="inline-flex items-center justify-center gap-1 px-4 py-2.5 rounded-md border border-light-primary bg-light-surface text-light-primary font-label text-label-lg">Next</button>
+        </div>
+        <button type="button" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">Generate report</button>
+      </div>
+    </section>
+
+    <!-- Modules That Will Run Card -->
+    <section class="rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 class="font-label text-label-md text-light-primary uppercase tracking-wider">Modules that will run</h2>
+      <div class="flex items-center justify-between rounded-xl bg-light-secondary-container p-3 border border-light-outline-variant">
+        <span class="font-label text-label-md text-light-on-surface">Module A · Detect</span>
+        <span class="inline-flex items-center gap-1 font-body text-body-sm text-light-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>Will run</span>
+      </div>
+      <div class="flex items-center justify-between rounded-xl bg-warning-bg p-3 border border-warning-border">
+        <span class="font-label text-label-md text-light-on-surface">Module B · Protect</span>
+        <span class="inline-flex items-center gap-1 font-body text-body-sm text-warning-text"><span class="material-symbols-outlined text-title-md text-warning-icon" aria-hidden="true">info</span>Missing: HbA1c</span>
+      </div>
+      <div class="flex items-center justify-between rounded-xl bg-warning-bg p-3 border border-warning-border">
+        <span class="font-label text-label-md text-light-on-surface">Module C · Predict</span>
+        <span class="inline-flex items-center gap-1 font-body text-body-sm text-warning-text"><span class="material-symbols-outlined text-title-md text-warning-icon" aria-hidden="true">info</span>Missing: Encounter</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="rounded-2xl bg-gradient-to-r from-mint/80 via-mint-light to-mint/80 dark:from-dark-surface-container dark:via-dark-surface dark:to-dark-surface-container border border-light-surface dark:border-dark-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">GlucoGuard AI</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">GlucoGuard AI · Clinical Intelligence · Version 1.0.0</p>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var m = document.getElementById('mobile-menu-toggle');
+      var d = document.getElementById('mobile-nav-drawer');
+      if (m && d) m.addEventListener('click', function () { d.classList.toggle('hidden'); });
+      var t = document.getElementById('mobile-theme-toggle');
+      if (t) t.addEventListener('click', function () { document.documentElement.classList.toggle('dark'); });
+    })();
+  </script>
+
+
+</body></html>
