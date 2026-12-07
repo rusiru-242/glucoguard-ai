@@ -748,3 +748,26 @@ GlucoGuard-AI/
   below 4.5:1 as text). Statuses: ok teal, insufficient amber, not applicable slate, invalid
   violet. Vitest must be started from a `C:` (upper-case) working directory on Windows; `c:` makes
   it fail with "failed to find the runner".
+- **2026-12-07 – Form order (branch fix/form-order).** Models, thresholds and predictions are
+  unchanged; the API still accepts every field.
+  - **Single source.** configs/form_layout.yaml `steps` (sections, sub-sections, items, `*`
+    required, `show_if`, `research`, `auto`, the encounter `toggle`) is read through
+    backend/app/services/form_layout.py by the form, its Review step, the report's "Information
+    provided" page (printed on its own page), demo_data/super_cases.json, the manual test sheet
+    and form_fields.md. tests/backend/test_form_order.py and the Vitest / Playwright order tests
+    fail on any other order.
+  - **Visibility = sending.** Hidden inputs are not sent: HbA1c and age at diagnosis only when
+    diagnosed (HbA1c defines the Module A label), pregnancy only for women, BUN and history of
+    CVD only in Research view (shared in-memory state), the encounter only with its switch on.
+  - **By the user's decisions.** Treatment (insulin / pills) stays visible when not diagnosed,
+    because it decides Module A eligibility. Payer and specialty (served Module C features)
+    were added to 7a Admission. The diagnosis-group inputs were removed: the code box takes an
+    ICD-9 or ICD-10 code. Age band was already computed from age, so no Module C input changed.
+  - **ICD-9 names.** Official titles (CMS v32 billable codes, else the NCHS 2011 tabular list;
+    SHA-256 pinned in configs/icd9_names.yaml) for the 874 codes in the Module C TRAIN
+    encounters, built by scripts/build_icd9_codes.py.
+  - **P1–P5.** Fictional inputs (demo_data/super_cases.yaml) were drafted by Claude at the
+    user's request. scripts/build_super_cases.py records the form's request and the real
+    models' outputs, and a requires_models test re-checks them. Vitest checks the form sends
+    exactly that request; Playwright checks the live outputs.
+  - **Mobile.** Footer links got 24 px targets (axe target-size, seen only at phone width).
