@@ -19,10 +19,10 @@ function Bar({ item }: { item: ExplanationItem }) {
   return (
     <li className="grid grid-cols-[minmax(0,14rem)_1fr] items-center gap-3 py-1.5 max-md:grid-cols-1">
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium" title={item.name}>
+        <p className="truncate text-label-lg" title={item.name}>
           {item.name}
         </p>
-        <p className="truncate text-xs text-muted" title={item.value_display}>
+        <p className="truncate text-body-sm text-muted" title={item.value_display}>
           {item.value_display}
         </p>
       </div>
@@ -31,7 +31,7 @@ function Bar({ item }: { item: ExplanationItem }) {
           <div className="flex justify-end border-r-2 border-neutral/60 pr-px">
             {!up ? (
               <div
-                className="h-4 rounded-l-sm"
+                className="h-4 rounded-l-[4px]"
                 style={{ width, background: "var(--dir-lower)" }}
                 data-share={item.share}
               />
@@ -40,7 +40,7 @@ function Bar({ item }: { item: ExplanationItem }) {
           <div className="flex pl-px">
             {up ? (
               <div
-                className="h-4 rounded-r-sm"
+                className="h-4 rounded-r-[4px]"
                 style={{ width, background: "var(--dir-higher)" }}
                 data-share={item.share}
               />
@@ -49,17 +49,18 @@ function Bar({ item }: { item: ExplanationItem }) {
         </div>
         <p
           className={cn(
-            "mt-1 flex items-center gap-1 text-xs font-medium",
-            up ? "text-higher" : "text-lower",
+            "mt-1 flex items-center gap-1 text-label-md",
+            up ? "text-higher" : "text-primary",
           )}
         >
           <Icon className="size-3.5" aria-hidden />
           <span>
-            {verb} — {item.share.toFixed(1)}% of this explanation
+            {verb} — <span className="font-mono tabular-nums">{item.share.toFixed(1)}%</span> of
+            this explanation
           </span>
         </p>
         {item.kind === "group" && item.members.length ? (
-          <details className="mt-1 text-xs text-muted">
+          <details className="mt-1 text-body-sm text-muted">
             <summary className="cursor-pointer">What is included</summary>
             <ul className="mt-1 list-disc pl-5">
               {item.members.map((m) => (
@@ -87,9 +88,12 @@ export function ExplanationPanel({
   const lessCertain =
     explanation.notes.includes(LESS_CERTAIN) || explanation.text.includes(LESS_CERTAIN);
   return (
-    <section aria-label={title} className="space-y-3">
-      <h4 className="print-keep-with-next text-sm font-semibold">{title}</h4>
-      <div className="print-keep-with-next flex flex-wrap gap-4 text-xs text-muted" aria-hidden>
+    <section aria-label={title} className="space-y-3 rounded-xl border border-outline-variant p-4">
+      <h4 className="print-keep-with-next text-title-md">{title}</h4>
+      <div
+        className="print-keep-with-next flex flex-wrap gap-4 text-body-sm text-muted"
+        aria-hidden
+      >
         <span className="flex items-center gap-1">
           <span
             className="inline-block h-3 w-5 rounded-sm"
@@ -107,16 +111,16 @@ export function ExplanationPanel({
         <span>Bar length = share of this explanation (not a change in risk)</span>
       </div>
       {items.length ? (
-        <ul className="divide-y divide-border">
+        <ul className="divide-y divide-outline-variant">
           {items.map((it) => (
             <Bar key={`${it.direction}-${it.feature}`} item={it} />
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted">No single factor stood out.</p>
+        <p className="text-body-md text-muted">No single factor stood out.</p>
       )}
       {np.features.length ? (
-        <p className="flex items-start gap-2 text-xs text-muted">
+        <p className="flex items-start gap-2 text-body-sm text-muted">
           <CircleHelp className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
             Values not provided ({np.features.join(", ")}): {np.share.toFixed(1)}% of this
@@ -125,11 +129,14 @@ export function ExplanationPanel({
         </p>
       ) : null}
       {lessCertain ? (
-        <p className="rounded-md border border-warning/60 bg-surface p-2 text-sm" role="note">
+        <p
+          className="rounded-xl border border-warning-border bg-warning-bg p-3 text-body-md text-warning"
+          role="note"
+        >
           <strong>Less certain:</strong> {LESS_CERTAIN}
         </p>
       ) : null}
-      <p className="text-sm leading-relaxed">
+      <p className="text-body-md">
         <span className="no-print">{explanation.text}</span>
         <span className="print-only-inline">{withoutPrototypeNotice(explanation.text)}</span>
       </p>

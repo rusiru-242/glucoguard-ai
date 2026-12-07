@@ -47,7 +47,7 @@ function ValVsTest({ ev }: { ev: Evaluation }) {
   };
   return (
     <Table data-testid="val-vs-test">
-      <caption className="mb-2 text-left text-sm text-muted">
+      <caption className="mb-2 text-left text-body-md text-muted">
         Validation vs held-out test at the validation threshold ({num(ev.val_vs_test.threshold, 4)}
         ). Test values carry 95% bootstrap intervals; “Drop” is validation − test with its interval.
       </caption>
@@ -86,37 +86,37 @@ function Confusion({ ev }: { ev: Evaluation }) {
   if (!op || !cm) return null;
   const cell = (label: string, n: number, kind: string) => (
     <td className="border border-border p-3 text-center" data-cell={kind}>
-      <span className="block text-xs text-muted">{label}</span>
-      <span className="text-lg font-semibold tabular-nums">{n.toLocaleString()}</span>
+      <span className="block text-body-sm text-muted">{label}</span>
+      <span className="text-title-lg tabular-nums">{n.toLocaleString()}</span>
     </td>
   );
   return (
     <div className="space-y-2" data-testid="confusion">
-      <table className="border-collapse text-sm">
-        <caption className="mb-2 text-left text-sm font-semibold">
+      <table className="border-collapse text-body-md">
+        <caption className="mb-2 text-left text-label-lg">
           Confusion matrix at the primary threshold ({num(op.threshold, 4)}), test split
         </caption>
         <thead>
           <tr>
             <td />
-            <th scope="col" className="p-2 text-xs font-medium">
+            <th scope="col" className="p-2 text-label-md">
               Outcome present
             </th>
-            <th scope="col" className="p-2 text-xs font-medium">
+            <th scope="col" className="p-2 text-label-md">
               Outcome absent
             </th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row" className="p-2 text-left text-xs font-medium">
+            <th scope="row" className="p-2 text-left text-label-md">
               Flagged
             </th>
             {cell("True positives", cm.tp, "tp")}
             {cell("False positives", cm.fp, "fp")}
           </tr>
           <tr>
-            <th scope="row" className="p-2 text-left text-xs font-medium">
+            <th scope="row" className="p-2 text-left text-label-md">
               Not flagged
             </th>
             {cell("False negatives", cm.fn, "fn")}
@@ -124,12 +124,12 @@ function Confusion({ ev }: { ev: Evaluation }) {
           </tr>
         </tbody>
       </table>
-      <p className="text-sm text-muted">
+      <p className="text-body-md text-muted">
         Sensitivity {pctCi(op.ci.sensitivity)}, PPV {pctCi(op.ci.ppv)}, specificity{" "}
         {pctCi(op.ci.specificity)}. {pct(op.flagged_share)} of the test sample is flagged.
       </p>
       {ev.operating_points.capacity ? (
-        <p className="text-sm text-muted">
+        <p className="text-body-md text-muted">
           Capacity point (top 20% of predicted risk, threshold{" "}
           {num(ev.operating_points.capacity.threshold, 4)}): sensitivity{" "}
           {pctCi(ev.operating_points.capacity.ci.sensitivity)}, PPV{" "}
@@ -143,7 +143,7 @@ function Confusion({ ev }: { ev: Evaluation }) {
 function Subgroups({ ev }: { ev: Evaluation }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted">
+      <p className="text-body-md text-muted">
         Rows are flagged when ROC-AUC is more than 0.05 below the overall value with at least 30
         positives. Small groups have wide uncertainty.
       </p>
@@ -200,7 +200,7 @@ function Subgroups({ ev }: { ev: Evaluation }) {
 function Candidates({ ev }: { ev: Evaluation }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted">
+      <p className="text-body-md text-muted">
         Every pre-registered candidate, refitted and scored once on the test split. The selection
         was made on training cross-validation before any test result was seen; test results did not
         change it.
@@ -240,7 +240,7 @@ function Tiers({ ev }: { ev: Evaluation }) {
   if (!ev.tiers) return null;
   return (
     <Table data-testid="tiers">
-      <caption className="mb-2 text-left text-sm font-semibold">Risk tiers</caption>
+      <caption className="mb-2 text-left text-label-lg">Risk tiers</caption>
       <thead>
         <tr>
           <Th>Tier</Th>
@@ -275,7 +275,7 @@ export function GlobalImportance({ data, top = 12 }: { data: GlobalExplanation; 
   const max = Math.max(...rows.map((f) => f.mean_abs_shap / total), 0.0001);
   return (
     <div className="space-y-2" data-testid="global-importance">
-      <p className="text-sm text-muted">
+      <p className="text-body-md text-muted">
         Share of the average absolute contribution across {data.shap_rows.toLocaleString()}{" "}
         validation rows (relative, so scales are comparable). Permutation rank = ROC-AUC drop when
         the feature is shuffled.
@@ -286,12 +286,12 @@ export function GlobalImportance({ data, top = 12 }: { data: GlobalExplanation; 
           return (
             <li
               key={f.feature}
-              className="grid grid-cols-[minmax(0,14rem)_1fr_auto] items-center gap-3 text-sm"
+              className="grid grid-cols-[minmax(0,14rem)_1fr_auto] items-center gap-3 text-body-md"
             >
               <span className="truncate" title={f.name}>
                 {f.rank}. {f.name}
               </span>
-              <span className="h-3 rounded-r bg-surface-muted" aria-hidden>
+              <span className="h-3 rounded-r bg-surface-container" aria-hidden>
                 <span
                   className="block h-3 rounded-r bg-[var(--series-1)]"
                   style={{ width: `${(share / 100 / max) * 100}%` }}
@@ -327,7 +327,7 @@ function KidneyComparison({ models }: { models: ModelInfo[] }) {
       <CardContent>
         <div className="grid gap-4 sm:grid-cols-2">
           {[reduced, full].map((m) => (
-            <dl key={m.id} className="rounded-md border border-border p-4 text-sm">
+            <dl key={m.id} className="rounded-xl border border-outline-variant p-4 text-body-md">
               <dt className="font-semibold">{modelTitle(m.id)}</dt>
               <dd className="mt-2">Test ROC-AUC {ci(t(m, "roc_auc"))}</dd>
               <dd>Test PR-AUC {ci(t(m, "pr_auc"))}</dd>
@@ -369,11 +369,11 @@ function ModelPanel({ model, models }: { model: ModelInfo; models: ModelInfo[] }
   const gl = useGlobalExplanation(model.global_explanation_available ? model.id : null);
   const card = MODEL_CARDS[model.id];
   if (ev.isError) return <ProblemAlert error={ev.error} />;
-  if (!ev.data) return <p className="text-sm text-muted">Loading evaluation…</p>;
+  if (!ev.data) return <p className="text-body-md text-muted">Loading evaluation…</p>;
   const e = ev.data;
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 text-body-md">
         <Badge>{humanize(model.role)}</Badge>
         <span>{MODEL_TYPE[e.selected_model] ?? e.selected_model}</span>
         <span className="text-muted">· {e.calibration_method} calibration</span>
@@ -433,7 +433,7 @@ function ModelPanel({ model, models }: { model: ModelInfo; models: ModelInfo[] }
             ) : gl.isError ? (
               <ProblemAlert error={gl.error} />
             ) : (
-              <p className="text-sm text-muted">Loading…</p>
+              <p className="text-body-md text-muted">Loading…</p>
             )}
           </CardContent>
         </Card>
@@ -461,8 +461,8 @@ function ModelPanel({ model, models }: { model: ModelInfo; models: ModelInfo[] }
           </CardHeader>
           <CardContent>
             <details>
-              <summary className="cursor-pointer text-sm font-medium">Show the model card</summary>
-              <div className="prose-card mt-3 space-y-2 text-sm" data-testid="model-card">
+              <summary className="cursor-pointer text-label-lg">Show the model card</summary>
+              <div className="prose-card mt-3 space-y-2 text-body-md" data-testid="model-card">
                 <Markdown remarkPlugins={[remarkGfm]}>{card}</Markdown>
               </div>
             </details>
@@ -472,6 +472,8 @@ function ModelPanel({ model, models }: { model: ModelInfo; models: ModelInfo[] }
     </div>
   );
 }
+
+const MODULE_STEP = { A: "Detect", B: "Protect", C: "Predict" } as const;
 
 export function ModelsPage() {
   const models = useModels();
@@ -483,9 +485,9 @@ export function ModelsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold">Model performance</h1>
-        <p className="max-w-3xl text-muted">
+      <header className="space-y-2 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft">
+        <h1 className="text-headline-md md:text-headline-lg">Model performance</h1>
+        <p className="max-w-3xl text-body-md text-muted">
           Results on held-out test data that was opened once, after every model, threshold and
           analysis plan was fixed. These describe how the models ranked people in research data;
           they are not diagnostic accuracy.
@@ -494,19 +496,47 @@ export function ModelsPage() {
       {models.isError ? <ProblemAlert error={models.error} /> : null}
       {!models.data && !models.isError ? <p className="text-muted">Loading models…</p> : null}
       {tabs.length ? (
-        <Tabs value={active} onValueChange={setTab}>
-          <TabsList aria-label="Models" className="flex-wrap">
+        <Tabs
+          value={active}
+          onValueChange={setTab}
+          orientation="vertical"
+          className="grid items-start gap-gutter-lg lg:grid-cols-[15rem_minmax(0,1fr)]"
+        >
+          <div className="space-y-4 rounded-2xl border border-outline-variant bg-surface p-4 shadow-soft lg:sticky lg:top-4">
+            <p className="eyebrow">Models ({tabs.length})</p>
+            {(["A", "B", "C"] as const).map((code) => {
+              const group = tabs.filter((m) => m.id.startsWith(`module_${code.toLowerCase()}.`));
+              if (!group.length) return null;
+              return (
+                <div key={code} className="space-y-1.5">
+                  <p className="text-label-sm tracking-wider text-muted uppercase" aria-hidden>
+                    Module {code} · {MODULE_STEP[code]}
+                  </p>
+                  <TabsList
+                    aria-label={`Module ${code} models`}
+                    className="flex w-full flex-col items-stretch border-0 bg-transparent p-0"
+                  >
+                    {group.map((m) => (
+                      <TabsTrigger
+                        key={m.id}
+                        value={m.id}
+                        className="justify-start rounded-xl text-left data-[state=active]:bg-primary-container data-[state=active]:text-on-primary-container data-[state=active]:shadow-none"
+                      >
+                        {modelTitle(m.id)}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </div>
+              );
+            })}
+          </div>
+          <div className="min-w-0">
             {tabs.map((m) => (
-              <TabsTrigger key={m.id} value={m.id}>
-                {modelTitle(m.id)}
-              </TabsTrigger>
+              <TabsContent key={m.id} value={m.id}>
+                {m.id === active ? <ModelPanel model={m} models={list} /> : null}
+              </TabsContent>
             ))}
-          </TabsList>
-          {tabs.map((m) => (
-            <TabsContent key={m.id} value={m.id} className="mt-6">
-              {m.id === active ? <ModelPanel model={m} models={list} /> : null}
-            </TabsContent>
-          ))}
+          </div>
         </Tabs>
       ) : null}
       {survival ? <SurvivalCard model={survival} /> : null}

@@ -1,6 +1,8 @@
-import { Activity, FlaskConical, Moon, Sun } from "lucide-react";
-import { NavLink, Outlet } from "react-router";
+import { ClipboardList, Moon, Sun } from "lucide-react";
+import { Link, NavLink, Outlet } from "react-router";
+import { Logo } from "@/components/Logo";
 import { ResearchBanner } from "@/components/ResearchBanner";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/state/theme";
 
@@ -13,62 +15,107 @@ const NAV = [
   { to: "/about", label: "Methods & limitations" },
 ];
 
-export function Layout() {
+const APP_VERSION = "1.0.0";
+
+function ThemeToggle() {
   const { theme, toggle } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="inline-flex size-10 items-center justify-center rounded-md border border-primary/20 bg-surface/70 text-primary transition-colors duration-150 ease-out hover:bg-primary-container"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
+    </button>
+  );
+}
+
+function Brand() {
+  return (
+    <NavLink to="/" className="flex items-center gap-3 rounded-md">
+      <Logo />
+      <span className="leading-tight">
+        <span className="block text-title-lg text-fg">GlucoGuard AI</span>
+        <span className="block text-label-sm text-muted">Detect → Protect → Predict</span>
+      </span>
+    </NavLink>
+  );
+}
+
+export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <ResearchBanner />
-      <header className="no-print border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <NavLink to="/" className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-fg">
-              <Activity className="size-5" aria-hidden />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-bold">GlucoGuard AI</span>
-              <span className="block text-xs text-muted">Detect → Protect → Predict</span>
-            </span>
-          </NavLink>
-          <nav aria-label="Main" className="flex flex-1 flex-wrap gap-1">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                end={n.end}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-md px-3 py-2 text-sm font-medium",
-                    isActive ? "bg-surface-muted text-fg" : "text-muted hover:text-fg",
-                  )
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
-          <button
-            type="button"
-            onClick={toggle}
-            className="rounded-md p-2 text-muted hover:bg-surface-muted hover:text-fg"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
-          </button>
+      <header className="no-print mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
+        <div className="chrome-panel px-4 py-3 md:px-6">
+          <div className="grid grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+            <div className="hidden md:block">
+              <Link to="/assess" className={buttonVariants({ size: "sm" })}>
+                <ClipboardList aria-hidden />
+                Start assessment
+              </Link>
+            </div>
+            <div className="justify-self-start md:justify-self-center">
+              <Brand />
+            </div>
+            <div className="justify-self-end">
+              <ThemeToggle />
+            </div>
+          </div>
+          <div className="mt-3 border-t border-primary/15 pt-2">
+            <nav
+              aria-label="Main"
+              className="flex flex-wrap justify-center gap-x-1 gap-y-1 md:gap-x-4"
+            >
+              {NAV.map((n) => (
+                <NavLink
+                  key={n.to}
+                  to={n.to}
+                  end={n.end}
+                  className={({ isActive }) =>
+                    cn(
+                      "border-b-2 px-2 py-1.5 text-label-lg transition-colors duration-150 ease-out",
+                      isActive
+                        ? "border-primary text-primary"
+                        : "border-transparent text-muted hover:text-primary",
+                    )
+                  }
+                >
+                  {n.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-6">
         <Outlet />
       </main>
-      <footer className="no-print border-t border-border bg-surface">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-4 text-xs text-muted">
-          <FlaskConical className="size-4" aria-hidden />
-          <span>
+      <footer className="no-print mx-auto w-full max-w-6xl px-4 pb-6 md:px-6">
+        <div className="chrome-panel flex flex-col items-center gap-4 px-6 py-6 text-center">
+          <div className="flex items-center gap-3">
+            <Logo className="size-8" />
+            <span className="text-title-md text-fg">GlucoGuard AI</span>
+          </div>
+          <p className="max-w-2xl text-body-sm text-muted">
             GlucoGuard AI is a research prototype. It is not a medical device and does not diagnose,
             screen for or predict disease for individual care.
-          </span>
+          </p>
+          <nav
+            aria-label="Footer"
+            className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 border-y border-primary/15 py-2"
+          >
+            {NAV.filter((n) => n.to !== "/").map((n) => (
+              <Link key={n.to} to={n.to} className="text-label-md text-primary hover:underline">
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="font-mono text-mono-sm text-muted">GlucoGuard AI · v{APP_VERSION}</p>
         </div>
       </footer>
     </div>

@@ -10,7 +10,7 @@ export function ResearchBanner() {
     <div
       role="note"
       aria-label="Research prototype and public demo notice"
-      className="no-print border-b px-4 py-2 text-center text-sm font-semibold"
+      className="no-print border-b px-4 py-2 text-center text-label-lg"
       style={{
         background: "var(--banner-bg)",
         color: "var(--banner-fg)",

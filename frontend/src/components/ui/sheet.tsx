@@ -25,13 +25,13 @@ export function Sheet({
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
         <Dialog.Content
           className={cn(
-            "fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col gap-4 overflow-y-auto border-l border-border bg-surface p-6 shadow-xl",
+            "fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-l-2xl border-l border-border bg-surface p-6 shadow-xl",
             className,
           )}
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Dialog.Title className="text-lg font-semibold">{title}</Dialog.Title>
+              <Dialog.Title className="text-title-lg">{title}</Dialog.Title>
               {description ? (
                 <Dialog.Description className="text-sm text-muted">
                   {description}
@@ -41,7 +41,7 @@ export function Sheet({
               )}
             </div>
             <Dialog.Close
-              className="rounded-md p-1 hover:bg-surface-muted"
+              className="rounded-md p-1 hover:bg-primary-container"
               aria-label="Close details"
             >
               <X className="size-5" />

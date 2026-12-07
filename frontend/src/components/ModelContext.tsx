@@ -28,7 +28,10 @@ export function ModelContext({
   const vt = ev?.val_vs_test.metrics;
   const outcome = outcomeText(label);
   return (
-    <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2" data-testid={`context-${modelId}`}>
+    <dl
+      className="grid gap-x-6 gap-y-2 text-body-md sm:grid-cols-2"
+      data-testid={`context-${modelId}`}
+    >
       <div>
         <dt className="text-muted">Population baseline</dt>
         <dd>
