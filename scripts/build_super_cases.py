@@ -126,7 +126,8 @@ def build(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             rate_limit_enabled=False,
             project_root=root,
         )
-        with TestClient(create_app(settings)) as client:
+        app = create_app(settings)
+        with TestClient(app) as client:
             for case in src["cases"]:
                 values = ordered_input(layout, case["input"])
                 body = request(layout, values)
@@ -142,7 +143,7 @@ def build(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                     # Research view: the research models' inputs are filled in too
                     research = request(layout, values, research=True)
                     flat = {k: v for s in SECTIONS for k, v in research[s].items()}
-                    b_fields = client.app.openapi()["components"]["schemas"]["ModuleBInput"]
+                    b_fields = app.openapi()["components"]["schemas"]["ModuleBInput"]
                     rb = client.post(
                         "/api/v1/predict/complications",
                         json={k: v for k, v in flat.items() if k in b_fields["properties"]},

@@ -312,7 +312,7 @@ def _given(v: Any) -> bool:
 
 def _skipped(req: dict[str, Any], get: Any) -> bool:
     rule = req.get("skip_if")
-    return bool(rule) and get(rule["field"]) is rule["equals"]
+    return rule is not None and get(rule["field"]) is rule["equals"]
 
 
 def _requirements_for(data: dict[str, Any], module: str, research_models: set[str]) -> list[Any]:
