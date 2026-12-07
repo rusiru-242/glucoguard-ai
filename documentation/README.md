@@ -17,6 +17,7 @@ GlucoGuard AI is a research prototype, not a clinical diagnosis tool.
 | [api/](api/README.md) | Endpoints, combined request, explanation schema, privacy |
 | [datasets/](datasets/README.md) | Dataset cards, data dictionary, Module B data decision |
 | [testing/](testing/manual_checklist.md) | Manual checklist and CI scope ([ci_scope.md](testing/ci_scope.md)) |
+| [contributing.md](contributing.md) | Workflow, running CI locally, branch protection for `main` |
 | [references.md](references.md) | References (also shown in the app) |
 | [screenshots/](screenshots/) | App screenshots |
 
