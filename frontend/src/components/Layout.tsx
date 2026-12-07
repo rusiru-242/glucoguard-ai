@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { APP_VERSION } from "@/lib/version";
 import { Logo } from "@/components/Logo";
-import { ResearchBanner } from "@/components/ResearchBanner";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/state/theme";
@@ -67,7 +66,6 @@ export function Layout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <ResearchBanner />
       <header className="no-print mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
         <div className="chrome-panel px-4 py-3 md:px-6">
           <div className="grid grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">

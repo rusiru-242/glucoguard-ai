@@ -1,18 +1,11 @@
-/** Light / dark theme: follows the OS until toggled; the choice is kept in memory only. */
+/** Light / dark theme: light by default, dark only when toggled; kept in memory only. */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
 const Ctx = createContext<{ theme: Theme; toggle: () => void } | null>(null);
 
-function systemTheme(): Theme {
-  return typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export function ThemeProvider({ children, initial }: { children: ReactNode; initial?: Theme }) {
-  const [theme, setTheme] = useState<Theme>(() => initial ?? systemTheme());
+  const [theme, setTheme] = useState<Theme>(initial ?? "light");
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);

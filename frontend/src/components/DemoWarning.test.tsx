@@ -8,23 +8,22 @@ import { fixtures } from "@/test/server";
 
 describe("public demo warning", () => {
   it.each(["/", "/assess", "/report", "/batch", "/models", "/about", "/no-such-page"])(
-    "is in the banner on %s",
+    "the research-prototype notice is in the footer on %s, with no top banner",
     async (path) => {
       renderAt(path);
-      const banner = await screen.findByRole("note", {
-        name: "Research prototype and public demo notice",
-      });
-      expect(within(banner).getByTestId("demo-warning")).toHaveTextContent(DEMO_TEXT);
+      const footer = await screen.findByRole("contentinfo");
+      expect(footer).toHaveTextContent("GlucoGuard AI is a research prototype");
+      expect(screen.queryByRole("note", { name: /notice/i })).toBeNull();
     },
   );
 
-  it("is repeated on the assessment form", async () => {
+  it("is on the assessment form", async () => {
     renderAt("/assess");
     const form = (await screen.findByRole("button", { name: /Review/ })).closest("form")!;
     expect(within(form).getByText(DEMO_TEXT)).toBeInTheDocument();
   });
 
-  it("is repeated on the batch upload card", async () => {
+  it("is on the batch upload card", async () => {
     renderAt("/batch");
     // the card that holds the "2. Upload the file" heading
     const card = (await screen.findByText("2. Upload the file")).closest("div")!.parentElement!;
