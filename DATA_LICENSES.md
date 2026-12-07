@@ -18,6 +18,7 @@ GlucoGuard AI is a research prototype, not a clinical diagnosis tool.
 | NHANES public-use Linked Mortality Files (2019) | Module B survival (exploratory) | NCHS data use restrictions | [nhanes_linked_mortality.md](documentation/datasets/nhanes_linked_mortality.md) |
 | UCI Diabetes 130-US Hospitals, 1999-2008 (id 296) | Module C | CC BY 4.0 | [uci_diabetes_130.md](documentation/datasets/uci_diabetes_130.md) |
 | Pima Indians Diabetes (NIDDK) | external sanity check of Module A | no licence stated by the download source | [pima.md](documentation/datasets/pima.md) |
+| ICD-9-CM code titles (CMS v32; NCHS 2011 tabular list) | names in the form's diagnosis search box | US federal government publications; terms not checked further (see below) | – |
 
 ## NHANES and the Linked Mortality Files
 
@@ -61,3 +62,17 @@ GlucoGuard AI is a research prototype, not a clinical diagnosis tool.
 - **Cite.** Smith, J. W., Everhart, J. E., Dickson, W. C., Knowler, W. C., & Johannes, R. S.
   (1988). Using the ADAP learning algorithm to forecast the onset of diabetes mellitus.
   *Proceedings of the Annual Symposium on Computer Applications in Medical Care*, 261-265.
+
+## ICD-9-CM code titles (CMS and NCHS)
+
+- **Files.** CMS "ICD-9-CM Diagnosis and Procedure Codes: Abbreviated and Full Code Titles",
+  version 32 (`icd-9-cm-v32-master-descriptions.zip`), and the NCHS ICD-9-CM 2011 tabular list
+  of diseases (`Dtab12.zip`). URLs and SHA-256 are pinned in configs/icd9_names.yaml; the files
+  are downloaded by scripts/build_icd9_codes.py into a git-ignored folder.
+- **Use here.** Only the official titles of the 874 ICD-9 codes that occur in the Module C
+  TRAIN encounters are copied, into modules/hospital_outcome/prediction/icd9_codes.json, to
+  label the form's diagnosis search box. They are not model inputs and change no prediction.
+- **Terms.** Both are publications of US federal agencies (Centers for Medicare & Medicaid
+  Services; CDC National Center for Health Statistics). No licence terms are shipped with the
+  files, and their terms pages were not checked when this entry was written (2026-12-07).
+  Confirm the terms before redistributing the title list outside this project.
