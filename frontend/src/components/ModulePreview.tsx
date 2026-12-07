@@ -5,7 +5,7 @@ import type { ModulePreview as Preview } from "@/lib/routing";
 export function ModulePreview({ previews }: { previews: Preview[] }) {
   return (
     <section aria-labelledby="preview-h" aria-live="polite" className="space-y-3">
-      <h2 id="preview-h" className="text-base font-semibold">
+      <h2 id="preview-h" className="text-title-md">
         Modules that will run
       </h2>
       <ul className="space-y-3">
@@ -16,26 +16,30 @@ export function ModulePreview({ previews }: { previews: Preview[] }) {
           return (
             <li
               key={p.module}
-              className="rounded-md border border-border p-3"
+              className={
+                !p.willRun
+                  ? "rounded-xl bg-neutral-bg p-3"
+                  : incomplete
+                    ? "rounded-xl border border-warning-border bg-warning-bg p-3"
+                    : "rounded-xl bg-secondary-container p-3"
+              }
               data-testid={`preview-${p.module}`}
               data-will-run={p.willRun}
             >
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <Icon className={`size-4 ${tone}`} aria-hidden />
+              <p className="text-label-lg">
+                <Icon className={`mr-1.5 inline size-4 align-[-3px] ${tone}`} aria-hidden />
                 Module {p.module} · {p.title}:{" "}
                 <span className={tone}>{p.willRun ? "will run" : "will not run"}</span>
               </p>
-              <p className="mt-1 text-xs text-muted">{p.reason}</p>
+              <p className="mt-1 text-body-sm text-muted">{p.reason}</p>
               {incomplete ? (
-                <div className="mt-2 text-xs">
+                <div className="mt-2 text-body-sm text-warning">
                   <p className="font-medium">Missing — would give “insufficient data”:</p>
                   <ul className="mt-1 list-disc pl-5">
                     {p.missing.map((m) => (
                       <li key={m.label + m.scope.join()}>
                         {m.label}
-                        {m.scope.length ? (
-                          <span className="text-muted"> (needed for {m.scope.join(", ")})</span>
-                        ) : null}
+                        {m.scope.length ? <span> (needed for {m.scope.join(", ")})</span> : null}
                       </li>
                     ))}
                   </ul>

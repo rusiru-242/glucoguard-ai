@@ -52,7 +52,7 @@ export function FieldInput({
         </Label>
         {field.form === "medication" ? null : (
           <span
-            className={need ? "text-xs font-semibold text-primary" : "text-xs text-muted"}
+            className={need ? "text-label-sm text-primary" : "text-label-sm text-muted"}
             data-testid={`need-${field.id}`}
           >
             {need ?? "Optional"}
@@ -83,14 +83,14 @@ export function FieldInput({
           autoComplete="off"
         />
       )}
-      <p id={hintId} className="text-xs text-muted">
+      <p id={hintId} className="text-body-sm text-muted">
         {[range, field.description && field.description !== field.label ? field.description : null]
           .filter(Boolean)
           .join(" · ") || "\u00a0"}
       </p>
-      {note ? <p className="text-xs font-medium text-primary">{note}</p> : null}
+      {note ? <p className="text-label-md text-primary">{note}</p> : null}
       {err ? (
-        <p id={errId} className="text-xs font-medium text-critical" role="alert">
+        <p id={errId} className="text-label-md text-critical" role="alert">
           {err}
         </p>
       ) : null}
