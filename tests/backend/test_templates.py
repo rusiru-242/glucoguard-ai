@@ -8,7 +8,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.services.templates import columns
+from backend.app.services.templates import columns, required_columns
+from shared.utilities.io import plain_column
 from tests.backend.helpers import API, run_job, wait_job
 
 MODULES = ["early-detection", "complications", "readmission", "combined"]
@@ -27,10 +28,17 @@ def test_template_round_trip(client: TestClient, module: str, fmt: str) -> None:
         assert set(book) == {"data", "data_dictionary", "about"}
         dd = book["data_dictionary"]
         assert list(dd["column"]) == columns(module)
-        assert {"type", "unit", "allowed_values", "used_for", "description"} <= set(dd.columns)
+        assert {"type", "unit", "allowed_values", "used_for", "required_for", "description"} <= set(
+            dd.columns
+        )
+        req = dd.set_index("column")["required_for"].fillna("")
+        assert {c for c, v in req.items() if v} == set(required_columns(module))
         assert "Research prototype" in " ".join(book["about"].astype(str).iloc[:, 0])
         df = book["data"]
-    assert list(df.columns) == columns(module) and len(df) == 1
+    # required columns carry a trailing "*"; the upload reads them as the plain field names
+    marked = {c[:-1] for c in df.columns if c.endswith("*")}
+    assert marked == set(required_columns(module)) and marked
+    assert [plain_column(c) for c in df.columns] == columns(module) and len(df) == 1
     job = run_job(client, module, r.content, f"template.{fmt}", explain="none")
     counts = job["counts"]
     if module == "combined":
