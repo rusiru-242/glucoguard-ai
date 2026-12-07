@@ -212,6 +212,18 @@
               "title": "Explain"
             },
             "description": "Add patient-level explanation blocks to `ok` results (default true)"
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain.",
+              "default": false,
+              "title": "Strict"
+            },
+            "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain."
           }
         ],
         "requestBody": {
@@ -1234,7 +1246,7 @@
             }
           },
           "422": {
-            "description": "Input failed validation (field_errors lists why)",
+            "description": "Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1305,6 +1317,18 @@
               "title": "Include Research Models"
             },
             "description": "Add the research full kidney model (`kidney_full`, uses BUN and uric acid); the default kidney result is the reduced model"
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain.",
+              "default": false,
+              "title": "Strict"
+            },
+            "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain."
           }
         ],
         "requestBody": {
@@ -2734,7 +2758,7 @@
             }
           },
           "422": {
-            "description": "Input failed validation (field_errors lists why)",
+            "description": "Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2781,6 +2805,18 @@
               "title": "Explain"
             },
             "description": "Add patient-level explanation blocks to `ok` results (default true)"
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain.",
+              "default": false,
+              "title": "Strict"
+            },
+            "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain."
           }
         ],
         "requestBody": {
@@ -3339,7 +3375,7 @@
             }
           },
           "422": {
-            "description": "Input failed validation (field_errors lists why)",
+            "description": "Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why)",
             "content": {
               "application/json": {
                 "schema": {
@@ -3367,7 +3403,7 @@
           "combined"
         ],
         "summary": "Combined report: routes one patient to Modules A, B and C",
-        "description": "**Routing.** Module A (early detection) applies unless the patient is diagnosed or\ntreated for diabetes; Module B (complications) applies to diagnosed patients; Module C\n(readmission) runs only if `hospital_encounter` is given. Every module returns its own\n`status` (`ok`, `not_applicable`, `insufficient_data` or `invalid`); one module's invalid\ninput never blocks another. Encounter age, gender and race default to the demographics.",
+        "description": "**Routing.** Module A (early detection) applies unless the patient is diagnosed or\ntreated for diabetes; Module B (complications) applies to diagnosed patients; Module C\n(readmission) runs only if `hospital_encounter` is given. Every module returns its own\n`status` (`ok`, `not_applicable`, `insufficient_data` or `invalid`); one module's invalid\ninput never blocks another. Encounter age, gender and race default to the demographics.\n\n**strict=true** returns 422 (`required-fields-missing`) when a module that would run lacks\nan input its models use; the default scores with missing values imputed.",
         "operationId": "combined_api_v1_predict_combined_post",
         "security": [
           {
@@ -3386,6 +3422,18 @@
               "title": "Explain"
             },
             "description": "Add explanation blocks (default true)"
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain.",
+              "default": false,
+              "title": "Strict"
+            },
+            "description": "Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain."
           }
         ],
         "requestBody": {
@@ -5415,7 +5463,7 @@
             }
           },
           "422": {
-            "description": "Input failed validation (field_errors lists why)",
+            "description": "Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why)",
             "content": {
               "application/json": {
                 "schema": {

@@ -19,6 +19,8 @@ Writes, under frontend/:
   (modules/hospital_outcome/prediction/icd9_codes.json) and the ICD-9 / ICD-10 code patterns
   the predictor accepts;
 - ``src/generated/super_cases.json`` - the example patients P1-P5 (demo_data/super_cases.json);
+- ``src/generated/required_fields.json`` - configs/required_fields.yaml for the form: per
+  module the inputs its served models need (with skip rules), Research-view extras, routing;
 - ``src/generated/model_cards.json`` - the Phase 07 model cards (markdown), which the API does
   not serve;
 - ``src/test/fixtures/models.json`` - the ``GET /models`` response, for the test mocks only (the
@@ -33,8 +35,7 @@ backend schema, model or display-config change.
 writes nothing and exits 1 if any committed file differs from what would be written (Phase 11
 contract check). Without the real models (fresh clone, CI) only the model-independent files
 (openapi.json, feature_display.json, form_layout.json, icd9_codes.json, super_cases.json,
-model_cards.json) are checked; the rest is reported as
-skipped.
+required_fields.json, model_cards.json) are checked; the rest is reported as skipped.
 """
 
 import sys
@@ -53,7 +54,7 @@ import yaml  # noqa: E402
 from backend.app.config import Settings  # noqa: E402
 from backend.app.main import create_app  # noqa: E402
 from backend.app.schemas.models import ModelList  # noqa: E402
-from backend.app.services import form_layout  # noqa: E402
+from backend.app.services import form_layout, required_fields  # noqa: E402
 from backend.app.services.disclaimer import DISCLAIMER  # noqa: E402
 from backend.app.services.form_fields import form_meta  # noqa: E402
 from backend.app.services.registry import ModelRegistry, RegistryError  # noqa: E402
@@ -133,6 +134,10 @@ def build(reg: ModelRegistry | None) -> dict[Path, Any]:
         "generated_by": Path(__file__).name,
         "source": SUPER_CASES.relative_to(ROOT).as_posix(),
         **{k: v for k, v in cases.items() if k != "generated_by"},
+    }
+    out[GENERATED / "required_fields.json"] = {
+        "generated_by": Path(__file__).name,
+        **required_fields.frontend_copy(required_fields.load(ROOT)),
     }
     cards = {p.stem: p.read_text(encoding="utf-8") for p in sorted(CARDS.glob("*.md"))}
     out[GENERATED / "model_cards.json"] = {

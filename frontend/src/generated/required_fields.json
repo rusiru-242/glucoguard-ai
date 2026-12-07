@@ -1,0 +1,723 @@
+{
+  "generated_by": "export_frontend_meta.py",
+  "source": "configs/required_fields.yaml",
+  "modules": {
+    "A": {
+      "title": "Early detection",
+      "runs_when": "not diagnosed, not taking insulin or diabetes pills, age 20 or over, not pregnant",
+      "inputs": [
+        {
+          "id": "demographics.age_years",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.sex",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.race_ethnicity",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.education",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.income_poverty_ratio",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.height_cm",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.weight_kg",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.waist_cm",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.systolic_bp",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.diastolic_bp",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.told_high_bp",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.on_bp_medication",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": {
+            "field": "history.told_high_bp",
+            "equals": false
+          }
+        },
+        {
+          "id": "labs.total_cholesterol",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.hdl_cholesterol",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.creatinine",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.uric_acid",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.smoking_status",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.drank_alcohol_past_year",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.drinks_per_day",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": {
+            "field": "history.drank_alcohol_past_year",
+            "equals": false
+          }
+        },
+        {
+          "id": "history.sedentary_minutes_per_day",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.told_high_cholesterol",
+          "models": [
+            "elevated_risk",
+            "undiagnosed_diabetes"
+          ],
+          "skip_if": null
+        }
+      ]
+    },
+    "B": {
+      "title": "Complication risk",
+      "runs_when": "diagnosed with diabetes, age 20 or over",
+      "inputs": [
+        {
+          "id": "demographics.age_years",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.sex",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.race_ethnicity",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.income_poverty_ratio",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.height_cm",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.weight_kg",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.waist_cm",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.systolic_bp",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.diastolic_bp",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.told_high_bp",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.on_bp_medication",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye"
+          ],
+          "skip_if": {
+            "field": "history.told_high_bp",
+            "equals": false
+          }
+        },
+        {
+          "id": "labs.total_cholesterol",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.hdl_cholesterol",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.smoking_status",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.age_at_diagnosis",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.taking_insulin",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.taking_diabetes_pills",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.hba1c",
+          "models": [
+            "kidney",
+            "cardiovascular",
+            "eye",
+            "neuropathy"
+          ],
+          "skip_if": null
+        }
+      ]
+    },
+    "C": {
+      "title": "30-day readmission",
+      "runs_when": "the 'Patient is being discharged from hospital' switch is on (an encounter is given), and the discharge is not to death or hospice",
+      "inputs": [
+        {
+          "id": "demographics.age_years",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.sex",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.race_ethnicity",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.admission_type",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.admission_source",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.discharge_disposition",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.payer_code",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.medical_specialty",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.time_in_hospital",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.num_lab_procedures",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.num_procedures",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.num_medications",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.number_diagnoses",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.number_inpatient",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.number_emergency",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.number_outpatient",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.diag_1",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.diag_2",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.diag_3",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.A1Cresult",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.max_glu_serum",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "hospital_encounter.medication_changed",
+          "models": [
+            "readmission"
+          ],
+          "skip_if": null
+        }
+      ]
+    }
+  },
+  "research": {
+    "B": {
+      "models": [
+        "kidney_full",
+        "cv_survival"
+      ],
+      "inputs": [
+        {
+          "id": "demographics.age_years",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.sex",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.race_ethnicity",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "demographics.income_poverty_ratio",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.height_cm",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.weight_kg",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.waist_cm",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.systolic_bp",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "measurements.diastolic_bp",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.told_high_bp",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.on_bp_medication",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": {
+            "field": "history.told_high_bp",
+            "equals": false
+          }
+        },
+        {
+          "id": "labs.total_cholesterol",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.hdl_cholesterol",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.uric_acid",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.bun",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.smoking_status",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "history.history_of_cvd",
+          "models": [
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.age_at_diagnosis",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.taking_insulin",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "diabetes.taking_diabetes_pills",
+          "models": [
+            "kidney_full"
+          ],
+          "skip_if": null
+        },
+        {
+          "id": "labs.hba1c",
+          "models": [
+            "kidney_full",
+            "cv_survival"
+          ],
+          "skip_if": null
+        }
+      ]
+    }
+  },
+  "routing": [
+    {
+      "field": "demographics.age_years"
+    },
+    {
+      "field": "demographics.sex"
+    },
+    {
+      "field": "diabetes.diagnosed_diabetes"
+    },
+    {
+      "field": "demographics.pregnant",
+      "skip_if": {
+        "field": "diabetes.diagnosed_diabetes",
+        "equals": true
+      }
+    },
+    {
+      "field": "diabetes.taking_insulin"
+    },
+    {
+      "field": "diabetes.taking_diabetes_pills"
+    }
+  ]
+}

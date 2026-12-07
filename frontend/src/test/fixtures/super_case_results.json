@@ -5109,7 +5109,6 @@
      "missing_optional_fields": [
       "diabetes_duration_years",
       "bmi",
-      "uric_acid",
       "bun",
       "history_of_cvd"
      ],
@@ -7095,7 +7094,6 @@
      "missing_optional_fields": [
       "diabetes_duration_years",
       "bmi",
-      "uric_acid",
       "bun",
       "history_of_cvd"
      ],
@@ -7107,7 +7105,7 @@
     "readmission": {
      "patient_id": "demo-P5",
      "status": "ok",
-     "probability": 0.0281,
+     "probability": 0.0296,
      "risk_category": "Lower risk",
      "risk_tier_validation_rate": 0.06315789473684211,
      "in_top_20_percent": false,
@@ -7133,8 +7131,8 @@
        "rows": 500
       },
       "base_value": 0.428489,
-      "model_output": 0.191334,
-      "probability": 0.0281,
+      "model_output": 0.19844,
+      "probability": 0.0296,
       "top_increasing": [
        {
         "kind": "feature",
@@ -7145,8 +7143,8 @@
         "unit": null,
         "phrase": "diabetes medication prescribed",
         "direction": "higher",
-        "share": 2.0,
-        "contribution": 0.00542,
+        "share": 2.2,
+        "contribution": 0.005683,
         "members": []
        },
        {
@@ -7159,7 +7157,7 @@
         "phrase": "secondary diagnosis: a diabetes diagnosis",
         "direction": "higher",
         "share": 1.8,
-        "contribution": 0.004725,
+        "contribution": 0.004821,
         "members": []
        },
        {
@@ -7172,7 +7170,7 @@
         "phrase": "1 medication for diabetes",
         "direction": "higher",
         "share": 1.3,
-        "contribution": 0.003478,
+        "contribution": 0.003354,
         "members": []
        }
       ],
@@ -7187,7 +7185,7 @@
         "phrase": "discharge destination \"Discharged to home\"",
         "direction": "lower",
         "share": 20.1,
-        "contribution": -0.053549,
+        "contribution": -0.05294,
         "members": []
        },
        {
@@ -7199,8 +7197,8 @@
         "unit": null,
         "phrase": "prior hospital use (inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits)",
         "direction": "lower",
-        "share": 19.8,
-        "contribution": -0.05274,
+        "share": 19.9,
+        "contribution": -0.052368,
         "members": [
          {
           "feature": "number_inpatient",
@@ -7238,17 +7236,15 @@
         "phrase": "age 40-49",
         "direction": "lower",
         "share": 8.4,
-        "contribution": -0.02232,
+        "contribution": -0.022034,
         "members": []
        }
       ],
       "not_provided": {
-       "features": [
-        "Additional diagnosis group"
-       ],
-       "direction": "lower",
-       "share": 1.7,
-       "contribution": -0.004616
+       "features": [],
+       "direction": "none",
+       "share": 0.0,
+       "contribution": 0.0
       },
       "text": "Compared with the average profile in the model's training data, diabetes medication prescribed, secondary diagnosis: a diabetes diagnosis and 1 medication for diabetes were most associated with a higher estimated risk of readmission within 30 days. Discharge destination \"Discharged to home\", prior hospital use (inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits) and age 40-49 were most associated with a lower estimated risk. This explains the model's estimate, not the cause of any condition. Research prototype — not for clinical diagnosis.",
       "waterfall": {
@@ -7260,15 +7256,15 @@
          "value_display": "Discharged to home",
          "direction": "lower",
          "share": 20.1,
-         "contribution": -0.053549
+         "contribution": -0.05294
         },
         {
          "feature": "prior_hospital_use",
          "name": "Prior hospital use",
          "value_display": "inpatient 0 admissions, emergency 0 visits, outpatient 0 visits, total 0 visits",
          "direction": "lower",
-         "share": 19.8,
-         "contribution": -0.05274
+         "share": 19.9,
+         "contribution": -0.052368
         },
         {
          "feature": "age_ordinal",
@@ -7276,15 +7272,15 @@
          "value_display": "age 40-49",
          "direction": "lower",
          "share": 8.4,
-         "contribution": -0.02232
+         "contribution": -0.022034
         },
         {
          "feature": "num_lab_procedures",
          "name": "Lab tests during stay",
          "value_display": "18 tests",
          "direction": "lower",
-         "share": 7.8,
-         "contribution": -0.020664
+         "share": 8.0,
+         "contribution": -0.021159
         },
         {
          "feature": "number_diagnoses",
@@ -7292,66 +7288,58 @@
          "value_display": "5 diagnoses",
          "direction": "lower",
          "share": 7.6,
-         "contribution": -0.020179
+         "contribution": -0.019974
         },
         {
          "feature": "diag_1_group",
          "name": "Primary diagnosis group",
          "value_display": "a musculoskeletal diagnosis",
          "direction": "lower",
-         "share": 5.2,
-         "contribution": -0.013977
+         "share": 5.5,
+         "contribution": -0.014615
         },
         {
          "feature": "metformin",
          "name": "Metformin at discharge",
          "value_display": "metformin dose unchanged",
          "direction": "lower",
-         "share": 4.8,
-         "contribution": -0.012682
+         "share": 4.9,
+         "contribution": -0.012842
         },
         {
          "feature": "time_in_hospital",
          "name": "Length of stay",
          "value_display": "2 days",
          "direction": "lower",
-         "share": 4.6,
-         "contribution": -0.012388
+         "share": 4.5,
+         "contribution": -0.011777
         },
         {
          "feature": "payer_code",
          "name": "Payer",
          "value_display": "BC",
          "direction": "lower",
-         "share": 3.1,
-         "contribution": -0.008385
+         "share": 3.2,
+         "contribution": -0.008432
         },
         {
          "feature": "diabetesMed",
          "name": "Diabetes medication prescribed",
          "value_display": "diabetes medication prescribed",
          "direction": "higher",
-         "share": 2.0,
-         "contribution": 0.00542
+         "share": 2.2,
+         "contribution": 0.005683
         },
         {
          "feature": null,
-         "name": "16 other features",
+         "name": "17 other features",
          "value_display": null,
          "direction": "lower",
-         "share": 14.8,
-         "contribution": -0.021076
-        },
-        {
-         "feature": null,
-         "name": "Values not provided",
-         "value_display": null,
-         "direction": "lower",
-         "share": 1.7,
-         "contribution": -0.004616
+         "share": 15.8,
+         "contribution": -0.01959
         }
        ],
-       "model_output": 0.191334,
+       "model_output": 0.19844,
        "output_space": "probability"
       },
       "details": [
@@ -7362,7 +7350,7 @@
         "value_display": "Discharged to home",
         "not_provided": false,
         "group": null,
-        "contribution": -0.053549
+        "contribution": -0.05294
        },
        {
         "feature": "number_inpatient",
@@ -7371,7 +7359,7 @@
         "value_display": "0 admissions",
         "not_provided": false,
         "group": "prior_hospital_use",
-        "contribution": -0.028545
+        "contribution": -0.028252
        },
        {
         "feature": "total_prior_visits",
@@ -7380,7 +7368,7 @@
         "value_display": "0 visits",
         "not_provided": false,
         "group": "prior_hospital_use",
-        "contribution": -0.022412
+        "contribution": -0.022417
        },
        {
         "feature": "age_ordinal",
@@ -7389,7 +7377,7 @@
         "value_display": "age 40-49",
         "not_provided": false,
         "group": null,
-        "contribution": -0.02232
+        "contribution": -0.022034
        },
        {
         "feature": "num_lab_procedures",
@@ -7398,7 +7386,7 @@
         "value_display": "18 tests",
         "not_provided": false,
         "group": null,
-        "contribution": -0.020664
+        "contribution": -0.021159
        },
        {
         "feature": "number_diagnoses",
@@ -7407,7 +7395,7 @@
         "value_display": "5 diagnoses",
         "not_provided": false,
         "group": null,
-        "contribution": -0.020179
+        "contribution": -0.019974
        },
        {
         "feature": "diag_1_group",
@@ -7416,7 +7404,7 @@
         "value_display": "a musculoskeletal diagnosis",
         "not_provided": false,
         "group": null,
-        "contribution": -0.013977
+        "contribution": -0.014615
        },
        {
         "feature": "metformin",
@@ -7425,7 +7413,7 @@
         "value_display": "metformin dose unchanged",
         "not_provided": false,
         "group": null,
-        "contribution": -0.012682
+        "contribution": -0.012842
        },
        {
         "feature": "time_in_hospital",
@@ -7434,7 +7422,7 @@
         "value_display": "2 days",
         "not_provided": false,
         "group": null,
-        "contribution": -0.012388
+        "contribution": -0.011777
        },
        {
         "feature": "payer_code",
@@ -7443,7 +7431,7 @@
         "value_display": "BC",
         "not_provided": false,
         "group": null,
-        "contribution": -0.008385
+        "contribution": -0.008432
        },
        {
         "feature": "diabetesMed",
@@ -7452,7 +7440,7 @@
         "value_display": "diabetes medication prescribed",
         "not_provided": false,
         "group": null,
-        "contribution": 0.00542
+        "contribution": 0.005683
        },
        {
         "feature": "insulin",
@@ -7461,7 +7449,7 @@
         "value_display": "no insulin",
         "not_provided": false,
         "group": null,
-        "contribution": -0.004904
+        "contribution": -0.005289
        },
        {
         "feature": "diag_2_group",
@@ -7470,16 +7458,7 @@
         "value_display": "a diabetes diagnosis",
         "not_provided": false,
         "group": null,
-        "contribution": 0.004725
-       },
-       {
-        "feature": "diag_3_group",
-        "name": "Additional diagnosis group",
-        "value": null,
-        "value_display": "not provided",
-        "not_provided": true,
-        "group": null,
-        "contribution": -0.004616
+        "contribution": 0.004821
        },
        {
         "feature": "admission_type",
@@ -7488,25 +7467,7 @@
         "value_display": "Elective",
         "not_provided": false,
         "group": null,
-        "contribution": -0.004242
-       },
-       {
-        "feature": "num_medications",
-        "name": "Medications during stay",
-        "value": 9.0,
-        "value_display": "9 medications",
-        "not_provided": false,
-        "group": null,
-        "contribution": -0.003831
-       },
-       {
-        "feature": "n_meds_used",
-        "name": "Diabetes medications used",
-        "value": 1.0,
-        "value_display": "1 medication",
-        "not_provided": false,
-        "group": null,
-        "contribution": 0.003478
+        "contribution": -0.004321
        },
        {
         "feature": "change",
@@ -7515,7 +7476,16 @@
         "value_display": "no change in diabetes medication",
         "not_provided": false,
         "group": null,
-        "contribution": -0.003474
+        "contribution": -0.003757
+       },
+       {
+        "feature": "n_meds_used",
+        "name": "Diabetes medications used",
+        "value": 1.0,
+        "value_display": "1 medication",
+        "not_provided": false,
+        "group": null,
+        "contribution": 0.003354
        },
        {
         "feature": "medical_specialty",
@@ -7524,16 +7494,7 @@
         "value_display": "Orthopedics",
         "not_provided": false,
         "group": null,
-        "contribution": -0.003396
-       },
-       {
-        "feature": "n_meds_down",
-        "name": "Diabetes medications decreased",
-        "value": 0.0,
-        "value_display": "0 medications",
-        "not_provided": false,
-        "group": null,
-        "contribution": -0.002469
+        "contribution": -0.002984
        },
        {
         "feature": "num_procedures",
@@ -7542,7 +7503,25 @@
         "value_display": "2 procedures",
         "not_provided": false,
         "group": null,
-        "contribution": -0.002422
+        "contribution": -0.002937
+       },
+       {
+        "feature": "num_medications",
+        "name": "Medications during stay",
+        "value": 9.0,
+        "value_display": "9 medications",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.00278
+       },
+       {
+        "feature": "n_meds_down",
+        "name": "Diabetes medications decreased",
+        "value": 0.0,
+        "value_display": "0 medications",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.002518
        },
        {
         "feature": "n_meds_changed",
@@ -7551,7 +7530,7 @@
         "value_display": "0 medications",
         "not_provided": false,
         "group": null,
-        "contribution": -0.002279
+        "contribution": -0.00231
        },
        {
         "feature": "number_emergency",
@@ -7560,16 +7539,16 @@
         "value_display": "0 visits",
         "not_provided": false,
         "group": "prior_hospital_use",
-        "contribution": -0.001957
+        "contribution": -0.001939
        },
        {
-        "feature": "admission_source",
-        "name": "Admission source",
-        "value": "Physician Referral",
-        "value_display": "Physician Referral",
+        "feature": "diag_3_group",
+        "name": "Additional diagnosis group",
+        "value": "musculoskeletal",
+        "value_display": "a musculoskeletal diagnosis",
         "not_provided": false,
         "group": null,
-        "contribution": -0.001369
+        "contribution": 0.001726
        },
        {
         "feature": "gender",
@@ -7578,7 +7557,16 @@
         "value_display": "female gender",
         "not_provided": false,
         "group": null,
-        "contribution": -0.001251
+        "contribution": -0.001365
+       },
+       {
+        "feature": "admission_source",
+        "name": "Admission source",
+        "value": "Physician Referral",
+        "value_display": "Physician Referral",
+        "not_provided": false,
+        "group": null,
+        "contribution": -0.001355
        },
        {
         "feature": "A1Cresult",
@@ -7587,7 +7575,7 @@
         "value_display": "no HbA1c test during the stay",
         "not_provided": false,
         "group": null,
-        "contribution": 0.001068
+        "contribution": 0.001129
        },
        {
         "feature": "race",
@@ -7596,7 +7584,7 @@
         "value_display": "recorded race Asian",
         "not_provided": false,
         "group": null,
-        "contribution": -0.000659
+        "contribution": -0.000939
        },
        {
         "feature": "number_outpatient",
@@ -7605,7 +7593,7 @@
         "value_display": "0 visits",
         "not_provided": false,
         "group": "prior_hospital_use",
-        "contribution": 0.000174
+        "contribution": 0.00024
        },
        {
         "feature": "max_glu_serum",
@@ -7614,7 +7602,7 @@
         "value_display": "no serum glucose test",
         "not_provided": false,
         "group": null,
-        "contribution": -9.5e-05
+        "contribution": -0.000111
        },
        {
         "feature": "n_meds_up",
@@ -7623,7 +7611,7 @@
         "value_display": "0 medications",
         "not_provided": false,
         "group": null,
-        "contribution": 4.4e-05
+        "contribution": 4.6e-05
        }
       ],
       "notes": [

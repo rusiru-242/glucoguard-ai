@@ -345,10 +345,12 @@
         "labs.hdl_cholesterol": 46,
         "labs.creatinine": 0.96,
         "labs.uric_acid": 5.8,
+        "labs.bun": 17,
         "history.smoking_status": "former",
         "history.drank_alcohol_past_year": false,
         "history.sedentary_minutes_per_day": 420,
         "history.told_high_cholesterol": true,
+        "history.history_of_cvd": false,
         "diabetes.diagnosed_diabetes": true,
         "diabetes.age_at_diagnosis": 51,
         "diabetes.taking_insulin": false,
@@ -594,8 +596,11 @@
         "history.on_bp_medication": true,
         "labs.total_cholesterol": 162,
         "labs.hdl_cholesterol": 38,
+        "labs.uric_acid": 7.4,
+        "labs.bun": 31,
         "history.smoking_status": "former",
         "history.told_high_cholesterol": true,
+        "history.history_of_cvd": true,
         "diabetes.diagnosed_diabetes": true,
         "diabetes.age_at_diagnosis": 52,
         "diabetes.taking_insulin": true,
@@ -641,6 +646,7 @@
         "labs": {
           "total_cholesterol": 162,
           "hdl_cholesterol": 38,
+          "uric_acid": 7.4,
           "hba1c": 9.1
         },
         "diabetes": {
@@ -920,9 +926,12 @@
         "history.on_bp_medication": false,
         "labs.total_cholesterol": 178,
         "labs.hdl_cholesterol": 58,
+        "labs.uric_acid": 4.6,
+        "labs.bun": 13,
         "history.smoking_status": "never",
         "history.drank_alcohol_past_year": false,
         "history.told_high_cholesterol": false,
+        "history.history_of_cvd": false,
         "diabetes.diagnosed_diabetes": true,
         "diabetes.age_at_diagnosis": 42,
         "diabetes.taking_insulin": false,
@@ -943,6 +952,7 @@
         "hospital_encounter.number_outpatient": 0,
         "hospital_encounter.diag_1": "715",
         "hospital_encounter.diag_2": "250",
+        "hospital_encounter.diag_3": "719",
         "hospital_encounter.A1Cresult": "None",
         "hospital_encounter.max_glu_serum": "None",
         "hospital_encounter.medication_changed": false,
@@ -967,6 +977,7 @@
         "labs": {
           "total_cholesterol": 178,
           "hdl_cholesterol": 58,
+          "uric_acid": 4.6,
           "hba1c": 6.8
         },
         "diabetes": {
@@ -998,6 +1009,7 @@
           "number_outpatient": 0,
           "diag_1": "715",
           "diag_2": "250",
+          "diag_3": "719",
           "A1Cresult": "None",
           "max_glu_serum": "None",
           "medication_changed": false,
@@ -1164,7 +1176,7 @@
         },
         "readmission": {
           "status": "ok",
-          "probability": 0.0281,
+          "probability": 0.0296,
           "risk_category": "Lower risk",
           "in_top_20_percent": false,
           "explanation": {
@@ -1172,7 +1184,7 @@
               [
                 "diabetesMed",
                 "higher",
-                2.0
+                2.2
               ],
               [
                 "diag_2_group",
@@ -1194,7 +1206,7 @@
               [
                 "prior_hospital_use",
                 "lower",
-                19.8
+                19.9
               ],
               [
                 "age_ordinal",

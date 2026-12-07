@@ -69,7 +69,15 @@ test("report (light and dark)", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
   await shot(page, "04-report-dark");
   await page.getByRole("button", { name: /Switch to light mode/ }).click();
+  // the research models' inputs are asked on the form in Research view
+  await page.goto("/assess");
+  await page.getByRole("button", { name: /Hospital discharge/ }).click();
   await page.getByRole("switch", { name: /Research view/ }).click();
+  await page
+    .getByRole("navigation", { name: "Form steps" })
+    .getByRole("button", { name: /Review/ })
+    .click();
+  await page.getByRole("button", { name: /Get report/ }).click();
   await expect(page.getByTestId("research-view")).toBeVisible();
   await shot(page, "05-report-research-view");
 });

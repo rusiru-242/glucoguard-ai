@@ -64,10 +64,15 @@ export function useGlobalExplanation(modelId: string | null | undefined) {
   });
 }
 
+/**
+ * Individual assessments are sent with `strict=true`: the API answers 422
+ * (required-fields-missing) if a model of a module that would run lacks an input. The form
+ * already blocks submitting until every required field is filled, so this is a second check.
+ */
 export function usePredictCombined() {
   return useMutation({
     mutationFn: (body: CombinedInput) =>
-      postJson<CombinedResult>("/predict/combined", body, { explain: true }),
+      postJson<CombinedResult>("/predict/combined", body, { explain: true, strict: true }),
   });
 }
 
@@ -81,6 +86,8 @@ export function useResearchComplications(body: Record<string, unknown> | null, e
         explain: true,
         include_exploratory: true,
         include_research_models: true,
+        // the research models' inputs (BUN, uric acid, history of CVD) are required too
+        strict: true,
       }),
     enabled: enabled && body !== null,
     staleTime: Infinity,

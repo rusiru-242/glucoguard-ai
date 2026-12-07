@@ -10,6 +10,7 @@
       "min": null,
       "max": null,
       "used_for": "",
+      "required_for": "",
       "description": "Your pseudonymous identifier (stored; no names)"
     },
     {
@@ -21,6 +22,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "A: core",
+      "required_for": "A",
       "description": "Age"
     },
     {
@@ -32,6 +34,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "",
       "description": "Currently pregnant"
     },
     {
@@ -43,6 +46,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "",
       "description": "Ever told by a doctor they have diabetes"
     },
     {
@@ -54,6 +58,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "",
       "description": "Taking insulin or diabetes pills"
     },
     {
@@ -65,6 +70,7 @@
       "min": null,
       "max": null,
       "used_for": "A: core",
+      "required_for": "A",
       "description": "Sex"
     },
     {
@@ -76,6 +82,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -87,6 +94,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Adults 20+"
     },
     {
@@ -98,6 +106,7 @@
       "min": 0.0,
       "max": 5.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Family income / poverty guideline (5 = 5 or more)"
     },
     {
@@ -109,6 +118,7 @@
       "min": 10.0,
       "max": 80.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm",
+      "required_for": "",
       "description": "Body mass index"
     },
     {
@@ -120,6 +130,7 @@
       "min": 40.0,
       "max": 200.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm",
+      "required_for": "A",
       "description": "Waist circumference"
     },
     {
@@ -131,6 +142,7 @@
       "min": 100.0,
       "max": 230.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm",
+      "required_for": "A",
       "description": "Standing height"
     },
     {
@@ -142,6 +154,7 @@
       "min": 20.0,
       "max": 300.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm",
+      "required_for": "A",
       "description": "Weight"
     },
     {
@@ -153,6 +166,7 @@
       "min": 60.0,
       "max": 260.0,
       "used_for": "A: core",
+      "required_for": "A",
       "description": "Systolic BP"
     },
     {
@@ -164,6 +178,7 @@
       "min": 30.0,
       "max": 150.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Diastolic BP"
     },
     {
@@ -175,6 +190,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Ever told high BP"
     },
     {
@@ -186,6 +202,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Currently taking prescribed BP medication"
     },
     {
@@ -197,6 +214,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -208,6 +226,7 @@
       "min": 50.0,
       "max": 700.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -219,6 +238,7 @@
       "min": 5.0,
       "max": 250.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -230,6 +250,7 @@
       "min": 0.5,
       "max": 20.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -241,6 +262,7 @@
       "min": 0.1,
       "max": 20.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Serum creatinine"
     },
     {
@@ -252,6 +274,7 @@
       "min": 0.0,
       "max": 1440.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -263,6 +286,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -274,6 +298,7 @@
       "min": 0.0,
       "max": 30.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "On drinking days, past 12 months"
     },
     {
@@ -285,6 +310,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     }
   ],
@@ -298,6 +324,7 @@
       "min": null,
       "max": null,
       "used_for": "",
+      "required_for": "",
       "description": "Your pseudonymous identifier (stored; no names)"
     },
     {
@@ -309,6 +336,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "B: core for kidney, cardiovascular, eye, neuropathy",
+      "required_for": "B",
       "description": "Age"
     },
     {
@@ -320,6 +348,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Ever told by a doctor they have diabetes"
     },
     {
@@ -331,6 +360,7 @@
       "min": null,
       "max": null,
       "used_for": "B: core for kidney, cardiovascular, neuropathy",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -342,6 +372,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -353,6 +384,7 @@
       "min": 0.0,
       "max": 5.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": "Family income / poverty guideline (5 = 5 or more)"
     },
     {
@@ -364,6 +396,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "B: core for eye, neuropathy",
+      "required_for": "B",
       "description": "Age when first told they had diabetes"
     },
     {
@@ -375,6 +408,7 @@
       "min": 0.0,
       "max": 100.0,
       "used_for": "B: core for eye, neuropathy",
+      "required_for": "",
       "description": "Alternative to age_at_diagnosis"
     },
     {
@@ -386,6 +420,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -397,6 +432,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -408,6 +444,7 @@
       "min": 3.0,
       "max": 20.0,
       "used_for": "B: core for kidney, eye, neuropathy",
+      "required_for": "B",
       "description": "Glycated haemoglobin (HbA1c)"
     },
     {
@@ -419,6 +456,7 @@
       "min": 10.0,
       "max": 80.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -430,6 +468,7 @@
       "min": 40.0,
       "max": 200.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -441,6 +480,7 @@
       "min": 100.0,
       "max": 230.0,
       "used_for": "B: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -452,6 +492,7 @@
       "min": 20.0,
       "max": 300.0,
       "used_for": "B: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -463,6 +504,7 @@
       "min": 60.0,
       "max": 260.0,
       "used_for": "B: core for kidney, cardiovascular",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -474,6 +516,7 @@
       "min": 30.0,
       "max": 150.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -485,6 +528,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": "Ever told high BP"
     },
     {
@@ -496,6 +540,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -507,6 +552,7 @@
       "min": 50.0,
       "max": 700.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -518,6 +564,7 @@
       "min": 5.0,
       "max": 250.0,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -529,6 +576,7 @@
       "min": 0.5,
       "max": 20.0,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Uric acid (research full kidney model only)"
     },
     {
@@ -540,6 +588,7 @@
       "min": 1.0,
       "max": 150.0,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Blood urea nitrogen (research full kidney model only)"
     },
     {
@@ -551,6 +600,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -562,6 +612,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Ever told CHF, CHD, angina, heart attack or stroke (exploratory model only)"
     }
   ],
@@ -575,6 +626,7 @@
       "min": null,
       "max": null,
       "used_for": "",
+      "required_for": "",
       "description": "Your pseudonymous identifier (stored; no names)"
     },
     {
@@ -586,6 +638,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: age_band or age_years",
+      "required_for": "",
       "description": "one of ['[0-10)', '[10-20)', '[20-30)', '[30-40)', '[40-50)', '[50-60)', '[60-70)', '[70-80)', '[80-90)', '[90-100)']"
     },
     {
@@ -597,6 +650,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "C: core: age_band or age_years",
+      "required_for": "C",
       "description": "Alternative to age_band"
     },
     {
@@ -608,6 +662,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -619,6 +674,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -630,6 +686,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -641,6 +698,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -652,6 +710,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -663,6 +722,7 @@
       "min": 1.0,
       "max": 14.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -674,6 +734,7 @@
       "min": 0.0,
       "max": 300.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -685,6 +746,7 @@
       "min": 0.0,
       "max": 50.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -696,6 +758,7 @@
       "min": 0.0,
       "max": 300.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -707,6 +770,7 @@
       "min": 0.0,
       "max": 200.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -718,6 +782,7 @@
       "min": 0.0,
       "max": 200.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -729,6 +794,7 @@
       "min": 0.0,
       "max": 100.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -740,6 +806,7 @@
       "min": 1.0,
       "max": 50.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -751,6 +818,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -762,6 +830,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -773,6 +842,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "C",
       "description": "Primary diagnosis"
     },
     {
@@ -784,6 +854,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "",
       "description": ""
     },
     {
@@ -795,6 +866,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "",
       "description": ""
     },
     {
@@ -806,6 +878,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Secondary diagnosis"
     },
     {
@@ -817,6 +890,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -828,6 +902,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -839,6 +914,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Additional diagnosis"
     },
     {
@@ -850,6 +926,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -861,6 +938,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -872,6 +950,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -883,6 +962,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -894,6 +974,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -905,6 +986,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -916,6 +998,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -927,6 +1010,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -938,6 +1022,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -949,6 +1034,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -960,6 +1046,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Any diabetes med change"
     },
     {
@@ -971,6 +1058,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     }
   ],
@@ -984,6 +1072,7 @@
       "min": null,
       "max": null,
       "used_for": "",
+      "required_for": "",
       "description": "Your pseudonymous identifier (stored; no names)"
     },
     {
@@ -995,6 +1084,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "A: core; B: core for kidney, cardiovascular, eye, neuropathy; C: core: age_band or age_years",
+      "required_for": "A, B, C",
       "description": "Age"
     },
     {
@@ -1006,6 +1096,7 @@
       "min": null,
       "max": null,
       "used_for": "A: core; B: core for kidney, cardiovascular, neuropathy",
+      "required_for": "A, B, C",
       "description": "Sex"
     },
     {
@@ -1017,6 +1108,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B, C",
       "description": ""
     },
     {
@@ -1028,6 +1120,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Adults 20+"
     },
     {
@@ -1039,6 +1132,7 @@
       "min": 0.0,
       "max": 5.0,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": "Family income / poverty guideline (5 = 5 or more)"
     },
     {
@@ -1050,6 +1144,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "",
       "description": "Currently pregnant"
     },
     {
@@ -1061,6 +1156,7 @@
       "min": 10.0,
       "max": 80.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm; B: optional",
+      "required_for": "",
       "description": "Body mass index"
     },
     {
@@ -1072,6 +1168,7 @@
       "min": 40.0,
       "max": 200.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm; B: optional",
+      "required_for": "A, B",
       "description": "Waist circumference"
     },
     {
@@ -1083,6 +1180,7 @@
       "min": 100.0,
       "max": 230.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm; B: optional",
+      "required_for": "A, B",
       "description": "Standing height"
     },
     {
@@ -1094,6 +1192,7 @@
       "min": 20.0,
       "max": 300.0,
       "used_for": "A: core: bmi, or height_cm + weight_kg, or waist_cm; B: optional",
+      "required_for": "A, B",
       "description": "Weight"
     },
     {
@@ -1105,6 +1204,7 @@
       "min": 60.0,
       "max": 260.0,
       "used_for": "A: core; B: core for kidney, cardiovascular",
+      "required_for": "A, B",
       "description": "Systolic BP"
     },
     {
@@ -1116,6 +1216,7 @@
       "min": 30.0,
       "max": 150.0,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": "Diastolic BP"
     },
     {
@@ -1127,6 +1228,7 @@
       "min": 3.0,
       "max": 20.0,
       "used_for": "B: core for kidney, eye, neuropathy",
+      "required_for": "B",
       "description": "Glycated haemoglobin (HbA1c)"
     },
     {
@@ -1138,6 +1240,7 @@
       "min": 50.0,
       "max": 700.0,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": ""
     },
     {
@@ -1149,6 +1252,7 @@
       "min": 5.0,
       "max": 250.0,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": ""
     },
     {
@@ -1160,6 +1264,7 @@
       "min": 0.5,
       "max": 20.0,
       "used_for": "A: optional; B: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -1171,6 +1276,7 @@
       "min": 0.1,
       "max": 20.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "Serum creatinine"
     },
     {
@@ -1182,6 +1288,7 @@
       "min": 1.0,
       "max": 150.0,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Blood urea nitrogen (research full kidney model only)"
     },
     {
@@ -1193,6 +1300,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional; B: optional",
+      "required_for": "",
       "description": "Ever told by a doctor they have diabetes"
     },
     {
@@ -1204,6 +1312,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "B: core for eye, neuropathy",
+      "required_for": "B",
       "description": "Age when first told they had diabetes"
     },
     {
@@ -1215,6 +1324,7 @@
       "min": 0.0,
       "max": 100.0,
       "used_for": "B: core for eye, neuropathy",
+      "required_for": "",
       "description": "Alternative to age_at_diagnosis"
     },
     {
@@ -1226,6 +1336,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -1237,6 +1348,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "B",
       "description": ""
     },
     {
@@ -1248,6 +1360,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "",
       "description": "Taking insulin or diabetes pills"
     },
     {
@@ -1259,6 +1372,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": "Ever told high BP"
     },
     {
@@ -1270,6 +1384,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": "Currently taking prescribed BP medication"
     },
     {
@@ -1281,6 +1396,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -1292,6 +1408,7 @@
       "min": null,
       "max": null,
       "used_for": "B: optional",
+      "required_for": "",
       "description": "Ever told CHF, CHD, angina, heart attack or stroke (exploratory model only)"
     },
     {
@@ -1303,6 +1420,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional; B: optional",
+      "required_for": "A, B",
       "description": ""
     },
     {
@@ -1314,6 +1432,7 @@
       "min": null,
       "max": null,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -1325,6 +1444,7 @@
       "min": 0.0,
       "max": 30.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": "On drinking days, past 12 months"
     },
     {
@@ -1336,6 +1456,7 @@
       "min": 0.0,
       "max": 1440.0,
       "used_for": "A: optional",
+      "required_for": "A",
       "description": ""
     },
     {
@@ -1347,6 +1468,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: age_band or age_years",
+      "required_for": "",
       "description": "one of ['[0-10)', '[10-20)', '[20-30)', '[30-40)', '[40-50)', '[50-60)', '[60-70)', '[70-80)', '[80-90)', '[90-100)']"
     },
     {
@@ -1358,6 +1480,7 @@
       "min": 0.0,
       "max": 120.0,
       "used_for": "C: core: age_band or age_years",
+      "required_for": "",
       "description": "Alternative to age_band"
     },
     {
@@ -1369,6 +1492,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1380,6 +1504,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1391,6 +1516,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1402,6 +1528,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1413,6 +1540,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1424,6 +1552,7 @@
       "min": 1.0,
       "max": 14.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1435,6 +1564,7 @@
       "min": 0.0,
       "max": 300.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1446,6 +1576,7 @@
       "min": 0.0,
       "max": 50.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1457,6 +1588,7 @@
       "min": 0.0,
       "max": 300.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1468,6 +1600,7 @@
       "min": 0.0,
       "max": 200.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1479,6 +1612,7 @@
       "min": 0.0,
       "max": 200.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1490,6 +1624,7 @@
       "min": 0.0,
       "max": 100.0,
       "used_for": "C: core",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1501,6 +1636,7 @@
       "min": 1.0,
       "max": 50.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1512,6 +1648,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1523,6 +1660,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1534,6 +1672,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "C",
       "description": "Primary diagnosis"
     },
     {
@@ -1545,6 +1684,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1556,6 +1696,7 @@
       "min": null,
       "max": null,
       "used_for": "C: core: one of diag_1, diag_1_icd10, diag_1_group",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1567,6 +1708,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Secondary diagnosis"
     },
     {
@@ -1578,6 +1720,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1589,6 +1732,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1600,6 +1744,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Additional diagnosis"
     },
     {
@@ -1611,6 +1756,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1622,6 +1768,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "",
       "description": ""
     },
     {
@@ -1633,6 +1780,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1644,6 +1792,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1655,6 +1804,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1666,6 +1816,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1677,6 +1828,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1688,6 +1840,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1699,6 +1852,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1710,6 +1864,7 @@
       "min": 0.0,
       "max": 23.0,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     },
     {
@@ -1721,6 +1876,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": "Any diabetes med change"
     },
     {
@@ -1732,6 +1888,7 @@
       "min": null,
       "max": null,
       "used_for": "C: optional",
+      "required_for": "C",
       "description": ""
     }
   ]

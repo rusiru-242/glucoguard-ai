@@ -174,6 +174,9 @@ export interface paths {
          *     (readmission) runs only if `hospital_encounter` is given. Every module returns its own
          *     `status` (`ok`, `not_applicable`, `insufficient_data` or `invalid`); one module's invalid
          *     input never blocks another. Encounter age, gender and race default to the demographics.
+         *
+         *     **strict=true** returns 422 (`required-fields-missing`) when a module that would run lacks
+         *     an input its models use; the default scores with missing values imputed.
          */
         post: operations["combined_api_v1_predict_combined_post"];
         delete?: never;
@@ -1735,6 +1738,8 @@ export interface operations {
             query?: {
                 /** @description Add patient-level explanation blocks to `ok` results (default true) */
                 explain?: boolean;
+                /** @description Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain. */
+                strict?: boolean;
             };
             header?: never;
             path?: never;
@@ -2724,7 +2729,7 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Input failed validation (field_errors lists why) */
+            /** @description Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why) */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2753,6 +2758,8 @@ export interface operations {
                 include_exploratory?: boolean;
                 /** @description Add the research full kidney model (`kidney_full`, uses BUN and uric acid); the default kidney result is the reduced model */
                 include_research_models?: boolean;
+                /** @description Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain. */
+                strict?: boolean;
             };
             header?: never;
             path?: never;
@@ -4153,7 +4160,7 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Input failed validation (field_errors lists why) */
+            /** @description Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why) */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4178,6 +4185,8 @@ export interface operations {
             query?: {
                 /** @description Add patient-level explanation blocks to `ok` results (default true) */
                 explain?: boolean;
+                /** @description Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain. */
+                strict?: boolean;
             };
             header?: never;
             path?: never;
@@ -4696,7 +4705,7 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Input failed validation (field_errors lists why) */
+            /** @description Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why) */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4721,6 +4730,8 @@ export interface operations {
             query?: {
                 /** @description Add explanation blocks (default true) */
                 explain?: boolean;
+                /** @description Return 422 (`required-fields-missing`, field_errors) when an input that a model of a module that would run uses is missing (configs/required_fields.yaml). Default false: missing values are imputed and the estimate is less certain. */
+                strict?: boolean;
             };
             header?: never;
             path?: never;
@@ -6650,7 +6661,7 @@ export interface operations {
                     "application/json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Input failed validation (field_errors lists why) */
+            /** @description Input failed validation, or with strict=true a required field of a module that would run is missing (field_errors lists why) */
             422: {
                 headers: {
                     [name: string]: unknown;

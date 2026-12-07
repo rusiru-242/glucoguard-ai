@@ -1,8 +1,17 @@
 import { CheckCircle2, CircleSlash, HelpCircle } from "lucide-react";
 import type { ModulePreview as Preview } from "@/lib/routing";
 
-/** "Modules that will run" panel (preview only; the API decides). */
-export function ModulePreview({ previews }: { previews: Preview[] }) {
+/**
+ * "Modules that will run" panel (preview only; the API decides), with the required fields
+ * each module still lacks; each opens its step and focuses the field.
+ */
+export function ModulePreview({
+  previews,
+  onGo,
+}: {
+  previews: Preview[];
+  onGo?: (id: string) => void;
+}) {
   return (
     <section aria-labelledby="preview-h" aria-live="polite" className="space-y-3">
       <h2 id="preview-h" className="text-title-md">
@@ -34,12 +43,24 @@ export function ModulePreview({ previews }: { previews: Preview[] }) {
               <p className="mt-1 text-body-sm text-muted">{p.reason}</p>
               {incomplete ? (
                 <div className="mt-2 text-body-sm text-warning">
-                  <p className="font-medium">Missing — would give “insufficient data”:</p>
+                  <p className="font-medium">
+                    {p.missing.length} required field{p.missing.length === 1 ? "" : "s"} missing:
+                  </p>
                   <ul className="mt-1 list-disc pl-5">
                     {p.missing.map((m) => (
-                      <li key={m.label + m.scope.join()}>
-                        {m.label}
-                        {m.scope.length ? <span> (needed for {m.scope.join(", ")})</span> : null}
+                      <li key={m.ids.join()}>
+                        {onGo ? (
+                          <button
+                            type="button"
+                            onClick={() => onGo(m.ids[0]!)}
+                            className="inline-flex min-h-6 items-center rounded-sm text-left underline underline-offset-2 hover:text-fg"
+                          >
+                            {m.label}
+                          </button>
+                        ) : (
+                          m.label
+                        )}
+                        {m.scope.length ? <span> ({m.scope.join(", ")})</span> : null}
                       </li>
                     ))}
                   </ul>

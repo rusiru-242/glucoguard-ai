@@ -26,7 +26,8 @@
         "risk_category": {
           "Elevated risk": 1
         },
-        "recommend_lab_test": 1
+        "recommend_lab_test": 1,
+        "rows_missing_required": 2
       },
       "complications": {
         "status": {
@@ -67,7 +68,8 @@
               "Elevated risk": 2
             }
           }
-        }
+        },
+        "rows_missing_required": 0
       },
       "readmission": {
         "status": {
@@ -77,7 +79,8 @@
         "risk_category": {
           "Average risk": 1
         },
-        "in_top_20_percent": 0
+        "in_top_20_percent": 0,
+        "rows_missing_required": 0
       }
     }
   }

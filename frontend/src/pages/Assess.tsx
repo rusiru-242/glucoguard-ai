@@ -14,8 +14,8 @@ import {
   Loader2,
   Send,
 } from "lucide-react";
-import { useMemo, useState } from "react";
-import { FormProvider, useForm, useWatch, type Resolver } from "react-hook-form";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FormProvider, useForm, useWatch, type FieldErrors, type Resolver } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { usePredictCombined } from "@/api/hooks";
 import { DiagnosisInput, FieldInput } from "@/components/FieldInput";
@@ -29,10 +29,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { autoRow, FORM_META } from "@/lib/derived";
-import { FIELD_BY_ID, MEDICATION_FIELDS, REQUIREMENTS, type ModuleCode } from "@/lib/fields";
+import { FIELD_BY_ID, MEDICATION_FIELDS, type ModuleCode } from "@/lib/fields";
 import { ICD9_CODES } from "@/lib/icd9";
 import {
-  INPUT_ORDER,
   isVisible,
   STEP_OF_INPUT,
   STEPS as LAYOUT_STEPS,
@@ -47,7 +46,14 @@ import {
   toCombinedInput,
   type FormValues,
 } from "@/lib/payload";
-import { previewModules, type ModulePreview as Preview } from "@/lib/routing";
+import { moduleRuns, previewModules, type ModulePreview as Preview } from "@/lib/routing";
+import {
+  isRouting,
+  missingRequired,
+  requiredFields,
+  usedBy,
+  type RequiredField,
+} from "@/lib/required";
 import { cn } from "@/lib/utils";
 import { formSchema, fromKey, toKey, type FormShape } from "@/lib/validation";
 import { useAssessment } from "@/state/assessment";
@@ -60,40 +66,55 @@ const fromForm = (v: FormShape): FormValues =>
     Object.entries(v).map(([k, x]) => [k === PATIENT_ID ? k : fromKey(k), x ?? ""]),
   );
 
-/** "Needed for A" / "Needed for B (kidney, eye)" labels from the parsed requirements. */
-function needLabel(fieldId: string): string | null {
-  const parts: string[] = [];
-  for (const m of ["A", "B", "C"] as ModuleCode[]) {
-    const reqs = REQUIREMENTS.filter(
-      (r) => r.module === m && r.alternatives.some((a) => a.includes(fieldId)),
-    );
-    if (!reqs.length) continue;
-    const scope = [...new Set(reqs.flatMap((r) => r.scope))];
-    const alt = reqs.some((r) => r.alternatives.length > 1);
-    parts.push(
-      `${m}${scope.length ? ` (${scope.join(", ")})` : ""}${alt ? " – or an alternative" : ""}`,
-    );
+const MODULE_NAME: Record<ModuleCode, string> = {
+  A: "Module A",
+  B: "Module B",
+  C: "Module C",
+};
+
+/** The hint next to a label: what needs the input now, or which modules read it. */
+function needLabel(fieldId: string, required: RequiredField | undefined): string | null {
+  if (required) {
+    const mods = required.for.filter((x): x is ModuleCode => x !== "routing");
+    if (mods.length) return `Required for ${mods.map((m) => MODULE_NAME[m]).join(", ")}`;
+    return "Required: decides which modules run";
   }
-  if (parts.length) return `Needed for ${parts.join("; ")}`;
-  if (FORM_META.routing.includes(fieldId) || FORM_META.eligibility.includes(fieldId))
-    return "Decides which modules apply";
-  return null;
+  if (isRouting(fieldId)) return "Decides which modules apply";
+  const used = usedBy(fieldId);
+  return used.length ? `Used by ${used.map((m) => MODULE_NAME[m]).join(", ")}` : null;
 }
-const NEEDS: Record<string, string | null> = Object.fromEntries(
-  INPUT_ORDER.map((id) => [id, needLabel(id)]),
-);
+
+/** The inline message of an empty required input. */
+function requiredMessage(f: RequiredField): string {
+  const mods = f.for.filter((x): x is ModuleCode => x !== "routing");
+  return mods.length
+    ? `Required for ${mods.map((m) => MODULE_NAME[m]).join(", ")}`
+    : "Required: decides which modules run";
+}
 
 const STEP_KEYS = [...LAYOUT_STEPS.map((s) => s.key), "review"] as const;
 
-/** Missing core requirements (of modules that will run) per step, for the step badges. */
-function missingByStep(previews: Preview[]): Record<string, number> {
+/** Required inputs per step: how many there are and how many are still empty (badges). */
+function countByStep(fields: RequiredField[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const p of previews) {
-    if (!p.willRun) continue;
-    for (const m of p.missing) {
-      const steps = new Set(m.ids.map((id) => STEP_OF_INPUT[id]).filter(Boolean) as string[]);
-      for (const s of steps) out[s] = (out[s] ?? 0) + 1;
-    }
+  for (const f of fields) {
+    const s = STEP_OF_INPUT[f.id];
+    if (s) out[s] = (out[s] ?? 0) + 1;
+  }
+  return out;
+}
+
+/** Empty required inputs as form errors (shown inline; they do not block "Next"). */
+function withRequiredErrors(
+  data: FormShape,
+  errors: FieldErrors<FormShape>,
+  research: boolean,
+): FieldErrors<FormShape> {
+  const v = fromForm({ ...toForm(emptyValues()), ...data });
+  const out: FieldErrors<FormShape> = { ...errors };
+  for (const f of missingRequired(v, research, moduleRuns(v, research))) {
+    const key = toKey(f.id);
+    if (!out[key]) out[key] = { type: "required", message: requiredMessage(f) };
   }
   return out;
 }
@@ -120,16 +141,75 @@ export function AssessPage() {
   const navigate = useNavigate();
   const predict = usePredictCombined();
   const [step, setStep] = useState(0);
+  // the resolver reads Research view through a ref (it is created once)
+  const researchRef = useRef(research);
+  useEffect(() => {
+    researchRef.current = research;
+  }, [research]);
+  const resolver = useMemo<Resolver<FormShape>>(() => {
+    // the schema is a string record built at runtime from the API fields
+    const base = zodResolver(formSchema) as unknown as Resolver<FormShape>;
+    return async (data, context, options) => {
+      const res = await base(data, context, options);
+      const errors = withRequiredErrors(data, res.errors, researchRef.current);
+      return Object.keys(errors).length ? { values: {}, errors } : res;
+    };
+  }, []);
   const methods = useForm<FormShape>({
     defaultValues: toForm(assessment.values),
-    // the schema is a string record built at runtime from the API fields
-    resolver: zodResolver(formSchema) as unknown as Resolver<FormShape>,
+    resolver,
     mode: "onBlur",
   });
   const watched = useWatch({ control: methods.control }) as FormShape;
   const values = useMemo(() => fromForm({ ...toForm(emptyValues()), ...watched }), [watched]);
   const previews = useMemo(() => previewModules(values, research), [values, research]);
-  const missing = useMemo(() => missingByStep(previews), [previews]);
+  const runs = useMemo(
+    () =>
+      Object.fromEntries(previews.map((p) => [p.module, p.willRun])) as Record<ModuleCode, boolean>,
+    [previews],
+  );
+  const required = useMemo(() => requiredFields(values, research, runs), [values, research, runs]);
+  const gaps = useMemo(() => missingRequired(values, research, runs), [values, research, runs]);
+  const requiredById = useMemo(() => new Map(required.map((f) => [f.id, f])), [required]);
+  const missing = useMemo(() => countByStep(gaps), [gaps]);
+  const requiredCount = useMemo(() => countByStep(required), [required]);
+  // values that fail the range / format checks (shown inline once a field is left)
+  const invalid = useMemo(() => {
+    const r = formSchema.safeParse(toForm(values));
+    return r.success ? [] : [...new Set(r.error.issues.map((i) => fromKey(String(i.path[0]))))];
+  }, [values]);
+  const blocked = gaps.length > 0 || invalid.length > 0;
+
+  // an input that is no longer required (diagnosis, sex or the encounter switch changed)
+  // loses its "required" message at once
+  const { clearErrors } = methods;
+  const errorState = methods.formState.errors;
+  useEffect(() => {
+    for (const [key, err] of Object.entries(errorState)) {
+      if (err?.type === "required" && !gaps.some((f) => toKey(f.id) === key)) clearErrors(key);
+    }
+  }, [gaps, errorState, clearErrors]);
+
+  // "go to field": open its step, then focus it once rendered
+  const pendingFocus = useRef<string | null>(null);
+  const [focusRequest, setFocusRequest] = useState(0);
+  const goToField = (id: string) => {
+    const s = STEP_KEYS.indexOf(STEP_OF_INPUT[id] as (typeof STEP_KEYS)[number]);
+    if (s >= 0) setStep(s);
+    pendingFocus.current = id;
+    setFocusRequest((n) => n + 1);
+    // show the field's error at once, so it is marked invalid when it receives focus
+    void methods.trigger(toKey(id));
+  };
+  useEffect(() => {
+    const id = pendingFocus.current;
+    const el = id ? document.getElementById(toKey(id)) : null;
+    if (el) {
+      el.focus();
+      el.scrollIntoView?.({ block: "center" });
+      pendingFocus.current = null;
+    }
+  }, [focusRequest, step]);
 
   const current = STEP_KEYS[step]!;
   const layoutStep = LAYOUT_STEPS.find((s) => s.key === current);
@@ -147,7 +227,14 @@ export function AssessPage() {
 
   const next = async () => {
     const keys = layoutStep ? stepKeys(layoutStep, values, research) : [];
-    const ok = await methods.trigger(keys);
+    const valid = await methods.trigger(keys);
+    // empty required inputs are marked but do not stop the move: values out of range do
+    const ok =
+      valid ||
+      keys.every((k) => {
+        const err = methods.getFieldState(k).error;
+        return !err || err.type === "required";
+      });
     if (ok) {
       assessment.setValues(values);
       setStep((s) => Math.min(s + 1, STEP_KEYS.length - 1));
@@ -155,6 +242,7 @@ export function AssessPage() {
   };
 
   const onSubmit = methods.handleSubmit((data) => {
+    if (blocked) return;
     const v = fromForm(data);
     assessment.setValues(v);
     const body = toCombinedInput(v, research);
@@ -173,10 +261,17 @@ export function AssessPage() {
           <div className="space-y-2">
             <h1 className="text-headline-md text-fg md:text-headline-lg">Individual assessment</h1>
             <p className="max-w-3xl text-body-md text-muted">
-              Fields marked <span className="text-critical">*</span> are needed by a module: without
-              them that module returns “insufficient data”. The other fields improve accuracy.
-              Values such as BMI are computed from your answers and shown read-only. Values stay in
-              this browser tab’s memory only.
+              Every input the models of the modules that will run use is required, so no estimate
+              rests on guessed values. Which modules run depends on your answers (diagnosis, sex,
+              the hospital discharge switch), and the required fields follow them. Values such as
+              BMI are computed from your answers and shown read-only. Values stay in this browser
+              tab’s memory only.
+            </p>
+            <p className="text-label-md text-fg" id="required-legend" data-testid="required-legend">
+              <span className="text-critical" aria-hidden>
+                *
+              </span>{" "}
+              required for the modules that will run
             </p>
           </div>
           <span
@@ -239,7 +334,8 @@ export function AssessPage() {
               {STEP_KEYS.map((s, i) => {
                 const title =
                   s === "review" ? "Review" : LAYOUT_STEPS.find((x) => x.key === s)!.title;
-                const gaps = s === "review" ? 0 : (missing[s] ?? 0);
+                const gapCount = s === "review" ? gaps.length : (missing[s] ?? 0);
+                const needs = s === "review" ? required.length : (requiredCount[s] ?? 0);
                 const done = i < step;
                 const active = i === step;
                 return (
@@ -279,12 +375,19 @@ export function AssessPage() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-label-lg">{title}</span>
-                        {gaps ? (
+                        {gapCount ? (
                           <span
                             className="block text-label-sm text-warning"
                             data-testid={`step-missing-${s}`}
                           >
-                            · {gaps} missing
+                            {gapCount} missing
+                          </span>
+                        ) : needs ? (
+                          <span
+                            className="flex items-center gap-1 text-label-sm text-ok"
+                            data-testid={`step-complete-${s}`}
+                          >
+                            <CheckCircle2 className="size-3.5" aria-hidden /> Complete
                           </span>
                         ) : active ? (
                           <span className="block text-label-sm text-on-primary-container">
@@ -313,22 +416,26 @@ export function AssessPage() {
                     step={layoutStep}
                     values={values}
                     research={research}
+                    required={requiredById}
                     register={methods.register}
                     setToggle={(key, on) =>
                       methods.setValue(key, on ? "true" : "", { shouldDirty: true })
                     }
                   />
                 ) : (
-                  <Review values={values} previews={previews} research={research} />
+                  <Review
+                    values={values}
+                    previews={previews}
+                    research={research}
+                    onGo={goToField}
+                  />
                 )}
               </CardContent>
             </Card>
 
             {predict.isError ? <ProblemAlert error={predict.error} /> : null}
-            {Object.keys(methods.formState.errors).length && current === "review" ? (
-              <p className="text-sm text-critical" role="alert">
-                Some values are out of range. Check the highlighted fields.
-              </p>
+            {current === "review" && blocked ? (
+              <MissingSummary gaps={gaps} invalid={invalid} onGo={goToField} />
             ) : null}
 
             <div className="flex flex-wrap justify-between gap-2 rounded-2xl border border-outline-variant bg-surface p-3 shadow-soft">
@@ -341,7 +448,12 @@ export function AssessPage() {
                 <ArrowLeft aria-hidden /> Back
               </Button>
               {current === "review" ? (
-                <Button type="submit" disabled={predict.isPending}>
+                <Button
+                  type="submit"
+                  disabled={predict.isPending || blocked}
+                  aria-describedby={blocked ? "missing-summary-h" : undefined}
+                  data-testid="submit-report"
+                >
                   {predict.isPending ? (
                     <Loader2 className="animate-spin" aria-hidden />
                   ) : (
@@ -360,7 +472,7 @@ export function AssessPage() {
           <aside className="lg:sticky lg:top-4 lg:self-start">
             <Card>
               <CardContent className="pt-6">
-                <ModulePreview previews={previews} />
+                <ModulePreview previews={previews} onGo={goToField} />
               </CardContent>
             </Card>
           </aside>
@@ -433,12 +545,14 @@ function StepForm({
   step,
   values,
   research,
+  required,
   register,
   setToggle,
 }: {
   step: LayoutStep;
   values: FormValues;
   research: boolean;
+  required: Map<string, RequiredField>;
   register: ReturnType<typeof useForm<FormShape>>["register"];
   setToggle: (key: string, on: boolean) => void;
 }) {
@@ -470,8 +584,8 @@ function StepForm({
           <DiagnosisInput
             key={it.id}
             field={FIELD_BY_ID[it.id]!}
-            need={NEEDS[it.id] ?? null}
-            required={it.required}
+            need={needLabel(it.id, required.get(it.id))}
+            required={required.has(it.id)}
           />
         );
       case "medications":
@@ -481,8 +595,8 @@ function StepForm({
           <FieldInput
             key={it.id}
             field={FIELD_BY_ID[it.id]!}
-            need={NEEDS[it.id] ?? null}
-            required={it.required}
+            need={needLabel(it.id, required.get(it.id))}
+            required={required.has(it.id)}
             research={it.research}
             note={
               it.id === "hospital_encounter.medication_changed" && forced
@@ -558,7 +672,77 @@ function StepForm({
   );
 }
 
-function Checklist({ previews }: { previews: Preview[] }) {
+/** A link-style button that opens a field's step and focuses the field. */
+function FieldLink({ id, label, onGo }: { id: string; label: string; onGo: (id: string) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onGo(id)}
+      className="inline-flex min-h-6 items-center rounded-sm text-left text-primary underline underline-offset-2 hover:text-primary-hover"
+      data-testid={`go-${id}`}
+    >
+      {label}
+    </button>
+  );
+}
+
+const STEP_TITLE: Record<string, string> = Object.fromEntries(
+  LAYOUT_STEPS.map((s) => [s.key, s.title]),
+);
+
+/** Why "Get report" is disabled: the empty required fields and the invalid values, linked. */
+function MissingSummary({
+  gaps,
+  invalid,
+  onGo,
+}: {
+  gaps: RequiredField[];
+  invalid: string[];
+  onGo: (id: string) => void;
+}) {
+  const n = gaps.length;
+  return (
+    <section
+      aria-labelledby="missing-summary-h"
+      className="rounded-xl border border-warning-border bg-warning-bg p-4 text-body-md"
+      data-testid="missing-summary"
+    >
+      <h3 id="missing-summary-h" className="flex items-center gap-2 text-label-lg">
+        <AlertTriangle className="size-4 text-warning" aria-hidden />
+        {[
+          n ? `${n} required field${n === 1 ? "" : "s"} missing` : null,
+          invalid.length
+            ? `${invalid.length} value${invalid.length === 1 ? "" : "s"} to correct`
+            : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      </h3>
+      <p className="mt-1 text-body-sm text-muted">
+        “Get report” is available once every required field is filled in and every value is in
+        range.
+      </p>
+      <ul className="mt-2 space-y-1">
+        {gaps.map((f) => (
+          <li key={f.id}>
+            <FieldLink id={f.id} label={f.label} onGo={onGo} />{" "}
+            <span className="text-body-sm text-muted">
+              ({STEP_TITLE[STEP_OF_INPUT[f.id] ?? ""] ?? ""} · {requiredMessage(f)})
+            </span>
+          </li>
+        ))}
+        {invalid.map((id) => (
+          <li key={`invalid-${id}`}>
+            <FieldLink id={id} label={FIELD_BY_ID[id]?.label ?? id} onGo={onGo} />{" "}
+            <span className="text-body-sm text-muted">(value out of range or not valid)</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Checklist({ previews, onGo }: { previews: Preview[]; onGo: (id: string) => void }) {
   return (
     <section aria-labelledby="checklist-h" className="space-y-2">
       <h3 id="checklist-h" className="text-title-md">
@@ -593,11 +777,17 @@ function Checklist({ previews }: { previews: Preview[] }) {
               {!p.willRun ? <p className="mt-1 text-xs text-muted">{p.reason}</p> : null}
               {gaps ? (
                 <>
-                  <p className="mt-1">Missing: {p.missing.map((m) => m.label).join("; ")}</p>
+                  <p className="mt-1">
+                    Missing:{" "}
+                    {p.missing.map((m, i) => (
+                      <span key={m.ids[0]}>
+                        {i ? "; " : null}
+                        <FieldLink id={m.ids[0]!} label={m.label} onGo={onGo} />
+                      </span>
+                    ))}
+                  </p>
                   <p className="mt-1 text-xs text-muted">
-                    {p.module === "B"
-                      ? "The complications that need these fields will return “insufficient data”."
-                      : "This module will return “insufficient data” unless they are entered."}
+                    Every input this module’s models use is required before the report can be made.
                   </p>
                 </>
               ) : null}
@@ -613,15 +803,17 @@ function Review({
   values,
   previews,
   research,
+  onGo,
 }: {
   values: FormValues;
   previews: Preview[];
   research: boolean;
+  onGo: (id: string) => void;
 }) {
   return (
     <div className="space-y-4">
       <h2 className="text-headline-sm text-fg">Review</h2>
-      <Checklist previews={previews} />
+      <Checklist previews={previews} onGo={onGo} />
       <ProvidedList values={values} research={research} />
     </div>
   );

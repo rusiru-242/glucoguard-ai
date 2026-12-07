@@ -107,7 +107,8 @@ describe.each(SUPER_CASES.map((c) => c.key))("printable report %s", (key) => {
     const entered = rows
       .map((r) => r.dataset.input!)
       .filter((id) => !id.startsWith("auto.") && id !== "medications.others");
-    expect(entered).toEqual(Object.keys(c.input));
+    // the default request carries no Research-view-only inputs
+    expect(entered).toEqual(Object.keys(c.input).filter((id) => !ITEM_OF[id]?.research));
 
     for (const r of rows) {
       const id = r.dataset.input!;
@@ -170,8 +171,15 @@ describe.each(SUPER_CASES.map((c) => c.key))("printable report %s", (key) => {
         expect(li!.textContent).toContain(x.label);
         expect(enteredLabels.has(x.label)).toBe(false);
       }
-      if (!missing.length) expect(li).toHaveTextContent("every input was provided");
+      // every required input of the examples is filled: nothing is "not provided"
+      expect(missing).toEqual([]);
+      expect(li).toHaveTextContent("every input was provided");
     }
+    // and no estimate carries the note of missing values (configs/feature_display.yaml)
+    expect(screen.getByRole("article").textContent).not.toMatch(
+      /Some values were not provided|The model filled these in/,
+    );
+    expect(screen.queryByText(/Values not provided/)).toBeNull();
   });
 });
 

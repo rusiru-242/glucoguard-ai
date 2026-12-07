@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import layoutJson from "@/generated/form_layout.json";
 import { describeCode } from "./icd9";
-import { INPUT_ORDER, ITEMS, providedRows, STEPS } from "./layout";
+import { INPUT_ORDER, ITEM_OF, ITEMS, providedRows, STEPS } from "./layout";
 import {
   EXAMPLES,
   emptyValues,
@@ -88,7 +88,8 @@ describe("example patients P1-P5 (demo_data/super_cases.json)", () => {
         .filter((r) => !r.computed && r.id !== "medications.others")
         .map((r) => r.id);
       expect(inFormOrder(ids)).toBe(true);
-      expect(ids).toEqual(Object.keys(c.input));
+      // Research-view-only inputs of the example are not sent without Research view
+      expect(ids).toEqual(Object.keys(c.input).filter((id) => !ITEM_OF[id]?.research));
     },
   );
 });
