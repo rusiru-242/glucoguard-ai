@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http } from "msw";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { buildTableReportCsv } from "@/lib/batchExport";
+import { moduleColumns, probabilityMetrics } from "@/lib/batchResults";
+import { parseCsv } from "@/lib/csv";
 import { checkFile } from "@/lib/upload";
 import { renderAt } from "@/test/render";
 import { fixtures, JOB_ID, problem, server, url } from "@/test/server";
@@ -267,6 +270,22 @@ describe("batch page", () => {
     expect(within(box).getByText("31.0%")).toBeInTheDocument();
     expect(within(box).getByText("Neuropathy")).toBeInTheDocument();
     expect(within(box).getByText("35.0%")).toBeInTheDocument();
+
+    // Close the Details drawer, then test Print / PDF report & Export table CSV
+    await user.keyboard("{Escape}");
+    expect(screen.getByTestId("export-table-csv")).toBeEnabled();
+    const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
+    await user.click(screen.getByTestId("print-table-report"));
+    expect(printSpy).toHaveBeenCalledTimes(1);
+    printSpy.mockRestore();
+
+    // Verify table report CSV builder outputs clean columns + all disorder percentages
+    const parsed = parseCsv(bCsv);
+    const bMods = moduleColumns("complications", parsed.columns);
+    const overall = probabilityMetrics(bMods)[0];
+    const exported = buildTableReportCsv(parsed.rows, bMods, overall);
+    expect(exported).toContain("Highest Risk %,Highest Risk Source");
+    expect(exported).toContain("pat-kidney,Estimate available,81.0%,Kidney");
   });
 });
 

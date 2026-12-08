@@ -4,6 +4,7 @@ import {
   Download,
   FileSpreadsheet,
   Loader2,
+  Printer,
   RotateCcw,
   Upload,
   UploadCloud,
@@ -34,6 +35,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label, Select } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
 import { Table, Td, Th } from "@/components/ui/table";
+import { downloadTableReportCsv } from "@/lib/batchExport";
 import {
   distinct,
   filterRows,
@@ -525,12 +527,52 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
     </Th>
   );
 
+  const filterParts: string[] = [];
+  if (mods.length > 1 && filters.module !== "all") filterParts.push(`Module ${filters.module}`);
+  if (filters.status) {
+    filterParts.push(`Status: ${STATUS_LABEL[filters.status as Status] ?? filters.status}`);
+  }
+  if (activeMetric && metrics.length > 1) filterParts.push(`Metric: ${activeMetric.label}`);
+  if (filters.tier) filterParts.push(`Risk tier: ${filters.tier}`);
+  if (sort.key === "probability") {
+    filterParts.push(
+      `Sort: ${sort.dir === "desc" ? "Highest % first (Descending)" : "Lowest % first (Ascending)"}`,
+    );
+  }
+  if (filters.search.trim()) filterParts.push(`Search: "${filters.search.trim()}"`);
+
   return (
     <section aria-labelledby="results-h" className="space-y-4">
-      <h2 id="results-h" className="text-title-lg">
-        Results
-      </h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" role="search">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <h2 id="results-h" className="text-title-lg">
+          Results
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={filtered.length === 0}
+            onClick={() => downloadTableReportCsv(module, filtered, mods, activeMetric)}
+            data-testid="export-table-csv"
+          >
+            <Download aria-hidden /> Export table CSV
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            disabled={filtered.length === 0}
+            onClick={() => window.print()}
+            data-testid="print-table-report"
+          >
+            <Printer aria-hidden /> Print / PDF report
+          </Button>
+        </div>
+      </div>
+      <div
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 print:hidden"
+        role="search"
+      >
         {mods.length > 1 ? (
           <div className="space-y-1">
             <Label htmlFor="f-module">Module</Label>
@@ -622,95 +664,101 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
           />
         </div>
       </div>
-      <p className="text-body-md text-muted" aria-live="polite" data-testid="results-count">
+      <p
+        className="text-body-md text-muted print:hidden"
+        aria-live="polite"
+        data-testid="results-count"
+      >
         {filtered.length} of {rows.length} rows
       </p>
-      <Table>
-        <caption className="sr-only">Batch results, {filtered.length} rows</caption>
-        <thead>
-          <tr>
-            {sortHeader("row", "Row")}
-            {sortHeader("patient_id", "Patient ID")}
-            {mods.map((m) => (
-              <Th key={m.code}>Module {m.code}</Th>
-            ))}
-            {sortHeader("probability", probabilityHeaderLabel(activeMetric, mods))}
-            <Th>
-              <span className="sr-only">Details</span>
-            </Th>
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((r) => {
-            const mVal = metricValue(r, activeMetric, mods);
-            const allVals =
-              activeMetric && activeMetric.columns.length > 1
-                ? metricValues(r, activeMetric, mods)
-                : [];
-            const selectedTierCol = activeMetric?.tierColumn;
-            return (
-              <tr key={r.row} data-testid="result-row">
-                <Td className="tabular-nums">{r.row}</Td>
-                <Td className="font-mono text-body-sm">{r.patient_id || "—"}</Td>
-                {mods.map((m) => {
-                  const tierVal =
-                    selectedTierCol && m.tiers.includes(selectedTierCol)
-                      ? r[selectedTierCol]
-                      : m.tiers.length === 1
-                        ? r[m.tiers[0]!]
-                        : undefined;
-                  return (
-                    <Td key={m.code}>
-                      <div className="flex flex-wrap gap-1">
-                        <StatusBadge status={(r[m.status] || "invalid") as Status} />
-                        {tierVal ? <RiskBadge category={tierVal} /> : null}
+      <div className="print:hidden">
+        <Table>
+          <caption className="sr-only">Batch results, {filtered.length} rows</caption>
+          <thead>
+            <tr>
+              {sortHeader("row", "Row")}
+              {sortHeader("patient_id", "Patient ID")}
+              {mods.map((m) => (
+                <Th key={m.code}>Module {m.code}</Th>
+              ))}
+              {sortHeader("probability", probabilityHeaderLabel(activeMetric, mods))}
+              <Th>
+                <span className="sr-only">Details</span>
+              </Th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((r) => {
+              const mVal = metricValue(r, activeMetric, mods);
+              const allVals =
+                activeMetric && activeMetric.columns.length > 1
+                  ? metricValues(r, activeMetric, mods)
+                  : [];
+              const selectedTierCol = activeMetric?.tierColumn;
+              return (
+                <tr key={r.row} data-testid="result-row">
+                  <Td className="tabular-nums">{r.row}</Td>
+                  <Td className="font-mono text-body-sm">{r.patient_id || "—"}</Td>
+                  {mods.map((m) => {
+                    const tierVal =
+                      selectedTierCol && m.tiers.includes(selectedTierCol)
+                        ? r[selectedTierCol]
+                        : m.tiers.length === 1
+                          ? r[m.tiers[0]!]
+                          : undefined;
+                    return (
+                      <Td key={m.code}>
+                        <div className="flex flex-wrap gap-1">
+                          <StatusBadge status={(r[m.status] || "invalid") as Status} />
+                          {tierVal ? <RiskBadge category={tierVal} /> : null}
+                        </div>
+                      </Td>
+                    );
+                  })}
+                  <Td className="tabular-nums">
+                    {allVals.length > 1 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {allVals.map((it) => {
+                          const isTop = mVal?.column === it.column;
+                          return (
+                            <span
+                              key={it.column}
+                              className={cn(
+                                "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs",
+                                isTop
+                                  ? "border-primary/40 bg-primary-container font-semibold text-on-primary-container"
+                                  : "border-border bg-surface-muted text-text",
+                              )}
+                            >
+                              <span className={isTop ? "" : "text-muted"}>{it.label}:</span>
+                              <span>{pct(it.value)}</span>
+                            </span>
+                          );
+                        })}
                       </div>
-                    </Td>
-                  );
-                })}
-                <Td className="tabular-nums">
-                  {allVals.length > 1 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {allVals.map((it) => {
-                        const isTop = mVal?.column === it.column;
-                        return (
-                          <span
-                            key={it.column}
-                            className={cn(
-                              "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs",
-                              isTop
-                                ? "border-primary/40 bg-primary-container font-semibold text-on-primary-container"
-                                : "border-border bg-surface-muted text-text",
-                            )}
-                          >
-                            <span className={isTop ? "" : "text-muted"}>{it.label}:</span>
-                            <span>{pct(it.value)}</span>
-                          </span>
-                        );
-                      })}
-                    </div>
-                  ) : mVal ? (
-                    <span className="font-medium">{pct(mVal.value)}</span>
-                  ) : (
-                    "—"
-                  )}
-                </Td>
-                <Td>
-                  <Button
-                    variant="link"
-                    size="sm"
-                    onClick={() => setOpen(r)}
-                    aria-label={`Details for row ${r.row}`}
-                  >
-                    Details
-                  </Button>
-                </Td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </Table>
-      <div className="flex items-center justify-between gap-2">
+                    ) : mVal ? (
+                      <span className="font-medium">{pct(mVal.value)}</span>
+                    ) : (
+                      "—"
+                    )}
+                  </Td>
+                  <Td>
+                    <Button
+                      variant="link"
+                      size="sm"
+                      onClick={() => setOpen(r)}
+                      aria-label={`Details for row ${r.row}`}
+                    >
+                      Details
+                    </Button>
+                  </Td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </Table>
+      </div>
+      <div className="flex items-center justify-between gap-2 print:hidden">
         <Button
           variant="outline"
           size="sm"
@@ -730,6 +778,72 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
         >
           Next
         </Button>
+      </div>
+
+      {/* Print / PDF table report: all filtered & sorted rows matching the current table view */}
+      <div className="hidden space-y-4 print:block" data-testid="printable-table-report">
+        <header className="space-y-1 border-b border-border pb-3">
+          <h2 className="text-title-lg">
+            GlucoGuard AI · Batch Results Report ({MODULE_LABEL[module]})
+          </h2>
+          <p className="text-xs text-muted">
+            Research prototype — not a clinical diagnosis tool. {DEMO_TEXT}
+          </p>
+          <p className="text-xs text-muted">
+            Showing {filtered.length} of {rows.length} rows
+            {filterParts.length ? ` · ${filterParts.join(" · ")}` : ""}
+          </p>
+        </header>
+        <Table>
+          <thead>
+            <tr>
+              <Th>Row</Th>
+              <Th>Patient ID</Th>
+              {mods.map((m) => (
+                <Th key={m.code}>Module {m.code}</Th>
+              ))}
+              <Th>{probabilityHeaderLabel(activeMetric, mods)}</Th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((r) => {
+              const mVal = metricValue(r, activeMetric, mods);
+              const allVals =
+                activeMetric && activeMetric.columns.length > 1
+                  ? metricValues(r, activeMetric, mods)
+                  : [];
+              const selectedTierCol = activeMetric?.tierColumn;
+              return (
+                <tr key={`print-${r.row}`}>
+                  <Td className="tabular-nums">{r.row}</Td>
+                  <Td className="font-mono text-xs">{r.patient_id || "—"}</Td>
+                  {mods.map((m) => {
+                    const rawStatus = (r[m.status] || "invalid") as Status;
+                    const tierVal =
+                      selectedTierCol && m.tiers.includes(selectedTierCol)
+                        ? r[selectedTierCol]
+                        : m.tiers.length === 1
+                          ? r[m.tiers[0]!]
+                          : undefined;
+                    return (
+                      <Td key={m.code} className="text-xs">
+                        {STATUS_LABEL[rawStatus] ?? humanize(rawStatus)}
+                        {tierVal ? ` · ${tierVal}` : ""}
+                      </Td>
+                    );
+                  })}
+                  <Td className="tabular-nums text-xs">
+                    {allVals.length > 1
+                      ? allVals.map((it) => `${it.label}: ${pct(it.value)}`).join(" | ")
+                      : mVal
+                        ? pct(mVal.value)
+                        : "—"}
+                  </Td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </Table>
       </div>
       <Sheet
         open={open !== null}
@@ -781,7 +895,7 @@ export function BatchPage() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft">
+      <header className="space-y-2 rounded-2xl border border-outline-variant bg-surface p-6 shadow-soft print:hidden">
         <h1 className="text-headline-md md:text-headline-lg">Batch analysis</h1>
         <p className="max-w-3xl text-body-md text-muted">
           Score a file of people at once. Each row is scored independently: a row with a problem is
@@ -790,7 +904,7 @@ export function BatchPage() {
         </p>
       </header>
 
-      <div className="grid gap-gutter-lg lg:grid-cols-2">
+      <div className="grid gap-gutter-lg lg:grid-cols-2 print:hidden">
         <Card>
           <CardHeader>
             <p className="eyebrow">Step 1 · Template</p>
@@ -901,7 +1015,7 @@ export function BatchPage() {
       </div>
 
       {jobId ? (
-        <Card>
+        <Card className="print:hidden">
           <CardHeader>
             <p className="eyebrow">Step 3 · Progress</p>
             <CardTitle as="h2">3. Job progress</CardTitle>
@@ -952,7 +1066,7 @@ export function BatchPage() {
       ) : null}
 
       {done && summary.data ? (
-        <section aria-labelledby="summary-h" className="space-y-4">
+        <section aria-labelledby="summary-h" className="space-y-4 print:hidden">
           <h2 id="summary-h" className="text-title-lg">
             Summary
           </h2>
