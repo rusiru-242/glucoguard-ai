@@ -149,8 +149,8 @@ export function Layout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="no-print mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
-        <div className="chrome-panel px-4 py-3 md:px-6">
+      <header className="no-print sticky top-0 z-30 mx-auto w-full max-w-6xl px-4 pt-3 pb-2 md:px-6">
+        <div className="chrome-panel px-4 py-3 backdrop-blur-md md:px-6">
           <div className="grid grid-cols-[1fr_auto] items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
             <div className="hidden md:block">
               <Link to="/assess" className={buttonVariants({ size: "sm" })}>
