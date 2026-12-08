@@ -1,6 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import {
   ArrowDownUp,
+  BookmarkCheck,
+  BookmarkPlus,
   Download,
   FileSpreadsheet,
   Loader2,
@@ -9,7 +11,8 @@ import {
   Upload,
   UploadCloud,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 import {
   BATCH_MODULES,
   resultsUrl,
@@ -25,6 +28,7 @@ import {
 import type { Limits, Status } from "@/api/types";
 import { CountBars, type CountDatum } from "@/components/charts/CountBars";
 import { SummaryPieCard, type SummaryPieModule } from "@/components/charts/SummaryPieCard";
+import { LoginCard } from "@/components/LoginCard";
 import { ProblemAlert } from "@/components/ProblemAlert";
 import { DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -35,7 +39,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label, Select } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
 import { Table, Td, Th } from "@/components/ui/table";
-import { downloadTableReportCsv } from "@/lib/batchExport";
+import { buildTableReportCsv, downloadTableReportCsv } from "@/lib/batchExport";
 import {
   distinct,
   filterRows,
@@ -56,6 +60,8 @@ import { riskLevel } from "@/lib/risk";
 import { STATUS_LABEL } from "@/lib/status";
 import { checkFile, MAX_UPLOAD_MB } from "@/lib/upload";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/state/auth";
+import { computeBatchStats, useSavedReports } from "@/state/savedReports";
 
 const PAGE_SIZE = 25;
 
@@ -478,7 +484,19 @@ function probabilityHeaderLabel(
   return `Probability (Module ${m.code}${what ? ` ${humanize(what).toLowerCase()}` : ""})`;
 }
 
-function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
+function ResultsTable({
+  module,
+  csv,
+  datasetName,
+  jobId,
+}: {
+  module: BatchModule;
+  csv: string;
+  datasetName: string;
+  jobId: string;
+}) {
+  const { user } = useAuth();
+  const { recordHistory, saveReport } = useSavedReports();
   const { columns, rows } = useMemo(() => parseCsv(csv), [csv]);
   const mods = useMemo(() => moduleColumns(module, columns), [module, columns]);
   const [filters, setFilters] = useState<Filters>({
@@ -495,6 +513,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<Row | null>(null);
   const [printTarget, setPrintTarget] = useState<"table" | "patient">("table");
+  const [savedNotice, setSavedNotice] = useState(false);
 
   const triggerPrint = (target: "table" | "patient") => {
     setPrintTarget(target);
@@ -554,6 +573,16 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
     </Th>
   );
 
+  const datasetStats = useMemo(
+    () =>
+      computeBatchStats(
+        rows,
+        mods.map((m) => m.status),
+        filtered.length,
+      ),
+    [rows, mods, filtered.length],
+  );
+
   const filterParts: string[] = [];
   if (mods.length > 1 && filters.module !== "all") filterParts.push(`Module ${filters.module}`);
   if (filters.status) {
@@ -568,13 +597,100 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
   }
   if (filters.search.trim()) filterParts.push(`Search: "${filters.search.trim()}"`);
 
+  const buildSnapshot = () => {
+    const tableHeaders = [
+      "Row",
+      "Patient ID",
+      ...mods.map((m) => `Module ${m.code}`),
+      probabilityHeaderLabel(activeMetric, mods),
+    ];
+    const selectedTierCol = activeMetric?.tierColumn;
+    const tableRows = filtered.map((r) => {
+      const mVal = metricValue(r, activeMetric, mods);
+      const allVals =
+        activeMetric && activeMetric.columns.length > 1 ? metricValues(r, activeMetric, mods) : [];
+      return [
+        r.row ?? "",
+        r.patient_id || "—",
+        ...mods.map((m) => {
+          const rawStatus = (r[m.status] || "invalid") as Status;
+          const tierVal =
+            selectedTierCol && m.tiers.includes(selectedTierCol)
+              ? r[selectedTierCol]
+              : m.tiers.length === 1
+                ? r[m.tiers[0]!]
+                : undefined;
+          return `${STATUS_LABEL[rawStatus] ?? humanize(rawStatus)}${tierVal ? ` · ${tierVal}` : ""}`;
+        }),
+        allVals.length > 1
+          ? allVals.map((it) => `${it.label}: ${pct(it.value)}`).join(" | ")
+          : mVal
+            ? pct(mVal.value)
+            : "—",
+      ];
+    });
+    return {
+      jobId,
+      savedBy: user ?? "Admin",
+      datasetName,
+      module,
+      categoryLabel: MODULE_LABEL[module],
+      metricLabel: activeMetric?.label ?? probabilityHeaderLabel(activeMetric, mods),
+      filterSummary: filterParts,
+      stats: datasetStats,
+      csvText: buildTableReportCsv(filtered, mods, activeMetric),
+      tableHeaders,
+      tableRows,
+    };
+  };
+
+  // Automatically store every completed batch analysis in history (in memory only)
+  const recordedJobRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!jobId || rows.length === 0 || recordedJobRef.current === jobId) return;
+    recordedJobRef.current = jobId;
+    recordHistory(buildSnapshot());
+  });
+
+  const handleSaveReport = () => {
+    saveReport(buildSnapshot());
+    setSavedNotice(true);
+  };
+
   return (
     <section aria-labelledby="results-h" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <h2 id="results-h" className="text-title-lg">
           Results
         </h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={filtered.length === 0}
+            onClick={handleSaveReport}
+            data-testid="save-to-reports"
+          >
+            {savedNotice ? (
+              <>
+                <BookmarkCheck aria-hidden /> Saved to Reports
+              </>
+            ) : (
+              <>
+                <BookmarkPlus aria-hidden /> Save to Reports
+              </>
+            )}
+          </Button>
+          {savedNotice ? (
+            <Link
+              to="/report"
+              className="text-xs font-medium text-primary underline"
+              data-testid="view-saved-reports-link"
+            >
+              View in Report →
+            </Link>
+          ) : null}
           <Button
             type="button"
             variant="outline"
@@ -824,17 +940,42 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
         </div>
       ) : (
         <div className="hidden space-y-4 print-only" data-testid="printable-table-report">
-          <header className="space-y-1 border-b border-border pb-3">
+          <header className="space-y-2 border-b border-border pb-3">
             <h2 className="text-title-lg">
               GlucoGuard AI · Batch Results Report ({MODULE_LABEL[module]})
             </h2>
             <p className="text-xs text-muted">
               Research prototype — not a clinical diagnosis tool. {DEMO_TEXT}
             </p>
-            <p className="text-xs text-muted">
-              Showing {filtered.length} of {rows.length} rows
-              {filterParts.length ? ` · ${filterParts.join(" · ")}` : ""}
-            </p>
+            <dl className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-surface-muted/40 p-3 text-xs sm:grid-cols-4">
+              <div>
+                <dt className="text-muted">Dataset</dt>
+                <dd className="font-mono font-semibold break-all">{datasetName}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Total rows</dt>
+                <dd className="font-semibold tabular-nums">
+                  {datasetStats.totalRows.toLocaleString("en-US")} (showing{" "}
+                  {datasetStats.filteredRows.toLocaleString("en-US")})
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted">Valid (scored)</dt>
+                <dd className="font-semibold tabular-nums">
+                  {datasetStats.validRows.toLocaleString("en-US")} ({datasetStats.validPct})
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted">Invalid / Other</dt>
+                <dd className="font-semibold tabular-nums">
+                  {datasetStats.invalidRows.toLocaleString("en-US")} ({datasetStats.invalidPct}) ·{" "}
+                  {datasetStats.otherRows.toLocaleString("en-US")} ({datasetStats.otherPct})
+                </dd>
+              </div>
+            </dl>
+            {filterParts.length ? (
+              <p className="text-xs text-muted">Active filters: {filterParts.join(" · ")}</p>
+            ) : null}
           </header>
           <table className="w-full border-collapse text-left text-xs">
             <thead>
@@ -912,7 +1053,10 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
 }
 
 export function BatchPage() {
-  const [module, setModule] = useState<BatchModule>("combined");
+  const { user } = useAuth();
+  const { activeBatch, setActiveBatch, resumeTarget, setResumeTarget } = useSavedReports();
+  const initialBatch = resumeTarget ?? activeBatch;
+  const [module, setModule] = useState<BatchModule>(initialBatch?.module ?? "combined");
   const limits = useLimits().data;
   // null: the server's default (GET /limits), "high_risk" until it has answered
   const [explainChoice, setExplain] = useState<ExplainMode | null>(null);
@@ -921,19 +1065,42 @@ export function BatchPage() {
     explainChoice && explainAllowed(explainChoice, module, limits) ? explainChoice : serverDefault;
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
-  const [jobId, setJobId] = useState<string | null>(null);
-  const [jobModule, setJobModule] = useState<BatchModule>("combined");
+  const [jobId, setJobId] = useState<string | null>(initialBatch?.jobId ?? null);
+  const [jobModule, setJobModule] = useState<BatchModule>(initialBatch?.module ?? "combined");
+  const [jobFileName, setJobFileName] = useState<string>(
+    initialBatch?.datasetName ?? "uploaded_dataset.csv",
+  );
+  useEffect(() => {
+    if (resumeTarget) {
+      setActiveBatch(resumeTarget);
+      setResumeTarget(null);
+    }
+  }, [resumeTarget, setActiveBatch, setResumeTarget]);
   const upload = useMutation({
     mutationFn: () => uploadBatch(module, file!, explain),
     onSuccess: (r) => {
+      const name = file?.name ?? "uploaded_dataset.csv";
       setJobId(r.job_id);
       setJobModule(module);
+      setJobFileName(name);
+      setActiveBatch({ jobId: r.job_id, module, datasetName: name });
     },
   });
   const job = useJob(jobId);
   const done = job.data?.status === "done";
   const summary = useJobSummary(jobId, done);
   const results = useJobResults(jobId, done);
+
+  if (!user) {
+    return (
+      <div className="py-6">
+        <LoginCard
+          title="Sign in to use Batch analysis"
+          description="Batch CSV/Excel upload and patient-level dataset inspection are restricted to authorised users."
+        />
+      </div>
+    );
+  }
 
   const choose = (f: File) => {
     setFileError(checkFile(f));
@@ -944,6 +1111,7 @@ export function BatchPage() {
     setFile(null);
     setFileError(null);
     setJobId(null);
+    setActiveBatch(null);
     upload.reset();
   };
 
@@ -1127,7 +1295,14 @@ export function BatchPage() {
           <SummaryCharts summary={summary.data.summary as Record<string, unknown>} />
         </section>
       ) : null}
-      {done && results.data ? <ResultsTable module={jobModule} csv={results.data} /> : null}
+      {done && results.data && jobId ? (
+        <ResultsTable
+          module={jobModule}
+          csv={results.data}
+          datasetName={jobFileName}
+          jobId={jobId}
+        />
+      ) : null}
       {results.isError ? <ProblemAlert error={results.error} /> : null}
     </div>
   );

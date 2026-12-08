@@ -5,6 +5,8 @@ import { Layout } from "@/components/Layout";
 import { HomePage } from "@/pages/Home";
 import { NotFoundPage } from "@/pages/NotFound";
 import { AssessmentProvider } from "@/state/assessment";
+import { AuthProvider } from "@/state/auth";
+import { SavedReportsProvider } from "@/state/savedReports";
 import { ThemeProvider } from "@/state/theme";
 
 export const routes: RouteObject[] = [
@@ -34,6 +36,10 @@ export const routes: RouteObject[] = [
         path: "about",
         lazy: () => import("@/pages/About").then((m) => ({ Component: m.AboutPage })),
       },
+      {
+        path: "login",
+        lazy: () => import("@/pages/Login").then((m) => ({ Component: m.LoginPage })),
+      },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
@@ -52,9 +58,13 @@ export function App() {
   return (
     <QueryClientProvider client={client}>
       <ThemeProvider>
-        <AssessmentProvider>
-          <RouterProvider router={router} />
-        </AssessmentProvider>
+        <AuthProvider>
+          <SavedReportsProvider>
+            <AssessmentProvider>
+              <RouterProvider router={router} />
+            </AssessmentProvider>
+          </SavedReportsProvider>
+        </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

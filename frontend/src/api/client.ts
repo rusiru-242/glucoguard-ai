@@ -12,6 +12,17 @@ export const API_BASE_URL: string = (
   import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1"
 ).replace(/\/+$/, "");
 
+/** In-memory Bearer JWT (never persisted to localStorage, sessionStorage, or cookies). */
+let accessToken: string | null = null;
+
+export function setAccessToken(token: string | null): void {
+  accessToken = token;
+}
+
+export function getAccessToken(): string | null {
+  return accessToken;
+}
+
 export const WAKING_MESSAGE =
   "Waking up the server — this can take up to a minute on the free plan. Please try again in " +
   "a moment.";
@@ -57,7 +68,11 @@ export async function request<T>(
         ...rest,
         // never cache prediction traffic in the HTTP cache
         cache: "no-store",
-        headers: { Accept: "application/json", ...(rest.headers ?? {}) },
+        headers: {
+          Accept: "application/json",
+          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+          ...(rest.headers ?? {}),
+        },
       }),
     );
   } catch {

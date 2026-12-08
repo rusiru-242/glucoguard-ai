@@ -1,10 +1,13 @@
-import { ClipboardList, Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ClipboardList, LogIn, LogOut, Menu, Moon, Sun, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { APP_VERSION } from "@/lib/version";
+import { LoginCard } from "@/components/LoginCard";
 import { Logo } from "@/components/Logo";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useOptionalAssessment } from "@/state/assessment";
+import { useAuth } from "@/state/auth";
 import { useTheme } from "@/state/theme";
 import { ServerWake } from "@/components/ServerWake";
 
@@ -60,8 +63,87 @@ function useMenu() {
   return { open, toggle: () => setOpenAt(open ? null : pathname) };
 }
 
+function AuthControls() {
+  const { user, logout } = useAuth();
+  if (!user) {
+    return (
+      <Link
+        to="/login"
+        className={buttonVariants({ variant: "outline", size: "sm" })}
+        data-testid="nav-login"
+      >
+        <LogIn className="size-4" aria-hidden />
+        <span className="hidden sm:inline">Sign in</span>
+      </Link>
+    );
+  }
+  return (
+    <div className="flex items-center gap-1.5">
+      <span
+        className="hidden items-center gap-1 rounded-md bg-primary-container px-2.5 py-1 text-xs font-semibold text-on-primary-container sm:inline-flex"
+        data-testid="nav-user"
+      >
+        <User className="size-3.5" aria-hidden />
+        {user}
+      </span>
+      <button
+        type="button"
+        onClick={logout}
+        className={buttonVariants({ variant: "ghost", size: "sm" })}
+        aria-label="Sign out"
+        data-testid="nav-logout"
+      >
+        <LogOut className="size-4" aria-hidden />
+        <span className="hidden sm:inline">Sign out</span>
+      </button>
+    </div>
+  );
+}
+
 export function Layout() {
   const menu = useMenu();
+  const { user, requireAuth } = useAuth();
+  const assessment = useOptionalAssessment();
+  const { pathname } = useLocation();
+  const prevPathRef = useRef(pathname);
+
+  // Leaving /report to another navbar route closes the open report view while keeping it in history
+  useEffect(() => {
+    if (prevPathRef.current === "/report" && pathname !== "/report") {
+      assessment?.closeActiveReport();
+    }
+    prevPathRef.current = pathname;
+  }, [pathname, assessment]);
+
+  if (requireAuth && !user) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <header className="no-print mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 md:px-6">
+          <div className="flex items-center gap-3">
+            <Logo />
+            <span className="leading-tight">
+              <span className="block text-title-lg text-fg">GlucoGuard AI</span>
+              <span className="block text-label-sm text-muted">Detect → Protect → Predict</span>
+            </span>
+          </div>
+          <ThemeToggle />
+        </header>
+        <main
+          id="main"
+          className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-4 py-10 md:px-6"
+        >
+          <LoginCard
+            title="Sign in to GlucoGuard AI"
+            description="Enter your authorised username and password to access the platform."
+          />
+        </main>
+        <footer className="no-print border-t border-border/60 py-4 text-center text-xs text-muted">
+          GlucoGuard AI v{APP_VERSION} · Research prototype — not a clinical diagnosis tool.
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="skip-link">
@@ -80,6 +162,7 @@ export function Layout() {
               <Brand />
             </div>
             <div className="flex items-center gap-2 justify-self-end">
+              <AuthControls />
               <ThemeToggle />
               <button
                 type="button"

@@ -6,6 +6,7 @@ Every setting has a safe local-development default; see ``.env.example``.
 from __future__ import annotations
 
 import re
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -86,6 +87,13 @@ class Settings(BaseSettings):
     frontend_dist: Path | None = None
     api_key: str | None = None  # if set, every /api/v1 request needs X-API-Key
     hsts: bool = False  # send Strict-Transport-Security (only when served over HTTPS)
+
+    # JWT authentication (HS256; /api/v1/auth/login issues signed Bearer tokens)
+    jwt_secret: str = Field(default_factory=lambda: secrets.token_hex(32))
+    jwt_expire_minutes: int = 480
+    auth_username: str = "Rusiru"
+    auth_password: str = "Rusiru@123"
+    auth_required: bool = False  # if true, protected endpoints require a valid Bearer JWT
 
     # Rate limiting (per client, in-process token buckets; see backend/app/security.py)
     rate_limit_enabled: bool = True

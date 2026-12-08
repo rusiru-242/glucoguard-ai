@@ -21,14 +21,14 @@ from backend.app.config import API_PREFIX, Settings, get_settings
 from backend.app.db.session import make_engine, session_factory, upgrade, upgrade_url
 from backend.app.db.store import RecordStore
 from backend.app.db.url import migration_url
-from backend.app.deps import require_api_key
+from backend.app.deps import require_api_key, require_jwt
 from backend.app.errors import install_error_handlers
 from backend.app.frontend import mount_frontend
 from backend.app.jobs.runner import JobRunner, cleanup_expired, cleanup_loop, fail_interrupted
 from backend.app.jobs.worker import WorkerConfig
 from backend.app.log import get_api_logger, log_event, setup_api_logging
 from backend.app.middleware import RequestIdMiddleware
-from backend.app.routers import batch, combined, models, predict, system, templates
+from backend.app.routers import auth, batch, combined, models, predict, system, templates
 from backend.app.security import RateLimitMiddleware, SecurityHeadersMiddleware
 from backend.app.services.registry import ModelRegistry, ModulePaths, RegistryError
 
@@ -43,6 +43,7 @@ Every prediction response carries a `disclaimer` and the `model_versions` it use
 """
 TAGS = [
     {"name": "system", "description": "Liveness and readiness"},
+    {"name": "auth", "description": "JWT authentication (login and current user)"},
     {"name": "models", "description": "Served models, evaluation and global explanations"},
     {"name": "module A - early detection", "description": "Screening estimate (not a diagnosis)"},
     {"name": "module B - complications", "description": "Complication associations"},
@@ -172,14 +173,15 @@ def create_app(
             allow_origins=settings.cors_origin_list,
             allow_origin_regex=settings.cors_origin_regex,
             allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-            allow_headers=["Content-Type", "X-API-Key", "X-Request-ID"],
+            allow_headers=["Content-Type", "Authorization", "X-API-Key", "X-Request-ID"],
             expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],
         )
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.hsts)
     app.add_middleware(RequestIdMiddleware)
 
     app.include_router(system.router, prefix=API_PREFIX)
-    protected = [Depends(require_api_key)]
+    app.include_router(auth.router, prefix=API_PREFIX)
+    protected = [Depends(require_api_key), Depends(require_jwt)]
     routers: list[APIRouter] = [
         models.router,
         predict.router,

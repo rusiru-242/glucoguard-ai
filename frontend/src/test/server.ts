@@ -89,6 +89,25 @@ export const handlers = [
   http.get(url("/batch/jobs/:id/results"), () =>
     HttpResponse.text(batchResults, { headers: { "content-type": "text/csv" } }),
   ),
+  http.post(url("/auth/login"), async ({ request }) => {
+    const body = (await request.json()) as { username?: string; password?: string };
+    if (body.username === "Rusiru" && body.password === "Rusiru@123") {
+      return HttpResponse.json({
+        access_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJSdXNpcnUifQ.mock-sig",
+        token_type: "bearer",
+        expires_in: 28800,
+        username: "Rusiru",
+      });
+    }
+    return problem(401, "Unauthorized", "Invalid username or password.");
+  }),
+  http.get(url("/auth/me"), ({ request }) => {
+    const auth = request.headers.get("authorization") ?? "";
+    if (!auth.startsWith("Bearer ")) {
+      return problem(401, "Unauthorized", "A valid Bearer JWT is required.");
+    }
+    return HttpResponse.json({ username: "Rusiru", exp: Math.floor(Date.now() / 1000) + 3600 });
+  }),
 ];
 
 export const server = setupServer(...handlers);

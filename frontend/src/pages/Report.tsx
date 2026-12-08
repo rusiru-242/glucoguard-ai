@@ -8,9 +8,20 @@
  * page 1 summary (at a glance, data completeness), information provided, module details, and
  * "How to read this report" last.
  */
-import { Download, FilePlus2, FlaskConical, Stethoscope, TestTube2 } from "lucide-react";
+import {
+  Bookmark,
+  BookmarkCheck,
+  Download,
+  FilePlus2,
+  FlaskConical,
+  History,
+  Pencil,
+  Stethoscope,
+  TestTube2,
+  Trash2,
+} from "lucide-react";
 import { useEffect, useId } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useEvaluation, useModels, useResearchComplications } from "@/api/hooks";
 import type {
   Complication,
@@ -29,7 +40,9 @@ import { RiskBadge } from "@/components/RiskBadge";
 import { StatusBadge } from "@/components/StatusBadge";
 import { HowToRead } from "@/components/report/HowToRead";
 import { InformationProvided } from "@/components/report/InformationProvided";
+import { PatientHistorySection } from "@/components/report/PatientHistorySection";
 import { PrintPageStyle } from "@/components/report/PrintPageStyle";
+import { SavedBatchReports } from "@/components/report/SavedBatchReports";
 import { AtAGlance, Completeness } from "@/components/report/Summary";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -474,7 +487,14 @@ export function ReportPage() {
     setPreparedFor,
     researchView,
     setResearchView,
+    history,
+    closeActiveReport,
+    loadForEdit,
+    toggleSaveHistory,
+    deleteHistoryEntry,
   } = useAssessment();
+  const navigate = useNavigate();
+  const currentEntry = history.find((e) => e.id === reportId);
   const preparedId = useId();
   const bDiagnosed = result?.modules.complications.status === "ok";
   // the research models' own inputs are asked only in Research view on the form: without
@@ -501,15 +521,21 @@ export function ReportPage() {
 
   if (!result) {
     return (
-      <div className="space-y-4">
-        <h1 className="text-headline-lg">Patient report</h1>
-        <Alert tone="info" title="No report yet">
-          Reports are kept in this tab’s memory only.{" "}
-          <Link to="/assess" className="text-primary underline">
-            Start an assessment
-          </Link>{" "}
-          to create one.
-        </Alert>
+      <div className="space-y-8">
+        <div className="no-print space-y-4">
+          <h1 className="text-headline-lg">Patient report</h1>
+          {history.length === 0 ? (
+            <Alert tone="info" title="No report yet">
+              Reports are kept in this tab’s memory only.{" "}
+              <Link to="/assess" className="text-primary underline">
+                Start an assessment
+              </Link>{" "}
+              to create one.
+            </Alert>
+          ) : null}
+        </div>
+        <PatientHistorySection />
+        <SavedBatchReports />
       </div>
     );
   }
@@ -551,14 +577,64 @@ export function ReportPage() {
               />
               Research view
             </label>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={closeActiveReport}
+              data-testid="active-report-history"
+            >
+              <History aria-hidden /> All reports ({history.length})
+            </Button>
             <Button variant="outline" onClick={() => printReport(fileName)}>
               <Download aria-hidden /> Download PDF
             </Button>
+            {reportId ? (
+              <Button
+                type="button"
+                variant={currentEntry?.saved ? "default" : "outline"}
+                onClick={() => toggleSaveHistory(reportId)}
+                data-testid="active-report-save"
+              >
+                {currentEntry?.saved ? (
+                  <>
+                    <BookmarkCheck aria-hidden /> Saved
+                  </>
+                ) : (
+                  <>
+                    <Bookmark aria-hidden /> Save
+                  </>
+                )}
+              </Button>
+            ) : null}
+            {reportId ? (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  loadForEdit(reportId);
+                  navigate("/assess");
+                }}
+                data-testid="active-report-edit"
+              >
+                <Pencil aria-hidden /> Edit / Continue
+              </Button>
+            ) : null}
             <Button asChild>
               <Link to="/assess">
                 <FilePlus2 aria-hidden /> Back to the form
               </Link>
             </Button>
+            {reportId ? (
+              <Button
+                type="button"
+                variant="ghost"
+                aria-label="Delete this report"
+                onClick={() => deleteHistoryEntry(reportId)}
+                data-testid="active-report-delete"
+              >
+                <Trash2 aria-hidden />
+              </Button>
+            ) : null}
           </div>
         </div>
         <dl className="grid gap-x-6 gap-y-1 text-body-md sm:grid-cols-2 lg:grid-cols-4 print:grid-cols-4">
@@ -642,6 +718,11 @@ export function ReportPage() {
       </section>
 
       <HowToRead versions={result.model_versions} />
+
+      <div className="no-print space-y-8 border-t border-border pt-6">
+        <PatientHistorySection />
+        <SavedBatchReports />
+      </div>
     </article>
   );
 }

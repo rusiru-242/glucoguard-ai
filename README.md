@@ -22,6 +22,15 @@ free plans: after 15 minutes without visitors the API sleeps, and the first visi
 [documentation/deployment_render_vercel.md](documentation/deployment_render_vercel.md) (Render +
 Vercel + Neon); other targets in [documentation/deployment.md](documentation/deployment.md).
 
+### Demo login
+
+Signing in is required to access the GlucoGuard AI web app (no email verification needed):
+
+| Field | Demo value |
+|---|---|
+| Username | `Rusiru` |
+| Password | `Rusiru@123` |
+
 ## Overview
 
 GlucoGuard AI explores how machine learning can support diabetes care at three stages:

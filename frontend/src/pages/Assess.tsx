@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FormProvider, useForm, useWatch, type FieldErrors, type Resolver } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { usePredictCombined } from "@/api/hooks";
 import { DiagnosisInput, FieldInput } from "@/components/FieldInput";
 import { ProvidedList } from "@/components/ProvidedList";
@@ -274,12 +274,19 @@ export function AssessPage() {
               required for the modules that will run
             </p>
           </div>
-          <span
-            className="rounded-full bg-primary-container px-3 py-1 text-label-md text-on-primary-container tabular-nums"
-            data-testid="step-counter"
-          >
-            Step {step + 1} of {STEP_KEYS.length}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {assessment.result ? (
+              <Button asChild variant="outline" size="sm" data-testid="view-last-report">
+                <Link to="/report">View last report →</Link>
+              </Button>
+            ) : null}
+            <span
+              className="rounded-full bg-primary-container px-3 py-1 text-label-md text-on-primary-container tabular-nums"
+              data-testid="step-counter"
+            >
+              Step {step + 1} of {STEP_KEYS.length}
+            </span>
+          </div>
         </div>
         <div
           className="flex flex-wrap items-center gap-2 border-t border-outline-variant pt-4"

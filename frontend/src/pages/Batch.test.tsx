@@ -2,6 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http } from "msw";
 import { describe, expect, it, vi } from "vitest";
+import type { CombinedResult } from "@/api/types";
 import { buildTableReportCsv } from "@/lib/batchExport";
 import { moduleColumns, probabilityMetrics } from "@/lib/batchResults";
 import { parseCsv } from "@/lib/csv";
@@ -290,6 +291,76 @@ describe("batch page", () => {
     const exported = buildTableReportCsv(parsed.rows, bMods, overall);
     expect(exported).toContain("Highest Risk %,Highest Risk Source");
     expect(exported).toContain("pat-kidney,Estimate available,81.0%,Kidney");
+
+    // Verify PDF header includes dataset name and valid/invalid counts & percentages
+    const printable = screen.getByTestId("printable-table-report");
+    expect(within(printable).getByText("people.csv")).toBeInTheDocument();
+    expect(within(printable).getByText(/3 \(75\.0%\)/)).toBeInTheDocument();
+
+    // Save to Reports and verify it appears on /report with category, saved, and delete controls
+    await user.click(screen.getByTestId("save-to-reports"));
+    await user.click(screen.getByTestId("view-saved-reports-link"));
+    await screen.findByTestId("saved-batch-reports");
+    expect(screen.getByTestId("saved-reports-count")).toHaveTextContent("1 of 1 saved report(s)");
+    await user.selectOptions(screen.getByLabelText("Saved filter"), "saved");
+    expect(screen.getByTestId("saved-reports-count")).toHaveTextContent("1 of 1 saved report(s)");
+    await user.selectOptions(screen.getByLabelText("Category"), "early-detection");
+    expect(screen.getByTestId("saved-reports-count")).toHaveTextContent("0 of 1 saved report(s)");
+    await user.selectOptions(screen.getByLabelText("Category"), "complications");
+    expect(screen.getByTestId("saved-reports-count")).toHaveTextContent("1 of 1 saved report(s)");
+
+    // Delete batch report removes it from history
+    await user.click(screen.getByRole("button", { name: /Delete saved report people\.csv/ }));
+    expect(await screen.findByText(/No batch analyses yet/)).toBeInTheDocument();
+  });
+
+  it("supports filtering, editing/continuing, and deleting patient assessment history on /report", async () => {
+    const user = userEvent.setup();
+    renderAt("/report", {
+      request: {
+        patient_id: "demo-hist-1",
+        demographics: { age_years: 45, sex: "female" },
+        diabetes: { diagnosed_diabetes: false },
+      },
+      result: fixtures.combined as unknown as CombinedResult,
+    });
+    const hist = await screen.findByTestId("patient-history-section");
+    expect(within(hist).getByTestId("patient-history-count")).toHaveTextContent(
+      "1 of 1 patient assessment(s)",
+    );
+
+    // Filter by Saved only -> 0 until saved, then 1 after saving
+    await user.selectOptions(within(hist).getByLabelText("Saved filter"), "saved");
+    expect(within(hist).getByTestId("patient-history-count")).toHaveTextContent(
+      "0 of 1 patient assessment(s)",
+    );
+    await user.selectOptions(within(hist).getByLabelText("Saved filter"), "all");
+    await user.click(within(hist).getByRole("button", { name: /^Save$/ }));
+    await user.selectOptions(within(hist).getByLabelText("Saved filter"), "saved");
+    expect(within(hist).getByTestId("patient-history-count")).toHaveTextContent(
+      "1 of 1 patient assessment(s)",
+    );
+
+    // Delete patient assessment removes it from history and clears active report
+    await user.click(within(hist).getByRole("button", { name: /Delete patient assessment/ }));
+    expect(await screen.findByText("No report yet")).toBeInTheDocument();
+  });
+
+  it("requires username and password sign in before entering the app", async () => {
+    const user = userEvent.setup();
+    renderAt("/", undefined, { user: null });
+    expect(await screen.findByTestId("login-card")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Primary" })).not.toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Username"), "Rusiru");
+    await user.type(screen.getByLabelText("Password"), "wrong");
+    await user.click(screen.getByTestId("login-submit"));
+    expect(await screen.findByText("Invalid username or password.")).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText("Password"));
+    await user.type(screen.getByLabelText("Password"), "Rusiru@123");
+    await user.click(screen.getByTestId("login-submit"));
+    expect(await screen.findByTestId("nav-user")).toHaveTextContent("Rusiru");
   });
 });
 
