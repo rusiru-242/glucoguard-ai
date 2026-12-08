@@ -121,6 +121,45 @@ describe("batch page", () => {
     await user.click(screen.getByRole("button", { name: /Patient ID/ }));
     expect(ids()[0]).toBe("demo-005");
   });
+
+  it("shows three pie chart cards below combined summary and an expanded pie card for a single module", async () => {
+    const { user } = await setup();
+    await upload(user, csv());
+    const combinedPies = await screen.findByTestId("combined-pie-charts");
+    expect(within(combinedPies).getByTestId("summary-pie-early_detection")).toBeInTheDocument();
+    expect(within(combinedPies).getByTestId("summary-pie-complications")).toBeInTheDocument();
+    expect(within(combinedPies).getByTestId("summary-pie-readmission")).toBeInTheDocument();
+  });
+
+  it("renders an expanded pie chart with explanations and counts for single-module batch", async () => {
+    server.use(
+      http.get(url(`/batch/jobs/${JOB_ID}/summary`), () =>
+        Response.json({
+          job_id: JOB_ID,
+          module: "A",
+          summary: {
+            modules: {
+              early_detection: {
+                status: { ok: 27, invalid: 16, not_applicable: 7 },
+                risk_category: { "Lower risk": 10, "Elevated risk": 17 },
+                recommend_lab_test: 12,
+                rows_missing_required: 0,
+              },
+            },
+          },
+        }),
+      ),
+    );
+    const { user } = await setup();
+    await user.click(screen.getByRole("radio", { name: /Module A/ }));
+    await upload(user, csv());
+    const pieCard = await screen.findByTestId("summary-pie-early_detection");
+    expect(screen.queryByTestId("combined-pie-charts")).not.toBeInTheDocument();
+    expect(within(pieCard).getByText(/27 of 50 rows \(54\.0%\)/)).toBeInTheDocument();
+    expect(
+      within(pieCard).getByText(/Eligible rows that received a calibrated risk estimate/),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("deployment limits (GET /limits)", () => {

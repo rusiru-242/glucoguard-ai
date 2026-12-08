@@ -23,6 +23,7 @@ import {
 } from "@/api/hooks";
 import type { Limits, Status } from "@/api/types";
 import { CountBars, type CountDatum } from "@/components/charts/CountBars";
+import { SummaryPieCard, type SummaryPieModule } from "@/components/charts/SummaryPieCard";
 import { ProblemAlert } from "@/components/ProblemAlert";
 import { DEMO_TEXT } from "@/components/ResearchBanner";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -190,54 +191,93 @@ const SUMMARY_TITLES: Record<string, string> = {
   readmission: "Module C · Readmission",
 };
 
+function toPieModule(key: string, m: SummaryModule): SummaryPieModule {
+  return {
+    key,
+    title: SUMMARY_TITLES[key] ?? key,
+    statusData: toData(m.status),
+    riskData: toTierData(m.risk_category),
+    complications: m.complications
+      ? Object.entries(m.complications).map(([c, v]) => ({
+          key: c,
+          label: humanize(c),
+          riskData: toTierData(v.risk_category),
+        }))
+      : undefined,
+    recommendLabTest: m.recommend_lab_test,
+    inTop20Percent: m.in_top_20_percent,
+    rowsMissingRequired: m.rows_missing_required,
+  };
+}
+
 function SummaryCharts({ summary }: { summary: Record<string, unknown> }) {
   const modules = (summary.modules ?? {}) as Record<string, SummaryModule>;
+  const entries = Object.entries(modules);
+  const pieModules = entries.map(([key, m]) => toPieModule(key, m));
+  const isSingle = entries.length === 1;
+
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
-      {Object.entries(modules).map(([key, m]) => (
-        <Card key={key}>
-          <CardHeader>
-            <CardTitle as="h3" className="text-title-md">
-              {SUMMARY_TITLES[key] ?? key}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <CountBars title="Rows by status" data={toData(m.status)} />
-            {m.risk_category && Object.keys(m.risk_category).length ? (
-              <CountBars title="Rows by risk tier" data={toTierData(m.risk_category)} tiers />
-            ) : null}
-            {m.complications
-              ? Object.entries(m.complications).map(([c, v]) => (
-                  <CountBars
-                    key={c}
-                    title={`${humanize(c)}: risk tier`}
-                    data={toTierData(v.risk_category)}
-                    tiers
-                  />
-                ))
-              : null}
-            {typeof m.recommend_lab_test === "number" ? (
-              <p className="text-body-md">
-                “Consider an HbA1c or fasting glucose test”: <strong>{m.recommend_lab_test}</strong>{" "}
-                rows
-              </p>
-            ) : null}
-            {typeof m.in_top_20_percent === "number" ? (
-              <p className="text-body-md">
-                Top 20% flag: <strong>{m.in_top_20_percent}</strong> rows
-              </p>
-            ) : null}
-            {typeof m.rows_missing_required === "number" ? (
-              <p className="text-body-md" data-testid={`missing-required-${key}`}>
-                Rows missing required inputs: <strong>{m.rows_missing_required}</strong>
-                <span className="block text-body-sm text-muted">
-                  Scored anyway; those estimates are less certain.
-                </span>
-              </p>
-            ) : null}
-          </CardContent>
-        </Card>
-      ))}
+    <div className="space-y-6">
+      <div className="grid gap-6 lg:grid-cols-3">
+        {entries.map(([key, m]) => (
+          <Card key={key}>
+            <CardHeader>
+              <CardTitle as="h3" className="text-title-md">
+                {SUMMARY_TITLES[key] ?? key}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <CountBars title="Rows by status" data={toData(m.status)} />
+              {m.risk_category && Object.keys(m.risk_category).length ? (
+                <CountBars title="Rows by risk tier" data={toTierData(m.risk_category)} tiers />
+              ) : null}
+              {m.complications
+                ? Object.entries(m.complications).map(([c, v]) => (
+                    <CountBars
+                      key={c}
+                      title={`${humanize(c)}: risk tier`}
+                      data={toTierData(v.risk_category)}
+                      tiers
+                    />
+                  ))
+                : null}
+              {typeof m.recommend_lab_test === "number" ? (
+                <p className="text-body-md">
+                  “Consider an HbA1c or fasting glucose test”:{" "}
+                  <strong>{m.recommend_lab_test}</strong> rows
+                </p>
+              ) : null}
+              {typeof m.in_top_20_percent === "number" ? (
+                <p className="text-body-md">
+                  Top 20% flag: <strong>{m.in_top_20_percent}</strong> rows
+                </p>
+              ) : null}
+              {typeof m.rows_missing_required === "number" ? (
+                <p className="text-body-md" data-testid={`missing-required-${key}`}>
+                  Rows missing required inputs: <strong>{m.rows_missing_required}</strong>
+                  <span className="block text-body-sm text-muted">
+                    Scored anyway; those estimates are less certain.
+                  </span>
+                </p>
+              ) : null}
+            </CardContent>
+          </Card>
+        ))}
+        {isSingle && pieModules[0] ? (
+          <SummaryPieCard module={pieModules[0]} mode="expanded" />
+        ) : null}
+      </div>
+
+      {!isSingle && pieModules.length > 1 ? (
+        <div className="space-y-3" data-testid="combined-pie-charts">
+          <h3 className="text-title-md">Distribution pie charts</h3>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {pieModules.map((pm) => (
+              <SummaryPieCard key={pm.key} module={pm} mode="compact" />
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
