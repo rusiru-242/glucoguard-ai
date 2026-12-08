@@ -108,11 +108,11 @@ export function SavedBatchReports({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="saved-batch-reports-h" className="text-headline-sm text-fg">
-              Batch analysis history &amp; saved reports
+              Batch reports
             </h2>
             <p className="text-body-sm text-muted">
-              Every batch analysis is recorded automatically — filter by saved status, category,
-              date, or dataset name, continue in Batch, export CSV/PDF, or delete.
+              Every batch report is saved to your account automatically — filter by saved status,
+              category, date, or dataset name, continue in Batch, export CSV/PDF, or delete.
             </p>
           </div>
           {user ? (
@@ -156,8 +156,8 @@ export function SavedBatchReports({
                   value={savedFilter}
                   onChange={(e) => setSavedFilter(e.target.value as "all" | "saved")}
                 >
-                  <option value="all">All analyses</option>
-                  <option value="saved">Saved only</option>
+                  <option value="all">All batch reports</option>
+                  <option value="saved">Saved reports only</option>
                 </Select>
               </div>
               <div className="space-y-1">

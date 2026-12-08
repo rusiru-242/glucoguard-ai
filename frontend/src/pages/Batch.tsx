@@ -688,7 +688,7 @@ function ResultsTable({
               className="text-xs font-medium text-primary underline"
               data-testid="view-saved-reports-link"
             >
-              View in Report →
+              View in Reports →
             </Link>
           ) : null}
           <Button

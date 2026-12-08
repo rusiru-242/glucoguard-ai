@@ -523,14 +523,14 @@ export function ReportPage() {
     return (
       <div className="space-y-8">
         <div className="no-print space-y-4">
-          <h1 className="text-headline-lg">Patient report</h1>
+          <h1 className="text-headline-lg">Reports</h1>
           {history.length === 0 ? (
             <Alert tone="info" title="No report yet">
-              Reports are kept in this tab’s memory only.{" "}
+              Patient reports and batch reports saved to your account appear here.{" "}
               <Link to="/assess" className="text-primary underline">
                 Start an assessment
               </Link>{" "}
-              to create one.
+              to create a patient report.
             </Alert>
           ) : null}
         </div>

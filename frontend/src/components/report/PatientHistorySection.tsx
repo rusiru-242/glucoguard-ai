@@ -71,11 +71,11 @@ export function PatientHistorySection() {
     >
       <div>
         <h2 id="patient-history-h" className="text-headline-sm text-fg">
-          Patient assessment history
+          Patient reports
         </h2>
         <p className="text-body-sm text-muted">
-          Filter past individual assessments by saved status, patient name/ID, module, or date —
-          re-open any report, edit inputs to continue, or delete it.
+          Filter past individual patient reports by saved status, patient name/ID, category, or date
+          — re-open any report, edit inputs to continue, or delete it.
         </p>
       </div>
 
@@ -87,8 +87,8 @@ export function PatientHistorySection() {
             value={savedFilter}
             onChange={(e) => setSavedFilter(e.target.value as "all" | "saved")}
           >
-            <option value="all">All assessments</option>
-            <option value="saved">Saved only</option>
+            <option value="all">All reports</option>
+            <option value="saved">Saved reports only</option>
           </Select>
         </div>
         <div className="space-y-1">

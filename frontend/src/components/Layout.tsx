@@ -14,7 +14,7 @@ import { ServerWake } from "@/components/ServerWake";
 const NAV = [
   { to: "/", label: "Home", end: true },
   { to: "/assess", label: "Assessment" },
-  { to: "/report", label: "Report" },
+  { to: "/report", label: "Reports" },
   { to: "/batch", label: "Batch" },
   { to: "/models", label: "Model performance" },
   { to: "/about", label: "Methods & limitations" },
