@@ -1,10 +1,11 @@
 /**
  * Batch results table model: which columns hold each module's status, risk tiers and
  * probabilities. Column names come from the predictors' batch output (plain for one module,
- * `a_` / `b_` / `c_` prefixed for combined jobs). Filtering and sorting only.
+ * `a_` / `b_` / `c_` prefixed for combined jobs). Filtering, disorder/metric selection and sorting.
  */
 import type { BatchModule } from "@/api/hooks";
 import type { Row } from "./csv";
+import { humanize } from "./format";
 
 export type ModuleCode = "A" | "B" | "C";
 
@@ -14,6 +15,23 @@ export interface ModuleColumns {
   status: string;
   tiers: string[];
   probabilities: string[];
+}
+
+export interface ProbabilityMetric {
+  id: string;
+  label: string;
+  shortLabel: string;
+  module: ModuleCode | "all";
+  columns: string[];
+  tierColumn?: string;
+}
+
+export interface RowProbabilityItem {
+  column: string;
+  module: ModuleCode;
+  label: string;
+  probability: number | null;
+  tier?: string;
 }
 
 const TITLES: Record<ModuleCode, string> = {
@@ -26,6 +44,28 @@ const SINGLE: Record<Exclude<BatchModule, "combined">, ModuleCode> = {
   complications: "B",
   readmission: "C",
 };
+
+const DISORDER_LABEL: Record<string, string> = {
+  kidney_reduced: "Kidney",
+  kidney_full: "Kidney (full)",
+  kidney: "Kidney",
+  cardiovascular: "Cardiovascular",
+  eye: "Eye (Retinopathy)",
+  neuropathy: "Neuropathy",
+  cv_survival: "CV survival",
+};
+
+export function probabilityColumnName(col: string, code: ModuleCode): string {
+  const stem = col.replace(/^[abc]_/, "").replace(/_?probability$/, "");
+  if (!stem) return TITLES[code];
+  return DISORDER_LABEL[stem] ?? humanize(stem);
+}
+
+export function tierColumnFor(probCol: string, tiers: string[]): string | undefined {
+  const direct = probCol.replace(/probability$/, "risk_category");
+  if (tiers.includes(direct)) return direct;
+  return tiers.length === 1 ? tiers[0] : undefined;
+}
 
 export function moduleColumns(module: BatchModule, columns: string[]): ModuleColumns[] {
   const codes: [ModuleCode, string][] =
@@ -55,6 +95,94 @@ export function moduleColumns(module: BatchModule, columns: string[]): ModuleCol
     }));
 }
 
+export function probabilityMetrics(
+  mods: ModuleColumns[],
+  moduleFilter: ModuleCode | "all" = "all",
+): ProbabilityMetric[] {
+  const scope = moduleFilter === "all" ? mods : mods.filter((m) => m.code === moduleFilter);
+  const allCols = scope.flatMap((m) => m.probabilities);
+  if (!allCols.length) return [];
+
+  const out: ProbabilityMetric[] = [];
+  const multiModule = scope.length > 1;
+
+  if (allCols.length > 1) {
+    out.push({
+      id: "overall",
+      label: multiModule
+        ? "Overall (highest risk % across all)"
+        : "Overall (highest complication %)",
+      shortLabel: "Overall highest",
+      module: multiModule ? "all" : scope[0]!.code,
+      columns: allCols,
+    });
+  }
+
+  for (const m of scope) {
+    if (multiModule && m.probabilities.length > 1) {
+      out.push({
+        id: `${m.code}_overall`,
+        label: `Module ${m.code} · Overall ${m.title.toLowerCase()} (highest %)`,
+        shortLabel: `Module ${m.code} highest`,
+        module: m.code,
+        columns: m.probabilities,
+      });
+    }
+    for (const col of m.probabilities) {
+      const short = probabilityColumnName(col, m.code);
+      out.push({
+        id: col,
+        label: multiModule ? `Module ${m.code} · ${short}` : short,
+        shortLabel: short,
+        module: m.code,
+        columns: [col],
+        tierColumn: tierColumnFor(col, m.tiers),
+      });
+    }
+  }
+  return out;
+}
+
+export function metricValue(
+  row: Row,
+  metric: ProbabilityMetric | undefined,
+  mods: ModuleColumns[],
+): { value: number; column: string; sourceLabel: string } | null {
+  if (!metric) return null;
+  let best: { value: number; column: string; sourceLabel: string } | null = null;
+  for (const col of metric.columns) {
+    const v = Number.parseFloat(row[col] ?? "");
+    if (Number.isNaN(v)) continue;
+    if (best === null || v > best.value) {
+      const mod = mods.find((m) => m.probabilities.includes(col));
+      best = {
+        value: v,
+        column: col,
+        sourceLabel: probabilityColumnName(col, mod?.code ?? "B"),
+      };
+    }
+  }
+  return best;
+}
+
+export function rowProbabilityBreakdown(row: Row, mods: ModuleColumns[]): RowProbabilityItem[] {
+  const items: RowProbabilityItem[] = [];
+  for (const m of mods) {
+    for (const col of m.probabilities) {
+      const parsed = Number.parseFloat(row[col] ?? "");
+      const tierCol = tierColumnFor(col, m.tiers);
+      items.push({
+        column: col,
+        module: m.code,
+        label: probabilityColumnName(col, m.code),
+        probability: Number.isNaN(parsed) ? null : parsed,
+        tier: tierCol ? row[tierCol] || undefined : undefined,
+      });
+    }
+  }
+  return items;
+}
+
 export interface Filters {
   module: ModuleCode | "all";
   status: string;
@@ -64,13 +192,24 @@ export interface Filters {
 
 export type SortKey = "row" | "patient_id" | "status" | "probability";
 
-export function filterRows(rows: Row[], mods: ModuleColumns[], f: Filters): Row[] {
+export function filterRows(
+  rows: Row[],
+  mods: ModuleColumns[],
+  f: Filters,
+  activeMetric?: ProbabilityMetric,
+): Row[] {
   const scope = f.module === "all" ? mods : mods.filter((m) => m.code === f.module);
   const q = f.search.trim().toLowerCase();
   return rows.filter((r) => {
     if (q && !(r.patient_id ?? "").toLowerCase().includes(q)) return false;
     if (f.status && !scope.some((m) => r[m.status] === f.status)) return false;
-    if (f.tier && !scope.some((m) => m.tiers.some((t) => r[t] === f.tier))) return false;
+    if (f.tier) {
+      if (activeMetric?.tierColumn) {
+        if (r[activeMetric.tierColumn] !== f.tier) return false;
+      } else if (!scope.some((m) => m.tiers.some((t) => r[t] === f.tier))) {
+        return false;
+      }
+    }
     return true;
   });
 }
@@ -80,8 +219,28 @@ export function sortRows(
   mods: ModuleColumns[],
   key: SortKey,
   dir: "asc" | "desc",
+  activeMetric?: ProbabilityMetric,
 ): Row[] {
   const first = mods[0];
+  const sign = dir === "asc" ? 1 : -1;
+
+  if (key === "probability") {
+    const probOf = (r: Row): number | null => {
+      if (activeMetric) return metricValue(r, activeMetric, mods)?.value ?? null;
+      const col = first?.probabilities[0];
+      const v = col ? Number.parseFloat(r[col] ?? "") : Number.NaN;
+      return Number.isNaN(v) ? null : v;
+    };
+    return [...rows].sort((a, b) => {
+      const va = probOf(a);
+      const vb = probOf(b);
+      if (va === null && vb === null) return Number(a.row) - Number(b.row);
+      if (va === null) return 1; // keep unscored rows at the bottom in both asc and desc
+      if (vb === null) return -1;
+      return (va - vb) * sign;
+    });
+  }
+
   const value = (r: Row): string | number => {
     switch (key) {
       case "row":
@@ -90,14 +249,8 @@ export function sortRows(
         return r.patient_id ?? "";
       case "status":
         return first ? (r[first.status] ?? "") : "";
-      case "probability": {
-        const col = first?.probabilities[0];
-        const v = col ? Number.parseFloat(r[col] ?? "") : Number.NaN;
-        return Number.isNaN(v) ? -1 : v;
-      }
     }
   };
-  const sign = dir === "asc" ? 1 : -1;
   return [...rows].sort((a, b) => {
     const va = value(a);
     const vb = value(b);

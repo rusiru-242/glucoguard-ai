@@ -160,6 +160,107 @@ describe("batch page", () => {
       within(pieCard).getByText(/Eligible rows that received a calibrated risk estimate/),
     ).toBeInTheDocument();
   });
+
+  it("sorts by percentage ascending/descending, selects individual disorders, and shows all 4 disorders in Details", async () => {
+    const bCsv = [
+      "row,patient_id,status,kidney_reduced_probability,kidney_reduced_risk_category,cardiovascular_probability,cardiovascular_risk_category,eye_probability,eye_risk_category,neuropathy_probability,neuropathy_risk_category",
+      "1,pat-low,ok,0.12,Lower risk,0.15,Lower risk,0.08,Lower risk,0.10,Lower risk",
+      "2,pat-neuro,ok,0.22,Lower risk,0.28,Elevated risk,0.19,Elevated risk,0.74,Elevated risk",
+      "3,pat-kidney,ok,0.81,Elevated risk,0.45,Elevated risk,0.31,Elevated risk,0.35,Elevated risk",
+      "4,pat-na,not_applicable,,,,,,,,",
+    ].join("\n");
+    server.use(
+      http.get(url(`/batch/jobs/${JOB_ID}`), () =>
+        Response.json({
+          job_id: JOB_ID,
+          module: "B",
+          status: "done",
+          explain: "high_risk",
+          rows_total: 4,
+          rows_done: 4,
+          progress: 100,
+          counts: { ok: 3, not_applicable: 1 },
+          errors_summary: {},
+          model_versions: {},
+          links: {
+            results_csv: `/api/v1/batch/jobs/${JOB_ID}/results?format=csv`,
+            results_xlsx: `/api/v1/batch/jobs/${JOB_ID}/results?format=xlsx`,
+          },
+        }),
+      ),
+      http.get(url(`/batch/jobs/${JOB_ID}/summary`), () =>
+        Response.json({
+          job_id: JOB_ID,
+          module: "B",
+          summary: {
+            modules: {
+              complications: {
+                status: { ok: 3, not_applicable: 1 },
+                complications: {
+                  kidney_reduced: {
+                    status: { ok: 3 },
+                    risk_category: { "Lower risk": 2, "Elevated risk": 1 },
+                  },
+                  cardiovascular: {
+                    status: { ok: 3 },
+                    risk_category: { "Lower risk": 1, "Elevated risk": 2 },
+                  },
+                  eye: {
+                    status: { ok: 3 },
+                    risk_category: { "Lower risk": 1, "Elevated risk": 2 },
+                  },
+                  neuropathy: {
+                    status: { ok: 3 },
+                    risk_category: { "Lower risk": 1, "Elevated risk": 2 },
+                  },
+                },
+              },
+            },
+          },
+        }),
+      ),
+      http.get(url(`/batch/jobs/${JOB_ID}/results`), () => new Response(bCsv)),
+    );
+
+    const { user } = await setup();
+    await user.click(screen.getByRole("radio", { name: /Module B/ }));
+    await upload(user, csv());
+    await screen.findByTestId("results-count");
+
+    const ids = () =>
+      screen
+        .getAllByTestId("result-row")
+        .map((r) => within(r).getAllByRole("cell")[1]!.textContent);
+
+    // Overall descending: pat-kidney (81%) -> pat-neuro (74%) -> pat-low (15%) -> pat-na (bottom)
+    await user.selectOptions(screen.getByLabelText("Sort by %"), "probability:desc");
+    expect(ids()).toEqual(["pat-kidney", "pat-neuro", "pat-low", "pat-na"]);
+
+    // Overall ascending: pat-low (15%) -> pat-neuro (74%) -> pat-kidney (81%) -> pat-na (still bottom)
+    await user.selectOptions(screen.getByLabelText("Sort by %"), "probability:asc");
+    expect(ids()).toEqual(["pat-low", "pat-neuro", "pat-kidney", "pat-na"]);
+
+    // Select Neuropathy disorder + descending: pat-neuro (74%) comes first!
+    await user.selectOptions(
+      screen.getByLabelText("Disorder / Risk metric"),
+      "neuropathy_probability",
+    );
+    await user.selectOptions(screen.getByLabelText("Sort by %"), "probability:desc");
+    expect(ids()[0]).toBe("pat-neuro");
+
+    // Open Details drawer for pat-kidney (row 3) and verify all 4 disorders + percentages are shown
+    await user.click(screen.getByRole("button", { name: /Details for row 3/ }));
+    const dialog = await screen.findByRole("dialog");
+    const box = within(dialog).getByTestId("row-complication-breakdown");
+    expect(within(box).getByText("Kidney")).toBeInTheDocument();
+    expect(within(box).getByText("81.0%")).toBeInTheDocument();
+    expect(within(box).getByText("Cardiovascular")).toBeInTheDocument();
+    expect(within(box).getByText("45.0%")).toBeInTheDocument();
+    expect(within(box).getByText("Eye (Retinopathy)")).toBeInTheDocument();
+    expect(within(box).getByText("31.0%")).toBeInTheDocument();
+    expect(within(box).getByText("Neuropathy")).toBeInTheDocument();
+    expect(within(box).getByText("35.0%")).toBeInTheDocument();
+  });
 });
 
 describe("deployment limits (GET /limits)", () => {

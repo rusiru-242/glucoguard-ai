@@ -37,14 +37,19 @@ import { Table, Td, Th } from "@/components/ui/table";
 import {
   distinct,
   filterRows,
+  metricValue,
   moduleColumns,
+  probabilityMetrics,
+  rowProbabilityBreakdown,
   sortRows,
   type Filters,
   type ModuleColumns,
+  type ProbabilityMetric,
   type SortKey,
 } from "@/lib/batchResults";
 import { parseCsv, parseExplanationCell, type Row } from "@/lib/csv";
 import { humanize, pct } from "@/lib/format";
+import { riskLevel } from "@/lib/risk";
 import { STATUS_LABEL } from "@/lib/status";
 import { checkFile, MAX_UPLOAD_MB } from "@/lib/upload";
 import { cn } from "@/lib/utils";
@@ -304,6 +309,10 @@ function ExplanationCell({ cell }: { cell: string }) {
 function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
   const entries = Object.entries(row).filter(([, v]) => v !== "");
   const isExplanation = (k: string) => k.endsWith("top_increasing") || k.endsWith("top_decreasing");
+  const breakdown = rowProbabilityBreakdown(row, mods);
+  const bItems = breakdown.filter((i) => i.module === "B");
+  const otherItems = breakdown.filter((i) => i.module !== "B" && i.probability !== null);
+
   return (
     <div className="space-y-5">
       {mods.map((m) => (
@@ -312,13 +321,88 @@ function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
             Module {m.code} · {m.title}
           </span>
           <StatusBadge status={(row[m.status] || "invalid") as Status} />
-          {m.tiers
-            .filter((t) => row[t])
-            .map((t) => (
-              <RiskBadge key={t} category={row[t]!} />
-            ))}
+          {m.tiers.length === 1 && row[m.tiers[0]!] ? (
+            <RiskBadge category={row[m.tiers[0]!]!} />
+          ) : null}
         </div>
       ))}
+
+      {bItems.length > 0 ? (
+        <section
+          className="space-y-3 rounded-xl border border-border bg-surface-muted/40 p-4"
+          data-testid="row-complication-breakdown"
+        >
+          <div>
+            <h3 className="text-label-lg">Complication probabilities (all disorders)</h3>
+            <p className="text-xs text-muted">
+              Estimated probability for each diabetes complication for this patient.
+            </p>
+          </div>
+          <ul className="space-y-3">
+            {bItems.map((it) => {
+              const lvl = it.tier ? riskLevel(it.tier) : null;
+              const barColor = lvl ? `var(--tier-${lvl})` : "var(--series-1)";
+              const widthPct =
+                it.probability !== null ? Math.min(100, Math.max(2, it.probability * 100)) : 0;
+              return (
+                <li key={it.column} className="space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-body-sm">
+                    <span className="font-medium">{it.label}</span>
+                    <div className="flex items-center gap-2">
+                      {it.tier ? <RiskBadge category={it.tier} /> : null}
+                      <span className="tabular-nums font-semibold">
+                        {it.probability !== null ? pct(it.probability) : "—"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-container">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${widthPct}%`, backgroundColor: barColor }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
+      {otherItems.length > 0 ? (
+        <section className="space-y-2 rounded-xl border border-border bg-surface-muted/30 p-4">
+          <h3 className="text-label-lg">Other module probabilities</h3>
+          <ul className="space-y-2">
+            {otherItems.map((it) => {
+              const lvl = it.tier ? riskLevel(it.tier) : null;
+              const barColor = lvl ? `var(--tier-${lvl})` : "var(--series-1)";
+              const widthPct =
+                it.probability !== null ? Math.min(100, Math.max(2, it.probability * 100)) : 0;
+              return (
+                <li key={it.column} className="space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-body-sm">
+                    <span className="font-medium">
+                      Module {it.module} · {it.label}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      {it.tier ? <RiskBadge category={it.tier} /> : null}
+                      <span className="tabular-nums font-semibold">
+                        {it.probability !== null ? pct(it.probability) : "—"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-container">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${widthPct}%`, backgroundColor: barColor }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       {entries.some(([k]) => isExplanation(k)) ? (
         <section className="space-y-3">
           <h3 className="text-label-lg">Explanations (top factors)</h3>
@@ -353,7 +437,16 @@ function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
   );
 }
 
-function probabilityLabel(mods: ModuleColumns[]): string {
+function probabilityHeaderLabel(
+  metric: ProbabilityMetric | undefined,
+  mods: ModuleColumns[],
+): string {
+  if (metric) {
+    if (metric.columns.length > 1) return `${metric.shortLabel} %`;
+    const m = mods.find((x) => x.code === metric.module);
+    if (mods.length > 1 && m) return `Probability (Module ${m.code} · ${metric.shortLabel})`;
+    return `${metric.shortLabel} %`;
+  }
   const m = mods[0];
   const col = m?.probabilities[0];
   if (!m || !col) return "Probability";
@@ -370,6 +463,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
     tier: "",
     search: "",
   });
+  const [metricId, setMetricId] = useState<string>("");
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({
     key: "row",
     dir: "asc",
@@ -378,17 +472,29 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
   const [open, setOpen] = useState<Row | null>(null);
 
   const scope = filters.module === "all" ? mods : mods.filter((m) => m.code === filters.module);
+  const metrics = useMemo(() => probabilityMetrics(mods, filters.module), [mods, filters.module]);
+  const activeMetric = useMemo(
+    () => metrics.find((m) => m.id === metricId) ?? metrics[0],
+    [metrics, metricId],
+  );
   const statuses = distinct(
     rows,
     scope.map((m) => m.status),
   );
-  const tiers = distinct(
-    rows,
-    scope.flatMap((m) => m.tiers),
-  );
+  const tierCols = activeMetric?.tierColumn
+    ? [activeMetric.tierColumn]
+    : scope.flatMap((m) => m.tiers);
+  const tiers = distinct(rows, tierCols);
   const filtered = useMemo(
-    () => sortRows(filterRows(rows, mods, filters), mods, sort.key, sort.dir),
-    [rows, mods, filters, sort],
+    () =>
+      sortRows(
+        filterRows(rows, mods, filters, activeMetric),
+        mods,
+        sort.key,
+        sort.dir,
+        activeMetric,
+      ),
+    [rows, mods, filters, activeMetric, sort],
   );
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages - 1);
@@ -398,7 +504,18 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
     setPage(0);
   };
   const sortBy = (key: SortKey) =>
-    setSort((s) => ({ key, dir: s.key === key && s.dir === "asc" ? "desc" : "asc" }));
+    setSort((s) => ({
+      key,
+      dir:
+        s.key === key ? (s.dir === "asc" ? "desc" : "asc") : key === "probability" ? "desc" : "asc",
+    }));
+  const sortSelectValue = sort.key === "probability" ? `probability:${sort.dir}` : "row:asc";
+  const onSortSelect = (val: string) => {
+    if (val === "probability:desc") setSort({ key: "probability", dir: "desc" });
+    else if (val === "probability:asc") setSort({ key: "probability", dir: "asc" });
+    else setSort({ key: "row", dir: "asc" });
+    setPage(0);
+  };
   const sortHeader = (key: SortKey, label: string) => (
     <Th aria-sort={sort.key === key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
       <button type="button" onClick={() => sortBy(key)} className="inline-flex items-center gap-1">
@@ -412,21 +529,41 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
       <h2 id="results-h" className="text-title-lg">
         Results
       </h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" role="search">
         {mods.length > 1 ? (
           <div className="space-y-1">
             <Label htmlFor="f-module">Module</Label>
             <Select
               id="f-module"
               value={filters.module}
-              onChange={(e) =>
-                update({ module: e.target.value as Filters["module"], status: "", tier: "" })
-              }
+              onChange={(e) => {
+                setMetricId("");
+                update({ module: e.target.value as Filters["module"], status: "", tier: "" });
+              }}
             >
               <option value="all">All modules</option>
               {mods.map((m) => (
                 <option key={m.code} value={m.code}>
                   Module {m.code} · {m.title}
+                </option>
+              ))}
+            </Select>
+          </div>
+        ) : null}
+        {metrics.length > 1 ? (
+          <div className="space-y-1">
+            <Label htmlFor="f-metric">Disorder / Risk metric</Label>
+            <Select
+              id="f-metric"
+              value={activeMetric?.id ?? ""}
+              onChange={(e) => {
+                setMetricId(e.target.value);
+                update({ tier: "" });
+              }}
+            >
+              {metrics.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
                 </option>
               ))}
             </Select>
@@ -463,6 +600,18 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
           </Select>
         </div>
         <div className="space-y-1">
+          <Label htmlFor="f-sort">Sort by %</Label>
+          <Select
+            id="f-sort"
+            value={sortSelectValue}
+            onChange={(e) => onSortSelect(e.target.value)}
+          >
+            <option value="row:asc">Row order</option>
+            <option value="probability:desc">Highest % first (Descending)</option>
+            <option value="probability:asc">Lowest % first (Ascending)</option>
+          </Select>
+        </div>
+        <div className="space-y-1">
           <Label htmlFor="f-search">Search patient ID</Label>
           <Input
             id="f-search"
@@ -484,46 +633,61 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
             {mods.map((m) => (
               <Th key={m.code}>Module {m.code}</Th>
             ))}
-            {sortHeader("probability", probabilityLabel(mods))}
+            {sortHeader("probability", probabilityHeaderLabel(activeMetric, mods))}
             <Th>
               <span className="sr-only">Details</span>
             </Th>
           </tr>
         </thead>
         <tbody>
-          {shown.map((r) => (
-            <tr key={r.row} data-testid="result-row">
-              <Td className="tabular-nums">{r.row}</Td>
-              <Td className="font-mono text-body-sm">{r.patient_id || "—"}</Td>
-              {mods.map((m) => (
-                <Td key={m.code}>
-                  <div className="flex flex-wrap gap-1">
-                    <StatusBadge status={(r[m.status] || "invalid") as Status} />
-                    {m.tiers.length === 1 && r[m.tiers[0]!] ? (
-                      <RiskBadge category={r[m.tiers[0]!]!} />
-                    ) : null}
-                  </div>
+          {shown.map((r) => {
+            const mVal = metricValue(r, activeMetric, mods);
+            const selectedTierCol = activeMetric?.tierColumn;
+            return (
+              <tr key={r.row} data-testid="result-row">
+                <Td className="tabular-nums">{r.row}</Td>
+                <Td className="font-mono text-body-sm">{r.patient_id || "—"}</Td>
+                {mods.map((m) => {
+                  const tierVal =
+                    selectedTierCol && m.tiers.includes(selectedTierCol)
+                      ? r[selectedTierCol]
+                      : m.tiers.length === 1
+                        ? r[m.tiers[0]!]
+                        : undefined;
+                  return (
+                    <Td key={m.code}>
+                      <div className="flex flex-wrap gap-1">
+                        <StatusBadge status={(r[m.status] || "invalid") as Status} />
+                        {tierVal ? <RiskBadge category={tierVal} /> : null}
+                      </div>
+                    </Td>
+                  );
+                })}
+                <Td className="tabular-nums">
+                  {mVal ? (
+                    <div className="flex flex-wrap items-baseline gap-1.5">
+                      <span className="font-medium">{pct(mVal.value)}</span>
+                      {activeMetric && activeMetric.columns.length > 1 ? (
+                        <span className="text-xs text-muted">{mVal.sourceLabel}</span>
+                      ) : null}
+                    </div>
+                  ) : (
+                    "—"
+                  )}
                 </Td>
-              ))}
-              <Td className="tabular-nums">
-                {(() => {
-                  const col = mods[0]?.probabilities[0];
-                  const v = col ? Number.parseFloat(r[col] ?? "") : Number.NaN;
-                  return Number.isNaN(v) ? "—" : pct(v);
-                })()}
-              </Td>
-              <Td>
-                <Button
-                  variant="link"
-                  size="sm"
-                  onClick={() => setOpen(r)}
-                  aria-label={`Details for row ${r.row}`}
-                >
-                  Details
-                </Button>
-              </Td>
-            </tr>
-          ))}
+                <Td>
+                  <Button
+                    variant="link"
+                    size="sm"
+                    onClick={() => setOpen(r)}
+                    aria-label={`Details for row ${r.row}`}
+                  >
+                    Details
+                  </Button>
+                </Td>
+              </tr>
+            );
+          })}
         </tbody>
       </Table>
       <div className="flex items-center justify-between gap-2">
