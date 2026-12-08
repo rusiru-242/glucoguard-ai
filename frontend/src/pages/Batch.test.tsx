@@ -271,12 +271,16 @@ describe("batch page", () => {
     expect(within(box).getByText("Neuropathy")).toBeInTheDocument();
     expect(within(box).getByText("35.0%")).toBeInTheDocument();
 
+    // Print / PDF patient button inside Details drawer works
+    const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
+    await user.click(within(dialog).getByTestId("print-patient-report"));
+    await waitFor(() => expect(printSpy).toHaveBeenCalledTimes(1));
+
     // Close the Details drawer, then test Print / PDF report & Export table CSV
     await user.keyboard("{Escape}");
     expect(screen.getByTestId("export-table-csv")).toBeEnabled();
-    const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
     await user.click(screen.getByTestId("print-table-report"));
-    expect(printSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(printSpy).toHaveBeenCalledTimes(2));
     printSpy.mockRestore();
 
     // Verify table report CSV builder outputs clean columns + all disorder percentages

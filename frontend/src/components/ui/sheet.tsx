@@ -22,10 +22,10 @@ export function Sheet({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
+        <Dialog.Overlay className="no-print fixed inset-0 z-40 bg-black/40" />
         <Dialog.Content
           className={cn(
-            "fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-l-2xl border-l border-border bg-surface p-6 shadow-xl",
+            "no-print fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-l-2xl border-l border-border bg-surface p-6 shadow-xl",
             className,
           )}
         >

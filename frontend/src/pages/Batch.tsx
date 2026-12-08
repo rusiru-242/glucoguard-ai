@@ -309,7 +309,15 @@ function ExplanationCell({ cell }: { cell: string }) {
   );
 }
 
-function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
+function RowDetail({
+  row,
+  mods,
+  onPrint,
+}: {
+  row: Row;
+  mods: ModuleColumns[];
+  onPrint?: () => void;
+}) {
   const entries = Object.entries(row).filter(([, v]) => v !== "");
   const isExplanation = (k: string) => k.endsWith("top_increasing") || k.endsWith("top_decreasing");
   const breakdown = rowProbabilityBreakdown(row, mods);
@@ -318,6 +326,19 @@ function RowDetail({ row, mods }: { row: Row; mods: ModuleColumns[] }) {
 
   return (
     <div className="space-y-5">
+      {onPrint ? (
+        <div className="flex justify-end no-print">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={onPrint}
+            data-testid="print-patient-report"
+          >
+            <Printer aria-hidden /> Print / PDF patient
+          </Button>
+        </div>
+      ) : null}
       {mods.map((m) => (
         <div key={m.code} className="flex flex-wrap items-center gap-2">
           <span className="text-label-lg">
@@ -473,6 +494,12 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
   });
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<Row | null>(null);
+  const [printTarget, setPrintTarget] = useState<"table" | "patient">("table");
+
+  const triggerPrint = (target: "table" | "patient") => {
+    setPrintTarget(target);
+    window.setTimeout(() => window.print(), 0);
+  };
 
   const scope = filters.module === "all" ? mods : mods.filter((m) => m.code === filters.module);
   const metrics = useMemo(() => probabilityMetrics(mods, filters.module), [mods, filters.module]);
@@ -562,7 +589,7 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
             type="button"
             size="sm"
             disabled={filtered.length === 0}
-            onClick={() => window.print()}
+            onClick={() => triggerPrint("table")}
             data-testid="print-table-report"
           >
             <Printer aria-hidden /> Print / PDF report
@@ -780,78 +807,105 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
         </Button>
       </div>
 
-      {/* Print / PDF table report: all filtered & sorted rows matching the current table view */}
-      <div className="hidden space-y-4 print:block" data-testid="printable-table-report">
-        <header className="space-y-1 border-b border-border pb-3">
-          <h2 className="text-title-lg">
-            GlucoGuard AI · Batch Results Report ({MODULE_LABEL[module]})
-          </h2>
-          <p className="text-xs text-muted">
-            Research prototype — not a clinical diagnosis tool. {DEMO_TEXT}
-          </p>
-          <p className="text-xs text-muted">
-            Showing {filtered.length} of {rows.length} rows
-            {filterParts.length ? ` · ${filterParts.join(" · ")}` : ""}
-          </p>
-        </header>
-        <Table>
-          <thead>
-            <tr>
-              <Th>Row</Th>
-              <Th>Patient ID</Th>
-              {mods.map((m) => (
-                <Th key={m.code}>Module {m.code}</Th>
-              ))}
-              <Th>{probabilityHeaderLabel(activeMetric, mods)}</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((r) => {
-              const mVal = metricValue(r, activeMetric, mods);
-              const allVals =
-                activeMetric && activeMetric.columns.length > 1
-                  ? metricValues(r, activeMetric, mods)
-                  : [];
-              const selectedTierCol = activeMetric?.tierColumn;
-              return (
-                <tr key={`print-${r.row}`}>
-                  <Td className="tabular-nums">{r.row}</Td>
-                  <Td className="font-mono text-xs">{r.patient_id || "—"}</Td>
-                  {mods.map((m) => {
-                    const rawStatus = (r[m.status] || "invalid") as Status;
-                    const tierVal =
-                      selectedTierCol && m.tiers.includes(selectedTierCol)
-                        ? r[selectedTierCol]
-                        : m.tiers.length === 1
-                          ? r[m.tiers[0]!]
-                          : undefined;
-                    return (
-                      <Td key={m.code} className="text-xs">
-                        {STATUS_LABEL[rawStatus] ?? humanize(rawStatus)}
-                        {tierVal ? ` · ${tierVal}` : ""}
-                      </Td>
-                    );
-                  })}
-                  <Td className="tabular-nums text-xs">
-                    {allVals.length > 1
-                      ? allVals.map((it) => `${it.label}: ${pct(it.value)}`).join(" | ")
-                      : mVal
-                        ? pct(mVal.value)
-                        : "—"}
-                  </Td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </Table>
-      </div>
+      {/* Print / PDF report: either the full filtered/sorted table or the selected patient */}
+      {printTarget === "patient" && open ? (
+        <div className="hidden space-y-5 print-only" data-testid="printable-patient-report">
+          <header className="space-y-1 border-b border-border pb-3">
+            <h2 className="text-title-lg">
+              GlucoGuard AI · Patient Batch Report (Row {open.row}
+              {open.patient_id ? ` · ${open.patient_id}` : ""})
+            </h2>
+            <p className="text-xs text-muted">
+              {MODULE_LABEL[module]} · Research prototype — not a clinical diagnosis tool.{" "}
+              {DEMO_TEXT}
+            </p>
+          </header>
+          <RowDetail row={open} mods={mods} />
+        </div>
+      ) : (
+        <div className="hidden space-y-4 print-only" data-testid="printable-table-report">
+          <header className="space-y-1 border-b border-border pb-3">
+            <h2 className="text-title-lg">
+              GlucoGuard AI · Batch Results Report ({MODULE_LABEL[module]})
+            </h2>
+            <p className="text-xs text-muted">
+              Research prototype — not a clinical diagnosis tool. {DEMO_TEXT}
+            </p>
+            <p className="text-xs text-muted">
+              Showing {filtered.length} of {rows.length} rows
+              {filterParts.length ? ` · ${filterParts.join(" · ")}` : ""}
+            </p>
+          </header>
+          <table className="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b-2 border-border bg-surface-muted">
+                <th className="border border-border px-2 py-1.5 font-semibold">Row</th>
+                <th className="border border-border px-2 py-1.5 font-semibold">Patient ID</th>
+                {mods.map((m) => (
+                  <th key={m.code} className="border border-border px-2 py-1.5 font-semibold">
+                    Module {m.code}
+                  </th>
+                ))}
+                <th className="border border-border px-2 py-1.5 font-semibold">
+                  {probabilityHeaderLabel(activeMetric, mods)}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((r) => {
+                const mVal = metricValue(r, activeMetric, mods);
+                const allVals =
+                  activeMetric && activeMetric.columns.length > 1
+                    ? metricValues(r, activeMetric, mods)
+                    : [];
+                const selectedTierCol = activeMetric?.tierColumn;
+                return (
+                  <tr key={`print-${r.row}`} className="border-b border-border">
+                    <td className="border border-border px-2 py-1.5 tabular-nums">{r.row}</td>
+                    <td className="border border-border px-2 py-1.5 font-mono">
+                      {r.patient_id || "—"}
+                    </td>
+                    {mods.map((m) => {
+                      const rawStatus = (r[m.status] || "invalid") as Status;
+                      const tierVal =
+                        selectedTierCol && m.tiers.includes(selectedTierCol)
+                          ? r[selectedTierCol]
+                          : m.tiers.length === 1
+                            ? r[m.tiers[0]!]
+                            : undefined;
+                      return (
+                        <td key={m.code} className="border border-border px-2 py-1.5">
+                          {STATUS_LABEL[rawStatus] ?? humanize(rawStatus)}
+                          {tierVal ? ` · ${tierVal}` : ""}
+                        </td>
+                      );
+                    })}
+                    <td className="border border-border px-2 py-1.5 tabular-nums">
+                      {allVals.length > 1
+                        ? allVals.map((it) => `${it.label}: ${pct(it.value)}`).join(" | ")
+                        : mVal
+                          ? pct(mVal.value)
+                          : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
       <Sheet
         open={open !== null}
-        onOpenChange={(o) => !o && setOpen(null)}
+        onOpenChange={(o) => {
+          if (!o) {
+            setOpen(null);
+            setPrintTarget("table");
+          }
+        }}
         title={open ? `Row ${open.row}${open.patient_id ? ` · ${open.patient_id}` : ""}` : "Row"}
         description="Results and top factors for this row"
       >
-        {open ? <RowDetail row={open} mods={mods} /> : null}
+        {open ? <RowDetail row={open} mods={mods} onPrint={() => triggerPrint("patient")} /> : null}
       </Sheet>
     </section>
   );
