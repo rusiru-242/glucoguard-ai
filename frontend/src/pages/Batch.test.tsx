@@ -352,15 +352,15 @@ describe("batch page", () => {
     expect(await screen.findByTestId("login-card")).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Primary" })).not.toBeInTheDocument();
 
-    await user.type(screen.getByLabelText("Username"), "Rusiru");
+    await user.type(screen.getByLabelText("Username"), "admin");
     await user.type(screen.getByLabelText("Password"), "wrong");
     await user.click(screen.getByTestId("login-submit"));
     expect(await screen.findByText("Invalid username or password.")).toBeInTheDocument();
 
     await user.clear(screen.getByLabelText("Password"));
-    await user.type(screen.getByLabelText("Password"), "Rusiru@123");
+    await user.type(screen.getByLabelText("Password"), "admin123");
     await user.click(screen.getByTestId("login-submit"));
-    expect(await screen.findByTestId("nav-user")).toHaveTextContent("Rusiru");
+    expect(await screen.findByTestId("nav-user")).toHaveTextContent("admin");
   });
 });
 

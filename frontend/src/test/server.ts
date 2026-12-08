@@ -91,12 +91,12 @@ export const handlers = [
   ),
   http.post(url("/auth/login"), async ({ request }) => {
     const body = (await request.json()) as { username?: string; password?: string };
-    if (body.username === "Rusiru" && body.password === "Rusiru@123") {
+    if (body.username === "admin" && body.password === "admin123") {
       return HttpResponse.json({
         access_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJSdXNpcnUifQ.mock-sig",
         token_type: "bearer",
         expires_in: 28800,
-        username: "Rusiru",
+        username: "admin",
       });
     }
     return problem(401, "Unauthorized", "Invalid username or password.");
@@ -106,7 +106,7 @@ export const handlers = [
     if (!auth.startsWith("Bearer ")) {
       return problem(401, "Unauthorized", "A valid Bearer JWT is required.");
     }
-    return HttpResponse.json({ username: "Rusiru", exp: Math.floor(Date.now() / 1000) + 3600 });
+    return HttpResponse.json({ username: "admin", exp: Math.floor(Date.now() / 1000) + 3600 });
   }),
   http.get(url("/reports"), () => HttpResponse.json({ items: [] })),
   http.put(url("/reports/:id"), async ({ params, request }) => {
@@ -118,7 +118,7 @@ export const handlers = [
     const now = new Date().toISOString();
     return HttpResponse.json({
       id: String(params.id),
-      username: "Rusiru",
+      username: "admin",
       kind: body.kind,
       saved: body.saved,
       payload: body.payload,
@@ -131,7 +131,7 @@ export const handlers = [
     const now = new Date().toISOString();
     return HttpResponse.json({
       id: String(params.id),
-      username: "Rusiru",
+      username: "admin",
       kind: "patient",
       saved: Boolean(body.saved),
       payload: body.payload ?? {},

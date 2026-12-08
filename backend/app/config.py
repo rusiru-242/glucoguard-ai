@@ -91,8 +91,8 @@ class Settings(BaseSettings):
     # JWT authentication (HS256; /api/v1/auth/login issues signed Bearer tokens)
     jwt_secret: str = Field(default_factory=lambda: secrets.token_hex(32))
     jwt_expire_minutes: int = 480
-    auth_username: str = "Rusiru"
-    auth_password: str = "Rusiru@123"
+    auth_username: str = "admin"
+    auth_password: str = "admin123"
     auth_required: bool = False  # if true, protected endpoints require a valid Bearer JWT
 
     # Rate limiting (per client, in-process token buckets; see backend/app/security.py)

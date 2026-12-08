@@ -28,8 +28,8 @@ Signing in is required to access the GlucoGuard AI web app (no email verificatio
 
 | Field | Demo value |
 |---|---|
-| Username | `Rusiru` |
-| Password | `Rusiru@123` |
+| Username | `admin` |
+| Password | `admin123` |
 
 ## Overview
 

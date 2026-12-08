@@ -13,10 +13,10 @@ from backend.app.main import create_app
 
 
 def test_jwt_roundtrip_and_expiry() -> None:
-    token, expires_in = create_access_token("Rusiru", "test-secret", expires_minutes=10, now=1000)
+    token, expires_in = create_access_token("admin", "test-secret", expires_minutes=10, now=1000)
     assert expires_in == 600
     payload = verify_access_token(token, "test-secret", now=1500)
-    assert payload["sub"] == "Rusiru"
+    assert payload["sub"] == "admin"
     assert payload["exp"] == 1600
 
     with pytest.raises(JWTError, match="expired"):
@@ -42,24 +42,24 @@ def test_auth_login_me_and_protected_endpoints(tmp_path: Path, registry: object)
         assert r.status_code == 401
 
         # Wrong password -> 401
-        bad = client.post("/api/v1/auth/login", json={"username": "Rusiru", "password": "wrong"})
+        bad = client.post("/api/v1/auth/login", json={"username": "admin", "password": "wrong"})
         assert bad.status_code == 401
 
         # Valid login -> signed HS256 JWT
         ok = client.post(
-            "/api/v1/auth/login", json={"username": "Rusiru", "password": "Rusiru@123"}
+            "/api/v1/auth/login", json={"username": "admin", "password": "admin123"}
         )
         assert ok.status_code == 200
         body = ok.json()
         assert body["token_type"] == "bearer"
-        assert body["username"] == "Rusiru"
+        assert body["username"] == "admin"
         token = body["access_token"]
         assert token.count(".") == 2
 
         # /auth/me verifies the JWT
         me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
         assert me.status_code == 200
-        assert me.json()["username"] == "Rusiru"
+        assert me.json()["username"] == "admin"
 
         # Protected route succeeds with valid Bearer JWT
         allowed = client.get("/api/v1/models", headers={"Authorization": f"Bearer {token}"})
@@ -85,7 +85,7 @@ def test_account_scoped_saved_reports_crud_and_isolation(tmp_path: Path, registr
         assert client.get("/api/v1/reports").status_code == 401
 
         login = client.post(
-            "/api/v1/auth/login", json={"username": "Rusiru", "password": "Rusiru@123"}
+            "/api/v1/auth/login", json={"username": "admin", "password": "admin123"}
         )
         token = login.json()["access_token"]
         headers = {"Authorization": f"Bearer {token}"}
@@ -97,7 +97,7 @@ def test_account_scoped_saved_reports_crud_and_isolation(tmp_path: Path, registr
             json={"kind": "patient", "saved": False, "payload": {"patientName": "demo-P1"}},
         )
         assert r1.status_code == 200
-        assert r1.json()["username"] == "Rusiru"
+        assert r1.json()["username"] == "admin"
 
         r2 = client.put(
             "/api/v1/reports/batch-001",

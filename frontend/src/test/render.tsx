@@ -17,7 +17,7 @@ export function renderAt(
   const client = makeQueryClient();
   client.setDefaultOptions({ queries: { retry: false, refetchOnWindowFocus: false } });
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  const initialUser = options && "user" in options ? (options.user ?? null) : "Rusiru";
+  const initialUser = options && "user" in options ? (options.user ?? null) : "admin";
   const utils = render(
     <QueryClientProvider client={client}>
       <ThemeProvider initial="light">
