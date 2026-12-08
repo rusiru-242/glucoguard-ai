@@ -12,6 +12,8 @@ import batchJob from "./fixtures/batch_job.json";
 import batchResults from "./fixtures/batch_results.csv?raw";
 import batchSummary from "./fixtures/batch_summary.json";
 import complicationsResearch from "./fixtures/complications_research.json";
+import limitsDefault from "./fixtures/limits_default.json";
+import limitsRenderFree from "./fixtures/limits_render_free.json";
 import models from "./fixtures/models.json";
 
 const dashboards = import.meta.glob<{ default: unknown }>(
@@ -33,7 +35,15 @@ export const EVALUATIONS = byId(dashboards, (p) =>
 );
 export const GLOBALS = byId(globals, (p) => p.split("/").slice(-2)[0]!);
 
-export const fixtures = { combined, complicationsResearch, models, batchJob, batchSummary };
+export const fixtures = {
+  combined,
+  complicationsResearch,
+  models,
+  batchJob,
+  batchSummary,
+  limitsDefault,
+  limitsRenderFree,
+};
 export const JOB_ID = batchJob.job_id;
 export const url = (path: string) => `${API_BASE_URL}${path}`;
 
@@ -50,6 +60,7 @@ export const handlers = [
       models: Object.fromEntries(models.models.map((m) => [m.id, "loaded"])),
     }),
   ),
+  http.get(url("/limits"), () => HttpResponse.json(limitsDefault)),
   http.get(url("/models"), () => HttpResponse.json(models)),
   http.get(url("/models/:id/evaluation"), ({ params }) => {
     const ev = EVALUATIONS[params.id as string];

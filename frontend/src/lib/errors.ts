@@ -8,9 +8,11 @@ export function describeError(err: unknown): { title: string; detail: string; fi
   const p = err.problem;
   const fields = (p?.field_errors ?? []).map((f) => `${f.loc.join(".")}: ${f.msg}`);
   const detail = p?.detail ?? err.message;
+  // no answer, or the host's gateway error while a sleeping free-plan API starts
+  if (err.status === 0 || (!p && [502, 503, 504].includes(err.status))) {
+    return { title: "The server is starting", detail: err.message, fields };
+  }
   switch (err.status) {
-    case 0:
-      return { title: "API not reachable", detail: err.message, fields };
     case 413:
       return { title: "File too large", detail, fields };
     case 415:

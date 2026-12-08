@@ -237,6 +237,14 @@ class ModuleBPredictor:
         return m
 
     @property
+    def research_loaded(self) -> bool:
+        return self._research is not None
+
+    @property
+    def survival_loaded(self) -> bool:
+        return self._survival is not None
+
+    @property
     def research_models(self) -> dict[str, LoadedModel]:
         """Research-only models (loaded on first request)."""
         if self._research is None:

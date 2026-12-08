@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/state/theme";
+import { ServerWake } from "@/components/ServerWake";
 
 const NAV = [
   { to: "/", label: "Home", end: true },
@@ -129,6 +130,7 @@ export function Layout() {
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-6">
+        <ServerWake />
         <Outlet />
       </main>
       <footer className="no-print mx-auto w-full max-w-6xl px-4 pb-6 md:px-6">

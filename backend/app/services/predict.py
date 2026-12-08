@@ -43,6 +43,7 @@ def complications(
     include_exploratory: bool = False,
     include_research_models: bool = False,
 ) -> dict[str, Any]:
+    reg.ensure_research(include_research_models, include_exploratory)
     out = reg.b.predict_one(
         rec,
         include_exploratory=include_exploratory,

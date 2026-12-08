@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, configure } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll } from "vitest";
+import { wakeStore } from "@/api/wake";
 import { server } from "./server";
 
 // jsdom lacks these browser APIs used by Recharts and Radix
@@ -31,5 +32,6 @@ beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   cleanup();
   server.resetHandlers();
+  wakeStore.reset();
 });
 afterAll(() => server.close());

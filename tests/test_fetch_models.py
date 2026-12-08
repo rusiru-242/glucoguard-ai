@@ -89,3 +89,39 @@ def test_only_http_and_file_urls(setup: tuple[Path, Path], capsys) -> None:
 
 def test_printed_location_hides_path_and_query() -> None:
     assert fm.where("https://host.example/a/b.zip?token=secret") == "https://host.example"
+
+
+# ------------------------------------------------------------------ private release token
+def test_token_from_env_or_secret_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    secret = tmp_path / "MODELS_RELEASE_TOKEN"
+    monkeypatch.delenv("MODELS_RELEASE_TOKEN", raising=False)
+    monkeypatch.setenv("MODELS_RELEASE_TOKEN_FILE", str(secret))
+    assert fm.release_token() is None  # no file: a public release
+    secret.write_text("  file-token\n", encoding="utf-8")
+    assert fm.release_token() == "file-token"
+    monkeypatch.setenv("MODELS_RELEASE_TOKEN", "env-token")
+    assert fm.release_token() == "env-token"
+
+
+def test_token_is_sent_to_the_asset_host_only() -> None:
+    url = "https://api.github.com/repos/o/r/releases/assets/1"
+    req = fm.make_request(url, "secret-token")
+    # unredirected: urllib does not copy it onto GitHub's redirect to signed storage
+    assert req.unredirected_hdrs["Authorization"] == "Bearer secret-token"
+    assert "Authorization" not in req.headers
+    assert req.headers["Accept"] == "application/octet-stream"
+    plain = fm.make_request("https://github.com/o/r/releases/download/v1/m.zip", "t")
+    assert "Accept" not in plain.headers
+    assert not fm.make_request("http://mirror.example/m.zip", "t").unredirected_hdrs
+    assert not fm.make_request(url, None).unredirected_hdrs
+
+
+def test_token_is_never_printed(
+    setup: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch, capsys
+) -> None:
+    monkeypatch.setenv("MODELS_RELEASE_TOKEN", "do-not-print-me")
+    _, dest = setup
+    assert fm.main(["--dest", str(dest)]) == 0
+    out = capsys.readouterr()
+    assert "with a token" in out.out
+    assert "do-not-print-me" not in out.out + out.err

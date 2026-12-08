@@ -1,6 +1,13 @@
 """Measure the deployed runtime with the real models (Phase 12): fetch, cold start, memory.
 
     python scripts/measure_runtime.py --app-dir <copy of the image's files> --frontend-dist <dist>
+    python scripts/measure_runtime.py --app-dir <copy> --frontend-dist <dist> --profile render-free
+
+``--profile render-free`` runs the API as Render's free plan would (RUNTIME_PROFILE=render-free:
+batch jobs in a thread, lazy research models; no frontend) and replays the deployment smoke test
+(one combined prediction with explanations) plus a 1,000-row combined batch (explain=none) and
+200-row explain=high_risk batches; the result goes to reports/deploy/runtime_render_free.json.
+The peak covers the whole run, sampled every 0.1 s.
 
 Mirrors the container without Docker: ``--app-dir`` is a folder holding only what the image
 holds (backend, modules, shared, configs, committed model JSON, served reports,
@@ -47,7 +54,36 @@ from typing import Any  # noqa: E402
 import psutil  # noqa: E402
 
 ROWS = 1000
-JOBS = (("combined", "high_risk"), ("readmission", "all"))
+JOBS = (("combined", "high_risk", ROWS), ("readmission", "all", ROWS))
+#: the render-free profile's own limits: explain=none up to 1,000 rows, high_risk up to 200
+FREE_JOBS = (
+    ("combined", "none", ROWS),
+    ("combined", "high_risk", 200),
+    ("readmission", "high_risk", 200),
+    ("combined", "high_risk", 200, "P4"),  # worst case: every row high risk, all explained
+)
+
+
+def super_case_csv(key: str, rows: int) -> bytes:
+    """``rows`` copies of example patient ``key`` (demo_data/super_cases.json) as a combined CSV.
+
+    P4 is high risk in Module C and elevated in all four complications, so explain=high_risk
+    explains every model on every row (the forest SHAP included).
+    """
+    import csv
+    import io
+
+    from backend.app.services.templates import flatten_combined
+
+    cases = json.loads((ROOT / "demo_data" / "super_cases.json").read_text(encoding="utf-8"))
+    request = next(c["request"] for c in cases["cases"] if c["key"] == key)
+    flat = flatten_combined(request)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=list(flat), lineterminator="\n")
+    w.writeheader()
+    for i in range(rows):
+        w.writerow({**flat, "patient_id": f"{key}-{i}"})
+    return buf.getvalue().encode("utf-8")
 
 
 def _free_port() -> int:
@@ -79,15 +115,48 @@ class Server:
                 total += p.memory_info().rss
         return total
 
+    def post_json(self, path: str, payload: Any) -> int:
+        req = urllib.request.Request(
+            self.base + path,
+            data=json.dumps(payload).encode("utf-8"),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310
+                r.read()
+                return int(r.status)
+        except urllib.error.HTTPError as e:
+            return int(e.code)
+
+    def combined_example(self) -> dict[str, Any]:
+        """The deployment smoke test's request: the OpenAPI example patient, explained."""
+        spec = json.loads(self.get("/api/v1/openapi.json")[1])
+        op = spec["paths"]["/api/v1/predict/combined"]["post"]
+        body = op["requestBody"]["content"]["application/json"]["examples"]
+        patient = body["diagnosed_with_encounter"]["value"]
+        t0 = time.perf_counter()
+        status = self.post_json("/api/v1/predict/combined?explain=true", patient)
+        return {"status": status, "seconds": round(time.perf_counter() - t0, 2)}
+
     def processes(self) -> int:
         return 1 + len(psutil.Process(self.proc.pid).children(recursive=True))
 
-    def batch(self, module: str, explain: str, rows: int) -> dict[str, Any]:
+    def batch(
+        self, module: str, explain: str, rows: int, case: str | None = None
+    ) -> dict[str, Any]:
+        if case is not None:
+            return self._run(module, explain, rows, super_case_csv(case, rows), case)
         status, template = self.get(f"/api/v1/templates/{module}.csv")
         if status != 200:
             raise RuntimeError(f"template {module}: HTTP {status}")
         header, row = template.decode("utf-8").splitlines()[:2]
         content = ("\n".join([header] + [row] * rows) + "\n").encode("utf-8")
+        return self._run(module, explain, rows, content, None)
+
+    def _run(
+        self, module: str, explain: str, rows: int, content: bytes, case: str | None
+    ) -> dict[str, Any]:
         boundary = "measureboundary"
         body = (
             (
@@ -131,6 +200,7 @@ class Server:
             "explain": explain,
             "rows": rows,
             "status": job["status"],
+            "rows_from": f"example patient {case}" if case else "template example row",
             "seconds": round(time.perf_counter() - t0, 1),
             "peak_rss_mib": round(peak[0] / 2**20, 1),
         }
@@ -159,8 +229,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--frontend-dist", type=Path, required=True)
     ap.add_argument("--bundle", type=Path, default=ROOT / "dist" / "glucoguard-models-v1.0.0.zip")
     ap.add_argument("--explain-workers", type=int, default=1)
-    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "deploy" / "runtime_local.json")
+    ap.add_argument("--profile", choices=("default", "render-free"), default="default")
+    ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args(argv)
+    free = args.profile == "render-free"
+    if args.out is None:
+        name = "runtime_render_free.json" if free else "runtime_local.json"
+        args.out = ROOT / "reports" / "deploy" / name
     app_dir = args.app_dir.resolve()
     if (app_dir / "datasets").exists():
         raise SystemExit("--app-dir must not contain datasets/ (the image has none)")
@@ -171,13 +246,23 @@ def main(argv: list[str] | None = None) -> int:
         "python": platform.python_version(),
         "cpu_count": os.cpu_count(),
         "server": "uvicorn, 1 worker (the image runs gunicorn with 1 uvicorn worker)",
-        "settings": {
-            "JOB_EXECUTOR": "process",
-            "JOB_WORKERS": 1,
-            "EXPLAIN_WORKERS": args.explain_workers,
-            "PUBLIC_DEMO": True,
-            "database": "SQLite (temporary folder)",
-        },
+        "settings": (
+            {
+                "RUNTIME_PROFILE": "render-free",
+                "EXPLAIN_WORKERS": 1,
+                "FRONTEND_DIST": "(none: API only, as on Render)",
+                "PUBLIC_DEMO": True,
+                "database": "SQLite (temporary folder)",
+            }
+            if free
+            else {
+                "JOB_EXECUTOR": "process",
+                "JOB_WORKERS": 1,
+                "EXPLAIN_WORKERS": args.explain_workers,
+                "PUBLIC_DEMO": True,
+                "database": "SQLite (temporary folder)",
+            }
+        ),
         "rss_note": "RSS summed over the API process and its children; OS-specific",
         "fetch": fetch(python, app_dir, args.bundle.resolve().as_uri()),
     }
@@ -195,17 +280,30 @@ def main(argv: list[str] | None = None) -> int:
             "DATABASE_URL": db,
             "DATABASE_URL_DIRECT": db,
             "AUTO_MIGRATE": "true",  # the temporary SQLite file only
-            "JOB_EXECUTOR": "process",
-            "JOB_WORKERS": "1",
-            "EXPLAIN_WORKERS": str(args.explain_workers),
+            "EXPLAIN_WORKERS": "1" if free else str(args.explain_workers),
             "JOBS_DIR": str(Path(tmp) / "jobs"),
-            "FRONTEND_DIST": str(args.frontend_dist.resolve()),
+            "FRONTEND_DIST": "" if free else str(args.frontend_dist.resolve()),
             "CORS_ORIGINS": "",
             "PUBLIC_DEMO": "true",
             "STORE_INPUTS": "false",
             "RATE_LIMIT_ENABLED": "false",  # the measurement's own polling
             "API_KEY": "",
         }
+        # values a developer's .env could hold must not leak into the measurement
+        for key in (
+            "JOB_EXECUTOR",
+            "JOB_WORKERS",
+            "MAX_BATCH_ROWS",
+            "BATCH_EXPLAIN_DEFAULT",
+            "EXPLAIN_HIGH_RISK_MAX_ROWS",
+        ):
+            env.pop(key, None)
+        if free:
+            env["RUNTIME_PROFILE"] = "render-free"  # the app dir holds no .env file
+        else:
+            env["RUNTIME_PROFILE"] = "default"
+            env["JOB_EXECUTOR"] = "process"
+            env["JOB_WORKERS"] = "1"
         cmd = [python, "-m", "uvicorn", "backend.app.main:create_app", "--factory"]
         cmd += ["--host", "127.0.0.1", "--port", str(port), "--workers", "1", "--no-access-log"]
         t0 = time.perf_counter()
@@ -225,12 +323,30 @@ def main(argv: list[str] | None = None) -> int:
                     pass
                 time.sleep(0.2)
             out["cold_start_to_ready_seconds"] = round(time.perf_counter() - t0, 2)
-            time.sleep(5)
-            out["idle_rss_mib_after_start"] = round(server.rss() / 2**20, 1)
-            out["batches"] = [server.batch(m, e, ROWS) for m, e in JOBS]
-            time.sleep(5)
-            out["idle_rss_mib_after_batches"] = round(server.rss() / 2**20, 1)
-            out["processes_after_batches"] = server.processes()
+            peak = [0]
+            stop = threading.Event()
+
+            def sample() -> None:
+                while not stop.is_set():
+                    peak[0] = max(peak[0], server.rss())
+                    time.sleep(0.1)
+
+            whole = threading.Thread(target=sample)
+            whole.start()
+            try:
+                time.sleep(5)
+                out["idle_rss_mib_after_start"] = round(server.rss() / 2**20, 1)
+                if free:
+                    out["combined_prediction_explained"] = server.combined_example()
+                jobs = FREE_JOBS if free else JOBS
+                out["batches"] = [server.batch(*job) for job in jobs]
+                time.sleep(5)
+                out["idle_rss_mib_after_batches"] = round(server.rss() / 2**20, 1)
+                out["processes_after_batches"] = server.processes()
+            finally:
+                stop.set()
+                whole.join()
+            out["peak_rss_mib_whole_run"] = round(peak[0] / 2**20, 1)
         finally:
             for child in psutil.Process(proc.pid).children(recursive=True):
                 child.kill()

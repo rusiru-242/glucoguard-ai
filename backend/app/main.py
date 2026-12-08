@@ -83,7 +83,12 @@ def create_app(
         app.state.registry_error = None
         if app.state.registry is None:
             try:
-                app.state.registry = ModelRegistry.load(settings.project_root, module_paths)
+                app.state.registry = ModelRegistry.load(
+                    settings.project_root,
+                    module_paths,
+                    lazy_research=settings.lazy_research_models,
+                    explain_n_jobs=1 if settings.explain_in_process else None,
+                )
             except RegistryError as exc:
                 if settings.fail_fast:
                     raise
@@ -100,7 +105,12 @@ def create_app(
         cleanup_task = None
         if app.state.registry is not None:
             app.state.registry.warm()
-            log_event(log, "models loaded", models=len(app.state.registry.all_versions()))
+            log_event(
+                log,
+                "models loaded",
+                models=len(app.state.registry.all_versions()),
+                profile=settings.runtime_profile,
+            )
             config = WorkerConfig(
                 database_url=settings.database_url,
                 project_root=settings.project_root,
@@ -113,6 +123,7 @@ def create_app(
                 db_pool_size=settings.db_pool_size,
                 db_max_overflow=settings.db_max_overflow,
                 db_pool_recycle_seconds=settings.db_pool_recycle_seconds,
+                gc_after_jobs=settings.gc_after_jobs,
             )
             app.state.runner = JobRunner(
                 config,
@@ -154,10 +165,12 @@ def create_app(
             trust_proxy_headers=settings.trust_proxy_headers,
             trusted_proxy_hops=settings.trusted_proxy_hops,
         )
-    if settings.cors_origin_list:  # empty in a same-origin deployment: no CORS at all
+    # none in a same-origin deployment (the API serves the frontend): no CORS at all
+    if settings.cors_origin_list or settings.cors_origin_regex:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=settings.cors_origin_list,
+            allow_origin_regex=settings.cors_origin_regex,
             allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
             allow_headers=["Content-Type", "X-API-Key", "X-Request-ID"],
             expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],

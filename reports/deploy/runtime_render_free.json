@@ -1,0 +1,68 @@
+{
+  "measured_at": "2026-12-07T14:14:04+00:00",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "cpu_count": 12,
+  "server": "uvicorn, 1 worker (the image runs gunicorn with 1 uvicorn worker)",
+  "settings": {
+    "RUNTIME_PROFILE": "render-free",
+    "EXPLAIN_WORKERS": 1,
+    "FRONTEND_DIST": "(none: API only, as on Render)",
+    "PUBLIC_DEMO": true,
+    "database": "SQLite (temporary folder)"
+  },
+  "rss_note": "RSS summed over the API process and its children; OS-specific",
+  "fetch": {
+    "first_seconds": 0.41,
+    "first_output": "models present and verified (v1.0.0); nothing to download",
+    "installed_check_seconds": 0.39,
+    "installed_check_output": "models present and verified (v1.0.0); nothing to download"
+  },
+  "cold_start_to_ready_seconds": 4.46,
+  "idle_rss_mib_after_start": 360.0,
+  "combined_prediction_explained": {
+    "status": 200,
+    "seconds": 0.43
+  },
+  "batches": [
+    {
+      "module": "combined",
+      "explain": "none",
+      "rows": 1000,
+      "status": "done",
+      "rows_from": "template example row",
+      "seconds": 1.6,
+      "peak_rss_mib": 403.8
+    },
+    {
+      "module": "combined",
+      "explain": "high_risk",
+      "rows": 200,
+      "status": "done",
+      "rows_from": "template example row",
+      "seconds": 1.2,
+      "peak_rss_mib": 394.6
+    },
+    {
+      "module": "readmission",
+      "explain": "high_risk",
+      "rows": 200,
+      "status": "done",
+      "rows_from": "template example row",
+      "seconds": 0.7,
+      "peak_rss_mib": 388.0
+    },
+    {
+      "module": "combined",
+      "explain": "high_risk",
+      "rows": 200,
+      "status": "done",
+      "rows_from": "example patient P4",
+      "seconds": 32.7,
+      "peak_rss_mib": 398.5
+    }
+  ],
+  "idle_rss_mib_after_batches": 381.8,
+  "processes_after_batches": 2,
+  "peak_rss_mib_whole_run": 403.8
+}

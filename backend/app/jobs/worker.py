@@ -9,7 +9,11 @@ patient values.
 
 from __future__ import annotations
 
+import contextlib
+import ctypes
+import gc
 import shutil
+import sys
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
@@ -50,6 +54,7 @@ class WorkerConfig:
     db_max_overflow: int = 3
     db_pool_recycle_seconds: int = 300
     public_demo: bool = False
+    gc_after_jobs: bool = False
 
 
 def with_notice(results: pd.DataFrame, public_demo: bool) -> pd.DataFrame:
@@ -109,8 +114,28 @@ def _row_dicts(df: pd.DataFrame) -> list[dict[str, Any]]:
     return list(clean.to_dict(orient="records"))
 
 
+def release_memory() -> None:
+    """Collect garbage and, on Linux (glibc), return freed heap pages to the OS.
+
+    After a batch job the results frames and SHAP arrays are garbage; without the trim glibc
+    keeps the pages, so the process's resident size stays at the job's peak.
+    """
+    gc.collect()
+    if sys.platform.startswith("linux"):
+        with contextlib.suppress(OSError, AttributeError):
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+
+
 def process_job(job_id: str) -> str:
     """Run one job to ``done`` or ``failed``; returns the final status."""
+    try:
+        return _process_job(job_id)
+    finally:
+        if _CONTEXT is not None and _CONTEXT.config.gc_after_jobs:
+            release_memory()
+
+
+def _process_job(job_id: str) -> str:
     ctx = _CONTEXT
     if ctx is None:
         raise RuntimeError("worker context not initialised")

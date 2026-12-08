@@ -11,6 +11,7 @@ export type CombinedInput = Schemas["CombinedInput"];
 export type ModelInfo = Schemas["ModelInfo"];
 export type ModelList = Schemas["ModelList"];
 export type Ready = Schemas["Ready"];
+export type Limits = Schemas["Limits"];
 export type Job = Schemas["Job"];
 export type JobAccepted = Schemas["JobAccepted"];
 export type JobSummary = Schemas["JobSummary"];

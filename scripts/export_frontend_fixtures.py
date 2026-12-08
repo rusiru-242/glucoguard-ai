@@ -11,7 +11,9 @@ folder; Neon is never used) and writes, under frontend/src/test/fixtures/:
 - ``combined_undiagnosed.json`` - ``POST /predict/combined`` for the undiagnosed example
   (Module A ok, Module B and C not applicable);
 - ``complications_research.json`` - ``POST /predict/complications`` with the research and
-  exploratory models, for the report's Research view.
+  exploratory models, for the report's Research view;
+- ``limits_default.json``, ``limits_render_free.json`` - ``GET /limits`` with the default
+  settings and with RUNTIME_PROFILE=render-free (no .env file read for these two).
 
 Re-run after any model or backend change (as with scripts/generate_api_examples.py).
 """
@@ -74,8 +76,23 @@ def _write(name: str, data: Any) -> None:
     print(f"wrote {path.relative_to(ROOT)}")
 
 
+def _limits(tmp: str) -> None:
+    """GET /limits needs no models: an app without its startup (lifespan) answers it."""
+    for name, profile in (("default", "default"), ("render_free", "render-free")):
+        settings = Settings(
+            _env_file=None,
+            database_url=f"sqlite:///{Path(tmp, 'limits.db').as_posix()}",
+            project_root=ROOT,
+            runtime_profile=profile,
+        )
+        r = TestClient(create_app(settings)).get(f"{API}/limits")
+        r.raise_for_status()
+        _write(f"limits_{name}.json", r.json())
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
+        _limits(tmp)
         settings = Settings(
             database_url=f"sqlite:///{Path(tmp, 'fixtures.db').as_posix()}",
             database_url_direct=None,

@@ -187,6 +187,7 @@ Interactive documentation: `/api/v1/docs` (OpenAPI at `/api/v1/openapi.json`). M
 | `GET /api/v1/templates/{module}.csv` | Template with one fictional example row |
 | `GET /api/v1/models` | Models, versions and test results |
 | `GET /api/v1/health`, `/ready` | Liveness; readiness (all models loaded and verified) |
+| `GET /api/v1/limits` | This deployment's batch limits: rows per file, upload size, default and allowed `explain` modes |
 
 Example, using the fictional example request from the OpenAPI document:
 

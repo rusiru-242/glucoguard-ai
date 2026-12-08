@@ -9,6 +9,7 @@ import type {
   Job,
   JobAccepted,
   JobSummary,
+  Limits,
   ModelList,
   Ready,
 } from "./types";
@@ -32,6 +33,15 @@ async function fetchReady(): Promise<Ready> {
     }
     throw e;
   }
+}
+
+/** The deployment's batch limits (rows, explanation modes); static per deployment. */
+export function useLimits() {
+  return useQuery({
+    queryKey: ["limits"],
+    queryFn: () => request<Limits>("/limits"),
+    staleTime: Infinity,
+  });
 }
 
 export function useReady() {

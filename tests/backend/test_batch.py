@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import time
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
@@ -372,9 +373,16 @@ def test_batch_rows_are_recorded_with_audit(client: TestClient) -> None:
         ).all()
         assert sorted(r.row for r in recs if r.row is not None) == [1, 2, 3, 4, 5]
         assert all(r.inputs is None for r in recs)
-        audits = s.scalars(select(AuditLog).where(AuditLog.job_id == job["job_id"])).all()
-        assert {a.endpoint for a in audits} >= {f"POST {API}/batch/{{module}}", "JOB done"}
-        json.dumps([a.counts for a in audits])
+    # the "JOB done" audit is written just after the job is marked done: wait for it
+    want = {f"POST {API}/batch/{{module}}", "JOB done"}
+    for _ in range(50):
+        with client.app.state.sessions() as s:  # type: ignore[attr-defined]
+            audits = s.scalars(select(AuditLog).where(AuditLog.job_id == job["job_id"])).all()
+            if {a.endpoint for a in audits} >= want:
+                break
+        time.sleep(0.1)
+    assert {a.endpoint for a in audits} >= want
+    json.dumps([a.counts for a in audits])
 
 
 def test_process_pool_mode(

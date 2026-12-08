@@ -2,12 +2,19 @@
 
     python scripts/smoke_test_deploy.py https://<space>.hf.space
     python scripts/smoke_test_deploy.py http://127.0.0.1:7860 --wait-ready 300 --expect-demo-notice
+    # API on Render, frontend on Vercel (two origins):
+    python scripts/smoke_test_deploy.py https://<service>.onrender.com --wait-ready 180 \
+        --frontend-url https://<project>-<scope>.vercel.app --expect-demo-notice
+    # API only (no frontend check), with a 1,000-row batch:
+    python scripts/smoke_test_deploy.py http://127.0.0.1:10000 --api-only --batch-rows 1000
 
 Checks, in order: /health, /ready (all models loaded and hash-checked), /models, the frontend
-root and an SPA route (same origin, frontend CSP), the API security headers, one combined
-prediction with the OpenAPI example patient, one tiny batch job end to end (template ->
-upload -> poll -> CSV download) and, last, a 429 with Retry-After under a short burst. The burst
-uses up this client's request budget for about a minute; skip it with --skip-burst.
+root and an SPA route (frontend CSP; with --frontend-url on that host, whose CSP must allow the
+API origin, plus a CORS check from that origin), the API security headers, one combined
+prediction with the OpenAPI example patient, one batch job end to end (template -> upload ->
+poll -> CSV download; --batch-rows repeats the template's row) and, last, a 429 with
+Retry-After under a short burst. The burst uses up this client's request budget for about a
+minute; skip it with --skip-burst.
 
 Standard library only, so it runs anywhere Python 3.11 does. Sends only the fictional example
 patient and the template's fictional row. Prints one PASS / FAIL line per check and exits 1 if
@@ -24,6 +31,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from collections.abc import Callable
@@ -128,6 +136,8 @@ class Smoke:
     expect_demo_notice: bool = False
     job_timeout: float = 300.0
     burst_max: int = 400
+    frontend_client: Client | None = None  # a separate frontend origin (e.g. Vercel)
+    batch_rows: int = 0  # 0: the template as it is
     results: list[tuple[str, bool, str]] = field(default_factory=list)
 
     # ------------------------------------------------------------------ checks
@@ -152,18 +162,48 @@ class Smoke:
         return f"{len(models)} models listed"
 
     def frontend(self) -> str:
-        root = self.client.get("/")
+        web = self.frontend_client or self.client
+        root = web.get("/")
         expect_status(root, 200, "frontend /")
         expect(root.headers.get("content-type", "").startswith("text/html"), "/ is not HTML")
         expect(re.search(r"<div id=[\"']?root", root.text()) is not None, "/ is not the React app")
         csp = root.headers.get("content-security-policy", "")
         expect("script-src 'self'" in csp, f"frontend CSP missing or wrong: {csp!r}")
-        spa = self.client.get("/assess")
+        expect("frame-ancestors 'none'" in csp, f"frontend CSP without frame-ancestors: {csp!r}")
+        if self.frontend_client is not None:
+            api = origin_of(self.client.base)
+            connect = re.search(r"connect-src ([^;]*)", csp)
+            expect(connect is not None and api in connect.group(1).split(), f"CSP {csp!r}")
+            meta = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', root.text())
+            expect(meta is not None and api in meta.group(1), "index.html <meta> CSP lacks API")
+        spa = web.get("/assess")
         expect_status(spa, 200, "SPA route /assess")
         expect(spa.body == root.body, "SPA route /assess does not serve index.html")
-        missing = self.client.get("/assets/smoke-test-missing.js")
+        missing = web.get("/assets/smoke-test-missing.js")
         expect_status(missing, 404, "missing asset")
-        return "/ and /assess serve the app; missing asset 404"
+        where = "frontend host" if self.frontend_client is not None else "same origin"
+        return f"/ and /assess serve the app ({where}); missing asset 404"
+
+    def cors(self) -> str:
+        assert self.frontend_client is not None
+        origin = origin_of(self.frontend_client.base)
+        r = self.client.request("GET", f"{API}/health", headers={"Origin": origin})
+        expect(r.headers.get("access-control-allow-origin") == origin, f"no CORS for {origin}")
+        pre = self.client.request(
+            "OPTIONS",
+            f"{API}/predict/combined",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        expect_status(pre, 200, "CORS preflight")
+        other = self.client.request(
+            "GET", f"{API}/health", headers={"Origin": "https://smoke-test.invalid"}
+        )
+        expect("access-control-allow-origin" not in other.headers, "CORS allows any origin")
+        return f"{origin} allowed (simple + preflight); other origins refused"
 
     def headers(self) -> str:
         r = self.client.get(f"{API}/health")
@@ -172,8 +212,8 @@ class Smoke:
         csp = r.headers.get("content-security-policy", "")
         expect("default-src 'none'" in csp, f"API CSP {csp!r}")
         expect("no-store" in r.headers.get("cache-control", ""), "API cache-control")
-        expect("access-control-allow-origin" not in r.headers, "CORS header on same origin")
-        return "nosniff, no-referrer, DENY, COOP, CSP default-src 'none', no-store, no CORS"
+        expect("access-control-allow-origin" not in r.headers, "CORS header without an Origin")
+        return "nosniff, no-referrer, DENY, COOP, CSP default-src 'none', no-store"
 
     def combined(self) -> str:
         spec = self.client.get(f"{API}/openapi.json")
@@ -194,7 +234,11 @@ class Smoke:
     def batch(self) -> str:
         template = self.client.get(f"{API}/templates/combined.csv")
         expect_status(template, 200, "combined template")
-        up = self.client.post_file(f"{API}/batch/combined?explain=none", "smoke.csv", template.body)
+        content = template.body
+        if self.batch_rows:
+            header, row = template.text().splitlines()[:2]
+            content = ("\n".join([header] + [row] * self.batch_rows) + "\n").encode("utf-8")
+        up = self.client.post_file(f"{API}/batch/combined?explain=none", "smoke.csv", content)
         expect_status(up, 202, "batch upload")
         job_id = up.json()["job_id"]
         end = time.monotonic() + self.job_timeout
@@ -242,6 +286,11 @@ class Smoke:
         return ok
 
 
+def origin_of(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    return f"{parts.scheme}://{parts.netloc}"
+
+
 def wait_ready(client: Client, seconds: float) -> float | None:
     """Poll /ready until it answers 200 (or the time is up); returns the seconds waited."""
     t0 = time.monotonic()
@@ -264,6 +313,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--burst-max", type=int, default=400)
     ap.add_argument("--skip-burst", action="store_true", help="do not test rate limiting")
     ap.add_argument(
+        "--frontend-url", default=None, help="the frontend's own origin (API on another host)"
+    )
+    ap.add_argument("--api-only", action="store_true", help="skip the frontend checks")
+    ap.add_argument(
+        "--batch-rows", type=int, default=0, help="batch job size (repeats the template row)"
+    )
+    ap.add_argument(
         "--expect-demo-notice",
         action="store_true",
         help="require the PUBLIC_DEMO notice column in batch downloads",
@@ -282,12 +338,25 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"INFO ready after {waited:.1f} s of polling", flush=True)
 
-    smoke = Smoke(client, args.expect_demo_notice, args.job_timeout, args.burst_max)
+    front = Client(args.frontend_url.rstrip("/"), args.timeout) if args.frontend_url else None
+    smoke = Smoke(
+        client,
+        args.expect_demo_notice,
+        args.job_timeout,
+        args.burst_max,
+        frontend_client=front,
+        batch_rows=args.batch_rows,
+    )
     checks: list[tuple[str, Callable[[], str]]] = [
         ("health", smoke.health),
         ("ready", smoke.ready),
         ("models", smoke.models),
-        ("frontend", smoke.frontend),
+    ]
+    if not args.api_only:
+        checks.append(("frontend", smoke.frontend))
+    if front is not None:
+        checks.append(("cors", smoke.cors))
+    checks += [
         ("security-headers", smoke.headers),
         ("combined-prediction", smoke.combined),
         ("batch-job", smoke.batch),

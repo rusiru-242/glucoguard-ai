@@ -1,0 +1,9 @@
+{
+  "runtime_profile": "render-free",
+  "max_upload_mb": 10.0,
+  "max_batch_rows": 1000,
+  "batch_explain_default": "none",
+  "explain_high_risk_max_rows": 200,
+  "explain_all_c_enabled": false,
+  "explain_all_max_rows_c": 1000
+}

@@ -105,3 +105,72 @@ def test_unreachable_server_fails_cleanly(capsys: pytest.CaptureFixture[str]) ->
 def test_rejects_non_http_urls() -> None:
     with pytest.raises(SystemExit):
         smoke.main(["file:///etc/passwd"])
+
+
+# ------------------------------------------------------------------ API and frontend apart
+def _static_frontend(api_origin: str) -> tuple[str, object]:
+    """A stub of the Vercel site: index.html with its <meta> CSP and the header CSP."""
+    import http.server
+
+    csp = (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        f"connect-src 'self' {api_origin}; frame-ancestors 'none'"
+    )
+    page = INDEX.replace(
+        "<title>",
+        f'<meta http-equiv="Content-Security-Policy" content="connect-src &#39;self&#39; '
+        f'{api_origin}"><title>',
+    ).encode()
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:  # noqa: N802 - http.server API
+            if self.path.startswith("/assets/"):
+                self.send_response(404)
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Security-Policy", csp)
+            self.end_headers()
+            self.wfile.write(page)
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{httpd.server_address[1]}", httpd
+
+
+def test_api_and_frontend_on_two_origins(
+    tmp_path: Path,
+    module_paths: dict[str, ModulePaths],
+    registry: ModelRegistry,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    port = _free_port()
+    api = f"http://127.0.0.1:{port}"
+    web, httpd = _static_frontend(api)
+    settings = make_settings(
+        tmp_path / "api", frontend_dist=None, cors_origins=web, public_demo=True
+    )
+    app = create_app(settings, registry=registry, module_paths=module_paths)
+    srv = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=srv.run, daemon=True)
+    thread.start()
+    try:
+        code = smoke.main(
+            [api, "--wait-ready", "30", "--frontend-url", web, "--skip-burst", "--batch-rows", "25"]
+        )
+        out = capsys.readouterr().out
+        assert code == 0, out
+        assert "PASS frontend: / and /assess serve the app (frontend host)" in out
+        assert "PASS cors: " in out and "25 row(s)" in out
+        assert "8/8 checks passed" in out
+        # API only: no frontend check
+        assert smoke.main([api, "--api-only", "--skip-burst"]) == 0
+        assert "6/6 checks passed" in capsys.readouterr().out
+    finally:
+        srv.should_exit = True
+        thread.join(timeout=30)
+        httpd.shutdown()  # type: ignore[attr-defined]

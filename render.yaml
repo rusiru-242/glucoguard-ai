@@ -1,0 +1,75 @@
+# Render Blueprint: the GlucoGuard AI API as one Docker web service on the free plan.
+# Research prototype - not for clinical diagnosis. Step-by-step: documentation/deployment_render_vercel.md
+#
+# Only placeholders here. Values marked `sync: false` are asked for when the Blueprint is
+# created and live in the Render dashboard only (DATABASE_URL and DATABASE_URL_DIRECT carry
+# Neon credentials: never commit them). Render passes the service's environment to the Docker
+# build as build args; the Dockerfile reads only FETCH_MODELS_AT_BUILD and MODELS_RELEASE_URL.
+# A private models release needs a token: add it as a *secret file* named MODELS_RELEASE_TOKEN
+# (it reaches the build as a BuildKit secret, never as a build arg or an image layer).
+#
+# Keys checked against https://render.com/docs/blueprint-spec (runtime, not the deprecated env;
+# autoDeployTrigger, not the deprecated autoDeploy).
+services:
+  - type: web
+    name: glucoguard-ai-api # the URL becomes https://glucoguard-ai-api.onrender.com if free
+    runtime: docker
+    plan: free # 512 MB RAM, 0.1 CPU; sleeps after 15 min without traffic
+    region: oregon # pick the region closest to your Neon project
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      # ---- low-memory profile (backend/app/config.py RENDER_FREE)
+      - key: RUNTIME_PROFILE
+        value: render-free
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: EXPLAIN_WORKERS
+        value: "1"
+      - key: GUNICORN_TIMEOUT
+        value: "300" # model loading on 0.1 CPU takes tens of seconds
+      - key: PORT
+        value: "10000" # Render's default web port
+      # ---- models: fetched and verified while the image is built
+      - key: FETCH_MODELS_AT_BUILD
+        value: "true"
+      - key: MODELS_RELEASE_URL
+        sync: false # leave empty for the public release in configs/release.yaml
+      # ---- API only: the frontend is served by Vercel
+      - key: FRONTEND_DIST
+        value: ""
+      - key: CORS_ORIGINS
+        sync: false # https://<project>-<scope>.vercel.app (the Vercel production URL)
+      - key: CORS_ORIGIN_REGEX
+        sync: false # ^https://<project>-[a-z0-9-]+-<scope>\.vercel\.app$ (previews), or empty
+      # ---- database (Neon): secrets, set in the dashboard
+      - key: DATABASE_URL
+        sync: false # Neon pooled connection string (host contains -pooler)
+      - key: DATABASE_URL_DIRECT
+        sync: false # Neon direct connection string (used only for migrations)
+      - key: AUTO_MIGRATE
+        value: "false" # run `alembic upgrade head` once from your machine instead
+      # ---- production behaviour
+      - key: GLUCOGUARD_ENV
+        value: production
+      - key: STORE_INPUTS
+        value: "false"
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: RESULTS_TTL_HOURS
+        value: "24"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true" # behind Render's proxy; verify the hop count after deploying
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: HSTS
+        value: "true"
+      - key: FAIL_FAST
+        value: "true"
+      - key: API_KEY
+        value: "" # the browser app cannot keep a key secret
