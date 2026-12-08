@@ -3,8 +3,15 @@
  * filter (saved, name, date, category), continue/re-open in Batch, re-export CSV,
  * re-print PDF, and delete without writing patient data to web storage.
  */
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { BatchModule } from "@/api/hooks";
+import {
+  deleteAccountReport,
+  listAccountReports,
+  patchAccountReport,
+  upsertAccountReport,
+} from "@/api/reports";
+import { useAuth } from "./auth";
 
 export interface BatchDatasetStats {
   totalRows: number;
@@ -93,9 +100,52 @@ export function SavedReportsProvider({
   children: ReactNode;
   initial?: SavedBatchReport[];
 }) {
+  const { user, token } = useAuth();
   const [reports, setReports] = useState<SavedBatchReport[]>(initial);
   const [activeBatch, setActiveBatch] = useState<BatchResumeTarget | null>(null);
   const [resumeTarget, setResumeTarget] = useState<BatchResumeTarget | null>(null);
+
+  // Sync batch reports with the signed-in account in the backend DB
+  useEffect(() => {
+    if (!user || !token) return;
+    let cancelled = false;
+    void listAccountReports("batch")
+      .then((res) => {
+        if (cancelled) return;
+        const loaded: SavedBatchReport[] = res.items
+          .map((item): SavedBatchReport | null => {
+            const p = item.payload as Partial<SavedBatchReport>;
+            if (!p.datasetName || !p.module || !p.stats) return null;
+            return {
+              id: item.id,
+              ...(p.jobId ? { jobId: p.jobId } : {}),
+              saved: item.saved,
+              savedAt: p.savedAt || item.updated_at,
+              savedBy: p.savedBy || item.username,
+              datasetName: p.datasetName,
+              module: p.module,
+              categoryLabel: p.categoryLabel || p.module,
+              metricLabel: p.metricLabel || "Probability",
+              filterSummary: Array.isArray(p.filterSummary) ? p.filterSummary : [],
+              stats: p.stats,
+              csvText: p.csvText || "",
+              tableHeaders: Array.isArray(p.tableHeaders) ? p.tableHeaders : [],
+              tableRows: Array.isArray(p.tableRows) ? p.tableRows : [],
+            };
+          })
+          .filter((x): x is SavedBatchReport => x !== null);
+        setReports((prev) => {
+          const byId = new Map<string, SavedBatchReport>();
+          for (const r of loaded) byId.set(r.id, r);
+          for (const r of prev) if (!byId.has(r.id)) byId.set(r.id, r);
+          return [...byId.values()].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user, token]);
 
   const value = useMemo<SavedReportsState>(
     () => ({
@@ -114,6 +164,13 @@ export function SavedReportsProvider({
             saved: false,
             savedAt: new Date().toISOString(),
           };
+          if (token) {
+            void upsertAccountReport(created.id, {
+              kind: "batch",
+              saved: false,
+              payload: created as unknown as Record<string, unknown>,
+            }).catch(() => {});
+          }
           return [created, ...prev];
         });
       },
@@ -128,6 +185,13 @@ export function SavedReportsProvider({
           saved: true,
           savedAt: now,
         };
+        if (token) {
+          void upsertAccountReport(id, {
+            kind: "batch",
+            saved: true,
+            payload: created as unknown as Record<string, unknown>,
+          }).catch(() => {});
+        }
         setReports((prev) => {
           const existingIdx = prev.findIndex(
             (r) => (input.jobId && r.jobId === input.jobId) || r.id === id,
@@ -142,16 +206,28 @@ export function SavedReportsProvider({
         return created;
       },
       toggleSaveReport(id) {
-        setReports((prev) => prev.map((r) => (r.id === id ? { ...r, saved: !r.saved } : r)));
+        setReports((prev) =>
+          prev.map((r) => {
+            if (r.id !== id) return r;
+            const nextSaved = !r.saved;
+            if (token) {
+              void patchAccountReport(id, { saved: nextSaved }).catch(() => {});
+            }
+            return { ...r, saved: nextSaved };
+          }),
+        );
       },
       removeReport(id) {
         setReports((prev) => prev.filter((r) => r.id !== id));
+        if (token) {
+          void deleteAccountReport(id);
+        }
       },
       clearReports() {
         setReports([]);
       },
     }),
-    [reports, activeBatch, resumeTarget],
+    [reports, activeBatch, resumeTarget, token],
   );
 
   return <SavedReportsContext.Provider value={value}>{children}</SavedReportsContext.Provider>;

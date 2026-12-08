@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { HomePage } from "@/pages/Home";
 import { NotFoundPage } from "@/pages/NotFound";
 import { AssessmentProvider } from "@/state/assessment";
-import { AuthProvider } from "@/state/auth";
+import { AuthProvider, useAuth } from "@/state/auth";
 import { SavedReportsProvider } from "@/state/savedReports";
 import { ThemeProvider } from "@/state/theme";
 
@@ -52,6 +52,17 @@ export function makeQueryClient(): QueryClient {
   });
 }
 
+/** Remounts per-account providers on sign-in / sign-out so one account never sees another's state. */
+function AccountScopedProviders({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  const scopeKey = user ?? "__signed_out__";
+  return (
+    <SavedReportsProvider key={`sr-${scopeKey}`}>
+      <AssessmentProvider key={`as-${scopeKey}`}>{children}</AssessmentProvider>
+    </SavedReportsProvider>
+  );
+}
+
 export function App() {
   const [client] = useState(makeQueryClient);
   const [router] = useState(() => createBrowserRouter(routes));
@@ -59,11 +70,9 @@ export function App() {
     <QueryClientProvider client={client}>
       <ThemeProvider>
         <AuthProvider>
-          <SavedReportsProvider>
-            <AssessmentProvider>
-              <RouterProvider router={router} />
-            </AssessmentProvider>
-          </SavedReportsProvider>
+          <AccountScopedProviders>
+            <RouterProvider router={router} />
+          </AccountScopedProviders>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

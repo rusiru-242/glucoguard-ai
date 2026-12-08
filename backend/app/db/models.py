@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -81,4 +81,16 @@ class AuditLog(Base):
     counts: Mapped[dict[str, Any]] = mapped_column(default=dict)  # status -> count only
 
 
-__all__ = ["AuditLog", "Base", "BatchJob", "PredictionRecord", "utcnow"]
+class SavedReport(Base):
+    __tablename__ = "saved_reports"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    username: Mapped[str] = mapped_column(String(100), index=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)  # patient | batch
+    saved: Mapped[bool] = mapped_column(Boolean, default=False)
+    payload: Mapped[dict[str, Any]] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+__all__ = ["AuditLog", "Base", "BatchJob", "PredictionRecord", "SavedReport", "utcnow"]

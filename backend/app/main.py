@@ -28,7 +28,7 @@ from backend.app.jobs.runner import JobRunner, cleanup_expired, cleanup_loop, fa
 from backend.app.jobs.worker import WorkerConfig
 from backend.app.log import get_api_logger, log_event, setup_api_logging
 from backend.app.middleware import RequestIdMiddleware
-from backend.app.routers import auth, batch, combined, models, predict, system, templates
+from backend.app.routers import auth, batch, combined, models, predict, reports, system, templates
 from backend.app.security import RateLimitMiddleware, SecurityHeadersMiddleware
 from backend.app.services.registry import ModelRegistry, ModulePaths, RegistryError
 
@@ -44,6 +44,7 @@ Every prediction response carries a `disclaimer` and the `model_versions` it use
 TAGS = [
     {"name": "system", "description": "Liveness and readiness"},
     {"name": "auth", "description": "JWT authentication (login and current user)"},
+    {"name": "reports", "description": "Account-scoped saved patient and batch reports"},
     {"name": "models", "description": "Served models, evaluation and global explanations"},
     {"name": "module A - early detection", "description": "Screening estimate (not a diagnosis)"},
     {"name": "module B - complications", "description": "Complication associations"},
@@ -172,7 +173,7 @@ def create_app(
             CORSMiddleware,
             allow_origins=settings.cors_origin_list,
             allow_origin_regex=settings.cors_origin_regex,
-            allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
             allow_headers=["Content-Type", "Authorization", "X-API-Key", "X-Request-ID"],
             expose_headers=["X-Request-ID", "Content-Disposition", "Retry-After"],
         )
@@ -181,6 +182,7 @@ def create_app(
 
     app.include_router(system.router, prefix=API_PREFIX)
     app.include_router(auth.router, prefix=API_PREFIX)
+    app.include_router(reports.router, prefix=API_PREFIX)
     protected = [Depends(require_api_key), Depends(require_jwt)]
     routers: list[APIRouter] = [
         models.router,

@@ -3,10 +3,17 @@
  * sessionStorage, IndexedDB, cookies or the URL; a page reload clears it. See
  * frontend/README.md ("Privacy").
  */
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  deleteAccountReport,
+  listAccountReports,
+  patchAccountReport,
+  upsertAccountReport,
+} from "@/api/reports";
 import type { CombinedInput, CombinedResult } from "@/api/types";
 import { emptyValues, fromCombinedInput, type FormValues } from "@/lib/payload";
 import { newReportId } from "@/lib/report";
+import { useAuth } from "./auth";
 
 export type PatientModuleCode = "A" | "B" | "C";
 
@@ -66,6 +73,7 @@ export function AssessmentProvider({
   /** Starting state (tests); still memory only. */
   initial?: { request: CombinedInput; result: CombinedResult };
 }) {
+  const { user, token } = useAuth();
   const initialId = useMemo(() => (initial ? newReportId() : null), [initial]);
   const initialDate = useMemo(() => (initial ? new Date() : null), [initial]);
 
@@ -96,6 +104,44 @@ export function AssessmentProvider({
         ]
       : [],
   );
+
+  // Sync patient report history with the signed-in account in the backend DB
+  useEffect(() => {
+    if (!user || !token) return;
+    let cancelled = false;
+    void listAccountReports("patient")
+      .then((res) => {
+        if (cancelled) return;
+        const loaded: PatientHistoryEntry[] = res.items
+          .map((item) => {
+            const p = item.payload as Partial<PatientHistoryEntry>;
+            if (!p.request || !p.result) return null;
+            return {
+              id: item.id,
+              patientName: p.patientName || p.result.patient_id?.trim() || "Unnamed patient",
+              createdAt: p.createdAt || item.created_at,
+              saved: item.saved,
+              modulesRun: Array.isArray(p.modulesRun) ? p.modulesRun : modulesRunOf(p.result),
+              values: p.values ?? { ...emptyValues(), ...fromCombinedInput(p.request) },
+              request: p.request,
+              result: p.result,
+              researchView: Boolean(p.researchView),
+              preparedFor: "",
+            };
+          })
+          .filter((x): x is PatientHistoryEntry => x !== null);
+        setHistory((prev) => {
+          const byId = new Map<string, PatientHistoryEntry>();
+          for (const e of loaded) byId.set(e.id, e);
+          for (const e of prev) if (!byId.has(e.id)) byId.set(e.id, e);
+          return [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user, token]);
 
   const value = useMemo<Assessment>(
     () => ({
@@ -134,6 +180,13 @@ export function AssessmentProvider({
           preparedFor: "",
         };
         setHistory((prev) => [entry, ...prev]);
+        if (token) {
+          void upsertAccountReport(id, {
+            kind: "patient",
+            saved: false,
+            payload: { ...entry, preparedFor: "" } as unknown as Record<string, unknown>,
+          }).catch(() => {});
+        }
       },
       researchView,
       setResearchView,
@@ -163,10 +216,22 @@ export function AssessmentProvider({
         setResearchView(entry.researchView);
       },
       toggleSaveHistory: (id) => {
-        setHistory((prev) => prev.map((e) => (e.id === id ? { ...e, saved: !e.saved } : e)));
+        setHistory((prev) =>
+          prev.map((e) => {
+            if (e.id !== id) return e;
+            const nextSaved = !e.saved;
+            if (token) {
+              void patchAccountReport(id, { saved: nextSaved }).catch(() => {});
+            }
+            return { ...e, saved: nextSaved };
+          }),
+        );
       },
       deleteHistoryEntry: (id) => {
         setHistory((prev) => prev.filter((e) => e.id !== id));
+        if (token) {
+          void deleteAccountReport(id);
+        }
         if (reportId === id) {
           setRequest(null);
           setResult(null);
@@ -184,7 +249,7 @@ export function AssessmentProvider({
         setPreparedFor("");
       },
     }),
-    [values, request, result, receivedAt, reportId, preparedFor, researchView, history],
+    [values, request, result, receivedAt, reportId, preparedFor, researchView, history, token],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

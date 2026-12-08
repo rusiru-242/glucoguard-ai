@@ -108,6 +108,38 @@ export const handlers = [
     }
     return HttpResponse.json({ username: "Rusiru", exp: Math.floor(Date.now() / 1000) + 3600 });
   }),
+  http.get(url("/reports"), () => HttpResponse.json({ items: [] })),
+  http.put(url("/reports/:id"), async ({ params, request }) => {
+    const body = (await request.json()) as {
+      kind: string;
+      saved: boolean;
+      payload: Record<string, unknown>;
+    };
+    const now = new Date().toISOString();
+    return HttpResponse.json({
+      id: String(params.id),
+      username: "Rusiru",
+      kind: body.kind,
+      saved: body.saved,
+      payload: body.payload,
+      created_at: now,
+      updated_at: now,
+    });
+  }),
+  http.patch(url("/reports/:id"), async ({ params, request }) => {
+    const body = (await request.json()) as { saved?: boolean; payload?: Record<string, unknown> };
+    const now = new Date().toISOString();
+    return HttpResponse.json({
+      id: String(params.id),
+      username: "Rusiru",
+      kind: "patient",
+      saved: Boolean(body.saved),
+      payload: body.payload ?? {},
+      created_at: now,
+      updated_at: now,
+    });
+  }),
+  http.delete(url("/reports/:id"), () => new HttpResponse(null, { status: 204 })),
 ];
 
 export const server = setupServer(...handlers);
