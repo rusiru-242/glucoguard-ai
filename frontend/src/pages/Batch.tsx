@@ -38,6 +38,7 @@ import {
   distinct,
   filterRows,
   metricValue,
+  metricValues,
   moduleColumns,
   probabilityMetrics,
   rowProbabilityBreakdown,
@@ -550,6 +551,21 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
             </Select>
           </div>
         ) : null}
+        <div className="space-y-1">
+          <Label htmlFor="f-status">Status</Label>
+          <Select
+            id="f-status"
+            value={filters.status}
+            onChange={(e) => update({ status: e.target.value })}
+          >
+            <option value="">Any status</option>
+            {statuses.map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABEL[s as Status] ?? humanize(s)}
+              </option>
+            ))}
+          </Select>
+        </div>
         {metrics.length > 1 ? (
           <div className="space-y-1">
             <Label htmlFor="f-metric">Disorder / Risk metric</Label>
@@ -569,21 +585,6 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
             </Select>
           </div>
         ) : null}
-        <div className="space-y-1">
-          <Label htmlFor="f-status">Status</Label>
-          <Select
-            id="f-status"
-            value={filters.status}
-            onChange={(e) => update({ status: e.target.value })}
-          >
-            <option value="">Any status</option>
-            {statuses.map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABEL[s as Status] ?? humanize(s)}
-              </option>
-            ))}
-          </Select>
-        </div>
         <div className="space-y-1">
           <Label htmlFor="f-tier">Risk tier</Label>
           <Select
@@ -642,6 +643,10 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
         <tbody>
           {shown.map((r) => {
             const mVal = metricValue(r, activeMetric, mods);
+            const allVals =
+              activeMetric && activeMetric.columns.length > 1
+                ? metricValues(r, activeMetric, mods)
+                : [];
             const selectedTierCol = activeMetric?.tierColumn;
             return (
               <tr key={r.row} data-testid="result-row">
@@ -664,13 +669,28 @@ function ResultsTable({ module, csv }: { module: BatchModule; csv: string }) {
                   );
                 })}
                 <Td className="tabular-nums">
-                  {mVal ? (
-                    <div className="flex flex-wrap items-baseline gap-1.5">
-                      <span className="font-medium">{pct(mVal.value)}</span>
-                      {activeMetric && activeMetric.columns.length > 1 ? (
-                        <span className="text-xs text-muted">{mVal.sourceLabel}</span>
-                      ) : null}
+                  {allVals.length > 1 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {allVals.map((it) => {
+                        const isTop = mVal?.column === it.column;
+                        return (
+                          <span
+                            key={it.column}
+                            className={cn(
+                              "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs",
+                              isTop
+                                ? "border-primary/40 bg-primary-container font-semibold text-on-primary-container"
+                                : "border-border bg-surface-muted text-text",
+                            )}
+                          >
+                            <span className={isTop ? "" : "text-muted"}>{it.label}:</span>
+                            <span>{pct(it.value)}</span>
+                          </span>
+                        );
+                      })}
                     </div>
+                  ) : mVal ? (
+                    <span className="font-medium">{pct(mVal.value)}</span>
                   ) : (
                     "—"
                   )}

@@ -143,26 +143,40 @@ export function probabilityMetrics(
   return out;
 }
 
+export function metricValues(
+  row: Row,
+  metric: ProbabilityMetric | undefined,
+  mods: ModuleColumns[],
+): { column: string; label: string; value: number; tier?: string }[] {
+  if (!metric) return [];
+  const items: { column: string; label: string; value: number; tier?: string }[] = [];
+  for (const col of metric.columns) {
+    const v = Number.parseFloat(row[col] ?? "");
+    if (Number.isNaN(v)) continue;
+    const mod = mods.find((m) => m.probabilities.includes(col));
+    const tierCol = mod ? tierColumnFor(col, mod.tiers) : undefined;
+    items.push({
+      column: col,
+      label: probabilityColumnName(col, mod?.code ?? "B"),
+      value: v,
+      tier: tierCol ? row[tierCol] || undefined : undefined,
+    });
+  }
+  return items;
+}
+
 export function metricValue(
   row: Row,
   metric: ProbabilityMetric | undefined,
   mods: ModuleColumns[],
 ): { value: number; column: string; sourceLabel: string } | null {
-  if (!metric) return null;
-  let best: { value: number; column: string; sourceLabel: string } | null = null;
-  for (const col of metric.columns) {
-    const v = Number.parseFloat(row[col] ?? "");
-    if (Number.isNaN(v)) continue;
-    if (best === null || v > best.value) {
-      const mod = mods.find((m) => m.probabilities.includes(col));
-      best = {
-        value: v,
-        column: col,
-        sourceLabel: probabilityColumnName(col, mod?.code ?? "B"),
-      };
-    }
+  const items = metricValues(row, metric, mods);
+  if (!items.length) return null;
+  let best = items[0]!;
+  for (const it of items) {
+    if (it.value > best.value) best = it;
   }
-  return best;
+  return { value: best.value, column: best.column, sourceLabel: best.label };
 }
 
 export function rowProbabilityBreakdown(row: Row, mods: ModuleColumns[]): RowProbabilityItem[] {

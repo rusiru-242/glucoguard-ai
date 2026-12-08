@@ -236,6 +236,13 @@ describe("batch page", () => {
     await user.selectOptions(screen.getByLabelText("Sort by %"), "probability:desc");
     expect(ids()).toEqual(["pat-kidney", "pat-neuro", "pat-low", "pat-na"]);
 
+    // In Overall mode, all 4 disorders' percentages are shown directly in the row
+    const topRow = screen.getAllByTestId("result-row")[0]!;
+    expect(within(topRow).getByText("81.0%")).toBeInTheDocument();
+    expect(within(topRow).getByText("45.0%")).toBeInTheDocument();
+    expect(within(topRow).getByText("31.0%")).toBeInTheDocument();
+    expect(within(topRow).getByText("35.0%")).toBeInTheDocument();
+
     // Overall ascending: pat-low (15%) -> pat-neuro (74%) -> pat-kidney (81%) -> pat-na (still bottom)
     await user.selectOptions(screen.getByLabelText("Sort by %"), "probability:asc");
     expect(ids()).toEqual(["pat-low", "pat-neuro", "pat-kidney", "pat-na"]);
